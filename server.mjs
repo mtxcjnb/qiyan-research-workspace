@@ -24,6 +24,11 @@ const port = Number(process.env.PORT) || 4173;
 const runnerPort = Number(process.env.RUNNER_PORT) || port + 1;
 const allowedHosts = (process.env.ALLOWED_HOSTS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 const publicOrigin = (process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/+$/, '');
+const rawCfToken = (process.env.CF_ANALYTICS_TOKEN || '').trim();
+const cfAnalyticsToken = /^[a-z0-9_-]{8,64}$/i.test(rawCfToken) ? rawCfToken : '';
+const cfAnalyticsSnippet = cfAnalyticsToken
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: cfAnalyticsToken })}'></script>`
+  : '';
 const snapshotPath = new URL('./data/gnn-snapshot.json', import.meta.url);
 const maxConcurrentAI = isPublic ? 12 : 4;
 let activeAIRequests = 0;
@@ -90,7 +95,9 @@ const server = http.createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
   const frameSrc = isPublic ? "'self'" : `http://127.0.0.1:${runnerPort}`;
-  response.setHeader('Content-Security-Policy', `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src ${frameSrc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`);
+  const scriptSrc = cfAnalyticsToken ? "'self' https://static.cloudflareinsights.com" : "'self'";
+  const connectSrc = cfAnalyticsToken ? "'self' https://cloudflareinsights.com" : "'self'";
+  response.setHeader('Content-Security-Policy', `default-src 'self'; script-src ${scriptSrc}; style-src 'self'; img-src 'self' data:; connect-src ${connectSrc}; worker-src 'self'; frame-src ${frameSrc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`);
   try {
     if (!isAllowedHost(request.headers.host)) return json(response, 403, { error: isPublic ? '不允许通过该域名访问。' : '请使用本机预览地址。' });
     const url = new URL(request.url, 'http://localhost');
@@ -135,7 +142,7 @@ const server = http.createServer(async (request, response) => {
     }
     const isHead = request.method === 'HEAD';
     if (request.method !== 'GET' && !isHead) return json(response, 405, { error: '不支持的请求方法。' });
-    if (url.pathname === '/api/health') return json(response, 200, { ok: true, version: '1.1.1', aiProvider: 'mock', provider: 'OpenAlex + arXiv', runnerPort: isPublic ? null : runnerPort, runnerUrl: isPublic ? '/runner/' : `http://127.0.0.1:${runnerPort}` }, isHead);
+    if (url.pathname === '/api/health') return json(response, 200, { ok: true, version: '1.1.1', aiProvider: 'mock', provider: 'OpenAlex + arXiv', runnerPort: isPublic ? null : runnerPort, runnerUrl: isPublic ? '/runner/' : `http://127.0.0.1:${runnerPort}`, analytics: Boolean(cfAnalyticsToken) }, isHead);
     if (isHead && url.pathname.startsWith('/api/')) return json(response, 405, { error: '不支持的请求方法。' }, true);
     if (url.pathname === '/api/ai/capabilities') return json(response, 200, { defaultProvider: 'mock', providers, deepseek, actions });
     if (url.pathname === '/api/search') {
@@ -326,7 +333,11 @@ const server = http.createServer(async (request, response) => {
     const filePath = resolve(root, `.${pathname}`);
     if (!filePath.startsWith(root.endsWith(sep) ? root : root + sep) || !mime[extname(filePath)]) return json(response, 404, { error: '页面不存在。' });
     try {
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (cfAnalyticsSnippet && extname(filePath) === '.html') {
+        const html = body.toString('utf8');
+        body = Buffer.from(html.includes('</body>') ? html.replace('</body>', `${cfAnalyticsSnippet}</body>`) : `${html}${cfAnalyticsSnippet}`, 'utf8');
+      }
       response.writeHead(200, { 'Content-Type': mime[extname(filePath)], 'Cache-Control': 'no-cache' });
       response.end(isHead ? undefined : body);
     } catch { json(response, 404, { error: '页面不存在。' }, isHead); }

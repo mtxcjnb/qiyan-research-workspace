@@ -11,3 +11,5 @@ services:
         value: "22"
       - key: HOST
         value: "0.0.0.0"
+      - key: CF_ANALYTICS_TOKEN
+        value: ""
