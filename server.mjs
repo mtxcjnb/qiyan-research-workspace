@@ -24,10 +24,12 @@ const port = Number(process.env.PORT) || 4173;
 const runnerPort = Number(process.env.RUNNER_PORT) || port + 1;
 const allowedHosts = (process.env.ALLOWED_HOSTS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 const publicOrigin = (process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/+$/, '');
+const defaultPublicCfToken = '15fdfd5818c546a5b16c5ef1a721687e';
 const rawCfToken = (process.env.CF_ANALYTICS_TOKEN || '').trim();
-const cfAnalyticsToken = /^[a-z0-9_-]{8,64}$/i.test(rawCfToken) ? rawCfToken : '';
+const resolvedCfToken = rawCfToken.toLowerCase() === 'off' ? '' : (rawCfToken || (isPublic ? defaultPublicCfToken : ''));
+const cfAnalyticsToken = /^[a-z0-9_-]{8,64}$/i.test(resolvedCfToken) ? resolvedCfToken : '';
 const cfAnalyticsSnippet = cfAnalyticsToken
-  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: cfAnalyticsToken })}'></script>`
+  ? `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: cfAnalyticsToken })}'></script><!-- End Cloudflare Web Analytics -->`
   : '';
 const snapshotPath = new URL('./data/gnn-snapshot.json', import.meta.url);
 const maxConcurrentAI = isPublic ? 12 : 4;
