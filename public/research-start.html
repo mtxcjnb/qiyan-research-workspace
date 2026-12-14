@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08796b">
+  <meta name="description" content="启研 10 分钟互动科研通关课：用 5 个动手关卡，零基础掌握科研定题、双语读论文、审稿人挑刺实验与 AI 时代科研分工。">
+  <title>10 分钟互动科研通关课 · 启研</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/research-start.css">
+  <script src="/theme.js"></script>
+  <script type="module" src="/research-start.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#course-main">跳到主要内容</a>
+
+  <header class="course-topbar">
+    <div class="course-wrap topbar-inner">
+      <a class="course-brand" href="welcome.html">
+        <span class="brand-mark" aria-hidden="true">启</span>
+        <span><strong>启研</strong><small>科研入门课</small></span>
+      </a>
+      <nav class="topbar-actions" aria-label="课程导航">
+        <a class="ghost-link" href="#ai-boundary">AI 分工表</a>
+        <a class="ghost-link" href="#glossary">科研黑话词典</a>
+        <div class="theme-control">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-expanded="false" aria-controls="theme-picker">
+            <span class="theme-dot" aria-hidden="true"></span>换肤<span id="theme-current" class="theme-current">青翠绿</span>
+          </button>
+          <section id="theme-picker" class="theme-picker" aria-label="选择配色" hidden>
+            <h2>给探索，换一种心情。</h2>
+            <p>三套配色，与科研工作台自动同步。</p>
+            <button type="button" class="theme-choice" data-theme-choice="green" aria-pressed="false"><span class="theme-swatches swatch-green" aria-hidden="true"><i></i><i></i><i></i></span>青翠绿<span class="theme-check" aria-hidden="true"></span></button>
+            <button type="button" class="theme-choice" data-theme-choice="purple" aria-pressed="false"><span class="theme-swatches swatch-purple" aria-hidden="true"><i></i><i></i><i></i></span>鸢尾紫<span class="theme-check" aria-hidden="true"></span></button>
+            <button type="button" class="theme-choice" data-theme-choice="blue" aria-pressed="false"><span class="theme-swatches swatch-blue" aria-hidden="true"><i></i><i></i><i></i></span>晴空蓝<span class="theme-check" aria-hidden="true"></span></button>
+          </section>
+          <span id="theme-announcement" class="theme-announcement" aria-live="polite"></span>
+        </div>
+        <a class="primary-button" href="index.html#home">进入工作台 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress-sticky" role="region" aria-label="5 关通关进度">
+    <div class="course-wrap progress-inner">
+      <div class="progress-meta">
+        <span class="progress-title">通关进度 <strong id="progress-count">0 / 5</strong> 关</span>
+        <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      </div>
+      <nav class="stage-pills" id="stage-pills" aria-label="快速跳关">
+        <a href="#stage-1" class="stage-pill" data-stage-pill="1"><span>1</span>破冰判断</a>
+        <a href="#stage-2" class="stage-pill" data-stage-pill="2"><span>2</span>定题工坊</a>
+        <a href="#stage-3" class="stage-pill" data-stage-pill="3"><span>3</span>论文骨架</a>
+        <a href="#stage-4" class="stage-pill" data-stage-pill="4"><span>4</span>挑刺实验</a>
+        <a href="#stage-5" class="stage-pill" data-stage-pill="5"><span>5</span>AI 分工与起手</a>
+      </nav>
+      <button type="button" class="outline-button reset-progress-btn" id="reset-progress">重置进度</button>
+    </div>
+  </div>
+
+  <main id="course-main" class="course-wrap" tabindex="-1">
+    <section class="course-hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>10 MINUTES INTERACTIVE COURSE · 零基础科研通关课</div>
+        <h1>第一次做科研？<br>用 5 个动手关卡，<span>建立真科研思维。</span></h1>
+        <p>不用死记枯燥定义。判断真实案例、亲手缩小研究问题、练习中英摘要速读、用滑块和案例识破实验漏洞，最后理清「AI 能帮什么，你必须拍板什么」——10 分钟就能自信走进实验室和组会。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#stage-1">从第 1 关开始 ↓</a>
+          <a class="outline-button" href="#glossary">翻翻 12 条科研黑话</a>
+          <a class="ghost-link hero-jump" href="index.html#reading">已有论文？直接去阅读空间 ↗</a>
+        </div>
+      </div>
+      <aside class="hero-summary-card" aria-label="课程地图">
+        <div class="summary-kicker">学完这 5 关，你将带走</div>
+        <ul>
+          <li><strong>1 个科研判定公式 + AI 底线</strong><span>分辨“作业/伪造数据”和“真科研”</span></li>
+          <li><strong>1 个亲手定好的研究问题</strong><span>支持 5 门跨学科示例或自定义，一键去检索</span></li>
+          <li><strong>1 套读论文 + 挑实验刺 + 组会复盘工具箱</strong><span>无缝衔接启研双语精读、8 维实验卡与成长档案</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 第 1 关 -->
+    <section id="stage-1" class="stage-card" data-stage="1" aria-labelledby="stage-1-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">第 1 关 / 共 5 关 · 破冰判断</span>
+          <h2 id="stage-1-title">科研 vs 作业 vs 伪造：下面 4 个真实场景，哪件算科研？</h2>
+          <p>科研门槛不在于“代码有多长、模型有多大”，而在于是否提出了<strong>可检验的问题</strong>并给出<strong>公平、可复查的一手证据</strong>。试着逐一判断：</p>
+        </div>
+        <span class="stage-status" data-stage-status="1">待完成</span>
+      </header>
+      <div class="scenario-grid" id="stage1-scenarios"></div>
+      <div class="formula-reveal" id="stage1-formula" hidden>
+        <div class="formula-top">
+          <div>
+            <div class="formula-tag">第 1 关核心公式已解锁</div>
+            <p class="formula-text">科研 = <span>可检验的问题</span> + <span>公平的对比</span> + <span>可复查的一手证据</span></p>
+            <p class="formula-note">AI 可以帮你读文献、写对比脚本、挑实验漏洞，但绝不能替你编造证据。哪怕只用 50 道题、一个朴素基线，只要满足这三条，你就已经迈出了真科研的第一步。</p>
+          </div>
+          <a class="primary-button formula-next" href="#stage-2">进入第 2 关 · 定题工坊 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 2 关 -->
+    <section id="stage-2" class="stage-card" data-stage="2" aria-labelledby="stage-2-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">第 2 关 / 共 5 关 · 交互式定题工坊</span>
+          <h2 id="stage-2-title">把大白话好奇心，3 步缩成可执行的研究问题</h2>
+          <p>新手最容易卡在“题目太大、无从下手”。选一个跨学科示例（或切到<strong>自定义话题</strong>输入你自己的想法），依次确定<strong>限定对象 → 限定对比 → 限定衡量指标</strong>：</p>
+        </div>
+        <span class="stage-status" data-stage-status="2">待完成</span>
+      </header>
+
+      <div class="workshop-topics" id="workshop-topics" role="group" aria-label="选择初始兴趣"></div>
+
+      <div class="workshop-steps" id="workshop-steps"></div>
+
+      <div class="question-preview" id="workshop-preview" aria-live="polite"></div>
+    </section>
+
+    <!-- 第 3 关 -->
+    <section id="stage-3" class="stage-card" data-stage="3" aria-labelledby="stage-3-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">第 3 关 / 共 5 关 · 论文骨架与双语摘要速读</span>
+          <h2 id="stage-3-title">15 页英文论文怎么读不崩溃？先看骨架，再练摘要三要素</h2>
+          <p>好论文不是从第 1 页第 1 行硬啃到末尾的。点击下方 4 个核心模块，看两遍高效读法以及<strong>AI 助手能帮什么、你必须核对什么</strong>；再完成 1 分钟“摘要找三要素”实操。</p>
+        </div>
+        <span class="stage-status" data-stage-status="3">待完成</span>
+      </header>
+
+      <div class="skeleton-layout">
+        <div class="paper-wireframe" id="paper-skeleton" role="group" aria-label="论文结构模块"></div>
+        <aside class="skeleton-detail" id="skeleton-detail" aria-live="polite"></aside>
+      </div>
+
+      <div class="abstract-quiz" id="abstract-quiz">
+        <div class="quiz-head">
+          <div>
+            <span class="mini-tag">1 分钟实操小测 · 支持中英对照</span>
+            <h3>摘要找三要素：依次点出「研究痛点 → 核心方法 → 实验结论」</h3>
+          </div>
+          <div class="quiz-controls">
+            <button type="button" class="outline-button quiz-lang-btn" id="toggle-abstract-lang" aria-pressed="false">显示中英对照</button>
+            <button type="button" class="outline-button quiz-reset-btn" id="reset-abstract-quiz">重新练一次</button>
+            <p class="quiz-prompt" id="abstract-prompt" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="abstract-box" id="abstract-sentences"></div>
+        <div class="quiz-feedback" id="abstract-feedback" aria-live="polite" hidden></div>
+        <div class="quiz-foot">
+          <span>在启研「阅读空间」导入 PDF 后，系统支持原页对照、中英逐段翻译、图中标签译注与划词问 AI。</span>
+          <a class="outline-button" href="index.html#reading">去阅读空间试读双语示例 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 4 关 -->
+    <section id="stage-4" class="stage-card" data-stage="4" aria-labelledby="stage-4-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">第 4 关 / 共 5 关 · 审稿人“挑刺实验室”</span>
+          <h2 id="stage-4-title">别被漂亮数字忽悠：动手验证巧合 vs 规律，再抓实验 Bug</h2>
+          <p>读论文实验部分时，把自己当成严厉的审稿人。完成下面两个互动实验，练就科研最核心的“证据核查眼光”：</p>
+        </div>
+        <span class="stage-status" data-stage-status="4">待完成</span>
+      </header>
+
+      <div class="lab-grid">
+        <article class="lab-panel" id="lab-weather">
+          <span class="mini-tag">实验 A · 巧合 vs 规律</span>
+          <h3>谁猜明天的气温更准？</h3>
+          <p class="lab-desc">某气象站过去三天最高温分别是 <strong>24℃、23℃、17℃</strong>。方法 A 沿用昨天（猜 17℃），方法 B 取三天平均（猜 21.3℃）。次日实测 <strong>15℃</strong>，你会选哪种方法更靠谱？</p>
+          <div class="lab-choices" id="weather-choices">
+            <button type="button" class="outline-button" data-weather-pick="yesterday">选方法 A：沿用昨天（17℃）</button>
+            <button type="button" class="outline-button" data-weather-pick="mean">选方法 B：三日平均（21.3℃）</button>
+          </div>
+          <div id="weather-reveal" class="weather-reveal" hidden></div>
+        </article>
+
+        <article class="lab-panel" id="lab-bug">
+          <span class="mini-tag">实验 B · 审稿人抓 Bug</span>
+          <h3>号称“准确率 99%”的实验，找出 2 处致命漏洞</h3>
+          <p class="lab-desc">某同学汇报：“我做的垃圾短信识别模型准确率高达 99%！”请点击下方 <strong>2 条有严重科研漏洞</strong> 的实验设定：</p>
+          <div class="bug-list" id="bug-list"></div>
+          <div class="bug-summary" id="bug-summary" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <div class="reviewer-strip" aria-label="审稿人四问速查">
+        <div class="reviewer-strip-title">读任何一篇论文实验表，记住审稿人 4 问</div>
+        <div class="reviewer-grid">
+          <div><strong>① 数据漏了吗？</strong><span>测试集是否混进了训练、特征缩放或构图？</span></div>
+          <div><strong>② 基线公平吗？</strong><span>对比对象是否用相同数据划分、预算与指标？</span></div>
+          <div><strong>③ 样本够稳吗？</strong><span>是单次最好成绩，还是多次重复的均值与波动？</span></div>
+          <div><strong>④ 结论越界吗？</strong><span>小样本或合成数据上的结果，有没有夸大成通用规律？</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 5 关 -->
+    <section id="stage-5" class="stage-card" data-stage="5" aria-labelledby="stage-5-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">第 5 关 / 共 5 关 · AI 时代科研分工与实战起手</span>
+          <h2 id="stage-5-title">有了 AI，一次研究怎样展开？收下分工表与组会复盘模板</h2>
+          <p>用好 AI 的关键不是把思考外包给它，而是让 AI 处理繁琐的翻译、检索与整理，把<strong>问题定义、原文核对与结论判断</strong>牢牢握在自己手里。</p>
+        </div>
+        <span class="stage-status" data-stage-status="5">待完成</span>
+      </header>
+
+      <div id="ai-boundary" class="boundary-panel">
+        <div class="boundary-head">
+          <h3>AI 协作边界对照表 · 4 步直达启研工作台</h3>
+          <span>先明确分工，再动手实操</span>
+        </div>
+        <div class="boundary-grid">
+          <article class="boundary-card">
+            <div class="boundary-top"><span class="boundary-step">01</span><strong>定题与文献探索</strong><a href="index.html#explore">去探索 ↗</a></div>
+            <p class="boundary-ai"><b>AI 协助：</b>把中文想法改写成英文学术检索词，按摘要重排并给出导读理由。</p>
+            <p class="boundary-you"><b>你来拍板：</b>决定研究对象与指标，打开来源核对引用关系，挑出先读的综述。</p>
+          </article>
+          <article class="boundary-card">
+            <div class="boundary-top"><span class="boundary-step">02</span><strong>论文双语精读</strong><a href="index.html#reading">去阅读 ↗</a></div>
+            <p class="boundary-ai"><b>AI 协助：</b>逐段中英翻译、识别并翻译图中英文标签、针对划词片段即时答疑。</p>
+            <p class="boundary-you"><b>你来拍板：</b>对照 PDF 原页与公式核实细节，用高亮与批注区分“作者原话”和“我的疑问”。</p>
+          </article>
+          <article class="boundary-card">
+            <div class="boundary-top"><span class="boundary-step">03</span><strong>实验分析与验证</strong><a href="index.html#experiment">去分析 ↗</a></div>
+            <p class="boundary-ai"><b>AI 协助：</b>按 8 个维度提炼带原文定位的实验卡，或辅助生成/调试教学 Python 脚本。</p>
+            <p class="boundary-you"><b>你来拍板：</b>点开“核对依据”回原文查表，检查基线公平性、数据泄漏与适用边界。</p>
+          </article>
+          <article class="boundary-card">
+            <div class="boundary-top"><span class="boundary-step">04</span><strong>成长档案与反思</strong><a href="index.html#growth">去记录 ↗</a></div>
+            <p class="boundary-ai"><b>AI 协助：</b>基于你勾选的真实记录，梳理阶段性学习反思报告草稿。</p>
+            <p class="boundary-you"><b>你来拍板：</b>如实写下“最初以为 → 论文证据 → 下一步追问”，不虚构进展。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="template-box">
+        <div class="template-head">
+          <div>
+            <h3>组会汇报 / 成长档案 3 句万能复盘模板（可直接编辑后复制）</h3>
+            <p class="template-sub">改写成你自己的课题内容，点右侧按钮一键复制到组会汇报或「成长档案」。</p>
+          </div>
+          <div class="template-actions">
+            <button type="button" class="outline-button" id="reset-template">恢复示例</button>
+            <button type="button" class="primary-button" id="copy-template">复制 3 句模板</button>
+          </div>
+        </div>
+        <div class="template-grid">
+          <label class="template-item" for="tpl-1">
+            <span class="template-num">01 · 读前猜想</span>
+            <strong>最初以为</strong>
+            <textarea id="tpl-1" rows="3" maxlength="500"></textarea>
+          </label>
+          <label class="template-item" for="tpl-2">
+            <span class="template-num">02 · 一手依据</span>
+            <strong>论文 / 实验证据</strong>
+            <textarea id="tpl-2" rows="3" maxlength="500"></textarea>
+          </label>
+          <label class="template-item" for="tpl-3">
+            <span class="template-num">03 · 行动计划</span>
+            <strong>下一步追问</strong>
+            <textarea id="tpl-3" rows="3" maxlength="500"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="checklist-panel">
+        <h3>第一次科研起手清单（勾选任意 1 项即完成第 5 关，随时可改）</h3>
+        <div class="checklist-items" id="starter-checklist"></div>
+      </div>
+
+      <div class="graduation-card" id="graduation-card">
+        <div class="graduation-copy">
+          <span class="mini-tag" id="graduation-badge">通关准备中</span>
+          <h3 id="graduation-title">马上把刚学到的科研思维用起来！</h3>
+          <p id="graduation-desc">你可以直接带上第 2 关亲手定好的研究问题去检索真实文献，或者打开阅读空间体验英文双语示例与实验核查卡。</p>
+        </div>
+        <div class="graduation-actions">
+          <a class="primary-button" id="go-explore-cta" href="index.html#explore">带第 2 关定好的问题去探索文献 ↗</a>
+          <a class="outline-button" href="index.html#reading">去阅读空间练手 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 配套模块：科研黑话大白话词典 -->
+    <section id="glossary" class="stage-card glossary-section" aria-labelledby="glossary-title">
+      <header class="stage-head">
+        <div>
+          <span class="stage-badge">配套速查 · 随时翻阅</span>
+          <h2 id="glossary-title">科研黑话大白话词典（12 张速查卡）</h2>
+          <p>读论文或听组会遇到听不懂的术语？按分类筛选或直接搜索，用一句大白话 + 一个生活类比秒懂。</p>
+        </div>
+        <button type="button" class="outline-button" id="toggle-all-glossary">展开全部</button>
+      </header>
+      <div class="glossary-toolbar">
+        <div class="glossary-cats" id="glossary-cats" role="group" aria-label="按分类筛选术语"></div>
+        <input type="search" id="glossary-search" class="glossary-search" maxlength="60" placeholder="搜索术语，如 baseline、消融、幻觉、DOI…" aria-label="搜索科研术语">
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </section>
+  </main>
+
+  <footer class="course-footer">
+    <div class="course-wrap footer-inner">
+      <span>启研 · 10 分钟互动科研通关课</span>
+      <div class="footer-links">
+        <a href="welcome.html">返回启研首页</a>
+        <a href="index.html#explore">文献探索</a>
+        <a href="index.html#reading">阅读空间</a>
+        <a href="index.html#experiment">实验分析</a>
+        <a href="index.html#growth">成长档案</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

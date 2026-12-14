@@ -1,0 +1,9 @@
+node_modules/
+dist/
+runtime/
+data/cache/
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log

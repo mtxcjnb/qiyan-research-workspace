@@ -1,0 +1,506 @@
+import {uid,now} from './research-model.js';
+import {paragraphs,sentences,english,evidenceCards,textSections,englishSample,sampleTranslations} from './paper-content.js';
+import {brokenText,protectedLine,restoreTerms} from './paper-math.js';
+import {figureHtml,readImageLabels} from './paper-figure.js';
+import {figureCanvas,getPdf,layoutVersion,storePdf,parsePdf,paintPdf,paintCrops} from './paper-pdf.js';
+
+export function createPaperStudio({state,session,docNow,bridge,save,rerender,addRecord}) {
+  const {esc,ai,toast,showDialog}=bridge;
+  let legacy='', expanded=null, selection=null, outlineClosed=false, translator, fileJob=0;
+  const working=new Set(), errors=new Map();
+  const $=id=>document.getElementById(id);
+  const btn=(act,text,attrs='')=>'<button type="button" class="ps-btn" data-ps="'+act+'" '+attrs+'>'+text+'</button>';
+  const options=(doc)=>state.documents.map(d=>'<option value="'+esc(d.id)+'" '+(d.id===doc.id?'selected':'')+'>'+esc(d.title)+'</option>').join('')+
+    (state.documents.some(d=>d.id===englishSample.id)?'':'<option value=":sample">试读英文双语示例</option>');
+  function currentSection(doc){return doc.sections.find(s=>s.id===session(doc).sectionId)||doc.sections[0];}
+  function onPage(doc,sec){
+    return doc.hasPdf && sec?.page ? doc.sections.filter(s=>s.page===sec.page) : sec?[sec]:[];
+  }
+  function isCurrent(doc,sec){
+    return alive(doc,'reading') && onPage(doc,currentSection(doc)).includes(sec);
+  }
+  function pager(doc,sec){
+    const pdf=doc.hasPdf && sec.page, unit=pdf?'页':'节';
+    const index=pdf?sec.page:doc.sections.indexOf(sec)+1;
+    const total=pdf?doc.sections.at(-1).page:doc.sections.length;
+    return '<nav class="ps-pager" aria-label="正文翻页">'+btn('previous','← 上一'+unit,index===1?'disabled':'')+
+      '<span aria-live="polite">第 '+index+' / '+total+' '+unit+'</span>'+btn('next','下一'+unit+' →',index===total?'disabled':'')+'</nav>';
+  }
+  function turn(doc,sec,offset){
+    const target=doc.hasPdf && sec.page?doc.sections.find(s=>s.page===sec.page+offset):doc.sections[doc.sections.indexOf(sec)+offset];
+    if(!target)return;
+    window.getSelection()?.removeAllRanges();session(doc).sectionId=target.id;
+    save();rerender();
+    const nav=document.querySelector('.ps-pager'),active=offset===1?'next':'previous';
+    (nav.querySelector('[data-ps="'+active+'"]:enabled')||nav.querySelector('button:enabled'))?.focus({preventScroll:true});
+    nav.scrollIntoView({block:'nearest'});
+  }
+  function paperState(doc){
+    const s=session(doc);
+    return s.studio ||= {marks:[],translations:{},chat:{reading:[],experiment:[]},draft:{reading:doc.direction?.question||''},quotes:{}};
+  }
+  function makeCard(doc){
+    if(!doc.sections.length)return;
+    if(doc.study?.edition!==2)doc.study={edition:2,cards:evidenceCards(doc),previous:doc.study?.model?doc.study:undefined};
+  }
+  function alive(doc,page){return bridge.getPage()===page && docNow().id===doc.id && legacy!==page;}
+  function analyze(doc){
+    makeCard(doc);
+    const study=doc.study,key='study:'+doc.id;
+    if(!study || ai.isDemo() || study.model || working.has(key) || errors.has(key) || !doc.sections.some(s=>s.text.trim()))return;
+    working.add(key);
+    ai.run('paper.experiment',{edition:2,title:doc.title,cards:study.cards.map(c=>c.name),sections:doc.sections.map(({id,title,text,page})=>({id,title,text,page}))}).then(result=>{
+      if(result.aiSource.isDemo)return;
+      study.cards.forEach((card,i)=>{
+        const hit=result.items[i];
+        card.points=(hit?.points||[]).map(point=>{
+          const sec=doc.sections.find(s=>s.id===point.sid),index=paragraphs(sec).findIndex(p=>p.includes(point.quote));
+          return {...point,i:index,page:sec?.page};
+        }).filter(p=>p.i>=0);
+      });
+      study.model=ai.sourceLabel(result.aiSource);delete study.previous;save();
+    }).catch(e=>errors.set(key,e.message)).finally(()=>{
+      working.delete(key);
+      if(alive(doc,'experiment') && expanded===doc.id)refreshDetails(doc);
+    });
+  }
+  function secKey(sec,i,j){return sec.id+':'+i+':'+j;}
+  function readingRows(sec){return [...(sec.leadText?[{p:sec.leadText,i:-1}]:[]),...paragraphs(sec).map((p,i)=>({p:sec.mathRows?.[i]||p,i}))];}
+  function linesOf(sec){return readingRows(sec).flatMap(({p,i})=>sentences(p).map((text,j)=>({text,i,j,key:secKey(sec,i,j)})));}
+  function translated(doc,sec,line) {
+    if(doc.id===englishSample.id)return sampleTranslations[doc.sections.indexOf(sec)]?.[line.j];
+    return paperState(doc).translations[line.key];
+  }
+  async function translate(doc,sec,allowDownload=false){
+    if(!sec || doc.id===englishSample.id)return;
+    const key='tr:'+doc.id+':'+sec.id, data=paperState(doc);
+    const lines=linesOf(sec).filter(l=>!sec.hiddenRows?.includes(l.i) && !sec.facsimiles?.[l.i] && english(l.text) && !data.translations[l.key]);
+    if(!lines.length || working.has(key)||errors.has(key))return;
+    working.add(key);
+    try {
+      let engine;
+      if(ai.isDemo()){
+        if(!globalThis.Translator){if(allowDownload)throw Error('当前浏览器没有本地翻译服务，请在模型设置中启用接口。');return;}
+        const opts={sourceLanguage:'en',targetLanguage:'zh'};
+        const available=await Translator.availability(opts);
+        if(available==='unavailable'){if(allowDownload)throw Error('当前浏览器无法提供英译中，请启用模型。');return;}
+        if(!allowDownload && available!=='available')return;
+        translator ||= Translator.create(opts).catch(e=>{translator=null;throw e;});
+        engine=await translator;
+      }
+      async function translateBatch(batch) {
+        if(!isCurrent(doc,sec))return;
+        let outputs;
+        try {
+          const protectedLines=batch.map(l=>protectedLine(l.text));
+          const input=protectedLines.map(l=>l.masked);
+          outputs=engine?await Promise.all(input.map(s=>engine.translate(s))):(await ai.run('paper.translate',{lines:input})).lines;
+          outputs=outputs.map((s,i)=>restoreTerms(s,protectedLines[i].terms));
+          if(outputs.length!==batch.length)throw Error('翻译返回不完整，请重试。');
+        } catch(e) {
+          if(engine || batch.length===1 || !/不符合此功能的格式|被截断|翻译返回不完整|数学符号对照不完整/.test(e.message))throw e;
+          const middle=Math.ceil(batch.length/2);
+          await translateBatch(batch.slice(0,middle));
+          await translateBatch(batch.slice(middle));
+          return;
+        }
+        batch.forEach((line,i)=>data.translations[line.key]=outputs[i]);
+        save();
+        if(isCurrent(doc,sec))updateText(doc,sec);
+      }
+      for(let index=0;index<lines.length;){
+        if(!isCurrent(doc,sec))break;
+        const batch=[lines[index++]];let size=batch[0].text.length;
+        while(index<lines.length && batch.length<6 && size+lines[index].text.length<2400){size+=lines[index].text.length;batch.push(lines[index++]);}
+        await translateBatch(batch);
+      }
+    }catch(e){errors.set(key,e.message);}
+    finally{working.delete(key);if(isCurrent(doc,sec))updateText(doc,sec);}
+  }
+  function markedText(data,line,lang,text) {
+    const ranges=data.marks.flatMap(m=>(m.parts||[]).filter(p=>p.key===line.key).map(p=>({
+      from:m.lang===lang?p.from:0,to:m.lang===lang?p.to:text.length,kind:m.kind,id:m.id
+    })));
+    const stops=[...new Set([0,text.length,...ranges.flatMap(r=>[r.from,r.to])])].sort((a,b)=>a-b);
+    return stops.slice(1).map((end,n)=>{
+      const from=stops[n],active=ranges.filter(r=>r.from<=from && r.to>from);
+      const value=esc(text.slice(from,end));
+      if(!active.length)return value;
+      const kinds=[...new Set(active.map(m=>m.kind))];
+      const classes=kinds.map(kind=>({highlight:'ps-highlight',underline:'ps-underline',note:'ps-comment-anchor'})[kind]).filter(Boolean);
+      return '<span role="button" tabindex="0" data-ps="manage-mark" data-mids="'+esc(active.map(m=>m.id).join(' '))+'" title="'+esc(kinds.map(k=>markName[k]).join('、'))+' · 点击查看" class="'+classes.join(' ')+'">'+value+'</span>';
+    }).join('');
+  }
+  const markName={highlight:'高亮',underline:'下划线',note:'批注'};
+  function markActions(m){
+    const attr='data-mid="'+esc(m.id)+'"';
+    return (m.kind==='note'?btn('edit-mark','编辑批注',attr):'')+btn('remove-mark','移除'+(markName[m.kind]||'标记'),attr);
+  }
+  function inlineMarks(data,sec,index){
+    const marks=data.marks.filter(m=>m.sid===sec.id && Number(m.index)===index);
+    return marks.length?'<aside class="ps-inline-marks" aria-label="本段标记">'+marks.map(m=>'<div>'+(m.kind==='note'?'<b>我的批注</b><p>'+esc(m.note)+'</p>':'')+markActions(m)+'</div>').join('')+'</aside>':'';
+  }
+  document.addEventListener('paper-mark-click',e=>{if(e.target===$('ps-pdf') && Array.isArray(e.detail))showMarks(docNow(),e.detail);});
+  function showMarks(doc,ids){
+    const chosen=paperState(doc).marks.filter(m=>ids.includes(m.id));if(!chosen.length)return;
+    showDialog('<h2 id="dialog-title">此处的标记</h2>'+chosen.map(m=>'<article><b>'+esc(markName[m.kind])+'</b><blockquote>'+esc(m.quote)+'</blockquote>'+(m.note?'<p>'+esc(m.note)+'</p>':'')+markActions(m)+'</article>').join(''));
+  }
+  function body(doc,sec) {
+    if(!sec)return '';
+    const data=paperState(doc);
+    const units=(row,lang)=>row.map(l=>{
+      const text=lang==='en'?l.text:translated(doc,sec,l);
+      return text?'<span data-unit="'+esc(l.key)+'" data-lang="'+lang+'">'+markedText(data,l,lang,text)+'</span>':'';
+    }).join('');
+    let waiting=false;
+    const blocks=readingRows(sec).map(({p,i})=>{
+      const annotations=inlineMarks(data,sec,i);
+      if(sec.hiddenRows?.includes(i))return annotations;
+      if(sec.facsimiles?.[i])return '<figure class="ps-formula" id="ps-para-'+esc(sec.id)+'-'+i+'"><canvas data-formula="'+i+'" aria-label="原页公式或特殊字符"></canvas><figcaption>原页片段</figcaption></figure>'+annotations;
+      const row=sentences(p).map((text,j)=>({key:secKey(sec,i,j),text,i,j}));
+      const zh=units(row,'zh');if(row.some(l=>english(l.text)&&!translated(doc,sec,l)))waiting=true;
+      return '<div class="ps-paragraph" id="ps-para-'+esc(sec.id)+'-'+i+'"><p>'+units(row,'en')+'</p>'+(zh?'<p class="ps-translation" lang="zh">'+zh+'</p>':'')+annotations+'</div>';
+    }).join('');
+    const key='tr:'+doc.id+':'+sec.id;
+    return (waiting?'<div class="ps-notice">'+(working.has(key)?'正在生成本节译文…':errors.has(key)?esc(errors.get(key)):ai.isDemo()?'启用模型可自动逐段中译。支持本机翻译的浏览器也可使用语言包。':'本节译文待生成。')+' <a href="#api">模型设置</a> '+btn('translate','翻译本节','data-sid="'+esc(sec.id)+'"')+'</div>':'')+(blocks||(doc.hasPdf && doc.layoutVersion===layoutVersion?'':'<p class="ps-muted">'+(doc.hasPdf?'本节没有可提取文字。图像和公式请看 PDF 原页；扫描件需要 OCR 后才能翻译。':'请选择下一级标题阅读正文。')+'</p>'));
+  }
+  function figures(doc,sec){
+    return '<div id="ps-figures-'+esc(sec.id)+'">'+(sec.visuals||[]).map((f,i)=>{const key='figure:'+doc.id+':'+sec.id+':'+i;return figureHtml(f,i,sec,esc,!ai.isDemo(),working.has(key),errors.get(key));}).join('')+'</div>';
+  }
+  function refreshFigure(doc,sec){
+    const el=$('ps-figures-'+sec.id);if(!el || !isCurrent(doc,sec))return;
+    el.outerHTML=figures(doc,sec);paintCrops(sec);
+  }
+  async function translateFigure(doc,sec,i){
+    const f=sec.visuals[i],key='figure:'+doc.id+':'+sec.id+':'+i;
+    if(f.done||working.has(key)||errors.has(key))return;
+    if(ai.isDemo()){toast('请在模型设置中启用真实连接。');return;}
+    working.add(key);refreshFigure(doc,sec);
+    try{
+      if(!f.ocr && (f.raster || !f.labels.some(l=>!/^Fig(?:ure)?\.|^Table\s+\d|^图|^表/i.test(l.text)))){
+        const detected=await readImageLabels(await figureCanvas(doc,sec,f));
+        for(const l of detected)if(!f.labels.some(ex=>Math.abs(ex.x-l.x)<.035 && Math.abs(ex.y-l.y)<.035))f.labels.push(l);
+        f.ocr=true;
+      }
+      if(!f.labels.length)throw Error('没有识别到清晰的英文标签，可查看原图。');
+      f.labels=f.labels.filter(l=>!brokenText(l.text));
+      const glossary=new Map(f.labels.filter(l=>l.zh).map(l=>[l.text,l.zh]));
+      const todo=[...new Set(f.labels.map(l=>l.text))].filter(t=>!glossary.has(t));
+      for(let n=0;n<todo.length;n+=5){
+        if(!isCurrent(doc,sec))return;
+        const batch=todo.slice(n,n+5),res=await ai.run('paper.translate',{lines:batch});
+        if(res.aiSource.isDemo || res.lines.length!==batch.length)throw Error('图表译文不完整，请重试。');
+        if(res.lines.some(brokenText))throw Error('图中译名含有不可识别字符，请查看原图或重试。');
+        batch.forEach((s,j)=>glossary.set(s,res.lines[j]));
+        f.labels.forEach(l=>{if(glossary.has(l.text))l.zh=glossary.get(l.text);});save();
+      }
+      f.done=true;save();
+    }catch(e){errors.set(key,e.message);}finally{working.delete(key);refreshFigure(doc,sec);}
+  }
+  function pageText(doc,sec){
+    if(doc.hasPdf && doc.layoutVersion!==layoutVersion)return '<p role="status">'+esc(errors.get('layout:'+doc.id)||'正在从原 PDF 更新目录与图表布局…')+'</p>';
+    return onPage(doc,sec).map(s=>'<section id="ps-text-'+esc(s.id)+'">'+(doc.hasPdf && s.isHeading?'<h3>'+esc(s.title)+'</h3>':'')+figures(doc,s)+'<div id="ps-lines-'+esc(s.id)+'">'+body(doc,s)+'</div></section>').join('');
+  }
+  function updateText(doc,sec){
+    const area=$('ps-lines-'+sec.id);
+    if(area && !(window.getSelection()?.toString() && area.contains(window.getSelection()?.anchorNode))){
+      area.innerHTML=body(doc,sec);paintCrops(sec);
+    }
+  }
+  let pageRender=0,pageWork=Promise.resolve();
+  async function translatePage(doc,sec,renderId){
+    for(const part of onPage(doc,sec)){
+      if(pageRender!==renderId || !isCurrent(doc,part))return;
+      await translate(doc,part);
+      if(!ai.isDemo())for(let i=0;i<(part.visuals?.length||0);i++){
+        if(pageRender!==renderId || !isCurrent(doc,part))return;
+        await translateFigure(doc,part,i);
+      }
+    }
+  }
+  function chatBox(doc,page) {
+    const d=paperState(doc), key='chat:'+page+doc.id;
+    const msgs=d.chat[page]||[];
+    return '<aside class="ps-chat"><header><h2>论文助手</h2><a href="#api">'+esc(ai.currentLabel())+'</a></header>'+(ai.isDemo() && (doc.hasPdf || doc.kind==='imported')?'<p class="ps-notice">论文问答需要真实模型。'+(ai.localAvailable()?btn('enable-local','启用本机 DeepSeek'):'<a href="#api">打开连接设置</a>')+'</p>':'')+'<p class="ps-muted">'+esc(doc.title)+'</p><div class="ps-thread" aria-live="polite">'+(msgs.length?msgs.map(m=>'<article class="ps-msg '+(m.role==='user'?'ps-user':'')+'"><small>'+esc(m.role==='user'?'我':m.source||'论文助手')+'</small>'+(m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':'')+'<p>'+esc(m.text)+'</p></article>').join(''):'<p class="ps-muted">'+(page==='reading'?'选中原文或译文，点「问 AI」。也可以直接输入问题。':'可以问：作者比较了哪些方法？表里的指标越大越好吗？')+'</p>')+'</div><form id="ps-chat-form">'+(d.quotes[page]?'<blockquote>'+esc(d.quotes[page])+' '+btn('clear-quote','移除引用')+'</blockquote>':'')+'<label class="ps-label" for="ps-message">向助手提问</label><textarea id="ps-message" rows="3" maxlength="3000" placeholder="把你的疑问写在这里…">'+esc(d.draft[page]||'')+'</textarea><button class="primary-button" '+(working.has(key)?'disabled':'')+'>'+(working.has(key)?'回答中…':'发送')+'</button></form></aside>';
+  }
+  function refreshChat(doc,page){
+    const old=document.querySelector('.ps-chat');if(!old)return;
+    const editing=document.activeElement?.id==='ps-message',cursor=$('ps-message')?.selectionStart;
+    old.outerHTML=chatBox(doc,page);
+    const t=document.querySelector('.ps-thread');t.scrollTop=t.scrollHeight;
+    if(editing){$('ps-message').focus({preventScroll:true});$('ps-message').setSelectionRange(cursor,cursor);}
+  }
+  function notes(doc){
+    const data=paperState(doc);
+    return '<details class="ps-notes"><summary>我的标注与笔记（'+(data.marks.length+session(doc).notes.length)+'）</summary>'+
+      data.marks.map(m=>'<article><button class="ps-link" data-ps="locate" data-sid="'+esc(m.sid)+'" data-index="'+m.index+'">'+esc(m.quote)+'</button><p>'+esc(m.note||({highlight:'高亮',underline:'下划线',note:'笔记'}[m.kind]))+'</p>'+btn('remove-mark','移除','data-mid="'+esc(m.id)+'"')+'</article>').join('')+
+      session(doc).notes.map(n=>'<article><b>'+esc(n.sectionTitle||'已保存笔记')+'</b><p>'+esc(n.quote||'')+' '+esc(n.text||'')+'</p></article>').join('')+'</details>';
+  }
+  function reader(doc){
+    const sec=currentSection(doc),s=session(doc);
+    const pdf=doc.hasPdf && sec?.page;
+    const nav='<aside class="ps-nav" '+(outlineClosed?'hidden':'')+'><h2>论文目录</h2><nav>'+(!doc.hasPdf || doc.sections.some(t=>t.isHeading)?'':'<small>未识别到可靠标题，可使用正文翻页。</small>')+doc.sections.filter(t=>!doc.hasPdf || t.isHeading).map(t=>'<button data-ps="locate" data-sid="'+esc(t.id)+'" data-level="'+Math.min(6,t.level||1)+'" '+(t.id===sec?.id?'aria-current="location"':'')+'>'+esc(t.title)+'</button>').join('')+'</nav></aside>';
+    return '<div class="ps-head"><h1>阅读空间</h1><div>'+btn('import','导入论文')+'<select id="ps-document" aria-label="选择论文">'+options(doc)+'</select></div></div><div class="ps-grid '+(outlineClosed?'ps-fold':'')+'">'+nav+
+      '<article class="ps-paper"><div class="ps-tools">'+btn('outline',outlineClosed?'展开目录':'收起目录','aria-expanded="'+!outlineClosed+'"')+(pdf?'<a data-original target="_blank" rel="noopener">打开原 PDF ↗</a>':'')+'</div><h2>'+esc(doc.title)+'</h2><p class="ps-muted">'+esc(doc.source)+'</p>'+
+      (sec?pager(doc,sec)+(pdf?'':'<h3>'+esc(sec.title)+'</h3>')+(pdf?'<details class="ps-origin" open><summary>原版第 '+sec.page+' 页 · 图像与公式</summary><div id="ps-pdf">正在载入原页…</div></details>':'')+'<div id="ps-body">'+pageText(doc,sec)+'</div>'+notes(doc)+(s.analysis||s.noteDraft||s.unresolved||Object.keys(s.answerDrafts||{}).length?btn('history','以前的阅读作答与草稿'):'')+'<footer>'+btn('finish',s.finished?'已读完 · 查看实验卡':'读完 · 查看实验卡')+'</footer>':'<div class="ps-empty-meta"><p>这篇论文目前只有目录信息。导入 PDF、Markdown 或 TXT 正文后，即可开启双语精读、标注与实验解读。</p><div class="ps-empty-actions">'+(doc.pdfUrl && /^https?:\/\//i.test(doc.pdfUrl)?'<a class="ps-btn" href="'+esc(doc.pdfUrl)+'" target="_blank" rel="noopener noreferrer">打开开放 PDF ↗</a>':'')+(doc.url && /^https?:\/\//i.test(doc.url)?'<a class="ps-btn" href="'+esc(doc.url)+'" target="_blank" rel="noopener noreferrer">打开论文来源页 ↗</a>':'')+btn('import','导入论文正文')+'</div></div>')+'</article>'+chatBox(doc,'reading')+'</div>'+
+      '<div id="ps-picker" role="toolbar" aria-label="选区操作" hidden>'+btn('ask','问 AI')+btn('highlight','高亮')+btn('underline','下划线')+btn('note','写批注')+'</div>';
+  }
+  function details(doc){
+    const study=doc.study;if(!study)return '';
+    const key='study:'+doc.id;
+    return '<div class="ps-sheet"><p class="ps-muted">'+esc(study.model||'本地原文线索')+(working.has(key)?' · 正在整理实验步骤与原文依据…':'')+'</p>'+(study.previous?'<details><summary>查看上一次实验解读</summary>'+study.previous.cards.map(c=>'<p><strong>'+esc(c.name)+'</strong> '+esc(c.explanation||c.tip)+'</p>').join('')+'</details>':'')+ (errors.has(key)?'<p>'+esc(errors.get(key))+' '+btn('analysis','重试解读')+'</p>':'')+study.cards.map(c=>c.points?'<section><h3>'+esc(c.name)+'</h3>'+(c.points.length?'<ol class="ps-study-points">'+c.points.map(p=>'<li><strong>'+esc(p.label)+'</strong><p>'+esc(p.explanation)+'</p><details><summary>核对依据'+(p.page?' · 第 '+esc(p.page)+' 页':'')+'</summary><blockquote>'+esc(p.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(p.sid)+'" data-index="'+p.i+'"')+'</details></li>').join('')+'</ol>':'<p>当前摘录未给出足够依据。</p><small>'+esc(c.tip)+'</small>')+'</section>':'<section><h3>'+esc(c.name)+'</h3><p>'+esc(c.explanation||c.tip)+'</p>'+(c.quote?'<blockquote>'+esc(c.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(c.sid)+'" data-index="'+c.i+'"'):'<small>当前文字中没有找到明确依据，请核对原页。</small>')+'</section>').join('')+'</div>';
+  }
+  function refreshDetails(doc){const slot=$('ps-details');if(slot)slot.innerHTML=details(doc);}
+  function experiment(doc) {
+    const docs=state.documents.filter(d=>d.sections.length);docs.forEach(makeCard);
+    if(expanded===null && docs.length)expanded=doc.sections.length?doc.id:docs[0].id;
+    return '<div class="ps-head"><div><h1>实验分析</h1><p>打开一篇论文，逐条核对研究问题、实验步骤、数据集、基线公平性、图表与结论边界。</p></div>'+btn('legacy','自主实验工具')+'</div><div class="ps-lab"><section class="ps-list">'+(docs.map(d=>{
+      const open=expanded===d.id;
+      return '<article class="ps-card"><button class="ps-cardhead" data-ps="card" data-doc="'+esc(d.id)+'" aria-expanded="'+open+'"><small>'+ (session(d).finished?'已读完':'阅读中')+'</small><strong>'+esc(d.title)+'</strong><span>'+ (open?'收起 −':'展开 +')+'</span></button>'+(open?'<div id="ps-details">'+details(d)+'</div>':'')+'</article>';
+    }).join('')||'<p>导入一篇论文后，实验解读卡会出现在这里。</p>')+'</section>'+chatBox(doc,'experiment')+'</div>';
+  }
+  function render(page,target){
+    const doc=docNow();selection=null;const renderId=++pageRender;
+    if(doc.hasPdf && doc.layoutVersion!==layoutVersion)upgradeLayout(doc);
+    if(page==='experiment'&&legacy==='experiment')return false;
+    if(page==='reading'&&legacy==='reading')return false;
+    if(page==='growth')return false;
+    if(legacy && page!==legacy)legacy='';
+    target.innerHTML='<div class="ps">'+(page==='reading'?reader(doc):experiment(doc))+'</div>';
+    if(page==='reading'){
+      const sec=currentSection(doc);
+      if($('ps-pdf'))paintPdf($('ps-pdf'),doc,sec,paperState(doc).marks,onPage(doc,sec));
+      if(sec && (!doc.hasPdf||doc.layoutVersion===layoutVersion)){pageWork=pageWork.then(()=>translatePage(doc,sec,renderId)).catch(e=>{if(pageRender===renderId)toast(e.message);});analyze(doc);}
+    }else if(expanded===doc.id)analyze(doc);
+    return true;
+  }
+  async function upgradeLayout(doc){
+    const key='layout:'+doc.id;
+    if(working.has(key)||errors.has(key))return;
+    working.add(key);
+    try{
+      const file=await getPdf(doc.id);if(!file)throw Error('原 PDF 不在当前浏览器中。');
+      const updated=await parsePdf(file);
+      if(updated.length!==doc.sections.length || updated.some((s,i)=>s.text!==doc.sections[i].text || s.id!==doc.sections[i].id))throw Error('原文索引版本不同，请另行导入原 PDF。');
+      const translations=paperState(doc).translations;
+      for(const [k,v] of Object.entries(translations))if(brokenText(v))delete translations[k];
+      updated.forEach((s,i)=>{
+        const old=doc.sections[i];
+        for(const f of s.visuals||[]){const cached=old.visuals?.find(v=>v.title===f.title && v.rect.join()===f.rect.join());if(cached)Object.assign(f,cached);}
+        Object.assign(old,{isHeading:s.isHeading,visuals:s.visuals,hiddenRows:s.hiddenRows,leadText:s.leadText,facsimiles:s.facsimiles,mathRows:s.mathRows});
+        for(const line of linesOf(old))if(protectedLine(line.text).terms.length || s.facsimiles?.[line.i])delete translations[line.key];
+      });
+      doc.layoutVersion=layoutVersion;save();if(alive(doc,'reading'))rerender();
+    } catch(e){errors.set(key,e.message);if(alive(doc,'reading'))toast('目录更新未完成：'+e.message);}
+    finally{working.delete(key);}
+  }
+  function locate(doc,sid,index){
+    legacy='';state.activeDocId=doc.id;session(doc).sectionId=sid;save();
+    const jump=()=>{rerender();const node=$('ps-para-'+sid+'-'+(index??0))||$('ps-text-'+sid);node?.scrollIntoView({block:'nearest'});};
+    if(bridge.getPage()!=='reading'){location.hash='reading';window.addEventListener('hashchange',jump,{once:true});}else jump();
+  }
+  function select(){
+    const picker=$('ps-picker');if(!picker)return;
+    const range=window.getSelection();
+    if(!range?.rangeCount || range.isCollapsed){picker.hidden=true;selection=null;return;}
+    const r=range.getRangeAt(0),doc=docNow(),sec=currentSection(doc);
+    const contains=(box)=>box?.contains(r.startContainer)&&box.contains(r.endContainer);
+    if(!contains($('ps-body'))&&!contains($('ps-pdf'))){picker.hidden=true;return;}
+    const quote=range.toString().trim().slice(0,2400);if(!quote)return;
+    const parts=[];let lang='en';
+    if(contains($('ps-body'))){
+      const first=r.startContainer.parentElement?.closest('[data-lang]');lang=first?.dataset.lang||'en';
+      for(const u of $('ps-body').querySelectorAll('[data-unit]')){
+        if(!r.intersectsNode(u)||u.dataset.lang!==lang)continue;
+        const offset=(node,pos)=>{const pre=document.createRange();pre.selectNodeContents(u);pre.setEnd(node,pos);return pre.toString().length;};
+        const from=u.contains(r.startContainer)?offset(r.startContainer,r.startOffset):0,to=u.contains(r.endContainer)?offset(r.endContainer,r.endOffset):u.textContent.length;
+        if(to>from)parts.push({key:u.dataset.unit,from,to});
+      }
+    }else{
+      const compact=t=>t.replace(/\s+/g,'');
+      const pages=doc.sections.filter(t=>t.page===sec.page);
+      for(const segment of pages){
+        const hit=linesOf(segment).find(l=>compact(l.text).includes(compact(quote)));
+        if(hit){const start=hit.text.indexOf(quote);parts.push({key:hit.key,from:Math.max(0,start),to:start<0?hit.text.length:start+quote.length});break;}
+      }
+    }
+    const fields=parts[0]?.key.split(':');
+    const box=$('ps-pdf')?.getBoundingClientRect(),anchor=r.getBoundingClientRect();
+    const pdfAnchor=box && contains($('ps-pdf'))?{page:sec.page,y:(anchor.top-box.top)/box.height}:undefined;
+    selection={docId:doc.id,pdfAnchor,sid:fields?.[0]||sec.id,index:Number(fields?.[1]||0),parts,quote,lang};
+    picker.hidden=false;
+    const rect=r.getBoundingClientRect();
+    picker.style.left=Math.max(8,Math.min(innerWidth-picker.offsetWidth-8,rect.left))+'px';
+    picker.style.top=Math.max(8,Math.min(innerHeight-picker.offsetHeight-8,rect.bottom+6))+'px';
+  }
+  document.addEventListener('pointerup',e=>{if(!e.target.closest('#ps-picker'))select();});
+  document.addEventListener('keydown',e=>{if(e.target.matches('span[data-ps="manage-mark"]') && ['Enter',' '].includes(e.key)){e.preventDefault();e.target.click();}});
+  document.addEventListener('keyup',e=>{if(e.key==='Shift'||e.key.startsWith('Arrow'))select();if(e.key==='Escape'&&$('ps-picker'))$('ps-picker').hidden=true;});
+  document.addEventListener('pointerdown',e=>{if(e.target.closest('#ps-picker'))e.preventDefault();});
+  function applyMark(doc,entry,kind,note=''){
+    paperState(doc).marks.push({...entry,kind,note,id:uid('mark')});save();window.getSelection()?.removeAllRanges();rerender();
+  }
+  function importForm(){
+    ++fileJob;
+    showDialog('<h2 id="dialog-title">导入论文</h2><form id="ps-import"><label class="ps-drop">选择 PDF、Markdown 或 TXT<input type="file" id="ps-file" accept=".pdf,.md,.txt"></label><details><summary>或粘贴正文</summary><label>标题（选填）<input id="ps-title" maxlength="200"></label><textarea id="ps-paste" rows="6" maxlength="60000" placeholder="粘贴正文，可使用 Markdown 各级标题"></textarea></details><p role="status" id="ps-status">PDF 原件保存在本机；PDF 最多 12 MB、80 页、10 万字符；纯文本最多 6 万字符。'+(ai.isDemo()?'当前使用演示模式。':'导入后，提取的正文会发给 '+esc(ai.currentLabel())+' 进行翻译和实验解读。')+'</p><button class="primary-button">导入并阅读</button></form>');
+  }
+  async function importPaper(form){
+    const token=++fileJob, file=$('ps-file').files[0],prior=docNow(),linked=prior.kind==='metadata';
+    const pasted=$('ps-paste').value.trim(),title=$('ps-title').value.trim()||(linked?prior.title:file?.name.replace(/\.[^.]+$/,''))||pasted.split('\n')[0]?.replace(/^#+\s*/,'').slice(0,80);
+    const status=$('ps-status'),submit=form.querySelector('[type=submit],button');submit.disabled=true;
+    const valid=()=>token===fileJob && form.isConnected && $('detail-dialog').open;
+    try {
+      if(!file && !pasted)throw Error('请选择文件或粘贴正文。');
+      if(file && (!/\.(?:pdf|txt|md)$/i.test(file.name)||file.size>12*1024*1024))throw Error('请选择 12 MB 以内的 PDF、Markdown 或 TXT。');
+      if(!linked && state.documents.filter(d=>d.kind==='imported').length>=12)throw Error('当前浏览器已保存 12 份导入材料。');
+      status.textContent='正在读取原文和章节…';
+      const pdf=!!file && /\.pdf$/i.test(file.name),text=pdf?'':file?await file.text():pasted;
+      if(!pdf && (!text.trim()||text.length>60000))throw Error('正文为空或超过 60,000 字符。');
+      const sections=pdf?await parsePdf(file):textSections(text);
+      if(!valid())return;
+      const doc={...(linked?prior:{}),id:linked?prior.id:uid('document'),title,sections,layoutVersion:pdf?layoutVersion:undefined,kind:'imported',hasPdf:pdf,source:'用户导入 · '+(file?.name||'粘贴文本'),createdAt:now(),topic:prior.topic||''};
+      if(pdf)await storePdf(doc.id,file);
+      if(!valid())return;
+      makeCard(doc);
+      const previous=state.activeDocId;
+      if(linked)state.documents[state.documents.indexOf(prior)]=doc;else state.documents.push(doc);
+      state.activeDocId=doc.id;
+      if(!save()){state.activeDocId=previous;if(linked)state.documents[state.documents.indexOf(doc)]=prior;else state.documents.pop();throw Error('浏览器空间不足，本次未完成导入。');}
+      expanded=doc.id;legacy='';$('detail-dialog').close();location.hash='reading';rerender();analyze(doc);
+      toast('已导入，实验解读卡已同步。');
+    }catch(e){if(valid())status.textContent=e.message;}finally{submit.disabled=false;}
+  }
+  async function ask(doc,page){
+    const data=paperState(doc),question=$('ps-message').value.trim(),quote=data.quotes[page]||'',key='chat:'+page+doc.id;
+    if(!question||working.has(key))return;
+    if(ai.isDemo() && doc.hasPdf){toast('请先启用真实模型，问题与引用已保留。');location.hash='api';return;}
+    const history=data.chat[page].slice(-8).map(({role,text})=>({role,text:text.slice(0,1600)}));
+    const sec=currentSection(doc);
+    const pageContext=onPage(doc,sec).map(s=>s.title+'：'+s.text).join('\n');
+    const context=page==='experiment'?(doc.study?.cards||[]).flatMap(c=>(c.points||[c]).filter(p=>p.quote).map(p=>c.name+'：'+(p.explanation||'')+' 原文 '+p.quote)).join('\n').slice(0,15000):(pageContext.slice(0,8500)+'\n'+doc.sections.filter(s=>s!==sec).map(s=>s.title+'：'+s.text.slice(0,320)).join('\n').slice(0,6500));
+    working.add(key);data.chat[page].push({role:'user',text:question,quote});data.draft[page]='';data.quotes[page]='';save();refreshChat(doc,page);
+    try{
+      const res=await ai.run('paper.chat',{title:doc.title,context,history,question,quote,module:page});
+      data.chat[page].push({role:'assistant',text:res.answer,source:ai.sourceLabel(res.aiSource)});
+    }catch(e){data.chat[page].push({role:'assistant',text:'发送失败：'+e.message,source:'连接提示'});data.draft[page]||=question;data.quotes[page]||=quote;}
+    finally{working.delete(key);save();if(alive(doc,page))refreshChat(doc,page);}
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id==='ps-import'){e.preventDefault();importPaper(e.target);}
+    if(e.target.id==='ps-chat-form'){e.preventDefault();ask(docNow(),bridge.getPage());}
+  });
+  document.addEventListener('input',e=>{if(e.target.id==='ps-message'){paperState(docNow()).draft[bridge.getPage()]=e.target.value;save();}});
+  document.addEventListener('change',e=>{
+    if(e.target.id!=='ps-document')return;
+    let id=e.target.value;if(id===':sample'){state.documents.push(structuredClone(englishSample));id=englishSample.id;}
+    state.activeDocId=id;expanded=id;save();rerender();
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ps]');if(!b)return;
+    const doc=docNow(),data=paperState(doc),sec=currentSection(doc),page=bridge.getPage(),act=b.dataset.ps;
+    if(act==='figure-toggle'||act==='figure-translate'){
+      const part=doc.sections.find(s=>s.id===b.dataset.sid),i=Number(b.dataset.index),f=part?.visuals?.[i];if(!f)return;
+      if(act==='figure-toggle'){f.original=!f.original;save();refreshFigure(doc,part);}
+      else{errors.delete('figure:'+doc.id+':'+part.id+':'+i);translateFigure(doc,part,i);}
+    }
+    if(act==='enable-local'){b.disabled=true;ai.useLocal().then(()=>rerender()).catch(e=>{b.disabled=false;toast(e.message);});}
+    if(act==='import')importForm();
+    if(act==='outline'){outlineClosed=!outlineClosed;rerender();}
+    if(act==='locate')locate(doc,b.dataset.sid,b.dataset.index);
+    if(act==='previous'||act==='next')turn(doc,sec,act==='next'?1:-1);
+    if(act==='translate'){const part=doc.sections.find(s=>s.id===b.dataset.sid);if(part){errors.delete('tr:'+doc.id+':'+part.id);translate(doc,part,true);}}
+    if(act==='ask'&&selection){data.quotes.reading=selection.quote;save();$('ps-picker').hidden=true;refreshChat(doc,page);$('ps-message').focus();}
+    if(['highlight','underline','note'].includes(act)&&selection?.docId===doc.id){
+      const entry={...selection};
+      if(!entry.parts.length && act!=='note'){toast('请在原页下方的对照文字中选择要同步标记的句子。');return;}
+      if(act==='note'){
+        $('ps-picker').hidden=true;
+        showDialog('<h2 id="dialog-title">写批注</h2><blockquote>'+esc(entry.quote)+'</blockquote><form id="ps-note-form"><textarea id="ps-note" required maxlength="4000" rows="4" placeholder="写下你的想法"></textarea><button class="primary-button">保存批注</button></form>');
+        $('ps-note-form').onsubmit=ev=>{ev.preventDefault();const note=$('ps-note').value.trim();if(!note)return;$('detail-dialog').close();applyMark(doc,entry,act,note);};$('ps-note').focus();
+      }else applyMark(doc,entry,act);
+    }
+    if(act==='manage-mark' && !window.getSelection()?.toString())showMarks(doc,b.dataset.mids.split(' '));
+    if(act==='edit-mark'){
+      const mark=data.marks.find(m=>m.id===b.dataset.mid);if(!mark)return;
+      if($('detail-dialog')?.open)$('detail-dialog').close();
+      showDialog('<h2 id="dialog-title">编辑批注</h2><form id="ps-edit-note"><textarea id="ps-note" required maxlength="4000">'+esc(mark.note)+'</textarea><button class="primary-button">保存批注</button></form>');
+      $('ps-edit-note').onsubmit=e=>{e.preventDefault();const v=$('ps-note').value.trim();if(!v)return;mark.note=v;save();$('detail-dialog').close();rerender();};$('ps-note').focus();
+    }
+    if(act==='remove-mark'){
+      data.marks=data.marks.filter(m=>m.id!==b.dataset.mid);save();if($('detail-dialog')?.open)$('detail-dialog').close();window.getSelection()?.removeAllRanges();rerender();toast('已移除标记');
+    }
+    if(act==='clear-quote'){data.quotes[page]='';save();refreshChat(doc,page);}
+    if(act==='finish'){
+      if(!session(doc).finished){session(doc).finished=true;if(doc.linkedPaperId)bridge.markRead(doc.linkedPaperId);
+        addRecord({type:'reading',title:'完成阅读：'+doc.title,topic:doc.topic||doc.title,evidence:'阅读空间已标记读完；保存标注 '+data.marks.length+' 条。',source:{page:'reading',docId:doc.id,sectionId:sec.id,label:doc.title}});}
+      makeCard(doc);expanded=doc.id;save();location.hash='experiment';
+    }
+    if(act==='card'){state.activeDocId=b.dataset.doc;expanded=expanded===b.dataset.doc?'':b.dataset.doc;save();rerender();}
+    if(act==='analysis'){errors.delete('study:'+doc.id);analyze(doc);}
+    if(act==='history'){legacy='reading';rerender();}
+    if(act==='legacy'){legacy='experiment';rerender();}
+    if(act==='modern'){legacy='';rerender();}
+  });
+  async function ingestExternal({ file = null, title = '', topic = '', text = '', filename = '粘贴文本', statusEl = null, navigateTo = '#reading' } = {}) {
+    try {
+      if (!file && !String(text || '').trim()) throw Error('请选择文件或粘贴正文。');
+      if (file && (!/\.(?:pdf|txt|md)$/i.test(file.name) || file.size > 12 * 1024 * 1024)) throw Error('请选择 12 MB 以内的 PDF、Markdown 或 TXT。');
+      if (state.documents.filter(d => d.kind === 'imported').length >= 12) throw Error('当前浏览器已保存 12 份导入材料。');
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.dataset.state = 'loading';
+        statusEl.innerHTML = `<span class="spinner"></span><span>正在解析「${esc(file?.name || title || '论文')}」并构建目录与实验依据…</span>`;
+      }
+      const isPdf = Boolean(file && /\.pdf$/i.test(file.name));
+      const rawText = isPdf ? '' : file ? await file.text() : String(text || '').trim();
+      if (!isPdf && (!rawText.trim() || rawText.length > 60000)) throw Error('正文为空或超过 60,000 字符。');
+      const sections = isPdf ? await parsePdf(file) : textSections(rawText);
+      const resolvedTitle = String(title || '').trim()
+        || file?.name.replace(/\.[^.]+$/, '')
+        || rawText.split('\n')[0]?.replace(/^#+\s*/, '').slice(0, 80)
+        || '导入论文';
+      const doc = {
+        id: uid('document'),
+        title: resolvedTitle.slice(0, 200),
+        sections,
+        layoutVersion: isPdf ? layoutVersion : undefined,
+        kind: 'imported',
+        hasPdf: isPdf,
+        source: '用户导入 · ' + (file?.name || filename),
+        createdAt: now(),
+        topic: String(topic || '').trim().slice(0, 150)
+      };
+      if (isPdf) await storePdf(doc.id, file);
+      makeCard(doc);
+      const previous = state.activeDocId;
+      state.documents.push(doc);
+      state.activeDocId = doc.id;
+      if (!save()) {
+        state.activeDocId = previous;
+        state.documents.pop();
+        throw Error('浏览器空间不足，本次未完成导入。');
+      }
+      expanded = doc.id;
+      legacy = '';
+      if (statusEl) {
+        statusEl.dataset.state = 'done';
+        statusEl.textContent = `已导入《${doc.title}》，正在进入阅读空间…`;
+      }
+      if (navigateTo) location.hash = navigateTo;
+      rerender();
+      analyze(doc);
+      toast('已导入，阅读空间与实验解读卡已同步。');
+      return true;
+    } catch (error) {
+      const msg = error.message || '导入失败，请检查文件格式。';
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.dataset.state = 'error';
+        statusEl.textContent = msg;
+      }
+      toast(msg);
+      return false;
+    }
+  }
+  return {render,importForm,ingestExternal,setLegacy(page){legacy=page;},get legacy(){return legacy;}};
+}

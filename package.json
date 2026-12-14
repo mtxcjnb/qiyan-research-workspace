@@ -1,0 +1,23 @@
+{
+  "name": "qiyan-research-workspace",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "启研 · 本科生科研入门工作台",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test",
+    "snapshot": "node scripts/create-snapshot.mjs",
+    "package:win": "node scripts/package-win.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "pyodide": "^314.0.8",
+    "tesseract.js": "^7.0.0"
+  }
+}
