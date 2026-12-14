@@ -40,3 +40,14 @@ test('an expired or restarted session cannot silently use the demo provider', as
   assert.equal(sessions.read(token(confirmed)).status.expired, true);
   assert.equal(sessions.read(token(confirmed)).connection, undefined);
 });
+
+test('same-provider update reuses active session apiKey and sets persistent cookie Max-Age', async () => {
+  const sessions = createAISessions({ verify });
+  const first = await sessions.activate(undefined, connection);
+  assert.match(first.cookie, /Max-Age=43200/);
+  const updated = await sessions.activate(token(first), { provider: 'deepseek', model: 'deepseek-v4-pro', thinking: true });
+  assert.equal(updated.status.model, 'deepseek-v4-pro');
+  assert.equal(updated.status.thinking, true);
+  assert.equal(sessions.read(token(updated)).connection.apiKey, connection.apiKey);
+  await assert.rejects(sessions.activate(token(updated), { provider: 'compatible', baseURL: 'https://api.example.com/v1', model: 'other' }), { status: 401 });
+});

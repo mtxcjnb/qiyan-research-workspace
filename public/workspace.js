@@ -1,4 +1,5 @@
 import { createPaperStudio } from './paper-studio.js';
+import { storePaperData, getPaperData, deletePaperData, deletePdf } from './paper-pdf.js';
 import { now, uid, sampleDocument, newExperiment, demoExperiment, newGrowthRecord, saveExperimentVersion, versionDiff, fieldLabels } from './research-model.js';
 
 const KEY = 'qiyan-research-v2';
@@ -13,13 +14,11 @@ export function createResearchWorkspace(bridge) {
   if (!state || !Array.isArray(state.documents) || !Array.isArray(state.records)) {
     let migrated = null;
     try { migrated = JSON.parse(localStorage.getItem(ALT_KEY)); } catch { /* Ignore broken cache. */ }
-    const doc = sampleDocument();
     const experiment = demoExperiment();
-    experiment.form.topic = doc.topic;
-    const docs = Array.isArray(migrated?.documents) && migrated.documents.length ? migrated.documents : [doc];
+    const docs = Array.isArray(migrated?.documents) ? migrated.documents : [];
     state = {
       documents: docs,
-      activeDocId: migrated?.activeDocId || docs[0].id,
+      activeDocId: migrated?.activeDocId || docs[0]?.id || '',
       sessions: migrated?.sessions && typeof migrated.sessions === 'object' ? migrated.sessions : {},
       experiments: [experiment],
       activeExpId: experiment.id,
@@ -34,10 +33,11 @@ export function createResearchWorkspace(bridge) {
   }
   state.sessions ||= {};
   state.trash ||= [];
-  if (!Array.isArray(state.documents) || !state.documents.length) {
-    const doc = sampleDocument();
-    state.documents = [doc];
-    state.activeDocId = doc.id;
+  state.documents = Array.isArray(state.documents)
+    ? state.documents.filter(d => d && d.id !== 'teaching-graph-01')
+    : [];
+  if (!state.documents.some(d => d.id === state.activeDocId)) {
+    state.activeDocId = state.documents[0]?.id || '';
   }
   if (!Array.isArray(state.experiments) || !state.experiments.length) {
     const experiment = demoExperiment();
@@ -49,10 +49,91 @@ export function createResearchWorkspace(bridge) {
   state.exTab ||= 'design';
 
   let busy = '', savingTimer, noteSelection = '', runnerFrame, runnerOrigin, runnerReady, activeRun;
-  const documentById = () => state.documents.find(d => d.id === state.activeDocId) || state.documents[0];
+  const idbAvailable = typeof indexedDB !== 'undefined';
+  const hydratingDocs = new Set();
+  const documentById = () => state.documents.find(d => d.id === state.activeDocId) || state.documents[0] || null;
   const experimentById = () => state.experiments.find(e => e.id === state.activeExpId) || state.experiments[0];
 
+  function compactForLocalStorage() {
+    if (!idbAvailable) return state;
+    const compactDocs = state.documents.map(doc => {
+      if (doc.sections?.length || doc.storedInIdb) {
+        const { sections, study, ...meta } = doc;
+        return { ...meta, sections: [], storedInIdb: true, sectionCount: sections?.length || doc.sectionCount || 0 };
+      }
+      return doc;
+    });
+    const compactSessions = {};
+    for (const [id, sess] of Object.entries(state.sessions || {})) {
+      if (sess?.studio?.translations && Object.keys(sess.studio.translations).length) {
+        compactSessions[id] = { ...sess, studio: { ...sess.studio, translations: {} } };
+      } else {
+        compactSessions[id] = sess;
+      }
+    }
+    return { ...state, documents: compactDocs, sessions: compactSessions };
+  }
+
+  function persistHeavyDocs() {
+    if (!idbAvailable) return;
+    for (const doc of state.documents) {
+      if (!doc?.id || hydratingDocs.has(doc.id) || !doc.sections?.length) continue;
+      const translations = state.sessions[doc.id]?.studio?.translations || {};
+      storePaperData(doc.id, { sections: doc.sections, study: doc.study, translations }).catch(() => {});
+    }
+  }
+
+  async function hydratePapers() {
+    if (!idbAvailable) return;
+    const pendingDocs = state.documents.filter(d => d?.storedInIdb && !d.sections?.length);
+    if (!pendingDocs.length) return;
+    pendingDocs.forEach(d => hydratingDocs.add(d.id));
+    await Promise.all(pendingDocs.map(async doc => {
+      try {
+        const data = await getPaperData(doc.id);
+        if (data) {
+          if (Array.isArray(data.sections) && data.sections.length) doc.sections = data.sections;
+          if (data.study) doc.study = data.study;
+          if (data.translations && Object.keys(data.translations).length) {
+            const s = session(doc);
+            s.studio ||= { marks: [], translations: {}, chat: { reading: [], experiment: [] }, draft: { reading: doc.direction?.question || '' }, quotes: {} };
+            s.studio.translations = { ...data.translations, ...s.studio.translations };
+          }
+        }
+      } catch { /* Ignore missing IDB entry. */ }
+      finally { hydratingDocs.delete(doc.id); }
+    }));
+    rerender();
+  }
+
+  function removeDocument(docId) {
+    state.documents = state.documents.filter(d => d.id !== docId);
+    delete state.sessions[docId];
+    hydratingDocs.delete(docId);
+    if (state.activeDocId === docId) state.activeDocId = state.documents[0]?.id || '';
+    if (idbAvailable) {
+      deletePdf(docId);
+      deletePaperData(docId);
+    }
+    save();
+    rerender();
+  }
+
   function session(doc = documentById()) {
+    if (!doc) {
+      return {
+        mode: 'guided',
+        sectionId: '',
+        notes: [],
+        answers: {},
+        analysis: null,
+        summary: null,
+        unresolved: '',
+        noteDraft: '',
+        answerDrafts: {},
+        currentQuestion: 0
+      };
+    }
     const s = state.sessions[doc.id] ||= {
       mode: 'guided',
       sectionId: doc.sections[0]?.id || '',
@@ -76,8 +157,9 @@ export function createResearchWorkspace(bridge) {
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
-    catch { toast('浏览器存储空间不足，请先导出资料；当前修改暂存在本页。'); return false; }
+    persistHeavyDocs();
+    try { localStorage.setItem(KEY, JSON.stringify(compactForLocalStorage())); return true; }
+    catch { toast('浏览器存储空间不足，请先删除旧论文或导出资料；当前修改暂存在本页。'); return false; }
   }
   function delayedSave() { clearTimeout(savingTimer); savingTimer = setTimeout(save, 450); }
   function addRecord(data) {
@@ -240,7 +322,22 @@ export function createResearchWorkspace(bridge) {
     catch { return '#'; }
   }
 
-  const studio = createPaperStudio({ state, session, docNow: documentById, bridge, save, rerender, addRecord });
+  const studio = createPaperStudio({
+    state,
+    session,
+    docNow: documentById,
+    bridge,
+    save,
+    rerender,
+    addRecord,
+    isHydrating: doc => Boolean(doc?.id && hydratingDocs.has(doc.id)),
+    removeDocument
+  });
+
+  if (idbAvailable) {
+    if (state.documents.some(d => d?.sections?.length && !d.storedInIdb)) save();
+    hydratePapers();
+  }
 
   function render(page, target) {
     if (!['reading', 'experiment', 'growth'].includes(page)) return false;
@@ -611,11 +708,7 @@ export function createResearchWorkspace(bridge) {
       }
       case 'reading-search': bridge.search(s.unresolved || d.topic || d.title); break;
       case 'to-experiment': {
-        studio.setLegacy('experiment');
-        const question = s.unresolved || (q && s.answerDrafts[q.id]) || s.notes.find(n => n.kind === 'question')?.text || q?.question || '';
-        const experiment = newExperiment({ title: `从阅读出发：${d.title}`.slice(0, 160), topic: d.topic, question });
-        experiment.source = { page: 'reading', docId: d.id, sectionId: s.sectionId, label: `${d.title} / ${q?.category || '阅读疑问'}` };
-        state.experiments.push(experiment); state.activeExpId = experiment.id; state.exTab = 'design'; save(); location.hash = '#experiment'; rerender(); break;
+        location.hash = '#experiment'; rerender(); break;
       }
       case 'go-reading': location.hash = '#reading'; break;
       case 'reader-export': {
@@ -680,9 +773,8 @@ export function createResearchWorkspace(bridge) {
       case 'jump-source': {
         const source = state.records.find(r => r.id === id)?.source;
         if (!source) break;
-        if (source.docId) { state.activeDocId = source.docId; const doc = documentById(), s = session(doc); if (source.sectionId) s.sectionId = source.sectionId; if (source.questionId && s.analysis?.questions) s.currentQuestion = Math.max(0, s.analysis.questions.findIndex(q => q.id === source.questionId)); }
-        studio.setLegacy(source.expId ? 'experiment' : source.questionId ? 'reading' : '');
-        if (source.expId) { state.activeExpId = source.expId; state.exTab = source.runId ? 'code' : 'versions'; }
+        if (source.docId) { state.activeDocId = source.docId; const doc = documentById(), s = session(doc); if (doc && source.sectionId) s.sectionId = source.sectionId; if (doc && source.questionId && s.analysis?.questions) s.currentQuestion = Math.max(0, s.analysis.questions.findIndex(q => q.id === source.questionId)); }
+        studio.setLegacy(source.questionId ? 'reading' : '');
         el('detail-dialog').close(); save(); location.hash = `#${source.page || 'reading'}`; rerender(); break;
       }
       case 'generate-report': {
@@ -699,7 +791,7 @@ export function createResearchWorkspace(bridge) {
       }
       case 'edit-report': state.reportEditing = !state.reportEditing; save(); rerender(); break;
       case 'download-report': if (state.reportStale) toast('记录已修改，请先重新生成报告再下载。'); else downloadFile('启研-科研学习反思报告.md', state.report); break;
-      case 'export-workspace': downloadFile('启研-科研资料备份.json', JSON.stringify({ version: '0.3.0', exportedAt: now(), research: state, literature: bridge.getLiteratureState() }, null, 2), 'application/json;charset=utf-8'); break;
+      case 'export-workspace': downloadFile('启研-科研资料备份.json', JSON.stringify({ version: '1.1.1', exportedAt: now(), research: state, literature: bridge.getLiteratureState() }, null, 2), 'application/json;charset=utf-8'); break;
     }
   });
 
@@ -773,9 +865,10 @@ export function createResearchWorkspace(bridge) {
       rerender();
     },
     dashboard(target) {
+      const currentDoc = documentById();
       const section = document.createElement('section');
       section.className = 'home-history research-dashboard';
-      section.innerHTML = `<div class="panel-title-row"><h2>继续你的科研旅程</h2><span>四个模块已开放 · ${esc(ai.currentLabel())}</span></div><div class="research-dashboard-grid"><a href="#reading">${icon('book')}<strong>继续阅读</strong><span>${esc(documentById().title)}</span></a><a href="#experiment">${icon('flask')}<strong>读懂论文实验</strong><span>${state.documents.filter(d => d.sections.length).length} 篇材料 · 查看实验解读与原文</span></a><a href="#growth">${icon('sprout')}<strong>回顾成长记录</strong><span>${state.records.length} 条实际记录 · 自己决定报告内容</span></a></div>`;
+      section.innerHTML = `<div class="panel-title-row"><h2>继续你的科研旅程</h2><span>四个模块已开放 · ${esc(ai.currentLabel())}</span></div><div class="research-dashboard-grid"><a href="#reading">${icon('book')}<strong>继续阅读</strong><span>${esc(currentDoc ? currentDoc.title : '导入论文或从文献探索打开')}</span></a><a href="#experiment">${icon('flask')}<strong>读懂论文实验</strong><span>${state.documents.filter(d => d.sections.length).length} 篇材料 · 查看实验解读与原文</span></a><a href="#growth">${icon('sprout')}<strong>回顾成长记录</strong><span>${state.records.length} 条实际记录 · 自己决定报告内容</span></a></div>`;
       target.append(section);
     }
   };

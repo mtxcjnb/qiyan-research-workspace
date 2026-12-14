@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { sampleDocument, demoExperiment } from '../public/research-model.js';
 const base = process.env.QIYAN_TEST_URL || 'http://127.0.0.1:4173';
 const health = await (await fetch(`${base}/api/health`)).json();
-assert.equal(health.version, '0.3.0');
+assert.equal(health.version, '1.1.1');
 const runner = `http://127.0.0.1:${health.runnerPort}`;
 for (const path of ['/', '/workspace.js', '/research-model.js', '/workspace.css', '/api-settings.js', '/api-settings.css', '/vendor/pdf.mjs', '/vendor/pdf.worker.mjs']) {
   assert.equal((await fetch(base + path)).status, 200, path);

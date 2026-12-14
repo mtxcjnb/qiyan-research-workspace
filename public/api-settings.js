@@ -104,7 +104,7 @@ const legacyStorageKey = 'qiyan-ai-profile-v1';
 const APP_MODULES = [
   { href: '#explore', icon: 'compass', title: '文献探索', desc: '多源检索 + AI 中英改写与语义重排' },
   { href: '#reading', icon: 'book', title: '阅读空间', desc: 'PDF 原页对照、双语翻译、图表译注与划词问答' },
-  { href: '#experiment', icon: 'flask', title: '实验分析', desc: '8 维原文可核查实验拆解、论文问答与自主实验工具' },
+  { href: '#experiment', icon: 'flask', title: '实验分析', desc: '8 维原文可核查实验拆解与论文问答' },
   { href: '#growth', icon: 'sprout', title: '成长档案', desc: '沉淀研究轨迹，一键生成 AI 阶段反思报告' }
 ];
 
@@ -126,6 +126,8 @@ export function createAISettings({ esc, icon, toast }) {
   let pending = false;
   let saved = {};
   let refreshSettings;
+  let autoRestoreDone = false;
+  let restorePromise = null;
 
   try {
     saved = JSON.parse(localStorage.getItem(storageKey)) || JSON.parse(localStorage.getItem(legacyStorageKey)) || {};
@@ -144,14 +146,77 @@ export function createAISettings({ esc, icon, toast }) {
     compatible: saved.models?.compatible || (typeof saved.compatibleModel === 'string' ? saved.compatibleModel : '')
   };
 
+  const initialKeys = {
+    deepseek: typeof saved.apiKeys?.deepseek === 'string' ? saved.apiKeys.deepseek : '',
+    qwen: typeof saved.apiKeys?.qwen === 'string' ? saved.apiKeys.qwen : '',
+    zhipu: typeof saved.apiKeys?.zhipu === 'string' ? saved.apiKeys.zhipu : '',
+    kimi: typeof saved.apiKeys?.kimi === 'string' ? saved.apiKeys.kimi : '',
+    compatible: typeof saved.apiKeys?.compatible === 'string' ? saved.apiKeys.compatible : ''
+  };
+
   let profile = {
     preset: ALL_PRESETS[saved.preset] ? saved.preset : (saved.provider === 'compatible' ? 'compatible' : 'deepseek'),
     activePreset: ALL_PRESETS[saved.activePreset] ? saved.activePreset : '',
     activeModel: typeof saved.activeModel === 'string' ? saved.activeModel : '',
     models: initialModels,
+    apiKeys: initialKeys,
+    autoConnect: saved.autoConnect === true,
     baseURL: typeof saved.baseURL === 'string' ? saved.baseURL : '',
     thinking: saved.thinking === true
   };
+
+  function persistProfile() {
+    try { localStorage.setItem(storageKey, JSON.stringify(profile)); } catch { /* Settings remain available in memory. */ }
+  }
+
+  function buildSavedConnection(presetId) {
+    const preset = ALL_PRESETS[presetId];
+    if (!preset || preset.id === 'mock') return null;
+    const apiKey = String(profile.apiKeys?.[preset.id] || '').trim();
+    if (!apiKey) return null;
+    const chosenModel = String(profile.models?.[preset.id] || preset.defaultModel || '').trim();
+    if (!chosenModel) return null;
+    const chosenBase = preset.id === 'compatible' ? String(profile.baseURL || '').trim() : preset.baseURL;
+    if (preset.backendProvider === 'compatible' && !chosenBase) return null;
+    return {
+      provider: preset.backendProvider,
+      ...(preset.backendProvider === 'compatible' ? { baseURL: chosenBase } : {}),
+      ...(preset.backendProvider === 'deepseek' ? { thinking: Boolean(profile.thinking) } : {}),
+      model: chosenModel,
+      apiKey
+    };
+  }
+
+  async function tryAutoRestore({ force = false } = {}) {
+    if (restorePromise) return restorePromise;
+    if (!profile.autoConnect || (autoRestoreDone && !force)) return false;
+    const targetPreset = profile.activePreset && profile.activePreset !== 'mock'
+      ? profile.activePreset
+      : (profile.preset !== 'mock' ? profile.preset : '');
+    const connection = buildSavedConnection(targetPreset);
+    if (!connection) return false;
+    autoRestoreDone = true;
+    restorePromise = (async () => {
+      try {
+        const result = await post('/api/ai/test', { connection }, 15000);
+        if (result.provider !== connection.provider || result.isDemo !== false) return false;
+        active = result;
+        profile.preset = targetPreset;
+        profile.activePreset = targetPreset;
+        profile.activeModel = result.model;
+        profile.models[targetPreset] = result.model;
+        persistProfile();
+        updateHeader();
+        refreshSettings?.();
+        return true;
+      } catch {
+        return false;
+      } finally {
+        restorePromise = null;
+      }
+    })();
+    return restorePromise;
+  }
 
   function presetNameFor(source) {
     if (!source || source.isDemo) return '演示模式';
@@ -192,6 +257,10 @@ export function createAISettings({ esc, icon, toast }) {
     if (!response.ok) throw new Error('无法读取模型连接状态。');
     const next = await response.json();
     if (pending) return;
+    if ((next.isDemo || next.expired) && profile.autoConnect && !autoRestoreDone) {
+      const restored = await tryAutoRestore({ force: true });
+      if (restored) return true;
+    }
     const changed = active.provider !== next.provider || active.model !== next.model || active.expired !== next.expired;
     active = next;
     if (changed && !isDemo()) {
@@ -207,17 +276,23 @@ export function createAISettings({ esc, icon, toast }) {
   }
 
   async function run(action, data) {
-    const { provider, model } = active;
-    try {
+    const execute = async () => {
+      const { provider, model } = active;
       const body = await post('/api/ai', { action, data, provider, model }, 62000);
       if (body.provider !== provider || body.model !== model || body.isDemo !== (provider === 'mock') || !body.result) {
         throw new Error('模型响应来源与当前配置不一致。');
       }
       return { ...body.result, aiSource: { provider: body.provider, model: body.model, isDemo: body.isDemo } };
+    };
+    try {
+      return await execute();
     } catch (error) {
       if (error.status === 409) {
+        if (profile.autoConnect && await tryAutoRestore({ force: true })) {
+          return await execute();
+        }
         await sync();
-        if (active.expired) throw new Error('模型连接已失效，请到科研工作台重新粘贴 API Key 启用，或切回演示模式。');
+        if (active.expired) throw new Error('模型连接已失效，请到科研工作台重新启用已保存的 API Key，或切回演示模式。');
       }
       throw error;
     }
@@ -310,11 +385,13 @@ export function createAISettings({ esc, icon, toast }) {
               <fieldset id="api-credentials" hidden>
                 <legend class="sr-only">填写 API Key 与模型参数</legend>
                 <div class="research-field api-key-field">
-                  <label for="api-key">API Key（复制官网密钥后粘贴到此处）</label>
+                  <label for="api-key">API Key（复制官网密钥后粘贴到此处，将自动保存在当前浏览器）</label>
                   <div class="api-key-row">
-                    <input id="api-key" type="password" maxlength="1024" autocomplete="new-password" spellcheck="false" placeholder="粘贴你自己的 API Key">
+                    <input id="api-key" type="password" maxlength="1024" autocomplete="new-password" spellcheck="false" placeholder="粘贴你自己的 API Key" aria-describedby="api-key-hint">
                     <button type="button" class="outline-button" id="api-key-toggle" aria-pressed="false">显示</button>
+                    <button type="button" class="outline-button" id="api-key-clear" hidden>清除</button>
                   </div>
+                  <small id="api-key-hint"></small>
                 </div>
 
                 <div class="research-field">
@@ -374,7 +451,7 @@ export function createAISettings({ esc, icon, toast }) {
             <h2>${icon('info')}使用与安全须知</h2>
             <ul>
               <li><strong>一次配置，全站通用：</strong>启用后，文献探索的 AI 语义检索优化、选题引导、论文精读、实验分析与成长反思都会自动使用当前模型。</li>
-              <li><strong>密钥仅存本机内存：</strong>API Key 不会写入浏览器缓存或上传给第三方；同一浏览器刷新或新开标签页 12 小时内可持续使用，断开或重启服务后需重新粘贴。</li>
+              <li><strong>一次配置，长期复用：</strong>API Key 保存在当前浏览器的本地存储中，不会上传给无关第三方；退出浏览器、刷新页面、切换模型或服务重启后会自动复用并恢复连接，无需重复填写。如在公共电脑使用，可点击输入框右侧「清除」删除本地密钥。</li>
               <li><strong>费用与隐私透明：</strong>点击「测试连接并启用」仅发送一条极短校验请求；启用后仅在你主动触发 AI 功能时向所选厂商发起请求。</li>
               <li><strong>不编造学术文献：</strong>文献底层来自 OpenAlex 与 arXiv 公开数据库，大模型仅辅助检索改写、重排与精读分析。</li>
             </ul>
@@ -393,6 +470,8 @@ export function createAISettings({ esc, icon, toast }) {
     const thinkingBadge = find('#api-thinking-badge');
     const key = find('#api-key');
     const keyToggle = find('#api-key-toggle');
+    const keyClear = find('#api-key-clear');
+    const keyHint = find('#api-key-hint');
     const submit = find('#api-submit');
     const disconnect = find('#api-disconnect');
     const message = find('#api-message');
@@ -408,10 +487,10 @@ export function createAISettings({ esc, icon, toast }) {
       message.dataset.kind = kind;
       message.hidden = !text;
     };
-    const remember = (credential = '') => {
-      const serialized = JSON.stringify(profile);
-      if (credential && serialized.includes(credential)) return;
-      try { localStorage.setItem(storageKey, serialized); } catch { /* Settings remain available in memory. */ }
+    const remember = () => persistProfile();
+    const loadKeyForPreset = () => {
+      const preset = currentPreset();
+      key.value = preset.id === 'mock' ? '' : (profile.apiKeys[preset.id] || '');
     };
 
     const currentPreset = () => ALL_PRESETS[profile.preset] || VENDOR_MAP.deepseek;
@@ -504,7 +583,11 @@ export function createAISettings({ esc, icon, toast }) {
         ? `已自动填充 ${preset.name} 官方 OpenAI 兼容地址，无需手动修改。`
         : '请输入公网 HTTPS Base URL 或完整的 /chat/completions 地址（例如 https://api.siliconflow.cn/v1）。';
 
-      model.required = key.required = !isMock;
+      const activePresetId = !isDemo() && !active.expired ? inferPresetFromSource(active, profile.activePreset, profile.activeModel) : '';
+      const hasSavedKey = !isMock && Boolean(profile.apiKeys[preset.id]);
+      const canReuseSession = !isMock && preset.id === activePresetId;
+      model.required = !isMock;
+      key.required = !isMock && !canReuseSession;
       model.value = isMock ? '' : (profile.models[preset.id] ?? preset.defaultModel ?? '');
       model.placeholder = isKnownVendor ? `例如：${preset.defaultModel}` : '输入服务商提供的模型 ID（如 deepseek-ai/DeepSeek-V3）';
       find('#api-model-hint').textContent = isKnownVendor
@@ -517,10 +600,15 @@ export function createAISettings({ esc, icon, toast }) {
       thinkingInput.checked = Boolean(profile.thinking);
       thinkingBadge.textContent = profile.thinking ? '已开启' : '默认关闭';
 
-      const activePresetId = !isDemo() && !active.expired ? inferPresetFromSource(active, profile.activePreset, profile.activeModel) : '';
-      key.placeholder = !isMock && preset.id === activePresetId
-        ? `${preset.name} 连接已启用；如需更换密钥，请粘贴新的 API Key`
+      key.placeholder = canReuseSession
+        ? `${preset.name} 连接已启用；可直接切换模型，或粘贴新的 API Key 替换`
         : (preset.keyPlaceholder || '粘贴你自己的 API Key');
+      keyClear.hidden = isMock || (!hasSavedKey && !key.value.trim());
+      keyHint.textContent = isMock
+        ? ''
+        : hasSavedKey
+          ? `已在此浏览器保存 ${preset.name} 的 API Key，下次打开会自动复用；如需删除请点「清除」。`
+          : '启用成功后，API Key 将保存在当前浏览器，退出或刷新页面后自动复用。';
 
       find('.vendor-fieldset').disabled = pending;
       submit.disabled = disconnect.disabled = pending;
@@ -540,12 +628,13 @@ export function createAISettings({ esc, icon, toast }) {
         profile.preset = 'mock';
         profile.activePreset = '';
         profile.activeModel = '';
+        profile.autoConnect = false;
         key.value = '';
         hideKey();
         remember();
         if (form.isConnected) updateStatus();
         else updateHeader();
-        showMessage('已切回本地演示模式，并清除本机内存中的 API Key。', 'success');
+        showMessage('已切回本地演示模式。浏览器中已保存的 API Key 仍保留，切换到对应厂商即可一键重新启用。', 'success');
       } catch (error) {
         showMessage(error.message || '断开连接失败，请重试。', 'error');
       } finally {
@@ -558,11 +647,11 @@ export function createAISettings({ esc, icon, toast }) {
     form.addEventListener('change', event => {
       if (event.target.name !== 'preset') return;
       profile.preset = event.target.value;
-      key.value = '';
+      loadKeyForPreset();
       hideKey();
       showMessage('');
       updateFields();
-      if (profile.preset !== 'mock') key.focus({ preventScroll: true });
+      if (profile.preset !== 'mock' && !key.value) key.focus({ preventScroll: true });
     });
 
     // Clicking a vendor's official link also selects that vendor so returning to paste is instant.
@@ -572,7 +661,7 @@ export function createAISettings({ esc, icon, toast }) {
         const id = jump.dataset.jumpVendor;
         if (ALL_PRESETS[id] && profile.preset !== id) {
           profile.preset = id;
-          key.value = '';
+          loadKeyForPreset();
           hideKey();
           showMessage('');
           updateFields();
@@ -602,6 +691,10 @@ export function createAISettings({ esc, icon, toast }) {
         renderModelChips(currentPreset());
       }
     });
+    key.addEventListener('input', () => {
+      const preset = currentPreset();
+      keyClear.hidden = preset.id === 'mock' || (!profile.apiKeys[preset.id] && !key.value.trim());
+    });
     keyToggle.addEventListener('click', () => {
       if (key.type === 'text') hideKey();
       else {
@@ -609,6 +702,18 @@ export function createAISettings({ esc, icon, toast }) {
         keyToggle.textContent = '隐藏';
         keyToggle.setAttribute('aria-pressed', 'true');
       }
+    });
+    keyClear.addEventListener('click', () => {
+      const preset = currentPreset();
+      if (preset.id === 'mock') return;
+      profile.apiKeys[preset.id] = '';
+      if (profile.activePreset === preset.id) profile.autoConnect = false;
+      key.value = '';
+      hideKey();
+      remember();
+      updateFields();
+      showMessage(`已从当前浏览器清除 ${preset.name} 的保存密钥。`, 'success');
+      key.focus();
     });
     disconnect.addEventListener('click', switchToMock);
 
@@ -622,14 +727,17 @@ export function createAISettings({ esc, icon, toast }) {
       }
       const chosenModel = model.value.trim();
       const chosenBase = preset.id === 'compatible' ? base.value.trim() : preset.baseURL;
+      const activePresetId = !isDemo() && !active.expired ? inferPresetFromSource(active, profile.activePreset, profile.activeModel) : '';
+      const canReuseSession = preset.id === activePresetId;
+      const enteredKey = key.value.trim();
       const connection = {
         provider: preset.backendProvider,
         ...(preset.backendProvider === 'compatible' ? { baseURL: chosenBase } : {}),
         ...(preset.backendProvider === 'deepseek' ? { thinking: Boolean(profile.thinking) } : {}),
         model: chosenModel,
-        apiKey: key.value.trim()
+        ...(enteredKey ? { apiKey: enteredKey } : {})
       };
-      if (!connection.apiKey) {
+      if (!enteredKey && !canReuseSession) {
         showMessage(`请先将 ${preset.name} 的 API Key 粘贴到上方输入框。`, 'error');
         key.focus();
         return;
@@ -644,15 +752,18 @@ export function createAISettings({ esc, icon, toast }) {
           throw new Error('服务连接未通过验证。');
         }
         active = result;
+        autoRestoreDone = true;
         profile.activePreset = preset.id;
         profile.activeModel = connection.model;
         profile.models[preset.id] = connection.model;
+        if (enteredKey) profile.apiKeys[preset.id] = enteredKey;
         if (preset.id === 'compatible') profile.baseURL = chosenBase;
-        remember(connection.apiKey);
-        key.value = '';
+        profile.autoConnect = Boolean(profile.apiKeys[preset.id]);
+        remember();
+        key.value = profile.apiKeys[preset.id] || '';
         if (form.isConnected) updateStatus();
         updateHeader();
-        showMessage(`配置成功！已接入 ${preset.name}（${connection.model}），现在可以直接使用启研的全部功能。`, 'success');
+        showMessage(`配置成功！已接入 ${preset.name}（${connection.model}），API Key 已保存在当前浏览器，下次打开将自动复用。`, 'success');
         toast(`已接入 ${preset.name}（${connection.model}）`);
         if (form.isConnected) {
           find('#api-launch-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -670,9 +781,11 @@ export function createAISettings({ esc, icon, toast }) {
 
     refreshSettings = () => {
       if (!form.isConnected) return;
+      if (!key.value.trim()) loadKeyForPreset();
       updateStatus();
       updateFields();
     };
+    loadKeyForPreset();
     updateFields();
     updateStatus();
   }

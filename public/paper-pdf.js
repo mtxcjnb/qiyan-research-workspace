@@ -5,20 +5,27 @@ import {applyMathLayout} from './paper-math.js';
 export const layoutVersion=3;
 let database;
 const tasks=new WeakMap();
-async function files(mode, action) {
+async function files(storeName, mode, action) {
   database ||= new Promise((resolve,reject)=>{
-    const r=indexedDB.open('qiyan-paper-originals',1);
-    r.onupgradeneeded=()=>r.result.createObjectStore('pdf');
+    const r=indexedDB.open('qiyan-paper-originals',2);
+    r.onupgradeneeded=()=>{
+      if(!r.result.objectStoreNames.contains('pdf'))r.result.createObjectStore('pdf');
+      if(!r.result.objectStoreNames.contains('paper-data'))r.result.createObjectStore('paper-data');
+    };
     r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error);
   }).catch(e=>{database=null;throw e;});
   const db=await database;
   return new Promise((resolve,reject)=>{
-    const tx=db.transaction('pdf',mode),req=action(tx.objectStore('pdf'));
+    const tx=db.transaction(storeName,mode),req=action(tx.objectStore(storeName));
     tx.oncomplete=()=>resolve(req.result);tx.onerror=tx.onabort=()=>reject(tx.error);
   });
 }
-export const storePdf=(id,file)=>files('readwrite',s=>s.put(file,id));
-export const getPdf=id=>files('readonly',s=>s.get(id));
+export const storePdf=(id,file)=>files('pdf','readwrite',s=>s.put(file,id));
+export const getPdf=id=>files('pdf','readonly',s=>s.get(id));
+export const deletePdf=id=>files('pdf','readwrite',s=>s.delete(id)).catch(()=>{});
+export const storePaperData=(id,data)=>files('paper-data','readwrite',s=>s.put(data,id));
+export const getPaperData=id=>files('paper-data','readonly',s=>s.get(id));
+export const deletePaperData=id=>files('paper-data','readwrite',s=>s.delete(id)).catch(()=>{});
 export async function openPdf(file) {
   const lib=await import('/vendor/pdf.mjs');
   lib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.mjs';
@@ -58,13 +65,18 @@ function pageLines(items) {
 export async function parsePdf(file) {
   const pdf=await openPdf(file);
   try {
-    if(pdf.numPages>80)throw Error('PDF 超过 80 页，请分卷导入。');
+    if(pdf.numPages>200)throw Error('PDF 超过 200 页，请拆分或仅保留核心章节后导入。');
+    const MAX_TEXT_CHARS=500000;
     const outline=await bookmarks(pdf),sections=[],lib=await import('/vendor/pdf.mjs');let length=0;
     const entriesInOrder=[...outline.entries()].sort(([a],[b])=>a-b).flatMap(([,entries])=>entries);
     const firstBody=entriesInOrder.findIndex(e=>/^(?:abstract$|摘要$|(?:1[.、]?\s+)?introduction$|引言$|1[.、]?\s+\p{L})/iu.test(e.title));
     const bodyEntries=new Set(entriesInOrder.slice(Math.max(0,firstBody)));
     const author=(await pdf.getMetadata().catch(()=>null))?.info?.Author?.toLowerCase()||'';
     for(let n=1;n<=pdf.numPages;n++){
+      if(length>=MAX_TEXT_CHARS){
+        sections.push({id:'s'+sections.length,title:'第 '+n+' 页',level:1,page:n,text:'',isHeading:false,textSkipped:true});
+        continue;
+      }
       const page=await pdf.getPage(n),lines=pageLines((await page.getTextContent()).items);
       const pageStarts=new Map();
       const figures=await pageLayout(page,lines,lib),owners=new Map(), rowLines=new Map();
@@ -127,7 +139,6 @@ export async function parsePdf(file) {
       }
       applyMathLayout(rowLines,page.getViewport({scale:1}));
       page.cleanup();
-      if(length>100000)throw Error('文字超过 100,000 字符，请拆分 PDF 后导入。');
     }
     return sections;
   } finally {await tasks.get(pdf).destroy();}

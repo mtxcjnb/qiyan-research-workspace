@@ -45,3 +45,19 @@ test('analysis links only verified paragraph quotes; chat receives quoted passag
   });
   assert.ok(res.answer);
 });
+test('long multi-section paper stays within model budget and skips numbered references',async()=>{
+  const longPara='We compare our algorithm against the strong baseline on benchmark dataset splits with accuracy metrics and Table 1 results, noting key limitations. '.repeat(25);
+  const sections=[
+    ...Array.from({length:40},(_,i)=>({id:'s'+i,title:`${i+1}. Section ${i+1}`,text:longPara,page:i+1})),
+    {id:'sRef',title:'10. References',text:'[1] Ref paper about baseline dataset accuracy. '.repeat(400),page:41}
+  ];
+  const cards=evidenceCards({sections}).map(c=>c.name);
+  let captured='';
+  const res=await modelTask('paper.experiment',{title:'Long Paper',edition:2,cards,sections},{},async messages=>{
+    captured=messages[1].content;
+    return JSON.stringify({items:cards.map((_,i)=>({points:i===0?[{sourceId:'E1',label:'基线对比',explanation:'基于实验原文对比基线。'}]:[]}))});
+  });
+  assert.ok(captured.length<55000,'prompt payload should stay well under model budget');
+  assert.ok(!captured.includes('sRef'),'numbered references section should be excluded');
+  assert.equal(res.items[0].points.length,1);
+});

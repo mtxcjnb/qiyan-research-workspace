@@ -80,7 +80,7 @@ async function readJson(request) {
   let bytes = 0; const parts = [];
   for await (const chunk of request) {
     bytes += chunk.length;
-    if (bytes > 600000) throw Object.assign(new Error('请求内容过长，请减少正文或记录数量。'), { status: 413 });
+    if (bytes > 1500000) throw Object.assign(new Error('请求内容过长，请减少正文或记录数量。'), { status: 413 });
     parts.push(chunk);
   }
   try { return JSON.parse(Buffer.concat(parts).toString('utf8')); }
@@ -135,7 +135,7 @@ const server = http.createServer(async (request, response) => {
     }
     const isHead = request.method === 'HEAD';
     if (request.method !== 'GET' && !isHead) return json(response, 405, { error: '不支持的请求方法。' });
-    if (url.pathname === '/api/health') return json(response, 200, { ok: true, version: '0.3.0', aiProvider: 'mock', provider: 'OpenAlex + arXiv', runnerPort: isPublic ? null : runnerPort, runnerUrl: isPublic ? '/runner/' : `http://127.0.0.1:${runnerPort}` }, isHead);
+    if (url.pathname === '/api/health') return json(response, 200, { ok: true, version: '1.1.1', aiProvider: 'mock', provider: 'OpenAlex + arXiv', runnerPort: isPublic ? null : runnerPort, runnerUrl: isPublic ? '/runner/' : `http://127.0.0.1:${runnerPort}` }, isHead);
     if (isHead && url.pathname.startsWith('/api/')) return json(response, 405, { error: '不支持的请求方法。' }, true);
     if (url.pathname === '/api/ai/capabilities') return json(response, 200, { defaultProvider: 'mock', providers, deepseek, actions });
     if (url.pathname === '/api/search') {
