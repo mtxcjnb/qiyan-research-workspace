@@ -1,5 +1,6 @@
 import { createResearchWorkspace } from './workspace.js';
 import { createAISettings } from './api-settings.js';
+import { createRebuttalGuide } from './rebuttal-guide.js';
 import { revealPage, installInteractions } from './motion.js';
 import { installDirections } from './direction-flow.js';
 
@@ -29,7 +30,8 @@ const paths = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/>',
   trash: '<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
-  refresh: '<path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/>'
+  refresh: '<path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/>',
+  message: '<path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 10h8M8 14h5"/>'
 };
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.file}</svg>`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -56,7 +58,15 @@ let controller;
 let loading = false;
 let toastTimer;
 let lastDialogFocus;
-const ai = createAISettings({ esc, icon, toast });
+let explorer;
+const ai = createAISettings({
+  esc, icon, toast,
+  onChange: () => {
+    updateAISearchBar();
+    explorer?.refreshInterest();
+    document.querySelectorAll('.demo-badge').forEach(badge => { badge.textContent = ai.currentLabel(); });
+  }
+});
 const research = createResearchWorkspace({
   esc, icon, toast, showDialog, dateLabel, ai,
   getPage: () => currentPage,
@@ -65,9 +75,37 @@ const research = createResearchWorkspace({
   getSearchDescription: () => currentData ? `${currentData.query} / ${currentData.mode === 'snapshot' ? '真实论文示例快照' : (currentData.provenance?.provider || 'OpenAlex + arXiv 实时检索')} / ${dateLabel(currentData.provenance.fetchedAt, true)}` : '',
   getLiteratureState: () => store,
   markRead: id => { const paper = store.plan.find(p => p.id === id); if (paper) { paper.done = true; persist(); } },
+  addPaperToPlan: paper => {
+    if (!paper?.id || !paper?.title) return false;
+    if (isPlanned(paper.id)) { toast('该论文已在阅读计划中。'); return false; }
+    store.plan.push({
+      id: paper.id,
+      title: paper.title,
+      authors: paper.authors || [],
+      venue: paper.venue || '未提供出版来源',
+      year: paper.year || null,
+      url: paper.url || '#',
+      pdfUrl: paper.pdfUrl || null,
+      abstract: paper.abstract || '',
+      citedByCount: paper.citedByCount ?? null,
+      type: 'method',
+      typeLabel: '参考文献',
+      frequency: 0,
+      readOrder: store.plan.length + 1,
+      reason: '从阅读空间参考文献一键加入',
+      sources: [],
+      sourcesList: paper.sourcesList || [],
+      query: '参考文献跳转',
+      done: false
+    });
+    persist();
+    toast('已加入阅读计划。');
+    return true;
+  },
   search: query => { $('query-input').value = String(query).slice(0, 150); $('source-filter').value = 'live'; location.hash = '#explore'; search('live'); }
 });
-const explorer = installDirections({ ai, esc, toast, filters, restoreFilters, invalidate: clearSearch,
+const rebuttalGuide = createRebuttalGuide({ esc, icon, toast });
+explorer = installDirections({ ai, esc, toast, filters, restoreFilters, invalidate: clearSearch,
   run: direction => search('live', {direction}),
   toExperiment: direction => research.fromDirection(direction, currentData?.direction && currentData.direction.question === direction.question ? currentData : null)
 });
@@ -254,7 +292,10 @@ async function search(mode = 'live', options = {}) {
       ...(options.direction?.question ? { question: options.direction.question.slice(0, 300) } : {}),
       ...f
     });
-    const response = await fetch(`/api/search?${queryParams}`, { signal: thisController.signal });
+    const connection = mode === 'live' && useAI === '1' ? ai.getConnection?.() : null;
+    const response = await fetch(`/api/search?${queryParams}`, connection
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ connection }), signal: thisController.signal }
+      : { signal: thisController.signal });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || '检索失败，请稍后重试。');
     if (controller !== thisController) return;
@@ -284,7 +325,7 @@ async function search(mode = 'live', options = {}) {
   }
 }
 
-const pages = { home: '科研工作台', explore: '文献探索', favorites: '文献收藏', plan: '阅读计划', reading: '阅读空间', experiment: '实验分析', growth: '成长档案', api: '模型 API 设置' };
+const pages = { home: '科研工作台', explore: '文献探索', favorites: '文献收藏', plan: '阅读计划', reading: '阅读空间', experiment: '实验分析', rebuttal: 'Rebuttal 实战', growth: '成长档案', api: '模型 API 设置' };
 function navigate() {
   if ((currentPage === 'api' || currentPage === 'home') && !['#api', '#home'].includes(location.hash)) $('secondary-view').replaceChildren();
   currentPage = location.hash.slice(1) || 'explore';
@@ -309,6 +350,7 @@ function renderSecondary() {
   const view = $('secondary-view');
   view.classList.remove('research-view');
   if (currentPage === 'home' || currentPage === 'api') { ai.render(view); return; }
+  if (currentPage === 'rebuttal') { rebuttalGuide.render(view); return; }
   if (research.render(currentPage, view)) return;
   if (currentPage === 'favorites') {
     view.innerHTML = secondaryHeader('YOUR RESEARCH LIBRARY', '把值得读的，留在这里。', '收藏保存在当前浏览器，刷新页面后仍然保留。每篇文献保留收藏时的推荐与统计依据。') +
@@ -340,7 +382,7 @@ function showScope() {
   showDialog(`<h2 id="dialog-title">每一个推荐，都有可核查的依据。</h2><h3>数据来自哪里</h3><p>${esc(d.provenance.selection)}</p><p>来源：${esc(d.provenance.provider)}。获取时间：${dateLabel(d.provenance.fetchedAt, true)}。${d.mode === 'snapshot' ? '这是内置的离线示例论文集，不是此次实时检索。' : `检索词：${esc((d.aiSearch?.queriesUsed || [d.englishQuery]).join(' / '))}。${d.provenance.cached ? '使用 24 小时内的本地缓存。' : '此次已实时查询公开学术数据库。'}`}</p><h3>综合排序与 LLM 优化</h3><div class="detail-callout"><p>${esc(d.scope)}</p></div><p>去重候选 ${d.stats.candidates} 篇；${d.stats.sourcesWithDoiReferences} 篇包含可识别参考文献，${d.stats.openAccessCount ?? 0} 篇推荐结果提供开放获取链接。年份与论文类型筛选已直接下推给学术数据库。</p><h3>阅读路线怎样生成</h3><p>${esc(d.route.rule)}</p><p>系统将候选论文间的真实引用先后关系（若有）与“综述 → 方法 → 应用”的阶段依赖结合为有向无环图，通过拓扑排序给出建议顺序。</p><h3>关于 AI 与模型设置</h3><p>未接入大模型时，检索完全免费运行在 OpenAlex + arXiv + 综合影响力排序之上；在 <a href="#api" data-action="api-settings">API 设置</a>接入 DeepSeek 或兼容大模型后，会自动开启检索词中英改写、扩展查询、摘要语义重排与延伸检索推荐，但模型不会编造不存在的论文或引用数。</p><div class="dialog-actions"><a href="https://docs.openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex 文档 ↗</a><a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API ↗</a></div>`);
 }
 function showAbout() {
-  showDialog('<h2 id="dialog-title">启研 · v1.1.1</h2><p>帮助本科生在文献探索、论文阅读、实验分析与成长反思之间形成连续的科研学习过程。</p><h3>现在可以体验</h3><ul><li>公开学术数据库（OpenAlex + arXiv）多源文献检索、离线示例论文集、学科全景图、收藏与阅读路线，并支持直接导入论文。</li><li>阅读空间支持 PDF 原页对照、自动识别图表与公式、中英逐段翻译、图中英文标签 OCR 翻译、划词高亮/下划线/批注与论文助手问答。</li><li>实验分析自动按研究问题、实验步骤、数据集、预处理、算法、基线公平性、图表与结论边界 8 个维度提炼带原文定位的实验卡，并支持论文实验问答。</li><li>成长档案记录、原始依据回溯、反思报告与资料备份。</li></ul><h3>模型 API</h3><p>默认使用无需密钥的演示模式。你也可以在 <a href="#api" data-action="api-settings">API 设置</a>接入 DeepSeek、通义千问、智谱 AI、Kimi 或兼容 API；API Key 会保存在当前浏览器，退出重开后自动复用。</p><h3>本地保存</h3><p>资料、PDF 原件与 API 设置保存在当前浏览器。请用备份功能保存副本；清除网站数据会删除记录。演示模式无需 API Key。</p>');
+  showDialog('<h2 id="dialog-title">关于启研 · 使用说明</h2><p>帮助本科生在文献探索、论文阅读、实验分析、Rebuttal 实战与成长反思之间形成连续的科研学习过程。</p><h3>核心功能</h3><ul><li>公开学术数据库（OpenAlex + arXiv）多源文献检索、离线示例论文集、学科全景图、收藏与阅读路线，并支持直接导入论文。</li><li>阅读空间支持 PDF 原页对照、自动识别图表与公式、脚注分离、中英逐段翻译、图中英文标签 OCR 翻译、划词标注、论文问答，以及参考文献 / Related Work 引文一键跳转。</li><li>实验分析自动按研究问题、实验步骤、数据集、预处理、算法、基线公平性、图表与结论边界 8 个维度提炼带原文定位的实验卡，并支持论文实验问答。</li><li>Rebuttal 实战提供审稿回复策略、高频质疑回应模板，以及来自 ICLR OpenReview 公开讨论的真实案例与实时检索。</li><li>成长档案记录、原始依据回溯、反思报告与资料备份。</li></ul><h3>模型 API</h3><p>默认使用无需密钥的演示模式。你也可以在 <a href="#api" data-action="api-settings">API 设置</a>接入 DeepSeek、通义千问、智谱 AI、Kimi 或兼容 API；API Key 仅保存在当前浏览器本地，不会存储在服务器上，退出重开或服务重启后自动复用。</p><h3>纯本地保存</h3><p>上传的论文原件、研究记录与 API 设置均仅保存在当前浏览器（localStorage / IndexedDB），不会存储在服务器上。请用备份功能保存副本；清除网站数据会删除本地记录。演示模式无需 API Key。</p>');
 }
 function download(name, text) {
   const blob = new Blob(['\uFEFF', text], { type: 'text/markdown;charset=utf-8' });

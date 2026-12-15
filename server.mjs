@@ -7,10 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { loadEnvFile } from 'node:process';
 import { recommend, applyLLMRerank, translateQuery } from './lib/recommend.mjs';
 import { createLiteratureSearcher } from './lib/search-sources.mjs';
-import { callAI, actions } from './lib/ai.mjs';
+import { createOpenReviewClient } from './lib/openreview.mjs';
+import { callAI, testAI, actions } from './lib/ai.mjs';
 import { localProfile } from './lib/local-profile.mjs';
 import { createAISessions } from './lib/ai-sessions.mjs';
-import { deepseek, providers } from './lib/model-provider.mjs';
+import { deepseek, providers, connectionConfig } from './lib/model-provider.mjs';
 import { startRunner, createRunnerHandler } from './lib/runner-server.mjs';
 
 try { loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url))); }
@@ -73,9 +74,30 @@ function modelResult(input, connection, status) {
   if (!modelRequests.has(key)) modelRequests.set(key, withModelSlot(maxConcurrentAI, run).finally(() => modelRequests.delete(key)));
   return modelRequests.get(key);
 }
-const aiSessions = createAISessions({ local: isPublic ? undefined : localProfile(root, port), maxSessions: isPublic ? 512 : 64 });
+function resolveRequestConnection(inputConnection) {
+  const cfg = connectionConfig(inputConnection);
+  if (cfg.provider === 'mock') {
+    return { connection: { provider: 'mock' }, status: { provider: 'mock', isDemo: true } };
+  }
+  const cleanConn = {
+    provider: cfg.provider,
+    model: cfg.model,
+    apiKey: cfg.apiKey,
+    ...(cfg.provider === 'compatible' ? { baseURL: String(inputConnection.baseURL || '').trim() } : {}),
+    thinking: cfg.thinking
+  };
+  return {
+    connection: cleanConn,
+    status: { provider: cfg.provider, model: cfg.model, isDemo: false, thinking: cfg.thinking }
+  };
+}
+const aiSessions = createAISessions({ local: isPublic ? undefined : localProfile(root, port), maxSessions: isPublic ? 0 : 64 });
 const embeddedRunner = isPublic ? createRunnerHandler({ getOrigins: getAllowedOrigins, frameAncestors: "'self'" }) : null;
-const literatureSearcher = createLiteratureSearcher({ cacheRoot });
+const literatureSearcher = createLiteratureSearcher({ cacheRoot: isPublic ? '' : cacheRoot });
+const openReviewClient = createOpenReviewClient({
+  curatedPath: fileURLToPath(new URL('./data/iclr-rebuttals.json', import.meta.url)),
+  cacheRoot: isPublic ? '' : cacheRoot
+});
 
 function json(response, status, data, headOnly = false) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -111,29 +133,58 @@ const server = http.createServer(async (request, response) => {
       return await embeddedRunner(request, response, url.pathname.slice('/runner'.length) || '/');
     }
     if (request.method === 'GET' && url.pathname === '/api/ai/session') {
+      if (isPublic) return json(response, 200, { provider: 'mock', isDemo: true, stateless: true });
       return json(response, 200, aiSessions.read(request.headers.cookie).status);
     }
-    if (request.method === 'POST' && ['/api/ai', '/api/ai/test', '/api/ai/disconnect'].includes(url.pathname)) {
+    let postSearchBody = null;
+    if (request.method === 'POST' && ['/api/ai', '/api/ai/test', '/api/ai/disconnect', '/api/search'].includes(url.pathname)) {
       const allowedOrigins = getAllowedOrigins(request);
       if (request.headers.origin && !allowedOrigins.includes(request.headers.origin)) return json(response, 403, { error: '不允许跨站调用。' });
       if (!(request.headers['content-type'] || '').startsWith('application/json')) return json(response, 415, { error: '请使用 application/json。' });
       const input = await readJson(request);
       if (!input || typeof input !== 'object' || Array.isArray(input)) return json(response, 400, { error: '请求格式无效。' });
-      if (url.pathname === '/api/ai/disconnect') {
+      if (url.pathname === '/api/search') {
+        postSearchBody = input;
+      } else if (url.pathname === '/api/ai/disconnect') {
         const session = aiSessions.disconnect(request.headers.cookie);
         response.setHeader('Set-Cookie', formatCookie(request, session.cookie));
-        return json(response, 200, session.status);
-      }
-      {
+        return json(response, 200, isPublic ? { provider: 'mock', isDemo: true, stateless: true } : session.status);
+      } else {
         if (url.pathname === '/api/ai/test') {
           if (!input.connection) return json(response, 400, { error: '请填写要测试的连接。' });
-          const session = await withModelSlot(Math.max(6, maxConcurrentAI), () => input.connection.provider === 'local' ? aiSessions.useLocal(request.headers.cookie) : aiSessions.activate(request.headers.cookie, input.connection));
+          if (input.connection.provider === 'local') {
+            if (isPublic) return json(response, 400, { error: '线上环境不支持本机连接，请在浏览器中配置自己的 API Key。' });
+            const session = await withModelSlot(Math.max(6, maxConcurrentAI), () => aiSessions.useLocal(request.headers.cookie));
+            response.setHeader('Set-Cookie', formatCookie(request, session.cookie));
+            return json(response, 200, session.status);
+          }
+          if (isPublic || input.stateless === true) {
+            const cleared = aiSessions.disconnect(request.headers.cookie);
+            response.setHeader('Set-Cookie', formatCookie(request, cleared.cookie));
+            if (input.connection.provider === 'mock') {
+              return json(response, 200, { provider: 'mock', isDemo: true, stateless: true });
+            }
+            const status = await withModelSlot(Math.max(6, maxConcurrentAI), () => testAI(input.connection));
+            return json(response, 200, { ...status, thinking: input.connection.thinking === true, stateless: true });
+          }
+          const session = await withModelSlot(Math.max(6, maxConcurrentAI), () => aiSessions.activate(request.headers.cookie, input.connection));
           response.setHeader('Set-Cookie', formatCookie(request, session.cookie));
           return json(response, 200, session.status);
         }
         if (!actions.includes(input.action) || !input.data || typeof input.data !== 'object' || Array.isArray(input.data)) return json(response, 400, { error: 'AI 任务或输入格式无效。' });
-        if (Object.hasOwn(input, 'connection')) return json(response, 409, { error: '模型连接方式已更新，请刷新页面后再试。' });
-        const { connection, status } = aiSessions.read(request.headers.cookie);
+        if (Object.hasOwn(input, 'connection')) {
+          if (!input.connection || typeof input.connection !== 'object' || Array.isArray(input.connection)) {
+            return json(response, 400, { error: '模型连接参数无效。' });
+          }
+          const { connection, status } = resolveRequestConnection(input.connection);
+          if (input.provider !== undefined && (input.provider !== status.provider || (!status.isDemo && input.model !== status.model))) {
+            return json(response, 409, { error: '当前模型连接已变化。已更新连接状态，请核对后再试。' });
+          }
+          return json(response, 200, await modelResult(input, connection, status));
+        }
+        const { connection, status } = isPublic
+          ? { connection: { provider: 'mock' }, status: { provider: 'mock', isDemo: true } }
+          : aiSessions.read(request.headers.cookie);
         if (status.expired) return json(response, 409, { error: '模型连接已失效，请到 API 设置重新启用，或切回演示模式。' });
         if (input.provider !== undefined && (input.provider !== status.provider || input.model !== status.model)) {
           return json(response, 409, { error: '当前模型连接已变化。已更新连接状态，请核对后再试。' });
@@ -143,22 +194,28 @@ const server = http.createServer(async (request, response) => {
       }
     }
     const isHead = request.method === 'HEAD';
-    if (request.method !== 'GET' && !isHead) return json(response, 405, { error: '不支持的请求方法。' });
+    if (request.method !== 'GET' && !isHead && !postSearchBody) return json(response, 405, { error: '不支持的请求方法。' });
     if (url.pathname === '/api/health') return json(response, 200, { ok: true, version: '1.1.1', aiProvider: 'mock', provider: 'OpenAlex + arXiv', runnerPort: isPublic ? null : runnerPort, runnerUrl: isPublic ? '/runner/' : `http://127.0.0.1:${runnerPort}`, analytics: Boolean(cfAnalyticsToken) }, isHead);
     if (isHead && url.pathname.startsWith('/api/')) return json(response, 405, { error: '不支持的请求方法。' }, true);
     if (url.pathname === '/api/ai/capabilities') return json(response, 200, { defaultProvider: 'mock', providers, deepseek, actions });
     if (url.pathname === '/api/search') {
-      const q = (url.searchParams.get('q') || '').trim();
-      const mode = url.searchParams.get('mode') || 'live';
-      const question = (url.searchParams.get('question') || '').trim().slice(0, 300);
-      const sort = url.searchParams.get('sort') || 'smart';
-      const useAIParam = url.searchParams.get('useAI');
+      const param = name => {
+        const fromUrl = url.searchParams.get(name);
+        if (fromUrl !== null) return fromUrl;
+        const fromBody = postSearchBody?.[name];
+        return fromBody === undefined || fromBody === null ? '' : String(fromBody);
+      };
+      const q = param('q').trim();
+      const mode = param('mode') || 'live';
+      const question = param('question').trim().slice(0, 300);
+      const sort = param('sort') || 'smart';
+      const useAIParam = param('useAI') || null;
       if (!['live', 'snapshot'].includes(mode)) return json(response, 400, { error: '无效的数据模式。' });
       if (!q || q.length > 150) return json(response, 400, { error: '请输入 1—150 个字符的研究方向。' });
-      const count = url.searchParams.get('count') || '8';
-      const type = url.searchParams.get('type') || 'all';
-      const from = url.searchParams.get('from') || '';
-      const to = url.searchParams.get('to') || '';
+      const count = param('count') || '8';
+      const type = param('type') || 'all';
+      const from = param('from') || '';
+      const to = param('to') || '';
       const countNum = Number(count);
       if (!Number.isInteger(countNum) || countNum < 5 || countNum > 20
         || !['all', 'survey', 'method', 'application'].includes(type)
@@ -186,7 +243,9 @@ const server = http.createServer(async (request, response) => {
         });
       }
 
-      const aiSession = aiSessions.read(request.headers.cookie);
+      const aiSession = postSearchBody?.connection && typeof postSearchBody.connection === 'object' && !Array.isArray(postSearchBody.connection)
+        ? resolveRequestConnection(postSearchBody.connection)
+        : (isPublic ? { status: { provider: 'mock', isDemo: true } } : aiSessions.read(request.headers.cookie));
       const llmAvailable = Boolean(aiSession.connection && !aiSession.status.isDemo && !aiSession.status.expired);
       const wantLLM = useAIParam !== '0' && llmAvailable;
 
@@ -304,6 +363,31 @@ const server = http.createServer(async (request, response) => {
           selection: `聚合 ${providerLabel} 的主题相关性、高被引代表作及预印本检索结果（已下推年份与类型筛选，跨源按 DOI/标题自动去重合并）${aiSearch.usedPlan || aiSearch.usedRerank ? `，并由 ${aiSearch.model} 完成检索词优化与语义重排` : ''}。`
         }
       });
+    }
+    if (url.pathname === '/api/paper/resolve') {
+      const doi = (url.searchParams.get('doi') || '').trim().slice(0, 160);
+      const arxiv = (url.searchParams.get('arxiv') || '').trim().slice(0, 64);
+      const title = (url.searchParams.get('title') || '').trim().slice(0, 240);
+      const author = (url.searchParams.get('author') || '').trim().slice(0, 100);
+      const year = (url.searchParams.get('year') || '').trim().slice(0, 8);
+      const raw = (url.searchParams.get('raw') || '').trim().slice(0, 320);
+      if (!doi && !arxiv && !title && !raw) return json(response, 400, { error: '请提供 DOI、arXiv 编号或论文标题。' });
+      const resolved = await literatureSearcher.resolveReference({ doi, arxiv, title, author, year, raw });
+      return json(response, 200, resolved);
+    }
+    if (url.pathname === '/api/rebuttals') {
+      const mode = url.searchParams.get('mode') || 'curated';
+      if (mode === 'live') {
+        const venue = (url.searchParams.get('venue') || 'ICLR.cc/2025/Conference').trim();
+        const query = (url.searchParams.get('q') || '').trim().slice(0, 120);
+        const limit = Number(url.searchParams.get('limit') || '6') || 6;
+        try {
+          return json(response, 200, await openReviewClient.fetchLive({ venue, query, limit }));
+        } catch (error) {
+          return json(response, error.status || 502, { error: error.message || 'OpenReview 公开接口暂不可用，可先查看内置 ICLR 真实案例库。' });
+        }
+      }
+      return json(response, 200, await openReviewClient.getCurated());
     }
     if (url.pathname.startsWith('/api/')) return json(response, 404, { error: '接口不存在。' });
     const ocrFiles = {

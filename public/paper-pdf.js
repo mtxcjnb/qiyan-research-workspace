@@ -1,8 +1,8 @@
 import {heading,paragraphs,sentences} from './paper-content.js';
 import {positionLabels} from './paper-figure.js';
-import {pageLayout,isBodyTitle} from './paper-layout.js';
+import {pageLayout,isBodyTitle,detectFootnotes,joinPdfLine} from './paper-layout.js';
 import {applyMathLayout} from './paper-math.js';
-export const layoutVersion=3;
+export const layoutVersion=4;
 let database;
 const tasks=new WeakMap();
 async function files(storeName, mode, action) {
@@ -62,6 +62,23 @@ function pageLines(items) {
   }
   return lines;
 }
+export function shouldBreakParagraph(prev, curr, colLeft = null) {
+  if (!prev) return false;
+  const gap = prev.y - curr.y;
+  const prevText = (prev.text || '').trim();
+  const currText = (curr.text || '').trim();
+  const endsSentence = /[.!?。！？:]["”’)\]]?$/.test(prevText);
+  if (gap < 0) {
+    // Column wrap: merge seamlessly when previous column ended mid-sentence and next column isn't indented/list-started
+    const indented = colLeft !== null && (curr.x - colLeft) > curr.h * 0.85;
+    const listStart = /^(?:\d+[.)]\s|[a-z]\)\s|[•●▪\-]\s|\[\d+\]\s)/.test(currText);
+    return endsSentence || indented || listStart;
+  }
+  if (gap > Math.max(curr.h, prev.h) * 1.65) return true;
+  if (curr.x - prev.x > curr.h * 0.9 && !/[A-Za-z]-$/.test(prevText)) return true;
+  if (endsSentence && prev.end - curr.end < -curr.h * 2) return true;
+  return false;
+}
 export async function parsePdf(file) {
   const pdf=await openPdf(file);
   try {
@@ -72,15 +89,22 @@ export async function parsePdf(file) {
     const firstBody=entriesInOrder.findIndex(e=>/^(?:abstract$|摘要$|(?:1[.、]?\s+)?introduction$|引言$|1[.、]?\s+\p{L})/iu.test(e.title));
     const bodyEntries=new Set(entriesInOrder.slice(Math.max(0,firstBody)));
     const author=(await pdf.getMetadata().catch(()=>null))?.info?.Author?.toLowerCase()||'';
+    let inReferences=false;
     for(let n=1;n<=pdf.numPages;n++){
       if(length>=MAX_TEXT_CHARS){
         sections.push({id:'s'+sections.length,title:'第 '+n+' 页',level:1,page:n,text:'',isHeading:false,textSkipped:true});
         continue;
       }
       const page=await pdf.getPage(n),lines=pageLines((await page.getTextContent()).items);
+      const vp=page.getViewport({scale:1});
       const pageStarts=new Map();
       const figures=await pageLayout(page,lines,lib),owners=new Map(), rowLines=new Map();
-      const heights=lines.map(l=>l.h).sort((a,b)=>a-b),median=heights[Math.floor(heights.length/2)]||12;
+      const {footnoteLines,footnotes}=detectFootnotes(lines,figures.rules||[],vp,figures,inReferences);
+      const bodyLines=lines.filter(l=>!footnoteLines.has(l));
+      const leftMargin=bodyLines.length?Math.min(...bodyLines.filter(l=>l.x<vp.width*.48).map(l=>l.x)):0;
+      const rightMarginCandidates=bodyLines.filter(l=>l.x>=vp.width*.46).map(l=>l.x);
+      const rightMargin=rightMarginCandidates.length?Math.min(...rightMarginCandidates):null;
+      const heights=bodyLines.map(l=>l.h).sort((a,b)=>a-b),median=heights[Math.floor(heights.length/2)]||12;
       const entries=outline.get(n)||[], anchors=new Map();
       const norm=s=>s.toLowerCase().replace(/\s/g,'');
       for(const entry of entries){
@@ -92,11 +116,13 @@ export async function parsePdf(file) {
       let cur,prev;
       let afterFormula=false;
       const start=(h,i)=>{afterFormula=false;cur={id:'s'+sections.length,title:h.title,level:h.level,page:n,y:lines[i]?.y,text:''};cur.isHeading=isBodyTitle(h.title,bodyEntries.has(h),outline.size>0) && !(h.title.length>3 && author.includes(h.title.toLowerCase()));
+        if(/^(?:(?:\d+(?:\.\d+)*[.、]?\s*)?(?:references|bibliography|参考文献))\s*$/i.test(h.title.trim()))inReferences=true;
         if(lines[i] && h.title===lines[i].text && !entries.includes(h))pageStarts.set(cur,lines[i]);sections.push(cur);prev=null;};
       for(let i=0;i<Math.max(lines.length,1);i++){
         const l=lines[i];
         const list=anchors.get(i);
         if(list)for(const h of list)start(h,i);
+        if(l && footnoteLines.has(l))continue;
         const h=l && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
         if(!list && h)start(h,i);
         if(!cur)start({title:'第 '+n+' 页',level:1},i);
@@ -106,8 +132,7 @@ export async function parsePdf(file) {
         if(formula){
           // Keep superscripts, special fonts and glyph positioning from the source pixels.
           const group=[l];
-          while(i+1<lines.length && !anchors.has(i+1) && Math.abs(lines[i+1].y-l.y)<l.h*.8)group.push(lines[++i]);
-          const vp=page.getViewport({scale:1});
+          while(i+1<lines.length && !anchors.has(i+1) && !footnoteLines.has(lines[i+1]) && Math.abs(lines[i+1].y-l.y)<l.h*.8)group.push(lines[++i]);
           const box=[...vp.convertToViewportPoint(Math.min(...group.map(t=>t.x))-3,Math.min(...group.map(t=>t.y-t.h*.4))),...vp.convertToViewportPoint(Math.max(...group.map(t=>t.end))+3,Math.max(...group.map(t=>t.y+t.h*1.25)))];
           const number=cur.text?cur.text.split(/\n\s*\n/).length:0;
           rowLines.set(cur.id+':'+number,{section:cur,index:number,rows:group});
@@ -115,14 +140,24 @@ export async function parsePdf(file) {
           cur.text+=(cur.text?'\n\n':'')+'〔公式或特殊字符，见原页〕';
           prev=null;afterFormula=true;continue;
         }
-        const gap=prev?prev.y-l.y:0;
-        const para=prev && (gap<0 || gap>Math.max(l.h,prev.h)*1.6 || l.x-prev.x>l.h*.9 || /[.!?。！？]$/.test(prev.text.trim()) && prev.end-l.end < -l.h*2);
-        cur.text+=(cur.text?((para||afterFormula)?'\n\n':' '):'')+l.text.trim();prev=l;afterFormula=false;
+        const colLeft=(rightMargin!==null && l.x>=vp.width*.46)?rightMargin:leftMargin;
+        const para=shouldBreakParagraph(prev,l,colLeft);
+        if(!cur.text || para || afterFormula){
+          cur.text+=(cur.text?'\n\n':'')+l.text.trim();
+        } else {
+          cur.text=joinPdfLine(cur.text,l.text);
+        }
+        prev=l;afterFormula=false;
         const index=cur.text.split(/\n\s*\n/).length-1;
         const key=cur.id+':'+index;
         if(!rowLines.has(key))rowLines.set(key,{section:cur,index,rows:[]});
         rowLines.get(key).rows.push(l);
         length+=l.text.length;
+      }
+      if(footnotes.length){
+        const pageSections=sections.filter(s=>s.page===n);
+        const owner=pageSections.at(-1);
+        if(owner)owner.footnotes=footnotes;
       }
       const covered=new Set();
       for(const {members,...figure} of figures){
@@ -137,7 +172,7 @@ export async function parsePdf(file) {
       for(const {section,index,rows} of rowLines.values()){
         if(rows.every(l=>covered.has(l)))(section.hiddenRows||=[]).push(index);
       }
-      applyMathLayout(rowLines,page.getViewport({scale:1}));
+      applyMathLayout(rowLines,vp);
       page.cleanup();
     }
     return sections;

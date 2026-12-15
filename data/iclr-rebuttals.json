@@ -1,0 +1,159 @@
+{
+  "updatedAt": "2026-12-15T12:00:00Z",
+  "source": "OpenReview Public ICLR Forums",
+  "cases": [
+    {
+      "id": "iclr2024-JePfAI8fah",
+      "forumId": "JePfAI8fah",
+      "openreviewUrl": "https://openreview.net/forum?id=JePfAI8fah",
+      "venue": "ICLR 2024",
+      "decision": "Accept (Spotlight)",
+      "domain": "时间序列预测 · Time Series",
+      "category": "theory",
+      "categoryLabel": "动机澄清与数据核查",
+      "title": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting",
+      "reviewerId": "Reviewer yopU",
+      "scoreBefore": 6,
+      "scoreAfter": 8,
+      "reviewerConcerns": [
+        "论文对“为什么把 Transformer 维度倒置（按变量而非按时间步做注意力）就会更有效”缺乏足够深入的机理解释。",
+        "质疑训练/验证/测试划分细节，需要确认时间序列窗口切分是否存在潜在数据泄漏。",
+        "追问作者是否隐含假设“变量间相关性比时间依赖更重要”，并指出部分消融表和图表存在轻微波动。"
+      ],
+      "authorStrategy": [
+        "【先排除硬伤】第一时间给出按时间顺序严格切分（chronological split）的完整协议说明，明确对齐 Autoformer/Informer 等公认基线，彻底打消数据泄漏疑虑，并指出正文与附录对应位置。",
+        "【直面核心机理】不回避“时间 vs 变量”之争，清晰拆解模块分工：前馈网络（FFN）在独立变量内部提取时间表征，自注意力（Self-Attention）专注建模跨变量相关性，反而弥补了传统 Transformer 在长序列上注意力分散的短板。",
+        "【逐条补齐细节】对表 3 与图 6 的局部现象逐一给出机制解释与补充说明，并在修订稿中同步更新。"
+      ],
+      "reviewerOutcome": "审稿人 yopU 明确回复“authors have addressed most of my concerns”，并将评分从 6 分上调至 8 分（Accept, good paper），论文最终入选 ICLR 2024 Spotlight。",
+      "keyTakeaways": [
+        "当审稿人质疑“数据泄漏”或实验合规性时，必须放在回复最前面用可核查的协议直接证清。",
+        "面对“为什么有效”的机理追问，用“各子模块分别承担什么信息处理角色”的结构化拆解最容易说服审稿人。",
+        "不要忽视审稿人对单个小图/异常点的顺口提问——认真回应这些细节往往是 6→8 的临门一脚。"
+      ],
+      "reusablePhrase": "We thank the reviewer for raising this critical point. To completely rule out any data leakage, we strictly follow the chronological train/val/test split protocol of [Baselines] (detailed in Appendix X). Regarding why inverting attention works: rather than discarding temporal dependencies, iTransformer decouples temporal encoding (handled per-variate by FFN) from cross-variate correlation modeling (handled by self-attention)."
+    },
+    {
+      "id": "iclr2024-4IT2pgc9v6",
+      "forumId": "4IT2pgc9v6",
+      "openreviewUrl": "https://openreview.net/forum?id=4IT2pgc9v6",
+      "venue": "ICLR 2024",
+      "decision": "Accept (Poster)",
+      "domain": "图学习 · Graph Foundation Model",
+      "category": "experiment",
+      "categoryLabel": "实验补充与边界逆转",
+      "title": "One For All: Towards Training One Graph Model For All Classification Tasks",
+      "reviewerId": "Reviewer WF3H",
+      "scoreBefore": 5,
+      "scoreAfter": 6,
+      "reviewerConcerns": [
+        "论文试图用统一框架处理跨领域图分类任务，审稿人处于录用门槛边缘（5 分：Marginally below acceptance threshold），对跨任务对齐设定与基线对比充分性存在保留意见。",
+        "希望作者更清晰地澄清统一文本属性图表示的适用边界、训练成本以及与单任务专用图模型的公平对比。"
+      ],
+      "authorStrategy": [
+        "【精准锁定扣分点】针对 5 分边缘审稿人，把最影响判断的跨任务设定与公平性对比放在首条回应，避免在细枝末节上分散篇幅。",
+        "【补做针对性对照与量化数据】补充审稿人关心的对比结果与分析表格，用具体数字说明统一模型在跨数据集迁移与少样本场景下的真实增益与代价。",
+        "【诚实界定局限】坦诚说明统一表征对文本属性依赖的前提条件，将其转化为清晰的方法边界而非漏洞。"
+      ],
+      "reviewerOutcome": "审稿人 WF3H 认可作者的逐点澄清与补充证据，明确表态“Consequently, I will raise my score from 5 to 6”，成功跨过录用门槛并最终被 ICLR 2024 录用。",
+      "keyTakeaways": [
+        "ICLR 评分中没有 7 分，5→6 是从“偏拒”跨入“偏录”的最关键跃迁，务必优先攻克 5 分审稿人的核心疑虑。",
+        "对于“大一统/通用框架”类论文，审稿人最警惕泛化夸大；用定量对比 + 坦诚的边界说明比强硬辩护有效得多。",
+        "在回复结尾简明总结“新增了哪些实验、修改了正文的哪几节”，方便审稿人与 AC 快速复核。"
+      ],
+      "reusablePhrase": "Thank you for the constructive feedback. We have conducted additional controlled comparisons under the exact same split and budget (see Table R1 below and revised Section X). While our unified representation assumes text-attributed nodes, the new results verify consistent gains across cross-domain transfer settings."
+    },
+    {
+      "id": "iclr2024-7NVhPixslp",
+      "forumId": "7NVhPixslp",
+      "openreviewUrl": "https://openreview.net/forum?id=7NVhPixslp",
+      "venue": "ICLR 2024",
+      "decision": "Accept (Poster)",
+      "domain": "大模型与多模态布局生成 · LLM + Vision",
+      "category": "clarity",
+      "categoryLabel": "误差分析与细节补全",
+      "title": "LayoutNUWA: Revealing the Hidden Layout Expertise of Large Language Models",
+      "reviewerId": "Reviewer 7ZDJ",
+      "scoreBefore": 6,
+      "scoreAfter": 8,
+      "reviewerConcerns": [
+        "将版面布局转化为 HTML/代码生成任务虽然简洁巧妙，但审稿人关心自回归生成过程中是否容易出现格式错误或误差累积。",
+        "要求补齐代码指令微调（CIT）的超参数配置、输入输出模板细节以及更多定性可视化失败/成功案例。"
+      ],
+      "authorStrategy": [
+        "【量化误差而非口头保证】针对“自回归代码生成会出错”的担忧，直接统计语法解析失败率与误差传播比例，并说明后处理/约束机制如何兜底。",
+        "【补齐可复现工程细节】在回复和附录中完整列出模板格式、超参表与训练设置，消除“复现不透明”的隐患。",
+        "【展示代表性可视化案例】补充多组直观的版面生成对比图，让审稿人一眼看见大模型在空间语义对齐上的优势。"
+      ],
+      "reviewerOutcome": "审稿人 7ZDJ 对回复的详实度高度满意，回复“I have raised my score from 6 to 8”，推动论文稳健录用为 ICLR 2024 Poster。",
+      "keyTakeaways": [
+        "工程/系统/多模态类工作被问到“鲁棒性或误差累积”时，给出具体的错误率统计和失败案例分析最显学术严谨。",
+        "可复现细节（超参、Prompt 模板、解析规则）补进附录并在 Rebuttal 中标注页码，能大幅提升审稿人信任度。",
+        "把 6 分审稿人拉到 8 分同样极具价值，能在 AC 综合权衡阶段显著提高录用把握。"
+      ],
+      "reusablePhrase": "We appreciate the reviewer's insightful question on autoregressive error propagation. We quantified the syntax/format failure rate across all test splits (only X.X%) and added failure-case visualizations along with full prompt templates and hyperparameter tables in Appendix X (highlighted in blue in the revised PDF)."
+    },
+    {
+      "id": "iclr2024-v6MPdFc6Jr",
+      "forumId": "v6MPdFc6Jr",
+      "openreviewUrl": "https://openreview.net/forum?id=v6MPdFc6Jr",
+      "venue": "ICLR 2024",
+      "decision": "Accept (Poster)",
+      "domain": "大模型安全与强化学习 · LLM Safety / RL",
+      "category": "novelty",
+      "categoryLabel": "创新性辨析与图表优化",
+      "title": "Curiosity-driven Red-teaming for Large Language Models",
+      "reviewerId": "Reviewer ZhdE",
+      "scoreBefore": 6,
+      "scoreAfter": 8,
+      "reviewerConcerns": [
+        "质疑技术形式与已有基线（如 RL+TDiv）存在相似之处，需要更清晰地界定本文核心创新边界。",
+        "追问“最大化测试用例新颖性”是否真的能直接转化为“目标大模型有害输出的多样性”，并询问附录 A.7 的采样与阈值细节。",
+        "指出文中部分实验对比图视觉辨识度不够理想，影响了结果可读性。"
+      ],
+      "authorStrategy": [
+        "【正面做差异对照表】不回避与 RL+TDiv 等前作的联系，从目标函数设计、多样性度量机制与实证行为三个维度清晰对比，说明“为何简单组合仍能带来本质不同的探索覆盖”。",
+        "【用相关性证据回应因果追问】补充说明测试用例新颖性与目标模型响应多样性之间的实证关联，并补全附录 A.7 的阈值敏感性与采样设置。",
+        "【迅速落实图表美化】重新绘制高对比度图表替换原图，并在回复中礼貌告知已更新位置。"
+      ],
+      "reviewerOutcome": "审稿人 ZhdE 在审阅作者回复与修订图表后，表示“I think the paper could be accepted and have raised my score to an 8”。",
+      "keyTakeaways": [
+        "被质疑“像已有方法”时，切忌情绪化反驳“完全不同”；最有效的做法是承认渊源，再用机制差异 + 实证行为差异划清贡献。",
+        "审稿人提出的“图表不清/排版建议”成本极低但观感极佳，务必在 Rebuttal 期内立刻改好并告知页码。",
+        "把审稿人的每一个小问（包括附录里的参数细节）都编号对应答复，能体现极高的科研专业度。"
+      ],
+      "reusablePhrase": "We thank the reviewer for highlighting the connection to [Prior Work]. While both leverage RL-based exploration, our formulation differs in (1) ..., (2) ..., which directly leads to higher coverage on diverse failure modes (Table X). We have also clarified the threshold/sampling details in Appendix A.7 and redrawn Figure X for improved readability."
+    },
+    {
+      "id": "iclr2024-hSyW5go0v8",
+      "forumId": "hSyW5go0v8",
+      "openreviewUrl": "https://openreview.net/forum?id=hSyW5go0v8",
+      "venue": "ICLR 2024",
+      "decision": "Accept (Oral)",
+      "domain": "检索增强生成 · RAG / LLM",
+      "category": "ablation",
+      "categoryLabel": "消融实验与推理边界",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "reviewerId": "Official Reviewers",
+      "scoreBefore": 6,
+      "scoreAfter": 8,
+      "reviewerConcerns": [
+        "核心机制高度依赖 Critic 模型预测的反思 Token（相关性、支持度、实用性），但正文对反思 Token 自身预测准确率及潜在偏差的分析偏少，大部分放在了附录。",
+        "消融实验主要聚焦在移除 [IsSup] 等部分 Token，对其他反思 Token 以及不同检索 Top-k（如 5 vs 10）和阈值敏感性的探讨不够完整。",
+        "指出细粒度 Token 概率解码需要白盒访问权限，推理复杂度和面向闭源黑盒 API 的可扩展性存在现实约束。"
+      ],
+      "authorStrategy": [
+        "【把关键证据从附录提到前台】系统汇总 Critic 反思 Token 的准确率、分布特征与下游影响，说明自适应按需检索相比固定检索的真实收益。",
+        "【补全敏感性与消融维度】补充不同反思 Token 组合及检索超参设定的细致说明，验证框架对阈值选择具备稳健性。",
+        "【客观承认推理前提】不强行宣称适用于所有黑盒 API，如实说明白盒开源模型场景下的推理开销与可控性权衡，反而赢得了审稿人对学术诚实的认可。"
+      ],
+      "reviewerOutcome": "多位审稿人给出 8 分（Accept, good paper）等高分评价，充分肯定方法在自适应检索与可核查生成上的贡献，论文最终斩获 ICLR 2024 Oral。",
+      "keyTakeaways": [
+        "核心组件的“中间指标准确率”（如分类器/路由/反思 Token 自身准不准）经常是审稿人重点考察项，不要全塞进附录。",
+        "面对推理开销或适用前提（如需要开源白盒权重）的质疑，诚实交代 trade-off 并量化延迟/显存成本，比回避问题更加分。",
+        "高质量的消融表应当覆盖“每个核心设计 + 关键超参敏感性”，提前堵住审稿人追问。"
+      ],
+      "reusablePhrase": "Thank you for the thorough suggestions on ablations and inference efficiency. We expanded the analysis of reflection-token accuracy and sensitivity across retrieval thresholds (top-k = 5 vs. 10) in Section X / Appendix Y, and explicitly documented the inference overhead and open-weight requirement in our Limitations section."
+    }
+  ]
+}

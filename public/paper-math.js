@@ -1,4 +1,5 @@
 // Keep the stored paragraph IDs and source text stable for existing annotations.
+import {joinPdfLine} from './paper-layout.js';
 const broken=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\uFFFD\uE000-\uF8FF]|(?:Ã.|â€|ï¿½)/u;
 const mathGlyph=/[\u{1D400}-\u{1D7FF}ℎ∑∏√∫∂∇≤≥]/u;
 export function brokenText(s){return broken.test(s);}
@@ -29,7 +30,7 @@ function inlineText(rows){
       out+=s;cursor=at+t.str.length;
     }
     return (out+row.text.slice(cursor)).trim();
-  }).join(' ');
+  }).reduce((acc, part) => joinPdfLine(acc, part), '');
 }
 export function applyMathLayout(rowsByParagraph,vp){
   let group=[];
@@ -41,7 +42,7 @@ export function applyMathLayout(rowsByParagraph,vp){
     group=[];
   }
   for(const entry of rowsByParagraph.values()){
-    const {section,index,rows}=entry,raw=rows.map(l=>l.text.trim()).join(' ');
+    const {section,index,rows}=entry,raw=rows.map(l=>l.text.trim()).reduce((acc, part) => joinPdfLine(acc, part), '');
     if(section.hiddenRows?.includes(index)){flush();continue;}
     const standalone=equation(raw)||brokenText(raw)||section.facsimiles?.[index];
     const prev=group.at(-1);

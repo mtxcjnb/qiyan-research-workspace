@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/motion.css">
   <link rel="stylesheet" href="/exploration.css">
   <link rel="stylesheet" href="/paper-studio.css">
+  <link rel="stylesheet" href="/rebuttal-guide.css">
   <script src="/theme.js"></script>
   <script type="module" src="/app.js"></script>
 </head>
@@ -23,7 +24,7 @@
   <a class="skip-link" href="#main">跳转到主要内容</a>
   <div class="app-shell">
     <aside class="sidebar" aria-label="主要导航">
-      <a class="brand" href="welcome.html" aria-label="启研首页"><span class="brand-mark">启</span><span>启研<span class="brand-en">QIYAN</span></span><span class="beta">BETA</span></a>
+      <a class="brand" href="welcome.html" aria-label="启研首页"><span class="brand-mark">启</span><span>启研<span class="brand-en">QIYAN</span></span></a>
       <div class="workspace-badge"><span class="workspace-icon" data-icon="layers"></span><div><strong>我的科研空间</strong><small>从好奇开始，让思考发生</small></div><span class="online-dot"></span></div>
       <div class="nav-label">探索与学习</div>
       <nav id="primary-nav">
@@ -31,14 +32,15 @@
         <a href="#explore" data-page="explore" class="active" aria-current="page"><span data-icon="compass"></span>文献探索<span class="nav-active-dot"></span></a>
         <a href="#reading" data-page="reading"><span data-icon="book"></span>阅读空间</a>
         <a href="#experiment" data-page="experiment"><span data-icon="flask"></span>实验分析</a>
+        <a href="#rebuttal" data-page="rebuttal"><span data-icon="message"></span>Rebuttal 实战</a>
         <a href="#growth" data-page="growth"><span data-icon="sprout"></span>成长档案</a>
       </nav>
       <div class="nav-label library-label">我的资料库</div>
       <nav class="library-nav"><a href="#favorites" data-page="favorites"><span data-icon="bookmark"></span>文献收藏<span id="favorite-nav-count" class="nav-number">0</span></a><a href="#plan" data-page="plan"><span data-icon="list"></span>阅读计划<span id="plan-nav-count" class="nav-number">0</span></a></nav>
-      <div class="sidebar-bottom"><div class="thought-card"><span data-icon="sparkles"></span><p>好的研究，<br>从一个好问题开始。</p><small>保持好奇，也保持思考。</small><span class="thought-orbit"></span></div><a class="help-button course-entry" href="research-start.html"><span data-icon="book"></span><span class="course-label">科研入门课</span></a><button class="help-button" data-action="about"><span data-icon="info"></span>关于这个初版<span>↗</span></button><div class="profile"><span class="avatar">研</span><div><strong>科研探索者</strong><small>本地个人工作空间</small></div><span class="profile-dot"></span></div></div>
+      <div class="sidebar-bottom"><div class="thought-card"><span data-icon="sparkles"></span><p>好的研究，<br>从一个好问题开始。</p><small>保持好奇，也保持思考。</small><span class="thought-orbit"></span></div><a class="help-button course-entry" href="research-start.html"><span data-icon="book"></span><span class="course-label">科研入门课</span></a><button class="help-button" data-action="about"><span data-icon="info"></span>使用说明<span>↗</span></button><div class="profile"><span class="avatar">研</span><div><strong>科研探索者</strong><small>本地个人工作空间</small></div><span class="profile-dot"></span></div></div>
     </aside>
     <div class="main-shell">
-      <header class="topbar"><div class="breadcrumb"><span>我的科研空间</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">文献探索</strong></div><div class="topbar-right"><div class="theme-control"><button type="button" class="theme-toggle" id="theme-toggle" aria-expanded="false" aria-controls="theme-picker"><span class="theme-dot" aria-hidden="true"></span>换肤<span id="theme-current" class="theme-current">青翠绿</span></button><section id="theme-picker" class="theme-picker" aria-label="选择配色" hidden><h2>给探索，换一种心情。</h2><p>三套配色，即点即换，自动记住偏好。</p><button type="button" class="theme-choice" data-theme-choice="green" aria-pressed="false"><span class="theme-swatches swatch-green" aria-hidden="true"><i></i><i></i><i></i></span>青翠绿<span class="theme-check" aria-hidden="true"></span></button><button type="button" class="theme-choice" data-theme-choice="purple" aria-pressed="false"><span class="theme-swatches swatch-purple" aria-hidden="true"><i></i><i></i><i></i></span>鸢尾紫<span class="theme-check" aria-hidden="true"></span></button><button type="button" class="theme-choice" data-theme-choice="blue" aria-pressed="false"><span class="theme-swatches swatch-blue" aria-hidden="true"><i></i><i></i><i></i></span>晴空蓝<span class="theme-check" aria-hidden="true"></span></button></section><span id="theme-announcement" class="theme-announcement" aria-live="polite"></span></div><span class="local-badge"><span></span>本地预览 · v1.1.1</span><a class="outline-button api-top-link" href="#api" aria-label="模型 API 设置"><span data-icon="sliders"></span><span id="api-current">API 设置</span></a><button type="button" class="outline-button topbar-info-btn" data-action="about" aria-label="查看使用说明与版本信息" title="查看使用说明与版本信息"><span data-icon="info"></span><span>使用说明</span></button></div></header>
+      <header class="topbar"><div class="breadcrumb"><span>我的科研空间</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">文献探索</strong></div><div class="topbar-right"><div class="theme-control"><button type="button" class="theme-toggle" id="theme-toggle" aria-expanded="false" aria-controls="theme-picker"><span class="theme-dot" aria-hidden="true"></span>换肤<span id="theme-current" class="theme-current">青翠绿</span></button><section id="theme-picker" class="theme-picker" aria-label="选择配色" hidden><h2>给探索，换一种心情。</h2><p>三套配色，即点即换，自动记住偏好。</p><button type="button" class="theme-choice" data-theme-choice="green" aria-pressed="false"><span class="theme-swatches swatch-green" aria-hidden="true"><i></i><i></i><i></i></span>青翠绿<span class="theme-check" aria-hidden="true"></span></button><button type="button" class="theme-choice" data-theme-choice="purple" aria-pressed="false"><span class="theme-swatches swatch-purple" aria-hidden="true"><i></i><i></i><i></i></span>鸢尾紫<span class="theme-check" aria-hidden="true"></span></button><button type="button" class="theme-choice" data-theme-choice="blue" aria-pressed="false"><span class="theme-swatches swatch-blue" aria-hidden="true"><i></i><i></i><i></i></span>晴空蓝<span class="theme-check" aria-hidden="true"></span></button></section><span id="theme-announcement" class="theme-announcement" aria-live="polite"></span></div><a class="outline-button api-top-link" href="#api" aria-label="模型 API 设置"><span data-icon="sliders"></span><span id="api-current">API 设置</span></a><button type="button" class="outline-button topbar-info-btn" data-action="about" aria-label="查看使用说明" title="查看使用说明"><span data-icon="info"></span><span>使用说明</span></button></div></header>
       <main id="main" tabindex="-1">
         <section id="explore-view">
           <div class="hero"><div class="hero-text"><div class="eyebrow"><span></span>YOUR RESEARCH JOURNEY STARTS HERE</div><h1>让好奇，<span>有迹可循。</span></h1><p>从一个研究问题出发，找到值得读的论文，<br class="mobile-break">也找到属于你的阅读路径。</p><div class="hero-foot"><span data-icon="check-circle"></span>不止找到文献，更理解为什么读它。</div></div>
@@ -164,7 +166,7 @@
           </section>
         </section>
         <section id="secondary-view" hidden></section>
-        <footer class="page-footer"><span><span class="footer-mark">启</span>启研 · 让思考生根，让探索发生</span><span>本科生科研入门工作台<span class="footer-divider">/</span>四模块初版 · <a href="#api">模型 API 设置</a></span></footer>
+        <footer class="page-footer"><span><span class="footer-mark">启</span>启研 · 让思考生根，让探索发生</span><span>本科生科研入门工作台<span class="footer-divider">/</span><a href="#api">模型 API 设置</a></span></footer>
       </main>
     </div>
   </div>
