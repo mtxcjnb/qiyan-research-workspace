@@ -310,15 +310,15 @@
 /* Hover auto-zoom / auto-shrink dock grid for compact space-saving browsing */
 .atlas-major-dock {
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));
-  gap:8px;
-  padding:8px 4px 12px;
-  margin-bottom:14px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,142px),1fr));
+  gap:7px;
+  padding:4px 2px 10px;
+  margin-bottom:10px;
 }
 .atlas-major-tile {
   position:relative; z-index:1;
-  display:flex; flex-direction:column; gap:2px; text-align:left;
-  padding:9px 11px; border-radius:11px;
+  display:flex; flex-direction:column; gap:1px; text-align:left;
+  padding:7px 10px; border-radius:10px;
   border:1px solid var(--line); background:var(--white); color:var(--ink);
   cursor:pointer; transform-origin:center center;
   transition:transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease, box-shadow .22s ease, border-color .18s ease, background .18s ease;

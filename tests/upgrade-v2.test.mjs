@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { connectionConfig, completionPayload, extractJsonObject } from '../lib/model-provider.mjs';
-import { renderLatexHtml, sanitizePdfText, hasLatexMath } from '../public/paper-math.js';
+import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms } from '../public/paper-math.js';
+import { modelTask } from '../lib/model-tasks.mjs';
 import { figureHtml } from '../public/paper-figure.js';
 import { buildAtlasIndex, searchAtlas } from '../public/atlas-search.js';
 import { RESEARCH_CARDS, getResearchCard, hasResearchCard } from '../public/research-cards.js';
@@ -74,20 +75,26 @@ test('figureHtml preserves original figure without overlay and shows translated 
   assert.match(html, /图 1\. 包含损失函数/);
 });
 
-test('40-major 4-level discipline atlas validates structure, fuzzy search, and decoupled research cards', async () => {
-  const atlas = JSON.parse(await readFile(new URL('../public/data/discipline-atlas.json', import.meta.url), 'utf8'));
-  assert.equal(atlas.majors.length, 40);
-  assert.equal(atlas.categories.length, 7);
-  assert.ok(atlas.stats.topics >= 1100);
+test('40-major 4-level discipline atlas validates split files, fuzzy search, and decoupled research cards', async () => {
+  const meta = JSON.parse(await readFile(new URL('../public/data/atlas-meta.json', import.meta.url), 'utf8'));
+  assert.equal(meta.majors.length, 40);
+  assert.equal(meta.categories.length, 7);
+  assert.ok(meta.stats.topics >= 1100);
 
+  const majors = [];
   const leafIds = new Set();
-  for (const m of atlas.majors) {
-    for (const d of m.domains) {
+  for (const m of meta.majors) {
+    const raw = await readFile(new URL(`../public/data/atlas/${m.id}.json`, import.meta.url), 'utf8');
+    assert.ok(Buffer.byteLength(raw) < 35000, `Per-major file ${m.id}.json should stay lightweight`);
+    const major = JSON.parse(raw);
+    majors.push(major);
+    for (const d of major.domains) {
       for (const s of d.subfields) {
         for (const t of s.topics) leafIds.add(t.id);
       }
     }
   }
+  const atlas = { categories: meta.categories, majors };
 
   const cardKeys = Object.keys(RESEARCH_CARDS);
   assert.ok(cardKeys.length >= 3);
@@ -124,6 +131,66 @@ test('40-major 4-level discipline atlas validates structure, fuzzy search, and d
   // Non-CS major search (e.g. Medicine / Economics)
   const didHits = searchAtlas(index, '双重差分');
   assert.ok(didHits.length > 0);
+});
+
+test('PDF formula separation keeps prose intact, extracts display equations with fraction bars, and masks inline LaTeX during translation', async () => {
+  // 1. Prose containing inline math must NOT be ripped out as a display equation
+  assert.equal(isDisplayEquationLine({ text: 'We set lr = 0.001 and observe that loss ≤ 0.5 across all layers.' }), false);
+  assert.equal(isDisplayEquationLine({ text: 'In this section, we evaluate p < 0.05 on three datasets.' }), false);
+
+  // 2. True display equations ARE identified
+  assert.equal(isDisplayEquationLine({ text: 'L(θ) = ∑ x_i + λ‖θ‖ (1)' }), true);
+  assert.equal(isDisplayEquationLine({ text: 'y = W x + b' }), true);
+
+  // 3. Stacked PDF fraction rows with a horizontal vector rule reconstruct \frac{...}{...} and \tag{1}
+  const numRow = { x: 180, end: 240, y: 512, h: 10, text: 'QK T', items: [
+    { str: 'QK', height: 10, width: 22, transform: [10, 0, 0, 10, 180, 512] },
+    { str: 'T', height: 7, width: 6, transform: [7, 0, 0, 7, 203, 516] }
+  ] };
+  const denRow = { x: 182, end: 238, y: 496, h: 10, text: '√d k', items: [
+    { str: '√d', height: 10, width: 16, transform: [10, 0, 0, 10, 182, 496] },
+    { str: 'k', height: 7, width: 5, transform: [7, 0, 0, 7, 199, 493] }
+  ] };
+  const tagRow = { x: 480, end: 498, y: 504, h: 10, text: '(1)', items: [
+    { str: '(1)', height: 10, width: 18, transform: [10, 0, 0, 10, 480, 504] }
+  ] };
+  const fracRule = [176, 504, 244, 504.8];
+  const displayLatex = rowsToDisplayLatex([numRow, denRow, tagRow], [fracRule]);
+  assert.match(displayLatex, /\\frac\{QK\^\{T\}\}\{\\sqrt\{d_\{k\}\}|\\sqrt\{d\}_\{k\}\}/);
+  assert.match(displayLatex, /\\tag\{1\}/);
+
+  // 4. Inline PDF subscript/superscript & math symbols inside prose convert to $...$
+  const proseRow = {
+    x: 50, end: 360, y: 600, h: 10,
+    text: 'We compute x i with α = 0.5 and complexity O(n log n).',
+    items: [
+      { str: 'We compute ', height: 10, width: 60, transform: [10, 0, 0, 10, 50, 600] },
+      { str: 'x', height: 10, width: 6, transform: [10, 0, 0, 10, 111, 600] },
+      { str: 'i', height: 7, width: 4, transform: [7, 0, 0, 7, 117, 597] },
+      { str: ' with ', height: 10, width: 25, transform: [10, 0, 0, 10, 122, 600] },
+      { str: 'α', height: 10, width: 6, transform: [10, 0, 0, 10, 148, 600] },
+      { str: ' = 0.5 and complexity O(n log n).', height: 10, width: 140, transform: [10, 0, 0, 10, 155, 600] }
+    ]
+  };
+  const inlineOut = reconstructInlineMath([proseRow]);
+  assert.match(inlineOut, /\$x_\{i\}\$/);
+  assert.match(inlineOut, /\$\\alpha\s*=\s*0\.5\$/);
+  assert.match(inlineOut, /\$O\(n log n\)\$/);
+
+  // 5. Formulas are strictly separated into [[M1]] placeholders before translation and restored verbatim
+  const { masked, terms } = protectedLine(inlineOut);
+  assert.equal(terms.length, 3);
+  assert.doesNotMatch(masked, /\\alpha|O\(n log n\)/);
+  assert.match(masked, /\[\[M1\]\].*\[\[M2\]\].*\[\[M3\]\]/);
+  const zhRestored = restoreTerms('我们计算 [[M1]]，其中 [[M2]]，复杂度为 [[M3]]。', terms);
+  assert.match(zhRestored, /\$x_\{i\}\$/);
+  assert.match(zhRestored, /\$O\(n log n\)\$/);
+
+  // 6. paper.latex task cleans raw PDF equations and strips outer $$
+  const refined = await modelTask('paper.latex', { equations: ['QK^T / sqrt(d_k) (1)'], context: 'Scaled dot-product attention' }, {}, async () =>
+    JSON.stringify({ equations: ['$$\\frac{QK^T}{\\sqrt{d_k}} \\tag{1}$$'] })
+  );
+  assert.equal(refined.equations[0], '\\frac{QK^T}{\\sqrt{d_k}} \\tag{1}');
 });
 
 test('UI templates remove guided mode tab, simplify API presets, and load local KaTeX', async () => {

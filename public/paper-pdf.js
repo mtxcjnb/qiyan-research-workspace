@@ -1,7 +1,7 @@
 import {heading,paragraphs,sentences} from './paper-content.js';
 import {pageLayout,isBodyTitle,detectFootnotes,joinPdfLine} from './paper-layout.js';
-import {applyMathLayout,sanitizePdfText} from './paper-math.js';
-export const layoutVersion=5;
+import {applyMathLayout,sanitizePdfText,isDisplayEquationLine,isEquationFragment,rowsToDisplayLatex,brokenText} from './paper-math.js';
+export const layoutVersion=6;
 let database;
 const tasks=new WeakMap();
 async function files(storeName, mode, action) {
@@ -130,16 +130,35 @@ export async function parsePdf(file) {
         if(!cur)start({title:'第 '+n+' 页',level:1},i);
         if(l)owners.set(l,cur);
         if(!l || ((list||h) && norm(l.text)===norm(cur.title)))continue;
-        const formula=/[\uFFFD\uE000-\uF8FF∑∏∫√≈≡≤≥∂∇]|(?:^|\s)[\wα-ω]+\s*=\s*\S/i.test(l.text);
+        const formula=isDisplayEquationLine(l,median);
         if(formula){
-          // Keep superscripts, special fonts and glyph positioning from the source pixels.
+          // Group stacked numerator/denominator, summation limits, aligned rows, and right-margin equation tags into one equation block.
           const group=[l];
-          while(i+1<lines.length && !anchors.has(i+1) && !footnoteLines.has(lines[i+1]) && Math.abs(lines[i+1].y-l.y)<l.h*.8)group.push(lines[++i]);
+          while(i+1<lines.length && !anchors.has(i+1) && !footnoteLines.has(lines[i+1])){
+            const next=lines[i+1];
+            const prevRow=group.at(-1);
+            const sameBaseline=Math.abs(next.y-prevRow.y)<Math.max(median,prevRow.h)*.82;
+            const stackedBelow=prevRow.y-next.y>0 && prevRow.y-next.y<Math.max(median,prevRow.h)*2.15;
+            if(sameBaseline || (stackedBelow && (isDisplayEquationLine(next,median) || isEquationFragment(next)))){
+              group.push(lines[++i]);
+              continue;
+            }
+            break;
+          }
           const box=[...vp.convertToViewportPoint(Math.min(...group.map(t=>t.x))-3,Math.min(...group.map(t=>t.y-t.h*.4))),...vp.convertToViewportPoint(Math.max(...group.map(t=>t.end))+3,Math.max(...group.map(t=>t.y+t.h*1.25)))];
           const number=cur.text?cur.text.split(/\n\s*\n/).length:0;
           rowLines.set(cur.id+':'+number,{section:cur,index:number,rows:group});
           (cur.facsimiles||={})[number]=[Math.min(box[0],box[2])/vp.width,Math.min(box[1],box[3])/vp.height,Math.abs(box[2]-box[0])/vp.width,Math.abs(box[3]-box[1])/vp.height];
-          cur.text+=(cur.text?'\n\n':'')+'〔公式或特殊字符，见原页〕';
+          const rawEq=group.map(t=>t.text.trim()).filter(Boolean).join('\n');
+          const localLatex=rowsToDisplayLatex(group,figures.mathRules||[]);
+          (cur.equations||={})[number]={
+            raw:rawEq,
+            latex:localLatex,
+            hasBroken:brokenText(rawEq),
+            needsRefine:brokenText(rawEq) || group.length>1 || /[\\/]/.test(rawEq),
+            refined:false
+          };
+          cur.text+=(cur.text?'\n\n':'')+`$$${localLatex || rawEq}$$`;
           prev=null;afterFormula=true;continue;
         }
         const colLeft=(rightMargin!==null && l.x>=vp.width*.46)?rightMargin:leftMargin;
@@ -174,7 +193,7 @@ export async function parsePdf(file) {
       for(const {section,index,rows} of rowLines.values()){
         if(rows.every(l=>covered.has(l)))(section.hiddenRows||=[]).push(index);
       }
-      applyMathLayout(rowLines,vp);
+      applyMathLayout(rowLines,vp,figures.mathRules||[]);
       page.cleanup();
     }
     return sections;

@@ -56,6 +56,15 @@
 
 
 .ps-formula{margin:1rem 0}.ps-formula canvas{max-width:100%;height:auto}.ps-formula figcaption{color:var(--muted);font-size:.72rem}
+.ps-equation-block {margin:1.05rem 0;padding:.75rem .95rem;border:1px solid var(--ps-border);border-left:3px solid var(--green);border-radius:.7rem;background:var(--soft,#f5faf7)}
+.ps-eq-head {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.35rem;font-size:.78rem;color:var(--muted)}
+.ps-eq-actions {display:flex;gap:.45rem;flex-wrap:wrap}
+.ps-eq-actions .ps-btn {padding:.22rem .55rem;font-size:.76rem}
+.ps-eq-render {padding:.35rem 0;overflow-x:auto;overflow-y:hidden;text-align:center}
+.ps-eq-render .katex-display {margin:.2rem 0}
+.ps-eq-origin {margin-top:.4rem;font-size:.78rem}
+.ps-eq-origin summary {cursor:pointer;color:var(--muted)}
+.ps-eq-origin canvas {display:block;max-width:100%;height:auto;margin-top:.45rem;border:1px solid var(--ps-border);border-radius:4px;background:white}
 
 .ps-pager {position:sticky;top:4.2rem;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--white,white);border-block:1px solid var(--ps-border);padding:.55rem 0;margin:.9rem 0;font-variant-numeric:tabular-nums}
 .ps-pager span {font-size:.83rem;color:var(--muted);white-space:nowrap}

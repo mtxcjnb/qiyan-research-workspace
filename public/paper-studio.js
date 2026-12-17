@@ -1,6 +1,6 @@
 import {uid,now} from './research-model.js';
 import {paragraphs,sentences,english,evidenceCards,textSections,englishSample,sampleTranslations} from './paper-content.js';
-import {brokenText,protectedLine,restoreTerms,renderLatexHtml} from './paper-math.js';
+import {brokenText,protectedLine,restoreTerms,renderLatexHtml,renderDisplayLatex} from './paper-math.js';
 import {figureHtml} from './paper-figure.js';
 import {getPdf,layoutVersion,storePdf,storePaperData,parsePdf,paintPdf,paintCrops} from './paper-pdf.js';
 import {extractPaperReferences,linkifyInlineCitations,scholarFallbackLinks} from './paper-references.js';
@@ -98,7 +98,7 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   async function translate(doc,sec,allowDownload=false){
     if(!sec || doc.id===englishSample.id)return;
     const key='tr:'+doc.id+':'+sec.id, data=paperState(doc);
-    const lines=linesOf(sec).filter(l=>!sec.hiddenRows?.includes(l.i) && !sec.facsimiles?.[l.i] && english(l.text) && !data.translations[l.key]);
+    const lines=linesOf(sec).filter(l=>!sec.hiddenRows?.includes(l.i) && !sec.equations?.[l.i] && !sec.facsimiles?.[l.i] && english(l.text) && !data.translations[l.key]);
     if(!lines.length || working.has(key)||errors.has(key))return;
     working.add(key);
     try {
@@ -184,6 +184,21 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     const blocks=readingRows(sec).map(({p,i})=>{
       const annotations=inlineMarks(data,sec,i);
       if(sec.hiddenRows?.includes(i))return annotations;
+      if(sec.equations?.[i]){
+        const eq=sec.equations[i];
+        const eqKey='eq:'+doc.id+':'+sec.id;
+        const hasCrop=Boolean(sec.facsimiles?.[i]);
+        const rendered=eq.latex?renderDisplayLatex(eq.latex,esc):'';
+        const openCrop=Boolean(hasCrop && (eq.hasBroken || !eq.latex) && !eq.refined);
+        return '<figure class="ps-equation-block" id="ps-para-'+esc(sec.id)+'-'+i+'">'+
+          '<div class="ps-eq-head"><span>公式 · LaTeX'+(eq.refined?'（已整理）':'')+'</span><div class="ps-eq-actions">'+
+          (eq.latex?btn('copy-latex','复制 LaTeX','data-sid="'+esc(sec.id)+'" data-index="'+i+'"'):'')+
+          (!ai.isDemo() && !eq.refined?btn('refine-eq',working.has(eqKey)?'整理中…':'整理 LaTeX','data-sid="'+esc(sec.id)+'"'+(working.has(eqKey)?' disabled':'')):'')+
+          '</div></div>'+
+          (rendered?'<div class="ps-eq-render">'+rendered+'</div>':'<p class="ps-muted">该公式含特殊字体，请查看下方原页片段或连接模型整理为 LaTeX。</p>')+
+          (hasCrop?'<details class="ps-eq-origin"'+(openCrop?' open':'')+'><summary>对照原页公式</summary><canvas data-formula="'+i+'" aria-label="原页公式对照"></canvas></details>':'')+
+          '</figure>'+annotations;
+      }
       if(sec.facsimiles?.[i])return '<figure class="ps-formula" id="ps-para-'+esc(sec.id)+'-'+i+'"><canvas data-formula="'+i+'" aria-label="原页公式或特殊字符"></canvas><figcaption>原页片段</figcaption></figure>'+annotations;
       const row=sentences(p).map((text,j)=>({key:secKey(sec,i,j),text,i,j}));
       const zh=units(row,'zh');if(row.some(l=>english(l.text)&&!translated(doc,sec,l)))waiting=true;
@@ -233,14 +248,37 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       area.innerHTML=body(doc,sec);paintCrops(sec);
     }
   }
+  async function refineEquations(doc,sec){
+    if(!sec || ai.isDemo())return;
+    const entries=Object.entries(sec.equations||{}).filter(([,eq])=>eq && !eq.refined && (eq.raw || eq.latex));
+    const key='eq:'+doc.id+':'+sec.id;
+    if(!entries.length || working.has(key) || errors.has(key))return;
+    working.add(key);
+    if(isCurrent(doc,sec))updateText(doc,sec);
+    try{
+      const context=paragraphs(sec).filter((_,idx)=>!sec.equations?.[idx] && !sec.hiddenRows?.includes(idx)).join('\n').slice(0,2200);
+      const rawList=entries.map(([,eq])=>eq.raw || eq.latex);
+      const res=await ai.run('paper.latex',{equations:rawList,context});
+      if(res.aiSource.isDemo || !Array.isArray(res.equations) || res.equations.length!==entries.length)return;
+      entries.forEach(([,eq],idx)=>{
+        const cleaned=String(res.equations[idx]||'').trim();
+        if(cleaned){eq.latex=cleaned;eq.refined=true;eq.hasBroken=false;}
+      });
+      save();
+    }catch(e){errors.set(key,e.message);}
+    finally{working.delete(key);if(isCurrent(doc,sec))updateText(doc,sec);}
+  }
   let pageRender=0,pageWork=Promise.resolve();
   async function translatePage(doc,sec,renderId){
     for(const part of onPage(doc,sec)){
       if(pageRender!==renderId || !isCurrent(doc,part))return;
       await translate(doc,part);
-      if(!ai.isDemo())for(let i=0;i<(part.visuals?.length||0);i++){
-        if(pageRender!==renderId || !isCurrent(doc,part))return;
-        await translateFigure(doc,part,i);
+      if(!ai.isDemo()){
+        await refineEquations(doc,part);
+        for(let i=0;i<(part.visuals?.length||0);i++){
+          if(pageRender!==renderId || !isCurrent(doc,part))return;
+          await translateFigure(doc,part,i);
+        }
       }
     }
   }
@@ -593,6 +631,16 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     if(act==='figure-translate'){
       const part=doc.sections.find(s=>s.id===b.dataset.sid),i=Number(b.dataset.index),f=part?.visuals?.[i];if(!f)return;
       errors.delete('figure:'+doc.id+':'+part.id+':'+i);translateFigure(doc,part,i);
+    }
+    if(act==='copy-latex'){
+      const part=doc.sections.find(s=>s.id===b.dataset.sid),eq=part?.equations?.[Number(b.dataset.index)];
+      if(eq?.latex){
+        navigator.clipboard?.writeText(eq.latex).then(()=>toast('已复制 LaTeX 公式。')).catch(()=>toast(eq.latex));
+      }
+    }
+    if(act==='refine-eq'){
+      const part=doc.sections.find(s=>s.id===b.dataset.sid);
+      if(part){errors.delete('eq:'+doc.id+':'+part.id);refineEquations(doc,part);}
     }
     if(act==='remove-doc'){
       if(confirm('确定从当前浏览器移除《'+doc.title+'》及其本地缓存吗？')){

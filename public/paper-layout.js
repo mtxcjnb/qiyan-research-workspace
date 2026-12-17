@@ -25,7 +25,7 @@ const union=boxes=>[Math.min(...boxes.map(b=>b[0])),Math.min(...boxes.map(b=>b[1
 function intersects(b,x,y){return x>=b[0]-1 && x<=b[2]+1 && y>=b[1]-1 && y<=b[3]+1;}
 
 async function graphics(page,lib){
-  const list=await page.getOperatorList(), stack=[],images=[],rules=[];
+  const list=await page.getOperatorList(), stack=[],images=[],rules=[],mathRules=[];
   const O=lib.OPS;let matrix=[1,0,0,1,0,0],depth=0,formRoot=null;
   for(let i=0;i<list.fnArray.length;i++){
     const op=list.fnArray[i],a=list.argsArray[i];
@@ -42,12 +42,14 @@ async function graphics(page,lib){
     }
     if(op===O.constructPath && a?.[2]){
       const b=bounds(matrix,a[2]);
-      if(b[2]-b[0]>28 && b[3]-b[1]<2.4)rules.push(b);
+      const rw=b[2]-b[0], rh=b[3]-b[1];
+      if(rw>28 && rh<2.4)rules.push(b);
+      if(rw>=6 && rw<=280 && rh<2.2)mathRules.push(b);
     }
     if(op===O.paintFormXObjectEnd){depth--;if(!depth)formRoot=null;}
     if(op===O.restore || op===O.paintFormXObjectEnd)matrix=stack.pop()||[1,0,0,1,0,0];
   }
-  return {images:images.filter(b=>b[2]-b[0]>20 && b[3]-b[1]>14),rules};
+  return {images:images.filter(b=>b[2]-b[0]>20 && b[3]-b[1]>14),rules,mathRules};
 }
 
 function parseFootnoteMarker(line, median) {
@@ -188,7 +190,7 @@ export function detectFootnotes(lines, rules, vp, visuals = [], inReferences = f
 }
 
 export async function pageLayout(page,lines,lib) {
-  const {images,rules}=await graphics(page,lib),captions=lines.filter(l=>caption.test(l.text));
+  const {images,rules,mathRules}=await graphics(page,lib),captions=lines.filter(l=>caption.test(l.text));
   const visuals=[],vp=page.getViewport({scale:1});
   const usedCaptionLines=new Set();
 
@@ -284,6 +286,7 @@ export async function pageLayout(page,lines,lib) {
   }
   for(const b of remaining)add(b,'图像',null,b.raster);
   visuals.rules = rules;
+  visuals.mathRules = mathRules;
   return visuals;
 }
 

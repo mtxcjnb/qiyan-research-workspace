@@ -1,7 +1,8 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnvFile } from 'node:process';
@@ -13,6 +14,8 @@ import { localProfile } from './lib/local-profile.mjs';
 import { createAISessions } from './lib/ai-sessions.mjs';
 import { deepseek, providers, connectionConfig } from './lib/model-provider.mjs';
 import { startRunner, createRunnerHandler } from './lib/runner-server.mjs';
+import { buildAtlasIndex, searchAtlas } from './public/atlas-search.js';
+import { RESEARCH_CARDS, hasResearchCard } from './public/research-cards.js';
 
 try { loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url))); }
 catch (error) { if (error.code !== 'ENOENT') console.warn('本地 .env 未能读取，继续使用进程环境变量。'); }
@@ -100,8 +103,42 @@ const openReviewClient = createOpenReviewClient({
 });
 
 function json(response, status, data, headOnly = false) {
-  response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-  response.end(headOnly ? undefined : JSON.stringify(data));
+  const payload = Buffer.from(JSON.stringify(data), 'utf8');
+  response.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': String(payload.length),
+    'Cache-Control': 'no-store'
+  });
+  response.end(headOnly ? undefined : payload);
+}
+
+const compressibleExt = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
+function sendAsset(request, response, body, contentType, cacheControl, headOnly = false, compress = true) {
+  const raw = Buffer.isBuffer(body) ? body : Buffer.from(body);
+  const acceptGzip = compress && raw.length >= 1024 && /\bgzip\b/i.test(String(request.headers['accept-encoding'] || ''));
+  const encoded = acceptGzip ? gzipSync(raw, { level: 6 }) : raw;
+  const headers = {
+    'Content-Type': contentType,
+    'Content-Length': String(encoded.length),
+    'Cache-Control': cacheControl,
+    ...(acceptGzip ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {})
+  };
+  response.writeHead(200, headers);
+  response.end(headOnly ? undefined : encoded);
+}
+
+let atlasSearchIndexPromise = null;
+async function getAtlasSearchIndex() {
+  if (!atlasSearchIndexPromise) {
+    atlasSearchIndexPromise = (async () => {
+      const meta = JSON.parse(await readFile(new URL('./public/data/atlas-meta.json', import.meta.url), 'utf8'));
+      const atlasDir = new URL('./public/data/atlas/', import.meta.url);
+      const files = (await readdir(atlasDir)).filter(f => f.endsWith('.json'));
+      const majors = await Promise.all(files.map(async f => JSON.parse(await readFile(new URL(f, atlasDir), 'utf8'))));
+      return buildAtlasIndex({ categories: meta.categories, majors }, RESEARCH_CARDS);
+    })().catch(err => { atlasSearchIndexPromise = null; throw err; });
+  }
+  return atlasSearchIndexPromise;
 }
 
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -389,6 +426,28 @@ const server = http.createServer(async (request, response) => {
       }
       return json(response, 200, await openReviewClient.getCurated());
     }
+    if (url.pathname === '/api/atlas/search') {
+      const q = (url.searchParams.get('q') || '').trim().slice(0, 150);
+      const categoryId = (url.searchParams.get('category') || 'all').trim();
+      const limit = Math.max(1, Math.min(20, Number(url.searchParams.get('limit') || '14') || 14));
+      if (!q) return json(response, 200, { hits: [] });
+      const index = await getAtlasSearchIndex();
+      const hits = searchAtlas(index, q, { limit, categoryId, cardChecker: hasResearchCard }).map(h => ({
+        level: h.level,
+        id: h.id,
+        majorId: h.majorId,
+        domainId: h.domainId || '',
+        subfieldId: h.subfieldId || '',
+        topicId: h.topicId || '',
+        categoryId: h.categoryId,
+        title: h.title,
+        en: h.en || '',
+        breadcrumb: h.breadcrumb,
+        keywords: h.keywords,
+        hasCard: h.hasCard
+      }));
+      return json(response, 200, { hits });
+    }
     if (url.pathname.startsWith('/api/')) return json(response, 404, { error: '接口不存在。' });
     const ocrFiles = {
       'tesseract.js': 'tesseract.js/dist/tesseract.esm.min.js',
@@ -418,8 +477,7 @@ const server = http.createServer(async (request, response) => {
     if (['/vendor/katex/katex.min.css', '/vendor/katex/katex.min.js'].includes(url.pathname)) {
       const filename = url.pathname.split('/').pop();
       const body = await readFile(new URL(`./node_modules/katex/dist/${filename}`, import.meta.url));
-      response.writeHead(200, { 'Content-Type': filename.endsWith('.css') ? mime['.css'] : mime['.js'], 'Cache-Control': 'public, max-age=86400' });
-      return response.end(body);
+      return sendAsset(request, response, body, filename.endsWith('.css') ? mime['.css'] : mime['.js'], 'public, max-age=86400', isHead, true);
     }
     const katexFont = url.pathname.match(/^\/vendor\/katex\/fonts\/([\w.-]+\.(?:woff2|woff|ttf))$/);
     if (katexFont) {
@@ -437,8 +495,9 @@ const server = http.createServer(async (request, response) => {
         const html = body.toString('utf8');
         body = Buffer.from(html.includes('</body>') ? html.replace('</body>', `${cfAnalyticsSnippet}</body>`) : `${html}${cfAnalyticsSnippet}`, 'utf8');
       }
-      response.writeHead(200, { 'Content-Type': mime[extname(filePath)], 'Cache-Control': 'no-cache' });
-      response.end(isHead ? undefined : body);
+      const ext = extname(filePath);
+      const cacheControl = pathname.startsWith('/data/') ? 'public, max-age=3600' : 'no-cache';
+      sendAsset(request, response, body, mime[ext], cacheControl, isHead, compressibleExt.has(ext));
     } catch { json(response, 404, { error: '页面不存在。' }, isHead); }
   } catch (error) { json(response, error.status || 500, { error: error.status ? error.message : '服务处理失败，请重试。' }); }
 });
