@@ -218,7 +218,7 @@ function renderAIInsightBanner(d) {
 
 function renderResults() {
   if (!currentData) {
-    if (!loading && !explorer.guided && $('search-error').hidden) $('results-region').innerHTML = emptyState('还没有方向？先看看几个领域', '可以从推荐主题、课程问答或学科全景图开始，也可在上方输入中英文研究问题。', 'browse', '从兴趣开始');
+    if (!loading && $('search-error').hidden) $('results-region').innerHTML = emptyState('暂未检索文献', '可在上方直接输入中英文关键词检索，或切换到「学科全景图」按专业查找具体研究课题。', 'browse', '浏览学科全景图');
     return;
   }
   const d = currentData, s = d.stats;
@@ -325,7 +325,7 @@ async function search(mode = 'live', options = {}) {
   }
 }
 
-const pages = { home: '科研工作台', explore: '文献探索', favorites: '文献收藏', plan: '阅读计划', reading: '阅读空间', experiment: '实验分析', rebuttal: 'Rebuttal 实战', growth: '成长档案', api: '模型 API 设置' };
+const pages = { home: '模型配置', explore: '文献探索', favorites: '文献收藏', plan: '阅读计划', reading: '阅读空间', experiment: '实验分析', rebuttal: 'Rebuttal 实战', growth: '成长档案', api: '模型 API 设置' };
 function navigate() {
   if ((currentPage === 'api' || currentPage === 'home') && !['#api', '#home'].includes(location.hash)) $('secondary-view').replaceChildren();
   currentPage = location.hash.slice(1) || 'explore';
@@ -345,7 +345,7 @@ function navigate() {
   revealPage($(currentPage === 'explore' ? 'explore-view' : 'secondary-view'));
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
-function secondaryHeader(eyebrow, title, subtitle) { return `<div class="secondary-header"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>`; }
+function secondaryHeader(eyebrow, title, subtitle) { return `<div class="secondary-header">${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>`; }
 function renderSecondary() {
   const view = $('secondary-view');
   view.classList.remove('research-view');
@@ -353,14 +353,14 @@ function renderSecondary() {
   if (currentPage === 'rebuttal') { rebuttalGuide.render(view); return; }
   if (research.render(currentPage, view)) return;
   if (currentPage === 'favorites') {
-    view.innerHTML = secondaryHeader('YOUR RESEARCH LIBRARY', '把值得读的，留在这里。', '收藏保存在当前浏览器，刷新页面后仍然保留。每篇文献保留收藏时的推荐与统计依据。') +
+    view.innerHTML = secondaryHeader('', '文献收藏', '收藏保存在当前浏览器，保留每篇文献的检索来源与引用信息。') +
       `<div class="collection-toolbar"><span>共 ${store.favorites.length} 篇收藏文献</span><div class="button-row"><button class="outline-button" data-action="export-favorites">${icon('download')}导出收藏</button><button class="outline-button" data-action="explore">${icon('plus')}继续探索</button></div></div>` +
-      (store.favorites.length ? `<div class="collection-grid">${store.favorites.map(paperCard).join('')}</div>` : emptyState('还没有收藏文献', '在推荐清单中点击书签，就能把感兴趣的论文留在这里。'));
+      (store.favorites.length ? `<div class="collection-grid">${store.favorites.map(paperCard).join('')}</div>` : emptyState('暂无收藏文献', '在检索结果中点击书签图标即可收藏。'));
   } else if (currentPage === 'plan') {
     const done = store.plan.filter(p => p.done).length;
-    view.innerHTML = secondaryHeader('ONE PAPER AT A TIME', '沿着线索，慢慢读下去。', '按加入顺序建立自己的阅读计划。可以标记完成、移除文献，或回到来源阅读原文。') +
+    view.innerHTML = secondaryHeader('', '阅读计划', '按加入顺序管理待读论文，支持标记已读与导出列表。') +
       `<div class="collection-toolbar"><span>共 ${store.plan.length} 篇 · 已完成 ${done} 篇</span><div class="button-row"><button class="outline-button" data-action="export-plan">${icon('download')}导出计划</button><button class="outline-button" data-action="explore">${icon('plus')}添加文献</button></div></div>` +
-      (store.plan.length ? store.plan.map((p, index) => `<article class="plan-row ${p.done ? 'done' : ''}"><button class="plan-check ${p.done ? 'selected' : ''}" data-action="complete" data-id="${esc(p.id)}" aria-label="${p.done ? '标记为未读' : '标记为已读'}：${esc(p.title)}" aria-pressed="${Boolean(p.done)}">${p.done ? icon('check') : index + 1}</button><div class="plan-content"><span class="paper-type ${esc(p.type)}">${esc(p.typeLabel)}</span><button class="paper-title" data-action="detail" data-id="${esc(p.id)}">${esc(p.title)}</button><small>${esc(p.year || '年份未知')} · ${p.done ? '已完成阅读' : '等待阅读'} · ${esc(p.query || '自主收藏')}</small><div class="button-row"><a class="text-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">前往论文来源 ${icon('external')}</a></div></div><button class="icon-button" data-action="remove-plan" data-id="${esc(p.id)}" aria-label="移除：${esc(p.title)}" title="从计划移除">${icon('x')}</button></article>`).join('') : emptyState('阅读计划，从第一篇开始', '你可以单独添加论文，也可以一键加入完整的推荐阅读路线。'));
+      (store.plan.length ? store.plan.map((p, index) => `<article class="plan-row ${p.done ? 'done' : ''}"><button class="plan-check ${p.done ? 'selected' : ''}" data-action="complete" data-id="${esc(p.id)}" aria-label="${p.done ? '标记为未读' : '标记为已读'}：${esc(p.title)}" aria-pressed="${Boolean(p.done)}">${p.done ? icon('check') : index + 1}</button><div class="plan-content"><span class="paper-type ${esc(p.type)}">${esc(p.typeLabel)}</span><button class="paper-title" data-action="detail" data-id="${esc(p.id)}">${esc(p.title)}</button><small>${esc(p.year || '年份未知')} · ${p.done ? '已完成阅读' : '等待阅读'} · ${esc(p.query || '自主收藏')}</small><div class="button-row"><a class="text-button" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">前往论文来源 ${icon('external')}</a></div></div><button class="icon-button" data-action="remove-plan" data-id="${esc(p.id)}" aria-label="移除：${esc(p.title)}" title="从计划移除">${icon('x')}</button></article>`).join('') : emptyState('暂无阅读计划', '可单篇添加论文，或一键将推荐阅读路线加入计划。'));
   }
 }
 function refreshViews() { updateCounts(); if (currentPage === 'explore') renderResults(); else renderSecondary(); }
@@ -379,10 +379,10 @@ function paperDetail(id, evidenceOnly = false) {
 function showScope() {
   if (!currentData) return;
   const d = currentData;
-  showDialog(`<h2 id="dialog-title">每一个推荐，都有可核查的依据。</h2><h3>数据来自哪里</h3><p>${esc(d.provenance.selection)}</p><p>来源：${esc(d.provenance.provider)}。获取时间：${dateLabel(d.provenance.fetchedAt, true)}。${d.mode === 'snapshot' ? '这是内置的离线示例论文集，不是此次实时检索。' : `检索词：${esc((d.aiSearch?.queriesUsed || [d.englishQuery]).join(' / '))}。${d.provenance.cached ? '使用 24 小时内的本地缓存。' : '此次已实时查询公开学术数据库。'}`}</p><h3>综合排序与 LLM 优化</h3><div class="detail-callout"><p>${esc(d.scope)}</p></div><p>去重候选 ${d.stats.candidates} 篇；${d.stats.sourcesWithDoiReferences} 篇包含可识别参考文献，${d.stats.openAccessCount ?? 0} 篇推荐结果提供开放获取链接。年份与论文类型筛选已直接下推给学术数据库。</p><h3>阅读路线怎样生成</h3><p>${esc(d.route.rule)}</p><p>系统将候选论文间的真实引用先后关系（若有）与“综述 → 方法 → 应用”的阶段依赖结合为有向无环图，通过拓扑排序给出建议顺序。</p><h3>关于 AI 与模型设置</h3><p>未接入大模型时，检索完全免费运行在 OpenAlex + arXiv + 综合影响力排序之上；在 <a href="#api" data-action="api-settings">API 设置</a>接入 DeepSeek 或兼容大模型后，会自动开启检索词中英改写、扩展查询、摘要语义重排与延伸检索推荐，但模型不会编造不存在的论文或引用数。</p><div class="dialog-actions"><a href="https://docs.openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex 文档 ↗</a><a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API ↗</a></div>`);
+  showDialog(`<h2 id="dialog-title">检索与排序说明</h2><h3>数据来源</h3><p>${esc(d.provenance.selection)}</p><p>来源：${esc(d.provenance.provider)}。获取时间：${dateLabel(d.provenance.fetchedAt, true)}。${d.mode === 'snapshot' ? '当前为内置离线示例集。' : `检索词：${esc((d.aiSearch?.queriesUsed || [d.englishQuery]).join(' / '))}。${d.provenance.cached ? '命中 24 小时本地缓存。' : '实时查询结果。'}`}</p><h3>排序规则</h3><div class="detail-callout"><p>${esc(d.scope)}</p></div><p>去重候选 ${d.stats.candidates} 篇；${d.stats.sourcesWithDoiReferences} 篇含参考文献，${d.stats.openAccessCount ?? 0} 篇提供开放 PDF 链接。年份与论文类型筛选直接下推至数据库。</p><h3>阅读路线</h3><p>${esc(d.route.rule)}</p><p>结合候选集内引用先后与「综述 → 方法 → 应用」阶段顺序，通过拓扑排序生成。</p><h3>模型作用范围</h3><p>未配置模型时直接基于 OpenAlex + arXiv 元数据排序；在 <a href="#api" data-action="api-settings">API 设置</a>连接 DeepSeek 或 OpenAI 兼容接口后，可自动改写检索词并结合摘要重排。</p><div class="dialog-actions"><a href="https://docs.openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex 文档 ↗</a><a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener noreferrer">arXiv API ↗</a></div>`);
 }
 function showAbout() {
-  showDialog('<h2 id="dialog-title">关于启研 · 使用说明</h2><p>帮助本科生在文献探索、论文阅读、实验分析、Rebuttal 实战与成长反思之间形成连续的科研学习过程。</p><h3>核心功能</h3><ul><li>公开学术数据库（OpenAlex + arXiv）多源文献检索、离线示例论文集、学科全景图、收藏与阅读路线，并支持直接导入论文。</li><li>阅读空间支持 PDF 原页对照、自动识别图表与公式、脚注分离、中英逐段翻译、图中英文标签 OCR 翻译、划词标注、论文问答，以及参考文献 / Related Work 引文一键跳转。</li><li>实验分析自动按研究问题、实验步骤、数据集、预处理、算法、基线公平性、图表与结论边界 8 个维度提炼带原文定位的实验卡，并支持论文实验问答。</li><li>Rebuttal 实战提供审稿回复策略、高频质疑回应模板，以及来自 ICLR OpenReview 公开讨论的真实案例与实时检索。</li><li>成长档案记录、原始依据回溯、反思报告与资料备份。</li></ul><h3>模型 API</h3><p>默认使用无需密钥的演示模式。你也可以在 <a href="#api" data-action="api-settings">API 设置</a>接入 DeepSeek、通义千问、智谱 AI、Kimi 或兼容 API；API Key 仅保存在当前浏览器本地，不会存储在服务器上，退出重开或服务重启后自动复用。</p><h3>纯本地保存</h3><p>上传的论文原件、研究记录与 API 设置均仅保存在当前浏览器（localStorage / IndexedDB），不会存储在服务器上。请用备份功能保存副本；清除网站数据会删除本地记录。演示模式无需 API Key。</p>');
+  showDialog('<h2 id="dialog-title">使用说明</h2><p>启研面向本科生日常科研任务，包含以下五个模块：</p><ul><li><strong>文献探索</strong>：聚合 OpenAlex 与 arXiv 多源检索；内置 40 个高校专业四层学科全景图、库内模糊查找与四级课题详情卡。</li><li><strong>阅读空间</strong>：支持 PDF 原页对照、正文与图/表注双语翻译（保留原图原表不覆盖）、LaTeX 公式渲染、脚注分离、划词标注、全文上下文边栏答疑及参考文献跳转。</li><li><strong>实验分析</strong>：按 8 个维度提炼带原文定位的实验要点，辅助核查实验设计与结论边界。</li><li><strong>Rebuttal 实战</strong>：整理常见审稿质疑回应框架、英文模板，以及 ICLR OpenReview 公开讨论案例。</li><li><strong>成长档案</strong>：保存阅读与实验记录，支持导出阶段总结与备份。</li></ul><h3>模型与数据存储</h3><p>可在 <a href="#api" data-action="api-settings">API 设置</a>选择 DeepSeek 或自配任意 OpenAI 兼容接口（本机支持代理与本地端口）。API Key、导入的论文原件与个人记录均保存在当前浏览器本地存储中，清除网站数据会同步清空，请按需使用备份功能。</p>');
 }
 function download(name, text) {
   const blob = new Blob(['\uFEFF', text], { type: 'text/markdown;charset=utf-8' });
@@ -472,7 +472,7 @@ document.addEventListener('click', event => {
   const { action, id } = button.dataset;
   const p = id ? paperById(id) : null;
   switch (action) {
-    case 'browse': explorer.mode(true,true); break;
+    case 'browse': explorer.setTab('atlas', true); break;
     case 'scroll-upload': $('explore-upload-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
     case 'retry': if (explorer.guided) explorer.submit(); else search($('source-filter').value); break;
     case 'about': showAbout(); break;
@@ -547,8 +547,8 @@ if (incomingQuery) {
   $('source-filter').value = 'live';
   setSearchFeedback(
     fromCourse
-      ? `已从「科研入门课」带入${incomingQuestion ? `研究问题（${incomingQuestion}）与` : ''}检索词，点击「探索文献」即可开始检索！`
-      : '已填入推荐检索词，点击「探索文献」即可开始检索。',
+      ? `已从科研入门课带入${incomingQuestion ? `研究问题（${incomingQuestion}）与` : ''}检索词，点击「检索文献」即可开始。`
+      : '已填入推荐检索词，点击「检索文献」即可开始。',
     'info'
   );
   requestAnimationFrame(() => $('query-input').focus());

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08796b">
-  <meta name="description" content="启研 10 分钟互动科研通关课：用 5 个动手关卡，零基础掌握科研定题、双语读论文、审稿人挑刺实验与 AI 时代科研分工。">
-  <title>10 分钟互动科研通关课 · 启研</title>
+  <meta name="description" content="启研科研入门课：通过 5 个交互练习，了解科研判断标准、缩窄问题、快速读论文、核查实验设计与 AI 使用边界。">
+  <title>科研入门课 · 启研</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/themes.css">
   <link rel="stylesheet" href="/research-start.css">
@@ -29,8 +29,8 @@
             <span class="theme-dot" aria-hidden="true"></span>换肤<span id="theme-current" class="theme-current">青翠绿</span>
           </button>
           <section id="theme-picker" class="theme-picker" aria-label="选择配色" hidden>
-            <h2>给探索，换一种心情。</h2>
-            <p>三套配色，与科研工作台自动同步。</p>
+            <h2>界面配色</h2>
+            <p>与工作台自动同步。</p>
             <button type="button" class="theme-choice" data-theme-choice="green" aria-pressed="false"><span class="theme-swatches swatch-green" aria-hidden="true"><i></i><i></i><i></i></span>青翠绿<span class="theme-check" aria-hidden="true"></span></button>
             <button type="button" class="theme-choice" data-theme-choice="purple" aria-pressed="false"><span class="theme-swatches swatch-purple" aria-hidden="true"><i></i><i></i><i></i></span>鸢尾紫<span class="theme-check" aria-hidden="true"></span></button>
             <button type="button" class="theme-choice" data-theme-choice="blue" aria-pressed="false"><span class="theme-swatches swatch-blue" aria-hidden="true"><i></i><i></i><i></i></span>晴空蓝<span class="theme-check" aria-hidden="true"></span></button>
@@ -62,9 +62,8 @@
   <main id="course-main" class="course-wrap" tabindex="-1">
     <section class="course-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span></span>10 MINUTES INTERACTIVE COURSE · 零基础科研通关课</div>
-        <h1>第一次做科研？<br>用 5 个动手关卡，<span>建立真科研思维。</span></h1>
-        <p>不用死记枯燥定义。判断真实案例、亲手缩小研究问题、练习中英摘要速读、用滑块和案例识破实验漏洞，最后理清「AI 能帮什么，你必须拍板什么」——10 分钟就能自信走进实验室和组会。</p>
+        <h1>第一次做科研？<br>用 5 个交互练习理清基本方法。</h1>
+        <p>依次判断典型案例、把宽泛想法缩成可检验的问题、拆解英文摘要、识别实验设计里的常见漏洞，最后明确 AI 辅助的边界。</p>
         <div class="hero-actions">
           <a class="primary-button" href="#stage-1">从第 1 关开始 ↓</a>
           <a class="outline-button" href="#glossary">翻翻 12 条科研黑话</a>
@@ -153,7 +152,7 @@
         <div class="abstract-box" id="abstract-sentences"></div>
         <div class="quiz-feedback" id="abstract-feedback" aria-live="polite" hidden></div>
         <div class="quiz-foot">
-          <span>在启研「阅读空间」导入 PDF 后，系统支持原页对照、中英逐段翻译、图中标签译注与划词问 AI。</span>
+          <span>在阅读空间导入 PDF 后，支持原页对照、正文与图/表注翻译、公式渲染和全文问答。</span>
           <a class="outline-button" href="index.html#reading">去阅读空间试读双语示例 ↗</a>
         </div>
       </div>
@@ -164,8 +163,8 @@
       <header class="stage-head">
         <div>
           <span class="stage-badge">第 4 关 / 共 5 关 · 审稿人“挑刺实验室”</span>
-          <h2 id="stage-4-title">别被漂亮数字忽悠：动手验证巧合 vs 规律，再抓实验 Bug</h2>
-          <p>读论文实验部分时，把自己当成严厉的审稿人。完成下面两个互动实验，练就科研最核心的“证据核查眼光”：</p>
+          <h2 id="stage-4-title">核查实验数字：区分巧合与规律，识别常见实验漏洞</h2>
+          <p>读论文实验部分时，像审稿人一样逐项核对数据划分、基线与指标。完成下面两项练习：</p>
         </div>
         <span class="stage-status" data-stage-status="4">待完成</span>
       </header>
@@ -185,7 +184,7 @@
         <article class="lab-panel" id="lab-bug">
           <span class="mini-tag">实验 B · 审稿人抓 Bug</span>
           <h3>号称“准确率 99%”的实验，找出 2 处致命漏洞</h3>
-          <p class="lab-desc">某同学汇报：“我做的垃圾短信识别模型准确率高达 99%！”请点击下方 <strong>2 条有严重科研漏洞</strong> 的实验设定：</p>
+          <p class="lab-desc">某同学汇报称垃圾短信识别模型准确率达到 99%。请在下方勾选 <strong>2 条存在明显漏洞</strong> 的实验设定：</p>
           <div class="bug-list" id="bug-list"></div>
           <div class="bug-summary" id="bug-summary" aria-live="polite"></div>
         </article>
@@ -207,8 +206,8 @@
       <header class="stage-head">
         <div>
           <span class="stage-badge">第 5 关 / 共 5 关 · AI 时代科研分工与实战起手</span>
-          <h2 id="stage-5-title">有了 AI，一次研究怎样展开？收下分工表与组会复盘模板</h2>
-          <p>用好 AI 的关键不是把思考外包给它，而是让 AI 处理繁琐的翻译、检索与整理，把<strong>问题定义、原文核对与结论判断</strong>牢牢握在自己手里。</p>
+          <h2 id="stage-5-title">AI 辅助科研的分工与组会复盘模板</h2>
+          <p>把检索改写、翻译和整理交给模型，把问题定义、原文核对和结论判断留给自己。</p>
         </div>
         <span class="stage-status" data-stage-status="5">待完成</span>
       </header>
@@ -226,7 +225,7 @@
           </article>
           <article class="boundary-card">
             <div class="boundary-top"><span class="boundary-step">02</span><strong>论文双语精读</strong><a href="index.html#reading">去阅读 ↗</a></div>
-            <p class="boundary-ai"><b>AI 协助：</b>逐段中英翻译、识别并翻译图中英文标签、针对划词片段即时答疑。</p>
+            <p class="boundary-ai"><b>AI 协助：</b>正文与图/表注翻译、公式整理、基于全文上下文的边栏答疑。</p>
             <p class="boundary-you"><b>你来拍板：</b>对照 PDF 原页与公式核实细节，用高亮与批注区分“作者原话”和“我的疑问”。</p>
           </article>
           <article class="boundary-card">
@@ -245,7 +244,7 @@
       <div class="template-box">
         <div class="template-head">
           <div>
-            <h3>组会汇报 / 成长档案 3 句万能复盘模板（可直接编辑后复制）</h3>
+            <h3>组会汇报 / 成长档案 3 句复盘模板（可直接编辑后复制）</h3>
             <p class="template-sub">改写成你自己的课题内容，点右侧按钮一键复制到组会汇报或「成长档案」。</p>
           </div>
           <div class="template-actions">
@@ -280,8 +279,8 @@
       <div class="graduation-card" id="graduation-card">
         <div class="graduation-copy">
           <span class="mini-tag" id="graduation-badge">通关准备中</span>
-          <h3 id="graduation-title">马上把刚学到的科研思维用起来！</h3>
-          <p id="graduation-desc">你可以直接带上第 2 关亲手定好的研究问题去检索真实文献，或者打开阅读空间体验英文双语示例与实验核查卡。</p>
+          <h3 id="graduation-title">前往工作台开始实践</h3>
+          <p id="graduation-desc">可以带上第 2 关定好的问题去检索文献，或在阅读空间导入论文对照原页阅读。</p>
         </div>
         <div class="graduation-actions">
           <a class="primary-button" id="go-explore-cta" href="index.html#explore">带第 2 关定好的问题去探索文献 ↗</a>
@@ -295,8 +294,8 @@
       <header class="stage-head">
         <div>
           <span class="stage-badge">配套速查 · 随时翻阅</span>
-          <h2 id="glossary-title">科研黑话大白话词典（12 张速查卡）</h2>
-          <p>读论文或听组会遇到听不懂的术语？按分类筛选或直接搜索，用一句大白话 + 一个生活类比秒懂。</p>
+          <h2 id="glossary-title">常用科研术语速查（12 条）</h2>
+          <p>读论文或听组会遇到陌生术语时，可按分类筛选或搜索，查看平实解释与例子。</p>
         </div>
         <button type="button" class="outline-button" id="toggle-all-glossary">展开全部</button>
       </header>

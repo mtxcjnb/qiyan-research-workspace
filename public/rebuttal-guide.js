@@ -6,7 +6,7 @@ const REBUTTAL_STEPS = [
   },
   {
     step: '02',
-    title: '先排优先级，死磕高杠杆实验',
+    title: '按优先级补做关键实验',
     desc: 'Rebuttal 窗口通常只有 7—14 天。优先攻克 5 分（边缘拒稿）审稿人指出的最核心疑虑，用最小但最公平的补充实验直接给出定量数字。'
   },
   {
@@ -164,10 +164,9 @@ export function createRebuttalGuide({ esc, icon, toast }) {
       <section class="rb-section panel">
         <div class="rb-section-head">
           <div>
-            <span class="rb-kicker">PEER REVIEW WORKFLOW</span>
-            <h2>顶会 Rebuttal 4 步实战节奏</h2>
+            <h2>Rebuttal 处理流程</h2>
           </div>
-          <button type="button" class="outline-button" data-rb-tab="cases">去看 ICLR 真实逆袭案例 →</button>
+          <button type="button" class="outline-button" data-rb-tab="cases">查看 ICLR 公开案例 →</button>
         </div>
         <div class="rb-timeline">
           ${REBUTTAL_STEPS.map(s => `
@@ -183,8 +182,7 @@ export function createRebuttalGuide({ esc, icon, toast }) {
       <section class="rb-section panel">
         <div class="rb-section-head">
           <div>
-            <span class="rb-kicker">GOLDEN RULES</span>
-            <h2>高分 Rebuttal 的 4 条黄金法则</h2>
+            <h2>回复审稿意见的 4 条原则</h2>
           </div>
         </div>
         <div class="rb-rules-grid">
@@ -201,9 +199,8 @@ export function createRebuttalGuide({ esc, icon, toast }) {
       <section class="rb-section panel">
         <div class="rb-section-head">
           <div>
-            <span class="rb-kicker">RESPONSE PLAYBOOK</span>
-            <h2>5 类高频审稿质疑 · 避坑对照与英文模板</h2>
-            <p class="rb-sub">对照审稿人常见尖锐提问，对比“容易降分的反例”与“高分回应策略”，一键复制可改写的英文句式。</p>
+            <h2>5 类常见审稿质疑与英文回复模板</h2>
+            <p class="rb-sub">对照常见审稿意见，对比不妥写法与有效回应方式，可直接复制英文模板改写。</p>
           </div>
         </div>
         <div class="rb-patterns">
@@ -250,9 +247,8 @@ export function createRebuttalGuide({ esc, icon, toast }) {
       <section class="rb-section panel">
         <div class="rb-section-head">
           <div>
-            <span class="rb-kicker">ICLR OPENREVIEW ARCHIVE</span>
-            <h2>ICLR 公开顶会 Rebuttal 真实案例拆解（${cases.length} 例）</h2>
-            <p class="rb-sub">每条案例均附 OpenReview 公开原帖链接，可直接前往核对完整审稿意见、作者逐条回复与最终评分变化。</p>
+            <h2>ICLR OpenReview 公开案例（${cases.length} 例）</h2>
+            <p class="rb-sub">附 OpenReview 原帖链接，可直接对照完整审稿意见、作者回复与评分变化。</p>
           </div>
           <button type="button" class="outline-button" data-rb-tab="live">实时检索 OpenReview ↗</button>
         </div>
@@ -314,9 +310,8 @@ export function createRebuttalGuide({ esc, icon, toast }) {
       <section class="rb-section panel">
         <div class="rb-section-head">
           <div>
-            <span class="rb-kicker">LIVE OPENREVIEW CRAWLER</span>
-            <h2>实时爬取 ICLR OpenReview 公开审稿与 Rebuttal 记录</h2>
-            <p class="rb-sub">直接调用 OpenReview API v2 拉取指定届别与主题的公开论文、Official Review 弱点及 Author Rebuttal 回复（结果缓存 24 小时）。</p>
+            <h2>实时检索 OpenReview 公开记录</h2>
+            <p class="rb-sub">调用 OpenReview API v2 查询指定届别与主题的公开论文、审稿意见与作者回复（缓存 24 小时）。</p>
           </div>
         </div>
         <form id="rb-live-form" class="rb-live-form">
@@ -384,9 +379,8 @@ export function createRebuttalGuide({ esc, icon, toast }) {
     target.innerHTML = `
       <div class="rb-wrap">
         <div class="secondary-header rb-hero">
-          <div class="eyebrow">PEER REVIEW &amp; REBUTTAL STUDIO</div>
-          <h1>学会优雅而有力地回应审稿人。</h1>
-          <p>掌握顶会 Rebuttal 的核心回应框架、高频质疑模板，并从 ICLR OpenReview 公开的真实逆袭讨论中拆解高分打法。</p>
+          <h1>Rebuttal 实战参考</h1>
+          <p>整理审稿意见回复流程、常见质疑模板，以及 ICLR OpenReview 上的公开讨论案例。</p>
         </div>
         <div class="rb-tabs" role="tablist" aria-label="Rebuttal 模块切换">
           <button type="button" role="tab" aria-selected="${activeTab === 'guide'}" class="rb-tab ${activeTab === 'guide' ? 'active' : ''}" data-rb-tab="guide">方法指南与回应模板</button>

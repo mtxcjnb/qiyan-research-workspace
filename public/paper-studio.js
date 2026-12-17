@@ -1,8 +1,8 @@
 import {uid,now} from './research-model.js';
 import {paragraphs,sentences,english,evidenceCards,textSections,englishSample,sampleTranslations} from './paper-content.js';
-import {brokenText,protectedLine,restoreTerms} from './paper-math.js';
-import {figureHtml,readImageLabels,dedupeLabels} from './paper-figure.js';
-import {figureCanvas,getPdf,layoutVersion,storePdf,storePaperData,parsePdf,paintPdf,paintCrops} from './paper-pdf.js';
+import {brokenText,protectedLine,restoreTerms,renderLatexHtml} from './paper-math.js';
+import {figureHtml} from './paper-figure.js';
+import {getPdf,layoutVersion,storePdf,storePaperData,parsePdf,paintPdf,paintCrops} from './paper-pdf.js';
 import {extractPaperReferences,linkifyInlineCitations,scholarFallbackLinks} from './paper-references.js';
 
 export function createPaperStudio({state,session,docNow,bridge,save,rerender,addRecord,isHydrating=()=>false,removeDocument=()=>{}}) {
@@ -149,8 +149,10 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     return stops.slice(1).map((end,n)=>{
       const from=stops[n],active=ranges.filter(r=>r.from<=from && r.to>from);
       const rawSlice=text.slice(from,end);
-      if(!active.length)return refIdx?linkifyInlineCitations(rawSlice,refIdx,esc):esc(rawSlice);
-      const value=esc(rawSlice);
+      if(!active.length){
+        return renderLatexHtml(rawSlice, esc, seg => refIdx ? linkifyInlineCitations(seg, refIdx, esc) : esc(seg));
+      }
+      const value=renderLatexHtml(rawSlice, esc);
       const kinds=[...new Set(active.map(m=>m.kind))];
       const classes=kinds.map(kind=>({highlight:'ps-highlight',underline:'ps-underline',note:'ps-comment-anchor'})[kind]).filter(Boolean);
       return '<span role="button" tabindex="0" data-ps="manage-mark" data-mids="'+esc(active.map(m=>m.id).join(' '))+'" title="'+esc(kinds.map(k=>markName[k]).join('、'))+' · 点击查看" class="'+classes.join(' ')+'">'+value+'</span>';
@@ -197,7 +199,8 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     return (waiting?'<div class="ps-notice">'+(working.has(key)?'正在生成本节译文…':errors.has(key)?esc(errors.get(key)):ai.isDemo()?'启用模型可自动逐段中译。支持本机翻译的浏览器也可使用语言包。':'本节译文待生成。')+' <a href="#api">模型设置</a> '+btn('translate','翻译本节','data-sid="'+esc(sec.id)+'"')+'</div>':'')+((blocks+footnotesHtml)||(sec.textSkipped?'<p class="ps-muted">该页因全文超过 50 万字符提取上限未抽取纯文本，可直接查看上方 PDF 原页。</p>':doc.hasPdf && doc.layoutVersion===layoutVersion?'':'<p class="ps-muted">'+(doc.hasPdf?'本节没有可提取文字。图像和公式请看 PDF 原页；扫描件需要 OCR 后才能翻译。':'请选择下一级标题阅读正文。')+'</p>'));
   }
   function figures(doc,sec){
-    return '<div id="ps-figures-'+esc(sec.id)+'">'+(sec.visuals||[]).map((f,i)=>{const key='figure:'+doc.id+':'+sec.id+':'+i;return figureHtml(f,i,sec,esc,!ai.isDemo(),working.has(key),errors.get(key));}).join('')+'</div>';
+    const renderMath = text => renderLatexHtml(text, esc);
+    return '<div id="ps-figures-'+esc(sec.id)+'">'+(sec.visuals||[]).map((f,i)=>{const key='figure:'+doc.id+':'+sec.id+':'+i;return figureHtml(f,i,sec,esc,!ai.isDemo(),working.has(key),errors.get(key),renderMath);}).join('')+'</div>';
   }
   function refreshFigure(doc,sec){
     const el=$('ps-figures-'+sec.id);if(!el || !isCurrent(doc,sec))return;
@@ -205,29 +208,19 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   }
   async function translateFigure(doc,sec,i){
     const f=sec.visuals[i],key='figure:'+doc.id+':'+sec.id+':'+i;
-    if(f.done||working.has(key)||errors.has(key))return;
-    if(ai.isDemo()){toast('请在模型设置中启用真实连接。');return;}
+    const caption=String(f?.caption||'').trim();
+    if(!caption || f.captionZh || !english(caption) || working.has(key) || errors.has(key))return;
+    if(ai.isDemo()){toast('请先在模型设置中连接 API。');return;}
     working.add(key);refreshFigure(doc,sec);
     try{
-      const nonCaptionCount=f.labels.filter(l=>!/^Fig(?:ure)?\.|^Table\s+\d|^图|^表/i.test(l.text)).length;
-      if(!f.ocr && (f.raster || nonCaptionCount<3)){
-        const detected=await readImageLabels(await figureCanvas(doc,sec,f));
-        f.labels=dedupeLabels(f.labels.map(l=>({...l,fromPdf:true})),detected);
-        f.ocr=true;
-      }
-      if(!f.labels.length)throw Error('没有识别到清晰的英文标签，可查看原图。');
-      f.labels=f.labels.filter(l=>!brokenText(l.text));
-      const glossary=new Map(f.labels.filter(l=>l.zh).map(l=>[l.text,l.zh]));
-      const todo=[...new Set(f.labels.map(l=>l.text))].filter(t=>!glossary.has(t));
-      for(let n=0;n<todo.length;n+=5){
-        if(!isCurrent(doc,sec))return;
-        const batch=todo.slice(n,n+5),res=await ai.run('paper.translate',{lines:batch});
-        if(res.aiSource.isDemo || res.lines.length!==batch.length)throw Error('图表译文不完整，请重试。');
-        if(res.lines.some(brokenText))throw Error('图中译名含有不可识别字符，请查看原图或重试。');
-        batch.forEach((s,j)=>glossary.set(s,res.lines[j]));
-        f.labels.forEach(l=>{if(glossary.has(l.text))l.zh=glossary.get(l.text);});save();
-      }
-      f.done=true;save();
+      const {masked,terms}=protectedLine(caption);
+      const res=await ai.run('paper.translate',{lines:[masked]});
+      if(res.aiSource.isDemo || !res.lines?.[0])throw Error('图/表注译文未返回，请重试。');
+      const restored=restoreTerms(res.lines[0],terms);
+      if(brokenText(restored))throw Error('图/表注译文含异常字符，请重试。');
+      f.captionZh=restored;
+      f.done=true;
+      save();
     }catch(e){errors.set(key,e.message);}finally{working.delete(key);refreshFigure(doc,sec);}
   }
   function pageText(doc,sec){
@@ -251,13 +244,16 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       }
     }
   }
+  function formatChatText(raw){
+    return renderLatexHtml(raw, esc, seg => esc(seg).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>'));
+  }
   function chatBox(doc,page) {
     if(!doc){
-      return '<aside class="ps-chat"><header><h2>论文助手</h2><a href="#api">'+esc(ai.currentLabel())+'</a></header><p class="ps-muted">导入论文后，可以在这里直接针对正文、图表或实验设定向论文助手提问。</p></aside>';
+      return '<aside class="ps-chat"><header><h2>论文助手</h2><a href="#api">'+esc(ai.currentLabel())+'</a></header><p class="ps-muted">导入论文后，可基于整篇正文、图/表注或划词片段向助手提问。</p></aside>';
     }
     const d=paperState(doc), key='chat:'+page+doc.id;
     const msgs=d.chat[page]||[];
-    return '<aside class="ps-chat"><header><h2>论文助手</h2><a href="#api">'+esc(ai.currentLabel())+'</a></header>'+(ai.isDemo() && (doc.hasPdf || doc.kind==='imported')?'<p class="ps-notice">论文问答需要真实模型。'+(ai.localAvailable()?btn('enable-local','启用本机 DeepSeek'):'<a href="#api">打开连接设置</a>')+'</p>':'')+'<p class="ps-muted">'+esc(doc.title)+'</p><div class="ps-thread" aria-live="polite">'+(msgs.length?msgs.map(m=>'<article class="ps-msg '+(m.role==='user'?'ps-user':'')+'"><small>'+esc(m.role==='user'?'我':m.source||'论文助手')+'</small>'+(m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':'')+'<p>'+esc(m.text)+'</p></article>').join(''):'<p class="ps-muted">'+(page==='reading'?'选中原文或译文，点「问 AI」。也可以直接输入问题。':'可以问：作者比较了哪些方法？表里的指标越大越好吗？')+'</p>')+'</div><form id="ps-chat-form">'+(d.quotes[page]?'<blockquote>'+esc(d.quotes[page])+' '+btn('clear-quote','移除引用')+'</blockquote>':'')+'<label class="ps-label" for="ps-message">向助手提问</label><textarea id="ps-message" rows="3" maxlength="3000" placeholder="把你的疑问写在这里…">'+esc(d.draft[page]||'')+'</textarea><button class="primary-button" '+(working.has(key)?'disabled':'')+'>'+(working.has(key)?'回答中…':'发送')+'</button></form></aside>';
+    return '<aside class="ps-chat"><header><h2>论文助手</h2><a href="#api">'+esc(ai.currentLabel())+'</a></header>'+(ai.isDemo() && (doc.hasPdf || doc.kind==='imported')?'<p class="ps-notice">论文问答需要连接模型。'+(ai.localAvailable()?btn('enable-local','启用本机 DeepSeek'):'<a href="#api">模型设置</a>')+'</p>':'')+'<p class="ps-muted">'+esc(doc.title)+' · 上下文：整篇正文</p><div class="ps-thread" aria-live="polite">'+(msgs.length?msgs.map(m=>'<article class="ps-msg '+(m.role==='user'?'ps-user':'')+'"><small>'+esc(m.role==='user'?'我':m.source||'论文助手')+'</small>'+(m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':'')+'<p>'+formatChatText(m.text)+'</p></article>').join(''):'<p class="ps-muted">'+(page==='reading'?'已自动载入整篇论文上下文。选中原文可点「问 AI」，或直接提问。':'可以问：作者比较了哪些基线？表里的指标怎么计算？')+'</p>')+'</div><form id="ps-chat-form">'+(d.quotes[page]?'<blockquote>'+esc(d.quotes[page])+' '+btn('clear-quote','移除引用')+'</blockquote>':'')+'<label class="ps-label" for="ps-message">向助手提问</label><textarea id="ps-message" rows="3" maxlength="3000" placeholder="输入关于本篇论文的问题…">'+esc(d.draft[page]||'')+'</textarea><button class="primary-button" '+(working.has(key)?'disabled':'')+'>'+(working.has(key)?'回答中…':'发送')+'</button></form></aside>';
   }
   function refreshChat(doc,page){
     const old=document.querySelector('.ps-chat');if(!old)return;
@@ -356,8 +352,8 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     }));
   }
   function reader(doc){
-    if(!doc){
-      return '<div class="ps-head"><h1>阅读空间</h1><div>'+btn('import','导入论文')+'<select id="ps-document" aria-label="选择论文">'+options(null)+'</select></div></div><div class="ps-grid ps-fold"><article class="ps-paper"><h2>还没有打开的论文</h2><p class="ps-muted">导入本地 PDF、Markdown 或 TXT 论文，或在「文献探索」中检索后打开目标论文，即可使用原页对照、双语翻译、图表译注与划词问答。</p><div class="ps-empty-meta"><p>支持 30 MB、200 页以内的 PDF，以及 Markdown / TXT（上限 30 万字符），原件与正文保存在当前浏览器数据库。</p><div class="ps-empty-actions">'+btn('import','导入论文正文')+'<a class="ps-btn" href="#explore">去文献探索找论文 →</a></div></div></article>'+chatBox(null,'reading')+'</div>';
+      if(!doc){
+      return '<div class="ps-head"><h1>阅读空间</h1><div>'+btn('import','导入论文')+'<select id="ps-document" aria-label="选择论文">'+options(null)+'</select></div></div><div class="ps-grid ps-fold"><article class="ps-paper"><h2>未打开论文</h2><p class="ps-muted">导入本地 PDF、Markdown 或 TXT 文件，或在文献探索中打开论文，即可对照原页、翻译正文与图/表注，并基于全文向助手提问。</p><div class="ps-empty-meta"><p>支持 30 MB、200 页以内的 PDF，以及 Markdown / TXT（上限 30 万字符），文件保存在当前浏览器本地数据库。</p><div class="ps-empty-actions">'+btn('import','导入论文')+'<a class="ps-btn" href="#explore">去文献探索 →</a></div></div></article>'+chatBox(null,'reading')+'</div>';
     }
     const loadingStored=isHydrating(doc)||(doc.storedInIdb && !doc.sections.length);
     const sec=currentSection(doc),s=session(doc);
@@ -373,7 +369,7 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   function details(doc){
     const study=doc.study;if(!study)return '';
     const key='study:'+doc.id;
-    return '<div class="ps-sheet"><p class="ps-muted">'+esc(study.model||'本地原文线索')+(working.has(key)?' · 正在整理实验步骤与原文依据…':'')+'</p>'+(study.previous?'<details><summary>查看上一次实验解读</summary>'+study.previous.cards.map(c=>'<p><strong>'+esc(c.name)+'</strong> '+esc(c.explanation||c.tip)+'</p>').join('')+'</details>':'')+ (errors.has(key)?'<p>'+esc(errors.get(key))+' '+btn('analysis','重试解读')+'</p>':'')+study.cards.map(c=>c.points?'<section><h3>'+esc(c.name)+'</h3>'+(c.points.length?'<ol class="ps-study-points">'+c.points.map(p=>'<li><strong>'+esc(p.label)+'</strong><p>'+esc(p.explanation)+'</p><details><summary>核对依据'+(p.page?' · 第 '+esc(p.page)+' 页':'')+'</summary><blockquote>'+esc(p.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(p.sid)+'" data-index="'+p.i+'"')+'</details></li>').join('')+'</ol>':'<p>当前摘录未给出足够依据。</p><small>'+esc(c.tip)+'</small>')+'</section>':'<section><h3>'+esc(c.name)+'</h3><p>'+esc(c.explanation||c.tip)+'</p>'+(c.quote?'<blockquote>'+esc(c.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(c.sid)+'" data-index="'+c.i+'"'):'<small>当前文字中没有找到明确依据，请核对原页。</small>')+'</section>').join('')+'</div>';
+    return '<div class="ps-sheet"><p class="ps-muted">'+esc(study.model||'本地原文线索')+(working.has(key)?' · 正在整理实验步骤与原文依据…':'')+'</p>'+(study.previous?'<details><summary>查看上一次实验解读</summary>'+study.previous.cards.map(c=>'<p><strong>'+esc(c.name)+'</strong> '+renderLatexHtml(c.explanation||c.tip, esc)+'</p>').join('')+'</details>':'')+ (errors.has(key)?'<p>'+esc(errors.get(key))+' '+btn('analysis','重试解读')+'</p>':'')+study.cards.map(c=>c.points?'<section><h3>'+esc(c.name)+'</h3>'+(c.points.length?'<ol class="ps-study-points">'+c.points.map(p=>'<li><strong>'+esc(p.label)+'</strong><p>'+renderLatexHtml(p.explanation, esc)+'</p><details><summary>核对依据'+(p.page?' · 第 '+esc(p.page)+' 页':'')+'</summary><blockquote>'+esc(p.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(p.sid)+'" data-index="'+p.i+'"')+'</details></li>').join('')+'</ol>':'<p>当前摘录未给出足够依据。</p><small>'+esc(c.tip)+'</small>')+'</section>':'<section><h3>'+esc(c.name)+'</h3><p>'+renderLatexHtml(c.explanation||c.tip, esc)+'</p>'+(c.quote?'<blockquote>'+esc(c.quote)+'</blockquote>'+btn('locate','查看原文 →','data-sid="'+esc(c.sid)+'" data-index="'+c.i+'"'):'<small>当前文字中没有找到明确依据，请核对原页。</small>')+'</section>').join('')+'</div>';
   }
   function refreshDetails(doc){const slot=$('ps-details');if(slot)slot.innerHTML=details(doc);}
   function experiment(doc) {
@@ -420,8 +416,8 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
         const old=doc.sections.find(x=>x.page===s.page && x.title===s.title) || doc.sections.find(x=>x.id===s.id);
         if(old){
           for(const f of s.visuals||[]){
-            const cached=old.visuals?.find(v=>v.title===f.title && v.rect.join()===f.rect.join());
-            if(cached && cached.done && cached.labels?.length>=f.labels.length)Object.assign(f,cached);
+            const cached=old.visuals?.find(v=>v.title===f.title && v.caption && v.caption===f.caption);
+            if(cached?.captionZh){f.captionZh=cached.captionZh;f.done=true;}
           }
         }
         for(const line of linesOf(s)){
@@ -520,14 +516,48 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       toast(sections.some(s=>s.textSkipped)?'已导入（超出 50 万字符的末尾页保留 PDF 原页浏览），实验解读卡已同步。':'已导入，实验解读卡已同步。');
     }catch(e){if(valid())status.textContent=e.message;}finally{submit.disabled=false;}
   }
+  function buildFullPaperContext(doc, sec) {
+    const refIdx = doc.sections.findIndex(s => /^(?:(?:\d+(?:\.\d+)*[.、]?\s*)?(?:references|bibliography|acknowledg(?:e)?ments?|参考文献|致谢))\s*$/i.test(s.title?.trim() || ''));
+    const bodySections = refIdx > 0 ? doc.sections.slice(0, refIdx) : doc.sections;
+    const currentSet = new Set(onPage(doc, sec));
+    const currentLabel = doc.hasPdf && sec?.page ? `第 ${sec.page} 页` : (sec?.title || '');
+    const formatSection = s => {
+      const head = `[${s.page ? `P${s.page} ` : ''}${s.title}${currentSet.has(s) ? '（当前阅读位置）' : ''}]`;
+      const captions = (s.visuals || []).map(v => v.caption ? `${v.title} 注释：${v.caption}` : '').filter(Boolean).join('\n');
+      const parts = [head, s.leadText || '', s.text || '', captions].filter(Boolean);
+      return parts.join('\n');
+    };
+    const MAX_CONTEXT = 120000;
+    const full = (currentLabel ? `当前阅读位置：${currentLabel}\n\n` : '') + bodySections.map(formatSection).join('\n\n');
+    if (full.length <= MAX_CONTEXT) return full;
+
+    // For very long documents (>120k chars), keep current page and opening sections intact, then budget remaining sections proportionally.
+    const priority = new Set([...bodySections.slice(0, 2), ...currentSet]);
+    let used = 0;
+    const priorityBlocks = new Map();
+    for (const s of bodySections) {
+      if (!priority.has(s)) continue;
+      const text = formatSection(s).slice(0, 25000);
+      priorityBlocks.set(s, text);
+      used += text.length + 2;
+    }
+    const others = bodySections.filter(s => !priority.has(s));
+    const remain = Math.max(4000, MAX_CONTEXT - used - 200);
+    const perOther = others.length ? Math.max(400, Math.floor(remain / others.length)) : 0;
+    const merged = bodySections.map(s => priorityBlocks.get(s) ?? formatSection(s).slice(0, perOther)).join('\n\n');
+    return `${currentLabel ? `当前阅读位置：${currentLabel}\n\n` : ''}${merged.slice(0, MAX_CONTEXT - 80)}\n\n[注：原文过长，已保留全文主要结构与当前阅读页完整内容]`;
+  }
   async function ask(doc,page){
     const data=paperState(doc),question=$('ps-message').value.trim(),quote=data.quotes[page]||'',key='chat:'+page+doc.id;
     if(!question||working.has(key))return;
-    if(ai.isDemo() && doc.hasPdf){toast('请先启用真实模型，问题与引用已保留。');location.hash='api';return;}
+    if(ai.isDemo() && doc.hasPdf){toast('请先在模型设置中启用 API，问题与引用已保留。');location.hash='api';return;}
     const history=data.chat[page].slice(-8).map(({role,text})=>({role,text:text.slice(0,1600)}));
     const sec=currentSection(doc);
-    const pageContext=onPage(doc,sec).map(s=>s.title+'：'+s.text).join('\n');
-    const context=page==='experiment'?(doc.study?.cards||[]).flatMap(c=>(c.points||[c]).filter(p=>p.quote).map(p=>c.name+'：'+(p.explanation||'')+' 原文 '+p.quote)).join('\n').slice(0,15000):(pageContext.slice(0,8500)+'\n'+doc.sections.filter(s=>s!==sec).map(s=>s.title+'：'+s.text.slice(0,320)).join('\n').slice(0,6500));
+    const fullPaper = buildFullPaperContext(doc, sec);
+    const expNotes = page === 'experiment'
+      ? (doc.study?.cards || []).flatMap(c => (c.points || [c]).filter(p => p.quote).map(p => c.name + '：' + (p.explanation || '') + ' 原文 ' + p.quote)).join('\n').slice(0, 12000)
+      : '';
+    const context = expNotes ? `${expNotes}\n\n--- 全文正文 ---\n${fullPaper.slice(0, 108000)}` : fullPaper;
     working.add(key);data.chat[page].push({role:'user',text:question,quote});data.draft[page]='';data.quotes[page]='';save();refreshChat(doc,page);
     try{
       const res=await ai.run('paper.chat',{title:doc.title,context,history,question,quote,module:page});
@@ -560,10 +590,9 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     if(act==='modern'){legacy='';rerender();return;}
     const doc=docNow();if(!doc)return;
     const data=paperState(doc),sec=currentSection(doc),page=bridge.getPage();
-    if(act==='figure-toggle'||act==='figure-translate'){
+    if(act==='figure-translate'){
       const part=doc.sections.find(s=>s.id===b.dataset.sid),i=Number(b.dataset.index),f=part?.visuals?.[i];if(!f)return;
-      if(act==='figure-toggle'){f.original=!f.original;save();refreshFigure(doc,part);}
-      else{errors.delete('figure:'+doc.id+':'+part.id+':'+i);translateFigure(doc,part,i);}
+      errors.delete('figure:'+doc.id+':'+part.id+':'+i);translateFigure(doc,part,i);
     }
     if(act==='remove-doc'){
       if(confirm('确定从当前浏览器移除《'+doc.title+'》及其本地缓存吗？')){

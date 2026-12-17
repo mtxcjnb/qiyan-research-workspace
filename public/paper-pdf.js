@@ -1,8 +1,7 @@
 import {heading,paragraphs,sentences} from './paper-content.js';
-import {positionLabels} from './paper-figure.js';
 import {pageLayout,isBodyTitle,detectFootnotes,joinPdfLine} from './paper-layout.js';
-import {applyMathLayout} from './paper-math.js';
-export const layoutVersion=4;
+import {applyMathLayout,sanitizePdfText} from './paper-math.js';
+export const layoutVersion=5;
 let database;
 const tasks=new WeakMap();
 async function files(storeName, mode, action) {
@@ -52,7 +51,10 @@ async function bookmarks(pdf) {
 }
 function pageLines(items) {
   const lines=[];let line;
-  for(const t of items.filter(t=>t.str?.trim())){
+  for(const rawItem of items){
+    const str=sanitizePdfText(rawItem.str||'');
+    if(!str.trim())continue;
+    const t=str===rawItem.str?rawItem:{...rawItem,str};
     const [,,,,x,y]=t.transform,h=Math.max(1,t.height);
     if(!line || Math.abs(y-line.y)>h*.52 || x-line.end>h*2.8 || x<line.x-3){
       line={x,y,h,end:x,text:'',items:[]};lines.push(line);
@@ -281,7 +283,7 @@ export function paintCrops(sec){
   const source=document.querySelector('#ps-pdf canvas');
   if(!source)return;
   for(const canvas of document.getElementById('ps-text-'+sec.id)?.querySelectorAll('canvas[data-visual]')||[]){
-    const figure=sec.visuals[Number(canvas.dataset.visual)];positionLabels(canvas,figure);
+    const figure=sec.visuals[Number(canvas.dataset.visual)];
     const [x,y,w,h]=figure.rect;
     canvas.width=Math.max(1,Math.round(w*source.width));canvas.height=Math.max(1,Math.round(h*source.height));
     canvas.getContext('2d').drawImage(source,x*source.width,y*source.height,w*source.width,h*source.height,0,0,canvas.width,canvas.height);

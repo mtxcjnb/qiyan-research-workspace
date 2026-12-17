@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
+    "katex": "^0.19.1",
     "pdfjs-dist": "^6.5.438",
     "pyodide": "^314.0.8",
     "tesseract.js": "^7.0.0"

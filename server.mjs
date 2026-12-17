@@ -67,7 +67,7 @@ async function withModelSlot(limit, task) {
   try { return await task(); } finally { activeAIRequests--; }
 }
 function modelResult(input, connection, status) {
-  const run = () => callAI(input.action, input.data, connection);
+  const run = () => callAI(input.action, input.data, connection, undefined, { allowLocal: !isPublic });
   if (status.isDemo) return run();
   if (!['paper.experiment', 'paper.translate'].includes(input.action)) return withModelSlot(input.action === 'paper.chat' ? Math.max(6, maxConcurrentAI) : maxConcurrentAI, run);
   const key = createHash('sha256').update(JSON.stringify([connection, input.action, input.data])).digest('hex');
@@ -75,7 +75,7 @@ function modelResult(input, connection, status) {
   return modelRequests.get(key);
 }
 function resolveRequestConnection(inputConnection) {
-  const cfg = connectionConfig(inputConnection);
+  const cfg = connectionConfig(inputConnection, { allowLocal: !isPublic });
   if (cfg.provider === 'mock') {
     return { connection: { provider: 'mock' }, status: { provider: 'mock', isDemo: true } };
   }
@@ -91,7 +91,7 @@ function resolveRequestConnection(inputConnection) {
     status: { provider: cfg.provider, model: cfg.model, isDemo: false, thinking: cfg.thinking }
   };
 }
-const aiSessions = createAISessions({ local: isPublic ? undefined : localProfile(root, port), maxSessions: isPublic ? 0 : 64 });
+const aiSessions = createAISessions({ verify: cfg => testAI(cfg, undefined, { allowLocal: !isPublic }), local: isPublic ? undefined : localProfile(root, port), maxSessions: isPublic ? 0 : 64 });
 const embeddedRunner = isPublic ? createRunnerHandler({ getOrigins: getAllowedOrigins, frameAncestors: "'self'" }) : null;
 const literatureSearcher = createLiteratureSearcher({ cacheRoot: isPublic ? '' : cacheRoot });
 const openReviewClient = createOpenReviewClient({
@@ -104,7 +104,7 @@ function json(response, status, data, headOnly = false) {
   response.end(headOnly ? undefined : JSON.stringify(data));
 }
 
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 async function readJson(request) {
   let bytes = 0; const parts = [];
   for await (const chunk of request) {
@@ -121,7 +121,7 @@ const server = http.createServer(async (request, response) => {
   const frameSrc = isPublic ? "'self'" : `http://127.0.0.1:${runnerPort}`;
   const scriptSrc = cfAnalyticsToken ? "'self' https://static.cloudflareinsights.com" : "'self'";
   const connectSrc = cfAnalyticsToken ? "'self' https://cloudflareinsights.com" : "'self'";
-  response.setHeader('Content-Security-Policy', `default-src 'self'; script-src ${scriptSrc}; style-src 'self'; img-src 'self' data:; connect-src ${connectSrc}; worker-src 'self'; frame-src ${frameSrc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`);
+  response.setHeader('Content-Security-Policy', `default-src 'self'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src ${connectSrc}; worker-src 'self'; frame-src ${frameSrc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`);
   try {
     if (!isAllowedHost(request.headers.host)) return json(response, 403, { error: isPublic ? '不允许通过该域名访问。' : '请使用本机预览地址。' });
     const url = new URL(request.url, 'http://localhost');
@@ -164,7 +164,7 @@ const server = http.createServer(async (request, response) => {
             if (input.connection.provider === 'mock') {
               return json(response, 200, { provider: 'mock', isDemo: true, stateless: true });
             }
-            const status = await withModelSlot(Math.max(6, maxConcurrentAI), () => testAI(input.connection));
+            const status = await withModelSlot(Math.max(6, maxConcurrentAI), () => testAI(input.connection, undefined, { allowLocal: !isPublic }));
             return json(response, 200, { ...status, thinking: input.connection.thinking === true, stateless: true });
           }
           const session = await withModelSlot(Math.max(6, maxConcurrentAI), () => aiSessions.activate(request.headers.cookie, input.connection));
@@ -277,7 +277,7 @@ const server = http.createServer(async (request, response) => {
       if (wantLLM && activeAIRequests < 4) {
         activeAIRequests++;
         try {
-          const planned = await callAI('search.plan', { query: q, question, from, to, type }, aiSession.connection);
+          const planned = await callAI('search.plan', { query: q, question, from, to, type }, aiSession.connection, undefined, { allowLocal: !isPublic });
           if (planned?.result?.primaryQuery) {
             plan = planned.result;
             aiSearch.usedPlan = true;
@@ -334,7 +334,7 @@ const server = http.createServer(async (request, response) => {
             type,
             count: countNum,
             candidates: result._eligiblePool.slice(0, 24)
-          }, aiSession.connection);
+          }, aiSession.connection, undefined, { allowLocal: !isPublic });
           if (reranked?.result?.rankings?.length) {
             result = applyLLMRerank(result, reranked.result, { count: countNum, type });
             aiSearch.usedRerank = true;
@@ -414,6 +414,19 @@ const server = http.createServer(async (request, response) => {
       const filename = url.pathname.endsWith('worker.mjs') ? 'pdf.worker.min.mjs' : 'pdf.min.mjs';
       const body = await readFile(new URL(`./node_modules/pdfjs-dist/build/${filename}`, import.meta.url));
       response.writeHead(200, { 'Content-Type': mime['.mjs'], 'Cache-Control': 'public, max-age=86400' }); return response.end(body);
+    }
+    if (['/vendor/katex/katex.min.css', '/vendor/katex/katex.min.js'].includes(url.pathname)) {
+      const filename = url.pathname.split('/').pop();
+      const body = await readFile(new URL(`./node_modules/katex/dist/${filename}`, import.meta.url));
+      response.writeHead(200, { 'Content-Type': filename.endsWith('.css') ? mime['.css'] : mime['.js'], 'Cache-Control': 'public, max-age=86400' });
+      return response.end(body);
+    }
+    const katexFont = url.pathname.match(/^\/vendor\/katex\/fonts\/([\w.-]+\.(?:woff2|woff|ttf))$/);
+    if (katexFont) {
+      const body = await readFile(new URL(`./node_modules/katex/dist/fonts/${katexFont[1]}`, import.meta.url));
+      const fontMime = katexFont[1].endsWith('.woff2') ? 'font/woff2' : katexFont[1].endsWith('.woff') ? 'font/woff' : 'font/ttf';
+      response.writeHead(200, { 'Content-Type': fontMime, 'Cache-Control': 'public, max-age=86400' });
+      return response.end(body);
     }
     const pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
     const filePath = resolve(root, `.${pathname}`);

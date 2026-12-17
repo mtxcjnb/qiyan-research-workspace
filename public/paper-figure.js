@@ -97,14 +97,26 @@ export function mergeStackedLabels(labels) {
   return merged;
 }
 
-export function figureHtml(figure, index, sec, esc, enabled, busy, error) {
+export function figureHtml(figure, index, sec, esc, enabled, busy, error, renderMath = null) {
   const attrs = ' data-sid="' + esc(sec.id) + '" data-index="' + index + '"';
-  const labels = figure.labels.filter(l => l.zh);
-  return '<figure class="ps-visual"><figcaption><b>' + esc(figure.title) + '</b> · 原图对照</figcaption><div class="ps-figure-image"><canvas data-visual="' + index + '" aria-label="' + esc(figure.title) + '原图"></canvas><div class="ps-figure-overlay" ' + (figure.original ? 'hidden' : '') + '>' +
-    figure.labels.map((l, i) => l.zh ? '<span data-label="' + i + '" title="' + esc(l.text + ' → ' + l.zh) + '">' + esc(l.zh) + '</span>' : '').join('') + '</div></div>' +
-    (labels.length ? '<button class="ps-btn" data-ps="figure-toggle"' + attrs + '>' + (figure.original ? '看中文标注' : '看原图') + '</button> <details><summary>原文与译名（' + labels.length + ' 处）</summary><dl>' + [...new Map(labels.map(l => [l.text, l])).values()].map(l => '<dt>' + esc(l.text) + '</dt><dd>' + esc(l.zh) + '</dd>').join('') + '</dl></details>' : '') +
-    (!figure.done ? '<button class="ps-btn" data-ps="figure-translate"' + attrs + (busy ? ' disabled' : '') + '>' + (busy ? '正在识别并翻译图中标签…' : '翻译图中文字') + '</button>' : '') +
-    (error ? '<p role="status">' + esc(error) + '</p>' : !enabled && !figure.done ? ' <a href="#api">连接模型以翻译图表</a>' : '') + '</figure>';
+  const format = text => (renderMath ? renderMath(text) : esc(text));
+  const caption = String(figure.caption || '').trim();
+  const captionZh = String(figure.captionZh || '').trim();
+  const needsTranslation = Boolean(caption && /[A-Za-z]{2,}/.test(caption) && !captionZh);
+  return '<figure class="ps-visual">' +
+    '<div class="ps-figure-head"><b>' + esc(figure.title) + '</b><span class="ps-figure-tag">原图 / 原表保留</span></div>' +
+    '<div class="ps-figure-image"><canvas data-visual="' + index + '" aria-label="' + esc(figure.title) + '原图"></canvas></div>' +
+    (caption
+      ? '<figcaption class="ps-caption-block"><p class="ps-caption-en">' + format(caption) + '</p>' +
+        (captionZh ? '<p class="ps-translation ps-caption-zh" lang="zh">' + format(captionZh) + '</p>' : '') +
+        '</figcaption>'
+      : '') +
+    (needsTranslation
+      ? '<div class="ps-figure-actions"><button type="button" class="ps-btn" data-ps="figure-translate"' + attrs + (busy ? ' disabled' : '') + '>' + (busy ? '正在翻译图/表注…' : '翻译图/表注') + '</button>' +
+        (!enabled ? ' <a href="#api">配置模型后自动翻译</a>' : '') + '</div>'
+      : '') +
+    (error ? '<p role="status" class="ps-figure-error">' + esc(error) + '</p>' : '') +
+    '</figure>';
 }
 
 export function positionLabels(canvas, figure) {

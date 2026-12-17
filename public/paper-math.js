@@ -2,7 +2,17 @@
 import {joinPdfLine} from './paper-layout.js';
 const broken=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\uFFFD\uE000-\uF8FF]|(?:Ã.|â€|ï¿½)/u;
 const mathGlyph=/[\u{1D400}-\u{1D7FF}ℎ∑∏√∫∂∇≤≥]/u;
+const LIGATURES={"\uFB00":"ff","\uFB01":"fi","\uFB02":"fl","\uFB03":"ffi","\uFB04":"ffl","\uFB05":"ft","\uFB06":"st"};
+
+export function sanitizePdfText(str){
+  return String(str ?? '')
+    .replace(/[\uFB00-\uFB06]/g, ch => LIGATURES[ch] || ch)
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, '')
+    .replace(/\u00AD/g, '');
+}
+
 export function brokenText(s){return broken.test(s);}
+
 function equation(s){
   return !/[a-z]{3,}\s+[a-z]{3,}/i.test(s) && (mathGlyph.test(s) || /[=∑∫]/.test(s));
 }
@@ -74,4 +84,58 @@ export function restoreTerms(output,terms){
   });
   if(seen.size!==terms.length || brokenText(restored))throw Error('数学符号对照不完整，请重试。');
   return restored;
+}
+
+const MATH_TOKEN_RE = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+?(?<!\s)\$)/g;
+
+export function hasLatexMath(text){
+  if (typeof text !== 'string' || !text) return false;
+  MATH_TOKEN_RE.lastIndex = 0;
+  return MATH_TOKEN_RE.test(text);
+}
+
+function renderSingleLatex(rawToken, esc){
+  let expr = '';
+  let displayMode = false;
+  if (rawToken.startsWith('$$') && rawToken.endsWith('$$')) {
+    expr = rawToken.slice(2, -2).trim();
+    displayMode = true;
+  } else if (rawToken.startsWith('\\[') && rawToken.endsWith('\\]')) {
+    expr = rawToken.slice(2, -2).trim();
+    displayMode = true;
+  } else if (rawToken.startsWith('\\(') && rawToken.endsWith('\\)')) {
+    expr = rawToken.slice(2, -2).trim();
+  } else if (rawToken.startsWith('$') && rawToken.endsWith('$')) {
+    expr = rawToken.slice(1, -1).trim();
+    // Skip plain currency prices like "$100" or "$3.5"
+    if (/^\d+(?:[.,]\d+)?$/.test(expr)) return esc(rawToken);
+  }
+  if (!expr) return esc(rawToken);
+  const katex = globalThis.katex;
+  if (katex && typeof katex.renderToString === 'function') {
+    try {
+      return katex.renderToString(expr, { displayMode, throwOnError: false, strict: 'ignore', trust: false });
+    } catch { /* Fall back to escaped text. */ }
+  }
+  return displayMode
+    ? `<span class="ps-math-fallback ps-math-block">${esc(expr)}</span>`
+    : `<span class="ps-math-fallback">${esc(expr)}</span>`;
+}
+
+export function renderLatexHtml(text, esc, transformPlain = null){
+  const source = String(text ?? '');
+  if (!source) return '';
+  const plain = s => (transformPlain ? transformPlain(s) : esc(s));
+  if (!hasLatexMath(source)) return plain(source);
+  MATH_TOKEN_RE.lastIndex = 0;
+  let out = '';
+  let last = 0;
+  for (const match of source.matchAll(MATH_TOKEN_RE)) {
+    const at = match.index ?? 0;
+    if (at > last) out += plain(source.slice(last, at));
+    out += renderSingleLatex(match[0], esc);
+    last = at + match[0].length;
+  }
+  if (last < source.length) out += plain(source.slice(last));
+  return out;
 }

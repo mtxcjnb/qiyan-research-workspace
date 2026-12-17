@@ -190,30 +190,61 @@ export function detectFootnotes(lines, rules, vp, visuals = [], inReferences = f
 export async function pageLayout(page,lines,lib) {
   const {images,rules}=await graphics(page,lib),captions=lines.filter(l=>caption.test(l.text));
   const visuals=[],vp=page.getViewport({scale:1});
+  const usedCaptionLines=new Set();
+
+  function collectCaptionLines(cap) {
+    const group = [cap];
+    usedCaptionLines.add(cap);
+    const sameColumn = (a, b) => {
+      const aMid = (a.x + a.end) / 2;
+      const bMid = (b.x + b.end) / 2;
+      const wide = (cap.end - cap.x) > vp.width * 0.52;
+      if (wide) return true;
+      return (aMid < vp.width * 0.5) === (bMid < vp.width * 0.5);
+    };
+    const candidates = lines
+      .filter(l => l !== cap && !usedCaptionLines.has(l) && l.y < cap.y && sameColumn(cap, l))
+      .sort((a, b) => b.y - a.y);
+    let prev = cap;
+    for (const l of candidates) {
+      const gap = prev.y - l.y;
+      if (gap <= 0 || gap > Math.max(prev.h, l.h) * 1.72) break;
+      if (caption.test(l.text) || heading(l.text)) break;
+      // Stop if font jumps back up to larger heading or noticeably wider body indent shift
+      if (l.h > cap.h * 1.18) break;
+      if (Math.abs(l.x - cap.x) > vp.width * 0.14 && l.x < cap.x - 16) break;
+      group.push(l);
+      usedCaptionLines.add(l);
+      prev = l;
+      if (group.length >= 10) break;
+    }
+    const text = group.map(l => l.text.trim()).reduce((acc, part) => joinPdfLine(acc, part), '');
+    return { group, text };
+  }
+
   function add(box,title,cap,raster=false){
     const b=box.slice();
-    if(cap){b[0]=Math.min(b[0],cap.x);b[2]=Math.max(b[2],cap.end);b[1]=Math.min(b[1],cap.y-2);b[3]=Math.max(b[3],cap.y+cap.h);}
+    const captionInfo = cap ? collectCaptionLines(cap) : { group: [], text: '' };
     const screen=bounds(vp.transform,b);
     const rect=[screen[0]/vp.width,screen[1]/vp.height,(screen[2]-screen[0])/vp.width,(screen[3]-screen[1])/vp.height];
     if(rect[2]<=0 || rect[3]<=0)return;
-    const labels=[],members=[];
+    const members=[...captionInfo.group];
+    const memberSet=new Set(members);
     for(const l of lines){
-      if(l!==cap && !intersects(b,(l.x+l.end)/2,l.y+l.h*.3))continue;
+      if(memberSet.has(l))continue;
+      if(!intersects(b,(l.x+l.end)/2,l.y+l.h*.3))continue;
       members.push(l);
-      if(!/[a-zA-Z]{2}/.test(l.text) || l.text.length>360)continue;
-      const chunks=[];
-      for(const t of l.items){
-        const x=t.transform[4],previous=chunks.at(-1);
-        if(previous && x-previous.end<l.h*.7){previous.text+=(x-previous.end>l.h*.12?' ':'')+t.str;previous.end=x+t.width;}
-        else chunks.push({x,end:x+t.width,text:t.str});
-      }
-      for(const chunk of chunks){
-        if(!/[a-zA-Z]{2}/.test(chunk.text))continue;
-        const item=bounds(vp.transform,[chunk.x,l.y-l.h*.16,chunk.end,l.y+l.h*.9]);
-        labels.push({text:chunk.text,x:(item[0]-screen[0])/(screen[2]-screen[0]),y:(item[1]-screen[1])/(screen[3]-screen[1]),w:(item[2]-item[0])/(screen[2]-screen[0]),h:(item[3]-item[1])/(screen[3]-screen[1])});
-      }
+      memberSet.add(l);
     }
-    visuals.push({rect,title,labels,members,raster});
+    visuals.push({
+      rect,
+      title,
+      caption: captionInfo.text,
+      captionZh: '',
+      labels: [],
+      members,
+      raster
+    });
   }
   const remaining=new Set(images);
   for(const cap of captions){

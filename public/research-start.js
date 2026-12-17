@@ -12,23 +12,23 @@ const stage1Scenarios = [
     label: '场景 A · 跑通教程代码',
     text: '照着 GitHub 教程配好环境，把一份公开代码跑通并截图提交了课程大作业。',
     answer: 'homework',
-    rightNote: '判断准确！跑通已有教程能帮你熟悉工具，但没有提出待检验的问题，也没有做对比来产生新证据。',
-    wrongNote: '这更像课程作业。科研不仅要让代码跑起来，更要提出一个待检验的问题，并通过公平对比拿出证据。'
+    rightNote: '判断正确。跑通已有教程能熟悉工具，但没有提出待检验的问题，也没有做对比来产生新证据。',
+    wrongNote: '这更接近课程作业。科研除了让代码运行起来，还需要明确待检验的问题并通过公平对比给出证据。'
   },
   {
     id: 's2',
     label: '场景 B · 50 道题对比提示词',
     text: '想知道“让模型一步步思考”有没有用，在 50 道数学题上对比了两种提示词的准确率，并统计了常见错因。',
     answer: 'research',
-    rightNote: '判断准确！别看规模不大，它完整具备「可检验问题 + 公平对比 + 可复查证据」，已经是很棒的入门科研了。',
-    wrongNote: '其实这已经算科研了！它有明确问题、控制变量的公平对比和可复查的错因统计，科研不等于一定要发顶会。'
+    rightNote: '判断正确。规模虽小，但具备可检验问题、公平对比与可复查证据，已经构成一次入门研究。',
+    wrongNote: '这已经算入门科研。它有明确问题、控制变量的公平对比和可复查的错因统计，科研不等于一定要发顶会。'
   },
   {
     id: 's3',
     label: '场景 C · 汇总科普文章',
     text: '搜集了 10 篇科普公众号文章，把里面的观点重新排版，拼成了一份 3000 字的课程综述。',
     answer: 'homework',
-    rightNote: '判断准确！整理二手科普有助于了解背景，但缺少一手学术原文核查与可验证的对比判断。',
+    rightNote: '判断正确。整理二手科普有助于了解背景，但缺少一手学术原文核查与可验证的对比判断。',
     wrongNote: '这更像资料整理。科研综述需要追溯一手学术论文、核对实验条件并比较不同方法的证据边界。'
   },
   {
@@ -36,8 +36,8 @@ const stage1Scenarios = [
     label: '场景 D · 让 AI “补全”实验数据',
     text: '实验只跑了一半，于是让大模型根据论文常见趋势“推算”出剩下的对比表数字，直接放进了汇报里。',
     answer: 'homework',
-    rightNote: '抓得太准了！这不仅不是科研，还触碰了学术不端红线。AI 可以帮你写代码、读论文，但绝不能捏造实验证据。',
-    wrongNote: '千万注意！让 AI 编造或补全未实际运行得到的实验数据属于学术造假。真科研的每条数字都必须可复查。'
+    rightNote: '判断正确。这不仅不是科研，还属于学术不端。AI 可以辅助写代码、读论文，但不能捏造实验数据。',
+    wrongNote: '注意：让 AI 编造或补全未实际运行得到的实验数据属于学术造假。科研中的每条数字都必须可复查。'
   }
 ];
 
@@ -110,8 +110,8 @@ const paperBlocks = [
     subtitle: 'Figures, Tables & Conclusion',
     pass: '第 1 遍 · 3 分钟',
     focus: '看架构图（通常 Fig.1/2）理解数据怎么流转；看主实验表（Table 1）确认提升幅度和对比对手。',
-    aiHelp: '阅读空间会自动裁出 PDF 图表，还能用 OCR + 模型把图里的英文标签翻译成中文叠加查看。',
-    pitfall: '别只盯着标粗的最高分！顺眼看清对比基线是不是太弱、横纵坐标单位有没有做手脚。'
+    aiHelp: '阅读空间会保留原始图表并提供图/表注翻译，不修改原图和表格数据。',
+    pitfall: '不要只看标粗的最高分，同时核对对比基线是否偏弱、坐标轴范围是否一致。'
   },
   {
     id: 'method',
@@ -129,7 +129,7 @@ const paperBlocks = [
     pass: '第 2 遍 · 核查',
     focus: '逐项核对数据集、基线方法、消融实验（去掉某模块会怎样）以及文末作者承认的不足之处。',
     aiHelp: '切到「实验分析」，系统会按 8 个维度自动梳理实验步骤与证据，点「查看原文 →」可秒跳回对应段落。',
-    pitfall: '很多人跳过 Limitations（局限性），其实那里往往直接藏着最适合本科生切入的新课题！'
+    pitfall: '很多人会跳过 Limitations（局限性），那里通常直接写明了当前方法的边界和可继续研究的问题。'
   }
 ];
 
@@ -176,14 +176,14 @@ const bugItems = [
     isBug: true,
     bugName: '数据泄漏 (Data Leakage)',
     text: '② 划分方式：为了提升效果，把 200 条测试集短信提前放进训练集一起做特征标准化和参数微调。',
-    note: '抓到了！测试集混入训练过程就是典型的「数据泄漏」，相当于考前偷看原题答案，99% 的分数完全虚高。'
+    note: '命中。测试集混入训练过程属于典型的数据泄漏，相当于考前看到原题答案，99% 的结果不可信。'
   },
   {
     id: 'b3',
     isBug: true,
     bugName: '缺少公平基线 (No Baseline)',
     text: '③ 对比实验：直接汇报本模型 99% 的准确率，没有与任何简单规则或经典模型做同条件对比。',
-    note: '抓到了！如果 2,000 条短信里 98% 本来就是正常短信，一个“全部猜正常”的傻瓜规则也能拿到 98% 准确率！必须给出基线和 F1 等指标。'
+    note: '命中。若 2,000 条短信里 98% 本来就是正常短信，“全部判正常”也能拿到 98% 准确率，必须给出基线与 F1 等指标。'
   },
   {
     id: 'b4',
@@ -431,15 +431,15 @@ function renderProgress() {
 
   if (doneCount === 5) {
     badge.textContent = '🎉 恭喜全通关 · 5 / 5 关';
-    title.textContent = '你已经掌握本科生科研入门核心思维！';
+    title.textContent = '已完成全部 5 项练习';
     desc.textContent = `你的研究问题已就绪：「${explore.question}」——现在就可以一键带入文献探索，或去阅读空间体验中英双语精读与实验核查卡。`;
   } else if (doneCount >= 3) {
     badge.textContent = `进展顺利 · 已完成 ${doneCount} / 5 关`;
-    title.textContent = '马上就能去工作台实战了！';
+    title.textContent = '可以前往工作台继续操作';
     desc.textContent = '你可以继续点完剩下关卡解锁全通关，也可以随时带上当前定好的问题去文献探索或阅读空间练手。';
   } else {
     badge.textContent = `已完成 ${doneCount} / 5 关`;
-    title.textContent = '学完一关就可以去工作台练手！';
+    title.textContent = '完成任意练习即可前往工作台';
     desc.textContent = '你可以带上第 2 关定好的研究问题去检索真实文献，也可以先打开阅读空间试读英文双语示例并查看实验卡。';
   }
 }
@@ -583,7 +583,7 @@ function renderStage3() {
   const promptEl = document.getElementById('abstract-prompt');
   promptEl.textContent = nextStep
     ? `当前任务：点击代表【${nextStep.label}】的句子（${matched.length} / 3）`
-    : '🎉 三要素全部找对！（3 / 3）';
+    : '三要素已全部找对（3 / 3）。';
 
   document.getElementById('abstract-sentences').innerHTML = abstractQuizData.sentences.map(s => {
     const isMatched = matched.includes(s.role);
@@ -618,11 +618,11 @@ function renderStage4() {
     const data = isThirty
       ? {
           aVal: '2.8℃', aWidth: 70, bVal: '2.1℃', bWidth: 52,
-          note: '看连续 30 天平均绝对误差时，三日平均（2.1℃）反而比沿用昨天（2.8℃）更稳！只挑突变的那 1 天，会把一次巧合误当成规律。'
+          note: '看连续 30 天平均绝对误差时，三日平均（2.1℃）比沿用昨天（2.8℃）更稳。只看降温那 1 天，会把偶发情况当成规律。'
         }
       : {
           aVal: '2.0℃（|17 − 15|）', aWidth: 32, bVal: '6.3℃（|21.3 − 15|）', bWidth: 96,
-          note: '只看这 1 天降温日，沿用昨天确实更准。但先别急着下结论——点右侧「看连续 30 天平均误差」，或拖动下方滑块试试！'
+          note: '只看这 1 天降温日，沿用昨天确实更准。可以点右侧「看连续 30 天平均误差」，或拖动下方滑块对比。'
         };
     reveal.innerHTML = `
       <div class="weather-toggle-row">
@@ -664,7 +664,7 @@ function renderStage4() {
 
   const summary = document.getElementById('bug-summary');
   summary.textContent = foundBugs === 2
-    ? '🎉 已找出全部 2 处核心漏洞（数据泄漏 + 缺少公平基线）！以后在「实验分析」核对论文时记得重点查这两项。'
+    ? '已找出全部 2 处漏洞（数据泄漏、缺少公平基线）。后续在实验分析中核对论文时可重点检查这两项。'
     : `已找出 ${foundBugs} / 2 处漏洞（提示：重点看“测试集有没有混进训练”以及“有没有跟简单基线对比”）。`;
 }
 

@@ -63,7 +63,18 @@
 #ps-body section {scroll-margin-top:8rem}
 .ps-study-points {padding-inline-start:1.45rem}.ps-study-points li {margin:.8rem 0 1.2rem}.ps-study-points summary {cursor:pointer;color:var(--green)}
 .ps-inline-marks {display:flex;gap:.4rem;flex-wrap:wrap;padding:.25rem 0}.ps-inline-marks>div:has(b) {width:100%;padding:.6rem .8rem;border-inline-start:3px solid #2659a6;background:#eff5ff}.ps-inline-marks p {white-space:pre-wrap;margin:.2rem 0}.ps-inline-marks .ps-btn {padding:.2rem .5rem;font-size:.78rem}.ps-note-pin {position:absolute;right:.2rem;border:1px solid #2659a6;background:#eff5ff;color:#204b8e;font-size:.72rem;border-radius:.4rem;cursor:pointer}.ps-paragraph [data-ps="manage-mark"] {cursor:pointer}
-.ps-visual {margin:1rem 0;padding:.7rem;border:1px solid var(--ps-border);border-radius:.7rem}
+.ps-visual {margin:1rem 0;padding:.85rem;border:1px solid var(--ps-border);border-radius:.75rem;background:var(--white,#fff)}
+.ps-figure-head {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.45rem;font-size:.86rem}
+.ps-figure-tag {font-size:.74rem;padding:.12rem .5rem;border-radius:999px;background:var(--soft,#edf6f1);color:var(--muted)}
+.ps-caption-block {margin:.65rem 0 0;font-size:.88rem;line-height:1.68}
+.ps-caption-en {color:var(--ink);margin:0}
+.ps-caption-zh {margin-top:.35rem!important;font-size:.86rem}
+.ps-figure-actions {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.55rem}
+.ps-figure-actions a {font-size:.82rem;color:var(--green)}
+.ps-figure-error {margin-top:.45rem;font-size:.82rem;color:#9f4b2a}
+.ps-math-fallback {font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--soft,#edf6f1);padding:.05rem .3rem;border-radius:4px}
+.ps-math-block {display:block;padding:.55rem .8rem;margin:.5rem 0;overflow-x:auto}
+.ps .katex-display {overflow-x:auto;overflow-y:hidden;padding:.25rem 0;margin:.5rem 0}
 .ps-visual figcaption,.ps-visual summary {margin:.4rem 0;font-size:.85rem}
 .ps-figure-image {position:relative;container-type:inline-size;background:white;margin:.5rem 0}
 .ps-figure-image canvas {display:block;width:100%;height:auto}
