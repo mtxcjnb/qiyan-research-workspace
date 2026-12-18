@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { resolve, sep, extname } from 'node:path';
@@ -15,7 +15,7 @@ import { createAISessions } from './lib/ai-sessions.mjs';
 import { deepseek, providers, connectionConfig } from './lib/model-provider.mjs';
 import { startRunner, createRunnerHandler } from './lib/runner-server.mjs';
 import { buildAtlasIndex, searchAtlas } from './public/atlas-search.js';
-import { RESEARCH_CARDS, hasResearchCard } from './public/research-cards.js';
+import { RESEARCH_CARDS, getResearchCard, hasResearchCard } from './public/research-cards.js';
 
 try { loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url))); }
 catch (error) { if (error.code !== 'ENOENT') console.warn('本地 .env 未能读取，继续使用进程环境变量。'); }
@@ -113,19 +113,58 @@ function json(response, status, data, headOnly = false) {
 }
 
 const compressibleExt = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg']);
-function sendAsset(request, response, body, contentType, cacheControl, headOnly = false, compress = true) {
+const ASSET_CACHE_MAX = 160;
+const assetCache = new Map();
+function getCachedAssetMeta(cacheKey, raw, compress) {
+  if (cacheKey && assetCache.has(cacheKey)) {
+    const entry = assetCache.get(cacheKey);
+    assetCache.delete(cacheKey);
+    assetCache.set(cacheKey, entry);
+    return entry;
+  }
+  const etag = `W/"${raw.length.toString(16)}-${createHash('sha1').update(raw).digest('base64url').slice(0, 12)}"`;
+  const gz = compress && raw.length >= 1024 ? gzipSync(raw, { level: 6 }) : null;
+  const entry = { etag, gz };
+  if (cacheKey) {
+    if (assetCache.size >= ASSET_CACHE_MAX) assetCache.delete(assetCache.keys().next().value);
+    assetCache.set(cacheKey, entry);
+  }
+  return entry;
+}
+function etagMatches(request, etag) {
+  const header = String(request.headers['if-none-match'] || '').trim();
+  if (!header) return false;
+  if (header === '*') return true;
+  const norm = s => s.trim().replace(/^W\//, '');
+  const target = norm(etag);
+  return header.split(',').some(part => norm(part) === target);
+}
+function sendAsset(request, response, body, contentType, cacheControl, headOnly = false, compress = true, cacheKey = '') {
   const raw = Buffer.isBuffer(body) ? body : Buffer.from(body);
   const acceptGzip = compress && raw.length >= 1024 && /\bgzip\b/i.test(String(request.headers['accept-encoding'] || ''));
-  const encoded = acceptGzip ? gzipSync(raw, { level: 6 }) : raw;
+  const meta = getCachedAssetMeta(cacheKey, raw, acceptGzip || Boolean(cacheKey && compress));
+  const useGzip = acceptGzip && meta.gz;
+  const baseHeaders = {
+    'Cache-Control': cacheControl,
+    ETag: meta.etag,
+    ...(compress && raw.length >= 1024 ? { Vary: 'Accept-Encoding' } : {})
+  };
+  if (etagMatches(request, meta.etag)) {
+    response.writeHead(304, baseHeaders);
+    return response.end();
+  }
+  const encoded = useGzip ? meta.gz : raw;
   const headers = {
     'Content-Type': contentType,
     'Content-Length': String(encoded.length),
-    'Cache-Control': cacheControl,
-    ...(acceptGzip ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {})
+    ...baseHeaders,
+    ...(useGzip ? { 'Content-Encoding': 'gzip' } : {})
   };
   response.writeHead(200, headers);
   response.end(headOnly ? undefined : encoded);
 }
+
+const cardIdsPayload = Buffer.from(JSON.stringify({ ids: Object.keys(RESEARCH_CARDS) }), 'utf8');
 
 let atlasSearchIndexPromise = null;
 async function getAtlasSearchIndex() {
@@ -448,6 +487,17 @@ const server = http.createServer(async (request, response) => {
       }));
       return json(response, 200, { hits });
     }
+    if (url.pathname === '/api/atlas/card-ids') {
+      return sendAsset(request, response, cardIdsPayload, mime['.json'], 'public, max-age=3600', isHead, true, 'api:atlas:card-ids');
+    }
+    const cardMatch = url.pathname.match(/^\/api\/atlas\/card\/([a-z0-9-]+)$/i);
+    if (cardMatch) {
+      const nodeId = cardMatch[1];
+      const card = getResearchCard(nodeId);
+      if (!card) return json(response, 404, { error: '该方向暂无详情卡。' }, isHead);
+      const payload = Buffer.from(JSON.stringify(card), 'utf8');
+      return sendAsset(request, response, payload, mime['.json'], 'public, max-age=3600', isHead, true);
+    }
     if (url.pathname.startsWith('/api/')) return json(response, 404, { error: '接口不存在。' });
     const ocrFiles = {
       'tesseract.js': 'tesseract.js/dist/tesseract.esm.min.js',
@@ -490,14 +540,26 @@ const server = http.createServer(async (request, response) => {
     const filePath = resolve(root, `.${pathname}`);
     if (!filePath.startsWith(root.endsWith(sep) ? root : root + sep) || !mime[extname(filePath)]) return json(response, 404, { error: '页面不存在。' });
     try {
+      const ext = extname(filePath);
+      const info = await stat(filePath);
+      if (!info.isFile()) return json(response, 404, { error: '页面不存在。' }, isHead);
+      const cacheKey = `${filePath}:${info.mtimeMs}:${info.size}${cfAnalyticsSnippet && ext === '.html' ? ':cf' : ''}`;
+      const cacheControl = pathname.startsWith('/data/') ? 'public, max-age=3600' : 'no-cache';
+      const cached = assetCache.get(cacheKey);
+      if (cached && etagMatches(request, cached.etag)) {
+        response.writeHead(304, {
+          'Cache-Control': cacheControl,
+          ETag: cached.etag,
+          ...(compressibleExt.has(ext) && info.size >= 1024 ? { Vary: 'Accept-Encoding' } : {})
+        });
+        return response.end();
+      }
       let body = await readFile(filePath);
-      if (cfAnalyticsSnippet && extname(filePath) === '.html') {
+      if (cfAnalyticsSnippet && ext === '.html') {
         const html = body.toString('utf8');
         body = Buffer.from(html.includes('</body>') ? html.replace('</body>', `${cfAnalyticsSnippet}</body>`) : `${html}${cfAnalyticsSnippet}`, 'utf8');
       }
-      const ext = extname(filePath);
-      const cacheControl = pathname.startsWith('/data/') ? 'public, max-age=3600' : 'no-cache';
-      sendAsset(request, response, body, mime[ext], cacheControl, isHead, compressibleExt.has(ext));
+      sendAsset(request, response, body, mime[ext], cacheControl, isHead, compressibleExt.has(ext), cacheKey);
     } catch { json(response, 404, { error: '页面不存在。' }, isHead); }
   } catch (error) { json(response, error.status || 500, { error: error.status ? error.message : '服务处理失败，请重试。' }); }
 });

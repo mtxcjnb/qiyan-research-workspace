@@ -1,4 +1,3 @@
-import { hasResearchCard } from './research-cards.js';
 import { createResearchDetailDrawer } from './research-detail-drawer.js';
 
 const input = document.querySelector('#atlas-interest');
@@ -35,7 +34,33 @@ function triggerLiteratureSearch(queryText) {
 
 let metaData = null;
 let metaPromise = null;
+let cardIdSet = null;
+let cardIdsPromise = null;
 const majorCache = new Map();
+
+function hasResearchCard(nodeId) {
+  return Boolean(nodeId && cardIdSet && cardIdSet.has(nodeId));
+}
+
+async function loadCardIds() {
+  if (cardIdSet) return cardIdSet;
+  if (!cardIdsPromise) {
+    cardIdsPromise = fetch('/api/atlas/card-ids')
+      .then(res => {
+        if (!res.ok) throw new Error('详情卡索引加载失败');
+        return res.json();
+      })
+      .then(data => {
+        cardIdSet = new Set(Array.isArray(data?.ids) ? data.ids : []);
+        return cardIdSet;
+      })
+      .catch(() => {
+        cardIdsPromise = null;
+        return null;
+      });
+  }
+  return cardIdsPromise;
+}
 let activeCategory = 'cs-info';
 let activeMajorId = 'cs';
 let selectedLeafId = '';
@@ -240,7 +265,7 @@ async function renderAtlas(options = {}) {
 
 async function navigateToHit(hit) {
   if (!hit) return;
-  await loadMeta();
+  await Promise.all([loadMeta(), loadCardIds()]);
   if (activeCategory !== 'all' && hit.categoryId && hit.categoryId !== activeCategory) {
     activeCategory = hit.categoryId;
   }
@@ -328,7 +353,7 @@ async function ensureAtlasLoaded() {
     atlasRoot.innerHTML = '<p class="atlas-loading">正在载入学科目录…</p>';
   }
   try {
-    await loadMeta();
+    await Promise.all([loadMeta(), loadCardIds()]);
     await renderAtlas();
     if (input?.value.trim()) runLibrarySearch(input.value);
   } catch (err) {

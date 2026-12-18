@@ -1,4 +1,30 @@
-import { getResearchCard } from './research-cards.js';
+const cardCache = new Map();
+const inFlightCards = new Map();
+
+async function fetchResearchCard(nodeId) {
+  const cleanId = String(nodeId || '').trim();
+  if (!cleanId) return null;
+  if (cardCache.has(cleanId)) return cardCache.get(cleanId);
+  if (inFlightCards.has(cleanId)) return inFlightCards.get(cleanId);
+
+  const req = fetch(`/api/atlas/card/${encodeURIComponent(cleanId)}`)
+    .then(async res => {
+      if (res.status === 404) {
+        cardCache.set(cleanId, null);
+        return null;
+      }
+      if (!res.ok) throw new Error(`详情卡加载失败（HTTP ${res.status}）`);
+      const data = await res.json();
+      cardCache.set(cleanId, data);
+      return data;
+    })
+    .finally(() => {
+      inFlightCards.delete(cleanId);
+    });
+
+  inFlightCards.set(cleanId, req);
+  return req;
+}
 
 const STYLE_COLORS = ['#0f766e', '#2563eb', '#d97706', '#7c3aed', '#0891b2'];
 
@@ -191,11 +217,63 @@ function renderFallbackContent(node) {
   `;
 }
 
-export function createResearchDetailDrawer({ onSearch, onClose } = {}) {
+function renderLoadingContent(node) {
+  const breadcrumb = (node.breadcrumb || []).join(' → ');
+  return `
+    <header class="rd-head">
+      <div class="rd-head-copy">
+        ${breadcrumb ? `<div class="rd-breadcrumb">${escHtml(breadcrumb)}</div>` : ''}
+        <h2 id="rd-drawer-title">${escHtml(node.title)}</h2>
+        ${node.en ? `<p class="rd-en-title">${escHtml(node.en)}</p>` : ''}
+      </div>
+      <button type="button" class="icon-button rd-close" data-rd-close aria-label="关闭详情面板">✕</button>
+    </header>
+    <div class="rd-body">
+      <section class="rd-placeholder" aria-live="polite">
+        <h3>正在加载详情卡…</h3>
+        <p>正在按需获取该研究方向的通俗类比、工作流与核验外链。</p>
+      </section>
+    </div>
+    <footer class="rd-foot">
+      <button type="button" class="outline-button" data-rd-close>关闭</button>
+    </footer>
+  `;
+}
+
+function renderErrorContent(node, message) {
+  const breadcrumb = (node.breadcrumb || []).join(' → ');
+  const searchQuery = node.en || node.title;
+  return `
+    <header class="rd-head">
+      <div class="rd-head-copy">
+        ${breadcrumb ? `<div class="rd-breadcrumb">${escHtml(breadcrumb)}</div>` : ''}
+        <h2 id="rd-drawer-title">${escHtml(node.title)}</h2>
+        ${node.en ? `<p class="rd-en-title">${escHtml(node.en)}</p>` : ''}
+      </div>
+      <button type="button" class="icon-button rd-close" data-rd-close aria-label="关闭详情面板">✕</button>
+    </header>
+    <div class="rd-body">
+      <section class="rd-placeholder" role="alert">
+        <h3>详情卡暂时加载失败</h3>
+        <p>${escHtml(message || '网络波动或服务正在启动，请稍后重试。')}</p>
+        <div class="rd-placeholder-actions">
+          <button type="button" class="outline-button" data-rd-retry>重新加载</button>
+        </div>
+      </section>
+    </div>
+    <footer class="rd-foot">
+      <button type="button" class="primary-button" data-rd-search="${escHtml(searchQuery)}">按此方向检索文献 ↗</button>
+      <button type="button" class="outline-button" data-rd-close>关闭</button>
+    </footer>
+  `;
+}
+
+export function createResearchDetailDrawer({ onSearch, onClose, loadCard = fetchResearchCard } = {}) {
   let backdrop = null;
   let drawer = null;
   let currentNode = null;
   let previousFocus = null;
+  let requestSeq = 0;
 
   function ensureMounted() {
     if (drawer && drawer.isConnected) return;
@@ -223,6 +301,11 @@ export function createResearchDetailDrawer({ onSearch, onClose } = {}) {
         onSearch?.(q);
         return;
       }
+      const retryBtn = event.target.closest('[data-rd-retry]');
+      if (retryBtn && currentNode) {
+        open(currentNode);
+        return;
+      }
       const contributeBtn = event.target.closest('[data-rd-contribute]');
       if (contributeBtn) {
         const hint = drawer.querySelector('#rd-contribute-hint');
@@ -246,20 +329,44 @@ export function createResearchDetailDrawer({ onSearch, onClose } = {}) {
   function open(node) {
     if (!node) return;
     ensureMounted();
-    previousFocus = document.activeElement;
+    if (!drawer || drawer.hidden) previousFocus = document.activeElement;
     currentNode = node;
-    const card = getResearchCard(node.id);
-    drawer.innerHTML = card ? renderCardContent(card, node) : renderFallbackContent(node);
-    backdrop.hidden = false;
-    drawer.hidden = false;
-    requestAnimationFrame(() => {
-      backdrop.classList.add('is-open');
-      drawer.classList.add('is-open');
-      drawer.querySelector('.rd-close')?.focus({ preventScroll: true });
-    });
+    const seq = ++requestSeq;
+
+    const showDrawer = () => {
+      backdrop.hidden = false;
+      drawer.hidden = false;
+      requestAnimationFrame(() => {
+        backdrop.classList.add('is-open');
+        drawer.classList.add('is-open');
+        drawer.querySelector('.rd-close')?.focus({ preventScroll: true });
+      });
+    };
+
+    if (loadCard === fetchResearchCard && cardCache.has(node.id)) {
+      const card = cardCache.get(node.id);
+      drawer.innerHTML = card ? renderCardContent(card, node) : renderFallbackContent(node);
+      showDrawer();
+      return;
+    }
+
+    drawer.innerHTML = renderLoadingContent(node);
+    showDrawer();
+
+    Promise.resolve()
+      .then(() => loadCard(node.id))
+      .then(card => {
+        if (seq !== requestSeq || !currentNode || currentNode.id !== node.id) return;
+        drawer.innerHTML = card ? renderCardContent(card, node) : renderFallbackContent(node);
+      })
+      .catch(err => {
+        if (seq !== requestSeq || !currentNode || currentNode.id !== node.id) return;
+        drawer.innerHTML = renderErrorContent(node, err?.message);
+      });
   }
 
   function close() {
+    requestSeq++;
     if (!drawer || drawer.hidden) return;
     backdrop.classList.remove('is-open');
     drawer.classList.remove('is-open');
