@@ -1,0 +1,2834 @@
+{
+  "ds-1-1-1": {
+    "nodeId": "ds-1-1-1",
+    "title": "稀有群体覆盖",
+    "englishTitle": "Stratified Sampling for Rare Populations",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据获取",
+      "抽样设计"
+    ],
+    "analogy": "要在十万人的城市里调查罕见病患者的就医体验，如果纯随机抽一千人，可能连一个患者都抽不到；分层抽样就像按群组单独建池子并多抽稀有群体，最后用抽样权重折算回真实比例，既不漏人又不偏心。",
+    "workflow": {
+      "input": "包含明显比例失衡子群的总体抽样框与各层辅助特征（如地域、年龄段）",
+      "action": "设计分层与过采样配额方案，利用逆概率抽样权重（IPW）或后分层校准估计总体均值",
+      "output": "稀有群体样本量达标的抽样数据集及无偏总体估计值与方差缩减对比"
+    },
+    "researchStyle": [
+      {
+        "label": "抽样理论与权重校准",
+        "percentage": 50
+      },
+      {
+        "label": "蒙特卡洛仿真对比",
+        "percentage": 30
+      },
+      {
+        "label": "统计方差与偏差分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bioinformatics：分层独立抽样对分类准确率的影响",
+        "url": "https://openalex.org/W2114986399",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stratified Sampling（分层抽样）",
+        "url": "https://en.wikipedia.org/wiki/Stratified_sampling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "抽样调查基础",
+        "Python/R 数据处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成大规模抽样框的蒙特卡洛重采样与误差对比",
+      "topVenues": [
+        "KDD",
+        "JASA",
+        "JRSS-A",
+        "VLDB"
+      ]
+    }
+  },
+  "ds-1-1-2": {
+    "nodeId": "ds-1-1-2",
+    "title": "流式样本维护",
+    "englishTitle": "Reservoir & Streaming Sampling",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据获取",
+      "抽样设计"
+    ],
+    "analogy": "面对一条源源不断、不知道总共有多长的河流（日志流），你手里只有一个只能装 100 颗石子的水桶；蓄水池抽样让你每捞起第 n 颗石子时，以 100/n 的概率替换桶里随机一颗，保证任何时刻桶里都是绝对公平的随机样本。",
+    "workflow": {
+      "input": "长度未知、持续到达的高速数据流及有限内存样本容量 k（可选时间衰减/权重）",
+      "action": "实现蓄水池抽样、加权流式抽样或滑动窗口抽样，检测样本偏差与吞吐开销",
+      "output": "固定内存占用下实时更新的代表性样本集及分布保真度（KS/TV 距离）报告"
+    },
+    "researchStyle": [
+      {
+        "label": "流式随机算法设计",
+        "percentage": 50
+      },
+      {
+        "label": "吞吐与偏差实验评测",
+        "percentage": 30
+      },
+      {
+        "label": "概率无偏性证明",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACM TOMS 经典论文：Random Sampling with a Reservoir（Vitter, 1985）",
+        "url": "https://openalex.org/W2119885577",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reservoir Sampling（蓄水池抽样）",
+        "url": "https://en.wikipedia.org/wiki/Reservoir_sampling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论基础",
+        "数据结构与算法",
+        "Python/C++ 或 Java"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 CPU 即可模拟每秒百万级记录的流式抽样与吞吐测试",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "KDD",
+        "PODS"
+      ]
+    }
+  },
+  "ds-1-2-1": {
+    "nodeId": "ds-1-2-1",
+    "title": "异构字段匹配",
+    "englishTitle": "Schema Matching across Heterogeneous Tables",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据获取",
+      "数据集成"
+    ],
+    "analogy": "合并两家医院的 Excel 病历表时，甲表叫“DOB”、乙表叫“出生年月”，甲表叫“tel”、乙表叫“联系电话”；字段匹配就像智能翻译官，同时看表头名字和整列数值长相，把含义相同的列自动拉线配对。",
+    "workflow": {
+      "input": "来自不同数据源的关系表模式（列名、类型、约束）及各列抽样取值分布",
+      "action": "结合列语义向量、实例值分布统计与语言模型推理，计算跨表字段相似度并输出对齐",
+      "output": "1 对 1 或多对多的模式映射关系表及精确率/召回率（F1 / MRR）评估"
+    },
+    "researchStyle": [
+      {
+        "label": "语义对齐与列表示学习",
+        "percentage": 40
+      },
+      {
+        "label": "跨库基准实证评测",
+        "percentage": 40
+      },
+      {
+        "label": "数据集成工具管线",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "异构分析系统中的数据集成与存储策略综述",
+        "url": "https://openalex.org/W4415683730",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Schema Matching（模式匹配与字段对齐）",
+        "url": "https://en.wikipedia.org/wiki/Schema_matching",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "关系数据库与 SQL",
+        "Python 与 NLP/Embedding 基础",
+        "相似度度量"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规基准单机或免费 Colab GPU 即可；若结合大模型匹配可用 API",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "VLDBJ"
+      ]
+    }
+  },
+  "ds-1-2-2": {
+    "nodeId": "ds-1-2-2",
+    "title": "跨源实体合并",
+    "englishTitle": "Entity Resolution & Record Linkage",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据获取",
+      "数据集成"
+    ],
+    "analogy": "在两个数据库里分别有“张三 / 北京市海淀区”和“张 三 / 北京海淀”，如果把一百万条记录两两全比一遍得算一万亿次；实体合并先用“阻塞索引”按姓氏或区号把可能相同的分进小房间，再在房间里精细比对认出是同一个人。",
+    "workflow": {
+      "input": "存在拼写误差、缺失或格式差异的多个跨源实体记录表",
+      "action": "通过哈希/向量阻塞索引剪枝候选对，再用深度学习匹配器或 LLM 判定同源并传递闭包聚类",
+      "output": "去重合并后的唯一实体黄金记录表及阻塞召回率、匹配 F1 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "阻塞索引与匹配建模",
+        "percentage": 45
+      },
+      {
+        "label": "大规模数据集效率评测",
+        "percentage": 35
+      },
+      {
+        "label": "难例错误与清洗分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "基于 Transformer 语言模型的实体解析系统范围综述",
+        "url": "https://openalex.org/W7214039887",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Record Linkage（记录链接与实体解析）",
+        "url": "https://en.wikipedia.org/wiki/Record_linkage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库基础",
+        "数据结构与局部敏感哈希（LSH）",
+        "Python 与机器学习基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "阻塞索引单机即可；微调 Ditto 等预训练匹配模型需单张入门 GPU",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "KDD"
+      ]
+    }
+  },
+  "ds-2-1-1": {
+    "nodeId": "ds-2-1-1",
+    "title": "缺失值恢复",
+    "englishTitle": "Missing Data Imputation",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据质量",
+      "数据清洗"
+    ],
+    "analogy": "调查问卷里有人没填月收入，粗暴地全填平均值会抹平贫富差距；更聪明的做法先判断他是“随机漏填”还是“高收入故意不填”（缺失机制），再用多重插补根据职业、学历和消费习惯生成几组合理估计，同时保留不确定性。",
+    "workflow": {
+      "input": "含不同比例缺失项的表格或时序数据，及人工构造的 MCAR/MAR/MNAR 掩码",
+      "action": "对比均值、KNN、多重插补（MICE）、最优传输及扩散/生成式插补模型并评估下游影响",
+      "output": "补全后的完整数据集、插补误差（RMSE/MAE）及下游统计推断偏差报告"
+    },
+    "researchStyle": [
+      {
+        "label": "统计插补与生成建模",
+        "percentage": 45
+      },
+      {
+        "label": "多缺失机制基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "下游任务敏感度分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Political Analysis：多重插补如何改变统计推断结果",
+        "url": "https://openalex.org/W2508931422",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Imputation (statistics)（统计插补）",
+        "url": "https://en.wikipedia.org/wiki/Imputation_(statistics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与回归",
+        "缺失数据机制（MCAR/MAR/MNAR）",
+        "Python（sklearn/fancyimpute）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传统统计插补在普通笔记本即可运行；深度表格插补可用单张消费级 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "VLDB",
+        "JASA"
+      ]
+    }
+  },
+  "ds-2-1-2": {
+    "nodeId": "ds-2-1-2",
+    "title": "冲突记录修复",
+    "englishTitle": "Data Repair & Integrity Constraint Cleaning",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据质量",
+      "数据清洗"
+    ],
+    "analogy": "表里一条记录写着“邮编 100084，城市：上海”，另一条写着“邮编 100084，城市：北京”，显然违反了“邮编决定城市”的常识；冲突修复就是结合完整约束与概率推理，用最少改动找出究竟是改邮编还是改城市。",
+    "workflow": {
+      "input": "包含脏数据或相互矛盾属性的关系表，及函数依赖/否定约束等完整性规则集",
+      "action": "定位违约单元格冲突图，结合最小修改原则与 HoloClean 等概率图模型推断最可能真值",
+      "output": "自动修复后的干净数据表、修改审计日志及修复精确率/召回率"
+    },
+    "researchStyle": [
+      {
+        "label": "约束求解与概率图建模",
+        "percentage": 50
+      },
+      {
+        "label": "脏数据基准评测",
+        "percentage": 30
+      },
+      {
+        "label": "规则发现与清洗工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "PLoS Computational Biology：数据清洗与特征工程的十一条实用建议",
+        "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010718",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data Cleansing（数据清洗）",
+        "url": "https://en.wikipedia.org/wiki/Data_cleansing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "关系数据库与函数依赖",
+        "概率图模型入门",
+        "Python 与 SQL"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规 Hospital/Tax 等基准清洗实验可在普通笔记本上完成",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "TODS"
+      ]
+    }
+  },
+  "ds-2-2-1": {
+    "nodeId": "ds-2-2-1",
+    "title": "分布突变告警",
+    "englishTitle": "Data Drift & Distribution Shift Monitoring",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据质量",
+      "质量监测"
+    ],
+    "analogy": "像医院里的心电监护仪：平时数据分布像平稳的心跳，某天上游改了单位（元变成角）或用户习惯突变，分布曲线瞬间变形；滑动窗口配合统计检验能第一时间拉响告警，防止下游模型悄悄失效。",
+    "workflow": {
+      "input": "生产环境参考基准数据集与持续流入的新批次特征/预测滑动窗口",
+      "action": "执行 KS 检验、PSI、Wasserstein 距离或 MMD 多变量双样本检验，并控制多重检验误报率",
+      "output": "分特征的漂移得分时间线、突变告警事件与根因特征切片定位"
+    },
+    "researchStyle": [
+      {
+        "label": "非参数统计检验设计",
+        "percentage": 50
+      },
+      {
+        "label": "误报率与检测延迟评测",
+        "percentage": 35
+      },
+      {
+        "label": "流式监测工具原型",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Machine Learning 经典论文：概念漂移与隐含上下文下的学习",
+        "url": "https://openalex.org/W2022775778",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Concept Drift（概念漂移）",
+        "url": "https://en.wikipedia.org/wiki/Concept_drift",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与假设检验",
+        "Python（scipy/evidently/alibi-detect）",
+        "机器学习部署概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可对公开流式数据集执行多变量漂移监测与灵敏度评测",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "KDD",
+        "NeurIPS"
+      ]
+    }
+  },
+  "ds-2-2-2": {
+    "nodeId": "ds-2-2-2",
+    "title": "标签噪声估计",
+    "englishTitle": "Label Noise Detection & Confident Learning",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据质量",
+      "质量监测"
+    ],
+    "analogy": "像在图书馆里找放错书架的书：把所有书的封面内容交给交叉验证模型去读，如果一本书标着“烹饪”，模型却 99% 笃定它是“量子物理”，那大概率是当年贴标签贴错了；置信学习专门帮你挑出这些错标样本。",
+    "workflow": {
+      "input": "存在人工误标或众包噪声的标注数据集与任意概率输出分类模型",
+      "action": "通过样本外交叉验证获取预测概率，估计噪声转移矩阵（置信学习）并筛选或重加权可疑样本",
+      "output": "按错标概率排序的待复核样本清单、去噪后训练集及测试准确率增益"
+    },
+    "researchStyle": [
+      {
+        "label": "噪声建模与理论估计",
+        "percentage": 45
+      },
+      {
+        "label": "合成与真实噪声基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "以数据为中心的清洗管线",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "JAIR 2021 论文：Confident Learning——估计数据集标签不确定性与错误",
+        "url": "https://arxiv.org/abs/1911.00068",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "IEEE JSTARS：人工标注标签噪声对卷积网络分类的影响",
+        "url": "https://arxiv.org/abs/2305.12106",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与交叉验证",
+        "概率统计（混淆矩阵/联合分布）",
+        "Python 与 cleanlab"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "表格与文本噪声估计单机即可；图像大规模基准（如 CIFAR-10N）需单卡 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "KDD"
+      ]
+    }
+  },
+  "ds-3-1-1": {
+    "nodeId": "ds-3-1-1",
+    "title": "列式压缩比较",
+    "englishTitle": "Columnar Compression & Encoding Analysis",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据存储",
+      "分析数据库"
+    ],
+    "analogy": "把一张一亿行的成绩表按列存起来，“省份”那一列翻来覆去就那三十几个词：字典编码给每个省发一个短编号，游程编码把连续一万个“广东”记成“广东×10000”，不仅硬盘省出好几倍，查起来还能少搬运大量数据。",
+    "workflow": {
+      "input": "包含整型、浮点、字符串、高/低基数等不同分布的真实分析型数据集（如 Parquet/ORC）",
+      "action": "评测字典编码、RLE、差值编码、BitPacking 与 Zstd 等组合的压缩比及 SIMD 解压扫描吞吐",
+      "output": "按列特征自适应选择编码方案的策略及“压缩率-扫描吞吐-CPU开销”对比矩阵"
+    },
+    "researchStyle": [
+      {
+        "label": "编码算法与 SIMD 优化",
+        "percentage": 55
+      },
+      {
+        "label": "真实数据基准评测",
+        "percentage": 30
+      },
+      {
+        "label": "存储格式与 I/O 分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SIGMOD 经典论文：列式存储与行式存储对比（Abadi 等）",
+        "url": "https://openalex.org/W2005112390",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：列式数据库",
+        "url": "https://zh.wikipedia.org/wiki/%E5%88%97%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%BA%93",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库存储引擎基础",
+        "C++ 或 Rust 编程",
+        "信息论/压缩编码与计算机组成"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "需要高速 NVMe SSD 与多核 CPU 精确测量磁盘 I/O 与内存扫描带宽",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "FAST"
+      ]
+    }
+  },
+  "ds-3-1-2": {
+    "nodeId": "ds-3-1-2",
+    "title": "多维查询加速",
+    "englishTitle": "OLAP Multidimensional Query Acceleration",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据存储",
+      "分析数据库"
+    ],
+    "analogy": "要从十亿条订单里查“2025 年华东区电子产品总销售额”，分区裁剪直接跳过其他年份的文件夹不看，物化视图则像提前在草稿纸上算好并存着的各区月报，查询一来直接抄答案，把几分钟压成几毫秒。",
+    "workflow": {
+      "input": "星型/雪花型数仓表（如 TPC-H/TPC-DS）与历史多维聚合 SQL 查询负载",
+      "action": "设计数据分区/排序键、区域映射（Min-Max 索引）与有限存储预算下的物化视图推荐算法",
+      "output": "最优物理布局与物化视图集合及查询延迟 P50/P99 加速比与维护开销"
+    },
+    "researchStyle": [
+      {
+        "label": "查询优化与物理设计",
+        "percentage": 45
+      },
+      {
+        "label": "OLAP 引擎基准评测",
+        "percentage": 40
+      },
+      {
+        "label": "代价模型与组合优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICDE 论文：结合物化中间视图的历史感知查询优化",
+        "url": "https://openalex.org/W2033078763",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Materialized View（物化视图）",
+        "url": "https://en.wikipedia.org/wiki/Materialized_view",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库系统原理与 SQL",
+        "查询执行计划阅读",
+        "DuckDB/ClickHouse/PostgreSQL 入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单机用 DuckDB/ClickHouse 跑 TPC-H SF10–SF100 建议 32GB+ 内存与 SSD",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "CIDR"
+      ]
+    }
+  },
+  "ds-3-2-1": {
+    "nodeId": "ds-3-2-1",
+    "title": "小文件合并",
+    "englishTitle": "Data Lake Small-File Compaction",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据存储",
+      "数据湖"
+    ],
+    "analogy": "流式数据每分钟往数据湖里写一个几 KB 的小包裹，一年下来堆出几百万个；查一次数光拆快递盒（元数据读取和对象存储请求）就累瘫了。小文件压实就像趁空闲把散碎小件打包成 256MB 的标准大箱，大幅减少读放大。",
+    "workflow": {
+      "input": "Iceberg/Delta Lake 等数据湖表中的碎片化 Parquet 文件列表与读写负载日志",
+      "action": "对比基于大小阈值、装箱策略（Bin-packing）或 Z-Order 聚簇的异步合并触发时机",
+      "output": "在查询延迟下降与后台重写成本（写放大）之间取得平衡的自适应压实策略"
+    },
+    "researchStyle": [
+      {
+        "label": "存储系统压实策略",
+        "percentage": 50
+      },
+      {
+        "label": "湖仓引擎负载评测",
+        "percentage": 35
+      },
+      {
+        "label": "对象存储 I/O 建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Applied Sciences：数据湖中数据集市存储格式的实验特性研究",
+        "url": "https://openalex.org/W3200239115",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data Lake（数据湖）",
+        "url": "https://en.wikipedia.org/wiki/Data_lake",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分布式存储与数据湖（Iceberg/Delta）",
+        "Spark/Flink 与 SQL 基础",
+        "操作系统 I/O 概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "本地 MinIO + Spark/DuckDB 即可搭建单机微缩数据湖完成压实实验",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "SoCC",
+        "CIDR"
+      ]
+    }
+  },
+  "ds-3-2-2": {
+    "nodeId": "ds-3-2-2",
+    "title": "表结构演化",
+    "englishTitle": "Data Lake Schema Evolution & Time Travel",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据存储",
+      "数据湖"
+    ],
+    "analogy": "业务发展中经常要给表加一列、删一列或把“int”改成“long”，如果每次改表都把历史 PB 级旧文件全重写一遍根本扛不住；表结构演化通过给每列发唯一 ID 和记录快照元数据，让新老文件和平共处，还能随时“时光倒流”查上个月的数据。",
+    "workflow": {
+      "input": "多版本数据湖表快照序列、DDL 变更操作流（增删改名/类型提升）与跨版本查询",
+      "action": "分析列 ID 映射、读写模式兼容性规则与快照过期清理对存储膨胀及查询正确性的影响",
+      "output": "零重写成本的演化语义验证模型、元数据开销评测及跨版本兼容缺陷报告"
+    },
+    "researchStyle": [
+      {
+        "label": "元数据语义与兼容性",
+        "percentage": 45
+      },
+      {
+        "label": "湖仓系统实证测试",
+        "percentage": 35
+      },
+      {
+        "label": "版本索引与裁剪优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Apache Iceberg、Delta Lake 与 Apache Hudi 的架构与性能对比分析",
+        "url": "https://openalex.org/W7168422640",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Apache Iceberg（开放表格式）",
+        "url": "https://en.wikipedia.org/wiki/Apache_Iceberg",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库模式与事务概念",
+        "Parquet/Avro 序列化",
+        "Iceberg/Hudi/Delta 原理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单机容器环境部署 MinIO 与 Iceberg 即可测试数千个快照的元数据演化",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "CIDR"
+      ]
+    }
+  },
+  "ds-4-1-1": {
+    "nodeId": "ds-4-1-1",
+    "title": "数据倾斜缓解",
+    "englishTitle": "Data Skew Mitigation in Distributed Batch Processing",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "大数据计算",
+      "批处理"
+    ],
+    "analogy": "全班 50 人按姓氏首字母分组打扫卫生，49 个人分到 1 间教室 5 分钟扫完回家，唯独姓“张”和姓“王”的 1 个人分到 50 间教室熬夜干到天亮；数据倾斜缓解就是用分区采样揪出这些“热点大键”，把重活加盐打散平摊给大家。",
+    "workflow": {
+      "input": "服从 Zipf 长尾分布的大规模关联（Join）或分组聚合 Spark 批处理作业",
+      "action": "通过轻量采样识别热点 Key，应用加盐打散、自适应查询执行（AQE）分区拆分或广播关联",
+      "output": "各 Executor 任务耗时方差收敛、作业总执行时间缩短的调度方案及均衡度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式并行调度与实验",
+        "percentage": 55
+      },
+      {
+        "label": "热点采样与分区算法",
+        "percentage": 30
+      },
+      {
+        "label": "集群 Shuffle 网络分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IPDPS 论文：Storm、Flink 与 Spark Streaming 计算引擎基准对比",
+        "url": "https://openalex.org/W2486439025",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Apache Spark",
+        "url": "https://en.wikipedia.org/wiki/Apache_Spark",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分布式计算与 Spark/MapReduce",
+        "Scala/Java/Python 编程",
+        "数据库 Join 原理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单机伪分布式可测逻辑；真实网络 Shuffle 与长尾延迟建议多节点/Docker 集群",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "SoCC",
+        "EuroSys"
+      ]
+    }
+  },
+  "ds-4-1-2": {
+    "nodeId": "ds-4-1-2",
+    "title": "中间结果复用",
+    "englishTitle": "Intermediate Result Caching & Reuse in DAGs",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "大数据计算",
+      "批处理"
+    ],
+    "analogy": "像做四道菜都要先切姜丝和熬高汤，与其每做一道菜都重新从头熬一遍，不如把高汤暂存在保温桶里直接复用；因为保温桶（内存）容量有限，必须算清楚哪个中间结果被复用最多、重算最贵，决定先留谁、先淘汰谁。",
+    "workflow": {
+      "input": "多个共享公共子表达式的批处理作业 DAG 序列及节点计算耗时、输出体积",
+      "action": "识别等价子图，设计基于重算代价与未来引用距离的缓存准入与置换算法（替代简单 LRU）",
+      "output": "在给定内存/SSD 缓存预算下集群总计算耗时与 I/O 降幅的对比结果"
+    },
+    "researchStyle": [
+      {
+        "label": "DAG 优化与缓存算法",
+        "percentage": 50
+      },
+      {
+        "label": "集群轨迹仿真与实测",
+        "percentage": 35
+      },
+      {
+        "label": "代价建模与系统实现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Discrete Mathematics 经典论文：图的无环定向",
+        "url": "https://openalex.org/W2110539170",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Directed Acyclic Graph（有向无环图）",
+        "url": "https://en.wikipedia.org/wiki/Directed_acyclic_graph",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有向无环图（DAG）算法",
+        "操作系统缓存置换（LRU/LFU）",
+        "Spark 执行引擎基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可基于公开集群 DAG 轨迹做离线仿真，或用本地 Spark 集群验证",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "OSDI",
+        "NSDI"
+      ]
+    }
+  },
+  "ds-4-2-1": {
+    "nodeId": "ds-4-2-1",
+    "title": "乱序事件统计",
+    "englishTitle": "Out-of-Order Event Stream Processing",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "大数据计算",
+      "流处理"
+    ],
+    "analogy": "用手机统计“10:00 到 10:05 的打车量”，但有几位乘客进隧道断网了，订单 10:08 才迟到发来；水位线（Watermark）就像老师收卷前的宽限倒计时：等太短会漏算迟到数据，等太久大家又迟迟看不到实时榜单。",
+    "workflow": {
+      "input": "带事件时间戳且存在网络乱序与长尾迟到的数据流及窗口聚合查询",
+      "action": "动态估计乱序延迟分布，自适应调整水位线推进策略、允许迟到（Allowed Lateness）与撤回机制",
+      "output": "实时统计结果、延迟-完整度帕累托曲线及迟到数据丢弃/修正比例"
+    },
+    "researchStyle": [
+      {
+        "label": "流式窗口与水位线算法",
+        "percentage": 45
+      },
+      {
+        "label": "延迟与准确度权衡评测",
+        "percentage": 35
+      },
+      {
+        "label": "Flink 流处理系统工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "乱序控制消息检测：数据集、基准与早期预警模型",
+        "url": "https://openalex.org/W7131129340",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stream Processing（流式数据处理）",
+        "url": "https://en.wikipedia.org/wiki/Stream_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流计算概念与 Apache Flink",
+        "Java/Scala 或 Python",
+        "概率分布与分位数估计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单机部署 Flink + Kafka 即可完成不同乱序分布下的延迟与完整度实验",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "DEBS",
+        "ICDE"
+      ]
+    }
+  },
+  "ds-4-2-2": {
+    "nodeId": "ds-4-2-2",
+    "title": "状态恢复开销",
+    "englishTitle": "Stateful Stream Checkpointing & Recovery",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "大数据计算",
+      "流处理"
+    ],
+    "analogy": "像玩大型 RPG 游戏打 Boss：存档太频繁（高频检查点）会导致画面一卡一卡的拖慢吞吐；很久不存档一旦死机，就得重打好几个小时（恢复太慢）。增量检查点就像只保存刚才新捡的装备和改动，既不卡顿又能秒级读档。",
+    "workflow": {
+      "input": "维护 GB/TB 级算子状态（如 RocksDB）的持续流处理作业与故障注入时间表",
+      "action": "评测全量与增量检查点、非对齐检查点、检查点间隔及状态后端配置对吞吐与恢复时间的影响",
+      "output": "正常态背压/延迟抖动曲线与故障后追平积压耗时（MTTR）的量化模型"
+    },
+    "researchStyle": [
+      {
+        "label": "流式容错系统工程",
+        "percentage": 55
+      },
+      {
+        "label": "故障注入与性能剖析",
+        "percentage": 30
+      },
+      {
+        "label": "快照调度理论建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：面向分布式数据流的轻量级异步快照（Flink 检查点）",
+        "url": "https://arxiv.org/abs/1506.08603",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Apache Flink",
+        "url": "https://en.wikipedia.org/wiki/Apache_Flink",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分布式快照（Chandy-Lamport）",
+        "Apache Flink 与 RocksDB 基础",
+        "操作系统磁盘/网络 I/O"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "模拟大状态恢复与反压建议配备多核 CPU、32GB 内存与独立 SSD",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "VLDB",
+        "SIGMOD"
+      ]
+    }
+  },
+  "ds-5-1-1": {
+    "nodeId": "ds-5-1-1",
+    "title": "高维变量筛选",
+    "englishTitle": "High-Dimensional Variable Selection",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "统计建模",
+      "回归分析"
+    ],
+    "analogy": "像只有 100 位病人的体检表，却测了 20,000 个基因指标（特征远多于样本）；Lasso 通过给不重要的系数加“税收惩罚”把它们直接压缩成零，稳定性选择则像反复抽样做几十次实验，只留下每次都稳稳上榜的真正致病基因。",
+    "workflow": {
+      "input": "特征维度 p 远大于样本量 n 的高维回归/分类数据矩阵（含强相关特征）",
+      "action": "应用 Lasso、Elastic Net、Knockoffs 或稳定性选择，控制错误发现率（FDR）并检验恢复率",
+      "output": "精简且具统计显著性的稀疏变量子集及 FDR/真阳率仿真对比"
+    },
+    "researchStyle": [
+      {
+        "label": "高维统计理论与证明",
+        "percentage": 55
+      },
+      {
+        "label": "合成与真实数据仿真",
+        "percentage": 30
+      },
+      {
+        "label": "凸优化与正则化调参",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "PLoS ONE：极端不平衡大数据正则化逻辑回归中的稳定变量筛选",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0280258",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lasso (statistics)（Lasso 回归）",
+        "url": "https://en.wikipedia.org/wiki/Lasso_(statistics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与概率统计",
+        "线性回归与正则化",
+        "R（glmnet）或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成数百次重复的高维稀疏变量筛选仿真",
+      "topVenues": [
+        "Annals of Statistics",
+        "JASA",
+        "JRSS-B",
+        "NeurIPS"
+      ]
+    }
+  },
+  "ds-5-1-2": {
+    "nodeId": "ds-5-1-2",
+    "title": "异方差建模",
+    "englishTitle": "Heteroscedastic Regression Modeling",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "统计建模",
+      "回归分析"
+    ],
+    "analogy": "研究“月收入与每月娱乐花费”的关系时，低收入人群的花费都挤在几百块附近，而高收入人群有人花一千也有人花五万，误差波动像喇叭口一样越来越大；异方差建模就是给波动稳的数据高权重、波动大的低权重，让置信区间不再骗人。",
+    "workflow": {
+      "input": "残差方差随自变量变化的回归观测数据（如金融波动、经济消费数据）",
+      "action": "借助残差图与 Breusch-Pagan 检验诊断异方差，采用加权最小二乘（WLS）、稳健标准误或广义最小二乘",
+      "output": "方差函数估计、有效回归系数及修正后覆盖率准确的置信区间与 p 值"
+    },
+    "researchStyle": [
+      {
+        "label": "回归诊断与统计建模",
+        "percentage": 45
+      },
+      {
+        "label": "覆盖率与效率仿真",
+        "percentage": 35
+      },
+      {
+        "label": "实证数据分析与绘图",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "异方差情形下稳健回归作为加权最小二乘替代方案的教程",
+        "url": "https://openalex.org/W4403336951",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Weighted Least Squares（加权最小二乘）",
+        "url": "https://en.wikipedia.org/wiki/Weighted_least_squares",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与计量经济学基础",
+        "最小二乘法（OLS）",
+        "R 或 Python（statsmodels）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯 CPU 普通笔记本即可轻松完成回归诊断与蒙特卡洛模拟",
+      "topVenues": [
+        "JASA",
+        "Econometrica",
+        "Journal of Econometrics",
+        "CSDA"
+      ]
+    }
+  },
+  "ds-5-2-1": {
+    "nodeId": "ds-5-2-1",
+    "title": "小样本估计",
+    "englishTitle": "Hierarchical Bayesian Small-Sample Estimation",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "统计建模",
+      "贝叶斯分析"
+    ],
+    "analogy": "评估一家刚开业、只有 2 条好评的小餐馆：全信 2 条评它“全市第一”太草率，全按全市平均分又忽略了它的特点；分层贝叶斯就像让小餐馆向“全市同类餐馆的整体分布”借一点统计力量（部分汇聚），数据越少越稳健地向均值收缩。",
+    "workflow": {
+      "input": "样本量极度不均的多分组观测数据（如不同学校、医院或新上架商品指标）",
+      "action": "设定分层先验分布，通过 MCMC/Stan 拟合多层模型并执行后验预测检验与敏感度分析",
+      "output": "经部分汇聚收缩后的各组参数后验分布、可信区间及跨组预测误差改善"
+    },
+    "researchStyle": [
+      {
+        "label": "概率图与分层先验建模",
+        "percentage": 50
+      },
+      {
+        "label": "MCMC 采样与后验检验",
+        "percentage": 35
+      },
+      {
+        "label": "不确定性可视化呈现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典综述：分层贝叶斯方法论的发展历程（Good, 1980）",
+        "url": "https://openalex.org/W2024555544",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bayesian Hierarchical Modeling（分层贝叶斯建模）",
+        "url": "https://en.wikipedia.org/wiki/Bayesian_hierarchical_modeling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与贝叶斯定理",
+        "Python（PyMC）或 R（Stan/brms）",
+        "分层线性模型入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "多核 CPU 笔记本即可流畅运行 PyMC/Stan 的多链 NUTS 采样",
+      "topVenues": [
+        "Bayesian Analysis",
+        "JASA",
+        "JRSS-B",
+        "AISTATS"
+      ]
+    }
+  },
+  "ds-5-2-2": {
+    "nodeId": "ds-5-2-2",
+    "title": "后验近似误差",
+    "englishTitle": "Posterior Approximation Error (VI vs MCMC)",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "统计建模",
+      "贝叶斯分析"
+    ],
+    "analogy": "真实贝叶斯后验分布像一座地形崎岖、多座山峰的复杂山脉：MCMC 像派登山队员一步步慢走测绘，精准但太耗时；变分推断（VI）像用一只简单的“高斯椭圆帐篷”去硬套山脉，速度飞快却容易低估山谷宽度和漏掉旁边的副峰。",
+    "workflow": {
+      "input": "高维、多峰或强相关的复杂贝叶斯概率模型（如逻辑回归、潜变量模型）",
+      "action": "对比平均场变分推断、归一化流 VI 与 HMC/NUTS 采样，量化均值/方差偏差与 KL/Wasserstein 距离",
+      "output": "各近似算法在计算预算与后验近似精度之间的权衡曲线及诊断指标（如 PSIS-k̂）"
+    },
+    "researchStyle": [
+      {
+        "label": "贝叶斯推断理论分析",
+        "percentage": 50
+      },
+      {
+        "label": "高维基准精度-速度评测",
+        "percentage": 35
+      },
+      {
+        "label": "概率编程与诊断工具",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "AI Review 教程：变分贝叶斯推断导论（Fox & Roberts）",
+        "url": "https://openalex.org/W2136634080",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "Gibbs 采样与坐标上升变分推断的集合论综述",
+        "url": "https://arxiv.org/abs/2008.01006",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微积分与高等概率论",
+        "变分推断（ELBO）与 MCMC 基础",
+        "JAX/PyTorch/NumPyro"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "小模型单机 CPU 即可；高维贝叶斯神经网络或大批次 MCMC 推荐单卡 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "AISTATS",
+        "JMLR"
+      ]
+    }
+  },
+  "ds-6-1-1": {
+    "nodeId": "ds-6-1-1",
+    "title": "购物篮关联",
+    "englishTitle": "Association Rule Mining & FP-Growth",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据挖掘",
+      "模式发现"
+    ],
+    "analogy": "就像翻看超市几百万张小票，发现买尿布的人顺手买啤酒的概率异常高；FP-Growth 把重复的小票前缀压成一棵紧凑的树省去反复扫盘，再用“提升度”剔除像“买啥都顺便买塑料袋”这种毫无惊喜的伪关联。",
+    "workflow": {
+      "input": "大规模交易篮子事务日志（商品清单、医疗处方或网页共现记录）",
+      "action": "设定最小支持度运行 FP-Growth/ECLAT 挖掘频繁项集，结合置信度、提升度与统计显著性过滤规则",
+      "output": "去冗余、具业务可解释性的强关联规则集合及算法内存/耗时对比"
+    },
+    "researchStyle": [
+      {
+        "label": "模式挖掘算法与剪枝",
+        "percentage": 45
+      },
+      {
+        "label": "大规模事务库评测",
+        "percentage": 35
+      },
+      {
+        "label": "规则显著性与业务解释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SIGMOD 奠基论文：大规模数据库中的项集关联规则挖掘（Agrawal）",
+        "url": "https://openalex.org/W2166559705",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Association Rule Learning（关联规则学习）",
+        "url": "https://en.wikipedia.org/wiki/Association_rule_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构（前缀树/哈希）",
+        "条件概率与统计独立性",
+        "Python（mlxtend）或 C++"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典 FIMI 公开事务数据集在普通笔记本上即可秒级至分钟级跑完",
+      "topVenues": [
+        "KDD",
+        "ICDM",
+        "TKDE",
+        "DMKD"
+      ]
+    }
+  },
+  "ds-6-1-2": {
+    "nodeId": "ds-6-1-2",
+    "title": "行为序列挖掘",
+    "englishTitle": "Sequential Pattern Mining",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据挖掘",
+      "模式发现"
+    ],
+    "analogy": "购物篮只看“同时买了啥”，行为序列挖掘则紧盯“先做啥、再做啥”：比如用户先搜索“降噪耳机”、隔天看“测评视频”、第三天加购“耳罩”，PrefixSpan 顺着前缀投影高效挖出这些高频的先后演变路径。",
+    "workflow": {
+      "input": "按时间戳排序的用户点击流、病程用药轨迹或系统告警事件序列库",
+      "action": "运行 PrefixSpan、SPADE 或带时间间隔约束的序列挖掘，控制最小支持度并过滤闭合/极大模式",
+      "output": "高支持度的典型有序行为模式清单及事件间隔/转化路径分析"
+    },
+    "researchStyle": [
+      {
+        "label": "序列搜索与投影剪枝",
+        "percentage": 50
+      },
+      {
+        "label": "真实日志模式挖掘评测",
+        "percentage": 30
+      },
+      {
+        "label": "序列模式可视化展示",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACM Computing Surveys 综述：序列模式挖掘算法分类体系",
+        "url": "https://openalex.org/W2146606092",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sequential Pattern Mining（序列模式挖掘）",
+        "url": "https://en.wikipedia.org/wiki/Sequential_pattern_mining",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与递归/投影思想",
+        "Python/Java（SPMF 库）",
+        "数据挖掘基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于开源 SPMF 工具库在普通电脑上即可对比十余种序列挖掘算法",
+      "topVenues": [
+        "KDD",
+        "ICDM",
+        "TKDE",
+        "PAKDD"
+      ]
+    }
+  },
+  "ds-6-2-1": {
+    "nodeId": "ds-6-2-1",
+    "title": "不规则簇识别",
+    "englishTitle": "Density-Based Clustering (DBSCAN / HDBSCAN)",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据挖掘",
+      "聚类分析"
+    ],
+    "analogy": "K-Means 像拿圆规画圈，遇到“两个相互套着的半月形”或“弯弯曲曲的河流”人群就会硬生生砍断；DBSCAN 则像把紧密挨在一起的人手拉手连成片，哪怕形状像条龙也能完整圈出来，顺便把孤零零的离群点标成噪声。",
+    "workflow": {
+      "input": "含非凸形状、多密度簇及离群噪声的多维点集或地理坐标数据",
+      "action": "运用空间索引加速邻域查询，调优 DBSCAN 密度阈值（ε, MinPts）或改用层次密度 HDBSCAN",
+      "output": "任意形状的簇划分标签、显式孤立噪声点集及 ARI/NMI 外部一致性指标"
+    },
+    "researchStyle": [
+      {
+        "label": "密度聚类与索引加速",
+        "percentage": 40
+      },
+      {
+        "label": "多形状/多密度基准评测",
+        "percentage": 40
+      },
+      {
+        "label": "超参敏感度与可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACM TODS 经典论文：DBSCAN Revisited, Revisited",
+        "url": "https://openalex.org/W2740924709",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：DBSCAN 密度聚类",
+        "url": "https://en.wikipedia.org/wiki/DBSCAN",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习聚类基础",
+        "距离度量与 KD-Tree/Ball-Tree",
+        "Python（sklearn/hdbscan）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可流畅处理数十万级点集的密度聚类与参数敏感度实验",
+      "topVenues": [
+        "KDD",
+        "VLDB",
+        "ICDM",
+        "TKDE"
+      ]
+    }
+  },
+  "ds-6-2-2": {
+    "nodeId": "ds-6-2-2",
+    "title": "聚类稳定性",
+    "englishTitle": "Clustering Stability & Model Selection",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据挖掘",
+      "聚类分析"
+    ],
+    "analogy": "无监督聚类没有标准答案，怎么知道分 3 类比 5 类更靠谱？就像把同一批豆子轻轻晃一下或随机拿走 10% 重新分组：如果 3 类的边界每次都纹丝不动，说明是真的自然分群；如果 5 类的边界每次都乱跳，说明是在硬凑。",
+    "workflow": {
+      "input": "无标签数据集、候选聚类算法及待选簇数 K 范围",
+      "action": "通过自助法重采样、子采样或添加微小噪声反复聚类，计算多次划分间的 ARI/VI 一致性指数",
+      "output": "不同 K 值的聚类稳定性分布曲线、最优簇数推荐及局部不稳定样本识别"
+    },
+    "researchStyle": [
+      {
+        "label": "重采样评估与统计理论",
+        "percentage": 50
+      },
+      {
+        "label": "多数据集一致性实证",
+        "percentage": 35
+      },
+      {
+        "label": "共识矩阵可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典综述：Clustering Stability: An Overview（von Luxburg）",
+        "url": "https://arxiv.org/abs/1007.1075",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cluster Analysis（聚类分析）",
+        "url": "https://en.wikipedia.org/wiki/Cluster_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "聚类算法与信息论基础",
+        "重采样（Bootstrap）概念",
+        "Python 数据科学栈"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通多核笔记本并行跑几百次重采样聚类即可完成全部评测",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "JMLR",
+        "DMKD"
+      ]
+    }
+  },
+  "ds-7-1-1": {
+    "nodeId": "ds-7-1-1",
+    "title": "用电峰值预测",
+    "englishTitle": "Peak Electricity Load Forecasting",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "时间与空间数据",
+      "时间序列"
+    ],
+    "analogy": "电网不能像仓库那样随便囤电，得提前猜准明天下午最热那小时全城要用多少度；如果用随机划分验证，模型等于“偷看了明天的天气去猜今天”，必须做季节分解并用严格按时间向前的滚动验证来模拟真实调度。",
+    "workflow": {
+      "input": "历史小时/15 分钟级电网负荷序列、气温湿度预报及节假日日历特征",
+      "action": "执行趋势-季节分解（STL），在严格滚动原点验证下对比 ARIMA、LightGBM 与深度时序模型",
+      "output": "未来多时段负荷预测曲线、峰值命中误差及与随机划分的数据泄漏对比"
+    },
+    "researchStyle": [
+      {
+        "label": "时序建模与特征工程",
+        "percentage": 40
+      },
+      {
+        "label": "滚动验证与基准对比",
+        "percentage": 45
+      },
+      {
+        "label": "极值残差与气象分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Energies：基于混合 VMD-LSTM-随机森林的跨季节短期电力负荷预测",
+        "url": "https://openalex.org/W4416501280",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Decomposition of Time Series（时间序列分解）",
+        "url": "https://en.wikipedia.org/wiki/Decomposition_of_time_series",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "时间序列分析基础",
+        "Python（statsmodels/LightGBM/PyTorch）",
+        "防数据泄漏交叉验证"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "统计与树模型单机秒级运行；深度时序模型（PatchTST/iTransformer）可用单卡 GPU",
+      "topVenues": [
+        "IJF",
+        "KDD",
+        "NeurIPS",
+        "IEEE TSG"
+      ]
+    }
+  },
+  "ds-7-1-2": {
+    "nodeId": "ds-7-1-2",
+    "title": "多步预测区间",
+    "englishTitle": "Multi-Horizon Conformal Prediction Intervals",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "时间与空间数据",
+      "时间序列"
+    ],
+    "analogy": "只预测“三天后股价 100 元”几乎注定猜不准，给出“90% 概率落在 92 到 108 元”才真正帮得了决策；保形预测不需要假设误差服从正态分布，直接用历史残差标定区间宽度，并针对越往后越不确定的多步序列动态调宽。",
+    "workflow": {
+      "input": "任意点预测/分位数时序模型、保留校准集残差与未来 H 步测试序列",
+      "action": "应用自适应保形推断（ACI）或分位数保形预测处理非交换性，检验各步长的经验覆盖率与带宽",
+      "output": "满足目标置信水平（如 90%）的紧凑多步预测带及覆盖率-宽度权衡报告"
+    },
+    "researchStyle": [
+      {
+        "label": "保形推断与统计保证",
+        "percentage": 50
+      },
+      {
+        "label": "多步时序基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "分布漂移覆盖率诊断",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：面向回归的归纳置信机（保形预测基础）",
+        "url": "https://openalex.org/W1499689786",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Conformal Prediction（保形预测）",
+        "url": "https://en.wikipedia.org/wiki/Conformal_prediction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与分位数",
+        "时间序列预测基础",
+        "Python（MAPIE/numpy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "保形预测属于轻量级模型无关后处理，普通笔记本即可完成实验",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "AISTATS",
+        "IJF"
+      ]
+    }
+  },
+  "ds-7-2-1": {
+    "nodeId": "ds-7-2-1",
+    "title": "城市热点识别",
+    "englishTitle": "Urban Spatial Hotspot Detection",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "时间与空间数据",
+      "空间分析"
+    ],
+    "analogy": "把全城一年的外卖订单或交通事故全撒在地图上，光看密密麻麻的黑点容易被偶然巧合误导；核密度画出平滑的“热力地形图”，空间自相关（如 Getis-Ord Gi*）则用统计显著性区分哪里是真的稳定热点、哪里只是随机碰巧。",
+    "workflow": {
+      "input": "带经纬度坐标与时间戳的城市点事件数据（POI、打车、警情、投诉）及路网/行政区划",
+      "action": "构建空间权重矩阵，结合核密度估计（KDE）、局部 Moran's I 与 Gi* 统计量识别显著冷热点",
+      "output": "带统计置信度分级的城市冷热点地图及随昼夜/季节演化的空间迁移报告"
+    },
+    "researchStyle": [
+      {
+        "label": "空间统计与显著性检验",
+        "percentage": 45
+      },
+      {
+        "label": "多尺度/带宽敏感度评测",
+        "percentage": 35
+      },
+      {
+        "label": "GIS 地图可视化呈现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ecology 论文：空间自相关与尺度效应分析",
+        "url": "https://openalex.org/W2134367288",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Moran’s I（莫兰指数与空间自相关）",
+        "url": "https://en.wikipedia.org/wiki/Moran%27s_I",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与假设检验",
+        "Python（GeoPandas/PySAL）",
+        "基础 GIS 坐标系概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可基于纽约出租车等公开城市数据进行空间统计与制图",
+      "topVenues": [
+        "SIGSPATIAL",
+        "KDD",
+        "IJGIS",
+        "CEUS"
+      ]
+    }
+  },
+  "ds-7-2-2": {
+    "nodeId": "ds-7-2-2",
+    "title": "站点缺测插值",
+    "englishTitle": "Spatial Interpolation & Kriging for Missing Stations",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "时间与空间数据",
+      "空间分析"
+    ],
+    "analogy": "气象站不可能铺满每平方米土地，想知道两座监测站中间某条街的 PM2.5 或气温，普通反距离加权只看远近，克里金（Kriging）则先用半变异函数学出“这片区域空气质量在空间上多连贯”，不仅给出最优插值，还告诉你猜得有多没底。",
+    "workflow": {
+      "input": "稀疏分布的环境/气象监测站点坐标、观测值及可选地形/高程协变量",
+      "action": "拟合半变异函数或高斯过程核，在空间留块交叉验证下对比 IDW、克里金与时空图神经网络",
+      "output": "连续空间分布栅格图、逐点插值不确定性（克里金方差）及盲站 MAE/RMSE"
+    },
+    "researchStyle": [
+      {
+        "label": "地统计与高斯过程建模",
+        "percentage": 50
+      },
+      {
+        "label": "空间交叉验证对比",
+        "percentage": 30
+      },
+      {
+        "label": "空间场与误差图绘制",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "利用地统计克里金方法补全观测站峰值型缺测数据",
+        "url": "https://openalex.org/W2947274848",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Kriging（克里金插值法）",
+        "url": "https://en.wikipedia.org/wiki/Kriging",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与协方差矩阵",
+        "线性代数",
+        "Python（PyKrige/GeoPandas）或 R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规站点插值单机即可；若扩展至时空图神经网络可用单卡 GPU",
+      "topVenues": [
+        "SIGSPATIAL",
+        "IJGIS",
+        "KDD",
+        "Environmetrics"
+      ]
+    }
+  },
+  "ds-8-1-1": {
+    "nodeId": "ds-8-1-1",
+    "title": "重叠社区发现",
+    "englishTitle": "Overlapping Community Detection in Networks",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "图与网络数据",
+      "图结构分析"
+    ],
+    "analogy": "现实中每个人都不止属于一个圈子——你可能既是“篮球队员”，又是“实验室同门”，还是“老乡会成员”；重叠社区发现打破“一人只能进一个群”的死规矩，利用多标签传播或非负矩阵分解找出这些交叉重叠的社交圈。",
+    "workflow": {
+      "input": "大规模社交、合作或生物蛋白质相互作用网络（可选节点属性与已知真实社区）",
+      "action": "运行 SLPA 标签传播、BIGCLAM 或派系过滤算法，用重叠模块度与 ONMI 指标评估划分质量",
+      "output": "节点到多个社区的隶属度矩阵、跨圈“桥梁节点”清单及社区结构统计"
+    },
+    "researchStyle": [
+      {
+        "label": "图挖掘与社区检测算法",
+        "percentage": 45
+      },
+      {
+        "label": "SNAP/LFR 基准图评测",
+        "percentage": 35
+      },
+      {
+        "label": "大规模图扩展性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Physics Reports 经典综述：Community Detection in Graphs（Fortunato）",
+        "url": "https://arxiv.org/abs/0906.0612",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "New Journal of Physics：社交网络重叠社区的自证伪分层检测",
+        "url": "https://arxiv.org/abs/1912.02903",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与图论基础",
+        "Python（NetworkX/cdlib/igraph）",
+        "矩阵分解或概率建模入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "百万边级网络在普通 16GB 内存笔记本上即可流畅运行",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "ICDM",
+        "TKDE"
+      ]
+    }
+  },
+  "ds-8-1-2": {
+    "nodeId": "ds-8-1-2",
+    "title": "关键节点排序",
+    "englishTitle": "Key Node Ranking & Influence Centrality",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "图与网络数据",
+      "图结构分析"
+    ],
+    "analogy": "判断社交网络里谁最重要有好几种眼光：PageRank 看你是不是被“很多大佬”关注，介数中心性看你是不是卡在两个圈子之间必经的“交通咽喉”，k-shell 看你是不是站在核心铁三角里；排序研究就是在比较谁最能引爆信息传播或稳住网络。",
+    "workflow": {
+      "input": "有向或无向复杂网络拓扑结构（网页链接、引用网、电网、社交网）",
+      "action": "计算度、PageRank、介数中心性及快速近似算法，通过 SIR 传播仿真或蓄意拆点检验排序效果",
+      "output": "节点影响力综合榜单、肯德尔相关系数及网络瓦解/传播范围曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "图中心性与近似算法",
+        "percentage": 45
+      },
+      {
+        "label": "传播仿真与鲁棒性评测",
+        "percentage": 35
+      },
+      {
+        "label": "复杂网络拓扑分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "融合机器学习与中心性的复杂网络关键节点识别框架",
+        "url": "https://openalex.org/W7118816508",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：PageRank 算法",
+        "url": "https://en.wikipedia.org/wiki/PageRank",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论（最短路/特征向量）",
+        "线性代数与马尔可夫链",
+        "Python（NetworkX/igraph）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规复杂网络排序与仿真单机即可；千万级大图近似算法建议大内存与 C++",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "SIGMOD",
+        "WSDM"
+      ]
+    }
+  },
+  "ds-8-2-1": {
+    "nodeId": "ds-8-2-1",
+    "title": "引文关系预测",
+    "englishTitle": "Citation Link Prediction",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "图与网络数据",
+      "图表示学习"
+    ],
+    "analogy": "把学术论文连成一张庞大的引用网，预测一篇新论文可能会引用哪些尚未连线的文献：随机游走把常一起出现的论文映射到相邻位置，负采样则拿随机不相关的论文当反例对比，帮研究者提前发现漏读的“隐藏相关工作”。",
+    "workflow": {
+      "input": "学术引文图（如 OGBL-Citation2、Cora/ArXiv）及按发表年份切分的训练/测试边",
+      "action": "采用随机游走嵌入（Node2Vec）、图神经网络（GCN/SEAL）结合难负采样预测潜在引用连线",
+      "output": "候选引用论文打分排序及 Hits@K、MRR、AUC 链接预测评估结果"
+    },
+    "researchStyle": [
+      {
+        "label": "图表示与负采样建模",
+        "percentage": 45
+      },
+      {
+        "label": "OGB 基准评测与消融",
+        "percentage": 40
+      },
+      {
+        "label": "采样效率与防泄漏检验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "KDD 2016 经典论文：node2vec——可扩展网络特征表示学习",
+        "url": "https://arxiv.org/abs/1607.00653",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Graph Embedding（图嵌入）",
+        "url": "https://en.wikipedia.org/wiki/Graph_embedding",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与深度学习基础",
+        "PyTorch 与 PyG/DGL",
+        "推荐/排序评测指标"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "小图单机 CPU 可跑；OGBL-Citation2 等百万节点大图需单张 16GB–24GB GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "KDD",
+        "WWW"
+      ]
+    }
+  },
+  "ds-8-2-2": {
+    "nodeId": "ds-8-2-2",
+    "title": "动态节点分类",
+    "englishTitle": "Dynamic & Temporal Graph Node Classification",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "图与网络数据",
+      "图表示学习"
+    ],
+    "analogy": "在电商或社交网络里，一个正常账号昨天还在跟朋友聊天，今天突然在一分钟内加了几百个陌生人发广告——它的身份标签和邻居关系都在随时间动态演变；动态图模型用时间编码记住“谁在何时连了谁”，实时识别状态切换。",
+    "workflow": {
+      "input": "带精确时间戳的连续交互边流（如 Wikipedia、Reddit、TGB 基准）与动态节点标签",
+      "action": "结合时间编码（TGAT）、记忆模块（TGN）与因果邻域采样，实时更新节点表示并预测当前类别",
+      "output": "随时间推移的节点分类 AUROC/NDCG 指标及新节点归纳泛化性能"
+    },
+    "researchStyle": [
+      {
+        "label": "时序图神经网络建模",
+        "percentage": 45
+      },
+      {
+        "label": "因果防泄漏基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "动态采样效率优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICLR 经典论文：图卷积网络半监督节点分类（GCN）",
+        "url": "https://arxiv.org/abs/1609.02907",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Graph Neural Network（图神经网络）",
+        "url": "https://en.wikipedia.org/wiki/Graph_neural_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图神经网络（GNN）基础",
+        "序列建模（RNN/Attention）",
+        "PyTorch 与 PyG/TGB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "TGB 标准动态图基准在单张 16GB/24GB GPU 上即可流畅训练",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "KDD",
+        "WWW"
+      ]
+    }
+  },
+  "ds-9-1-1": {
+    "nodeId": "ds-9-1-1",
+    "title": "主题演化追踪",
+    "englishTitle": "Dynamic Topic Modeling & Evolution Tracking",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "文本与多模态数据",
+      "文本分析"
+    ],
+    "analogy": "翻看近三十年计算机顶会论文摘要，就像看一条奔腾的河流：某些老话题慢慢干涸变细，某些新话题（如深度学习）突然汇入爆发，而且“神经网络”这个话题内部的高频词也在不断漂移演变；动态主题模型就是把整条河的脉络画成河流图。",
+    "workflow": {
+      "input": "按年/月切分的时间戳文本语料库（新闻、论文摘要、政策文件、社交媒体）",
+      "action": "运行动态主题模型（DTM）或神经主题模型（BERTopic 动态模式），追踪主题词频漂移与分裂合并",
+      "output": "各主题随时间的热度曲线、关键词演化表及主题连贯度（Coherence）与多样性评测"
+    },
+    "researchStyle": [
+      {
+        "label": "主题建模与演化分析",
+        "percentage": 40
+      },
+      {
+        "label": "连贯度与定性验证",
+        "percentage": 35
+      },
+      {
+        "label": "文本清洗与趋势可视化",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICML 2006 经典论文：Dynamic Topic Models（Blei & Lafferty）",
+        "url": "https://openalex.org/W2072644219",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dynamic Topic Model（动态主题模型）",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_topic_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 NLP 基础",
+        "LDA/句向量聚类入门",
+        "信息可视化基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本可跑通；提取百万篇摘要的 BERT 句向量可用单张入门 GPU 加速",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "KDD",
+        "SIGIR"
+      ]
+    }
+  },
+  "ds-9-1-2": {
+    "nodeId": "ds-9-1-2",
+    "title": "评论观点抽取",
+    "englishTitle": "Aspect-Based Sentiment Analysis (ABSA)",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "文本与多模态数据",
+      "文本分析"
+    ],
+    "analogy": "一条手机好评写着“屏幕超清晰，就是电池掉电太快、客服回复慢”，整句笼统打成“正面”或“负面”都失真；观点抽取像拿着手术刀把评价拆成细颗粒度四元组：（屏幕，清晰，正）、（电池，掉电快，负），精准指明哪好哪差。",
+    "workflow": {
+      "input": "包含复合评价态度的电商商品评论、餐厅点评或服务反馈文本",
+      "action": "通过序列标注、生成式框架或大模型微调，联合抽取方面词、观点词与情感极性三/四元组",
+      "output": "结构化细粒度情感观点表、各产品维度满意度雷达图及元组 F1 评测"
+    },
+    "researchStyle": [
+      {
+        "label": "序列标注与生成建模",
+        "percentage": 45
+      },
+      {
+        "label": "跨领域基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "隐式观点与错误分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Computational Linguistics 经典论文：基于词典的情感分析方法",
+        "url": "https://openalex.org/W2084046180",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sentiment Analysis（情感分析）",
+        "url": "https://en.wikipedia.org/wiki/Sentiment_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NLP 与情感分析基础",
+        "Python 与 PyTorch/HuggingFace",
+        "序列标注（BIO）概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "SemEval 等经典 ABSA 数据集轻量，单张 12GB–24GB GPU 即可微调 T5/BERT",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "WWW",
+        "TKDE"
+      ]
+    }
+  },
+  "ds-9-2-1": {
+    "nodeId": "ds-9-2-1",
+    "title": "图文匹配排序",
+    "englishTitle": "Cross-Modal Image-Text Retrieval & Ranking",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "文本与多模态数据",
+      "跨模态检索"
+    ],
+    "analogy": "在相册里输入“海边奔跑的金毛犬”，系统瞬间从十万张照片里把最贴切的那几张排到最前面；图文匹配把图片和文字同时投影到同一个语义坐标系里，先用双塔对比学习高速海选，再用精排模型把细微差距排准。",
+    "workflow": {
+      "input": "大规模图文配对库及用户的文本搜图或以图搜文查询请求",
+      "action": "采用对比学习双塔编码与向量索引（FAISS）初筛，结合交叉注意力重排优化 Recall@K 与延迟",
+      "output": "高召回、低延迟的跨模态检索引擎及“召回率-检索耗时”性能曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "对比学习与检索排序",
+        "percentage": 40
+      },
+      {
+        "label": "Recall@K 与耗时评测",
+        "percentage": 35
+      },
+      {
+        "label": "向量索引系统工程",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE JSTARS：基于图神经网络的跨模态图文匹配检索",
+        "url": "https://openalex.org/W4312272363",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cross-Modal Retrieval（跨模态检索）",
+        "url": "https://en.wikipedia.org/wiki/Cross-modal_retrieval",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息检索与向量相似度",
+        "PyTorch 与 CLIP 基础",
+        "FAISS/Milvus 近似检索入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "推理与向量索引构建单张消费级 GPU 即可；大规模端到端对比训练需多卡",
+      "topVenues": [
+        "SIGIR",
+        "CVPR",
+        "ACM MM",
+        "KDD"
+      ]
+    }
+  },
+  "ds-9-2-2": {
+    "nodeId": "ds-9-2-2",
+    "title": "缺失模态补全",
+    "englishTitle": "Multimodal Learning with Missing Modalities",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "文本与多模态数据",
+      "跨模态检索"
+    ],
+    "analogy": "多模态诊断模型平时同时看 CT、血检和病历，可到了基层医院患者只拍了 CT 没做血检；如果模型直接报错或把空缺填零就会崩盘。缺失模态补全就像先利用共享潜空间，从已有的 CT 里推演出缺失模态的近似表征，让模型缺条腿也能稳稳推理。",
+    "workflow": {
+      "input": "训练或推理阶段随机缺失部分模态（如缺图像、缺音频或缺文本）的多模态数据集",
+      "action": "通过模态丢弃训练、跨模态掩码重建、共享潜空间对齐或提示学习补偿缺失信息",
+      "output": "在不同缺失率（10%–70%）下性能退化缓慢的鲁棒多模态模型及对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "跨模态对齐与重建建模",
+        "percentage": 45
+      },
+      {
+        "label": "多缺失率鲁棒性评测",
+        "percentage": 35
+      },
+      {
+        "label": "潜空间分布可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scientific Reports：面向缺失模态的鲁棒多模态专家学习",
+        "url": "https://openalex.org/W7171953461",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multimodal Learning（多模态学习）",
+        "url": "https://en.wikipedia.org/wiki/Multimodal_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "多模态融合与注意力机制",
+        "自编码器/对比学习基础",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多模态情绪/医疗基准在单张 16GB/24GB GPU 上即可完成训练",
+      "topVenues": [
+        "CVPR",
+        "NeurIPS",
+        "ACM MM",
+        "AAAI"
+      ]
+    }
+  },
+  "ds-10-1-1": {
+    "nodeId": "ds-10-1-1",
+    "title": "政策效果估计",
+    "englishTitle": "Policy Evaluation via Difference-in-Differences",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "因果与实验",
+      "观测研究"
+    ],
+    "analogy": "某市实行限行后 PM2.5 降了 10%，但这可能是今年刚好风大；双重差分找一个没限行、此前走势一模一样的邻市当对照，如果邻市同期也降了 4%，那两次相减扣掉共同天气趋势后，剩下的 6% 才是限行政策的真实净效果。",
+    "workflow": {
+      "input": "包含处理组与对照组的跨期面板观测数据（如政策实施前后的城市、企业指标）",
+      "action": "先做平行趋势与安慰剂检验，再用双重差分（DID）、交错 DID 稳健估计量或合成控制法估计因果效应",
+      "output": "平均处理效应（ATT）估计值、动态事件研究图及平行趋势敏感度边界"
+    },
+    "researchStyle": [
+      {
+        "label": "因果识别与计量建模",
+        "percentage": 50
+      },
+      {
+        "label": "平行趋势与安慰剂检验",
+        "percentage": 35
+      },
+      {
+        "label": "面板数据清洗与绘图",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "QJE 经典论文：How Much Should We Trust Differences-In-Differences Estimates?",
+        "url": "https://openalex.org/W2096684396",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Difference in Differences（双重差分法）",
+        "url": "https://en.wikipedia.org/wiki/Difference_in_differences",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计量经济学与回归基础",
+        "因果推断（潜在结果框架）",
+        "R/Stata 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "面板计量与安慰剂检验在普通笔记本上即可快速完成",
+      "topVenues": [
+        "Econometrica",
+        "AER",
+        "JASA",
+        "KDD"
+      ]
+    }
+  },
+  "ds-10-1-2": {
+    "nodeId": "ds-10-1-2",
+    "title": "混杂偏差校正",
+    "englishTitle": "Confounding Bias Adjustment & Propensity Score",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "因果与实验",
+      "观测研究"
+    ],
+    "analogy": "统计发现“吃昂贵保健品的人更长寿”，但往往是因为本来就富裕、常体检的人才会买它（混杂因子）；倾向得分匹配就像在没吃保健品的人里，专门挑出和吃的人一样富裕、同龄、同作息的“双胞胎对照”，拉平起跑线后再比。",
+    "workflow": {
+      "input": "存在选择偏差的非随机观测数据（处理变量、结果变量与多维协变量）",
+      "action": "估计倾向得分并执行匹配、逆概率加权（IPW）或双重稳健估计（AIPW），核查协变量平衡度（SMD）",
+      "output": "去混杂后的因果效应估计、平衡度 Love Plot 及未观测混杂敏感度分析"
+    },
+    "researchStyle": [
+      {
+        "label": "因果估计与去偏算法",
+        "percentage": 50
+      },
+      {
+        "label": "平衡度诊断与仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "敏感度分析与实证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Biometrika 奠基论文：倾向得分在观测研究因果推断中的核心作用",
+        "url": "https://openalex.org/W2150291618",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Propensity Score Matching（倾向得分匹配）",
+        "url": "https://en.wikipedia.org/wiki/Propensity_score_matching",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与逻辑回归",
+        "潜在结果与因果图基础",
+        "Python（DoWhy/EconML）或 R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成常规倾向得分、双重稳健估计与半合成基准实验",
+      "topVenues": [
+        "JASA",
+        "Biometrika",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "ds-10-2-1": {
+    "nodeId": "ds-10-2-1",
+    "title": "样本量规划",
+    "englishTitle": "Sample Size & Power Analysis for Online Experiments",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "因果与实验",
+      "在线实验"
+    ],
+    "analogy": "上线一个新按钮做 A/B 测试，如果只看 50 个用户就下结论，大概率把随机波动当成重大利好；样本量规划就像开实验前的“预算精算师”，提前算清要抓出 0.5% 的真实提升且八成把握不漏检，到底需要跑多少流量、开几天。",
+    "workflow": {
+      "input": "历史核心指标的均值与方差、显著性水平 α、目标统计功效与最小可检测效应（MDE）",
+      "action": "推导解析公式或模拟重尾/比值指标、网络效应与序贯偷看（Peeking）场景下的所需样本量",
+      "output": "实验流量与周期规划表、功效曲线及 A/A 模拟的一类错误率校准验证"
+    },
+    "researchStyle": [
+      {
+        "label": "实验设计与功效理论",
+        "percentage": 50
+      },
+      {
+        "label": "蒙特卡洛 A/A 仿真",
+        "percentage": 30
+      },
+      {
+        "label": "平台化计算工具实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典条目：Online Controlled Experiments and A/B Testing（Kohavi）",
+        "url": "https://openalex.org/W4300879629",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：A/B Testing（A/B 测试）",
+        "url": "https://en.wikipedia.org/wiki/A/B_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与假设检验",
+        "A/B 测试基本流程",
+        "Python（scipy/statsmodels）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯 CPU 普通笔记本即可跑完上万次 A/A 与功效蒙特卡洛模拟",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "WSDM",
+        "JASA"
+      ]
+    }
+  },
+  "ds-10-2-2": {
+    "nodeId": "ds-10-2-2",
+    "title": "指标方差缩减",
+    "englishTitle": "Variance Reduction in A/B Testing (CUPED)",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "因果与实验",
+      "在线实验"
+    ],
+    "analogy": "比较两种教学方法时，如果直接看期末考分，本来就是学霸的同学会把整组平均分拉得波动很大；CUPED 就像先扣除每个同学实验前的期中基础分，只看“各自进步了多少”，一下把噪声压小大半，不用多花流量就能提前看清谁更有效。",
+    "workflow": {
+      "input": "A/B 测试期间的用户目标指标观测值与实验前期的历史协变量特征",
+      "action": "应用 CUPED 线性协变量调整、机器学习扩展（CUPAC/MLRATE）或异常值截尾并检验无偏性",
+      "output": "方差缩减比例、等效节省样本量/实验天数及置信区间收窄对比"
+    },
+    "researchStyle": [
+      {
+        "label": "统计方差缩减算法",
+        "percentage": 50
+      },
+      {
+        "label": "A/A 与真实实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "防过拟合与交叉拟合",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "在线实验方差缩减：融合实验前与实验期协变量的回归调整方法",
+        "url": "https://arxiv.org/abs/2410.09027",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Wiley 统计百科条目：控制变量法（Control Variates）",
+        "url": "https://openalex.org/W4232943939",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计（协方差/线性回归）",
+        "A/B 测试与假设检验",
+        "Python 与 scikit-learn"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可在公开实验数据集上验证 CUPED 与 MLRATE 的方差缩减",
+      "topVenues": [
+        "WSDM",
+        "KDD",
+        "WWW",
+        "JASA"
+      ]
+    }
+  },
+  "ds-11-1-1": {
+    "nodeId": "ds-11-1-1",
+    "title": "高维投影失真",
+    "englishTitle": "Dimensionality Reduction & Projection Distortion",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "可视分析",
+      "可视编码"
+    ],
+    "analogy": "把立体的地球仪硬压成一张平面世界地图，格陵兰岛就会被拉大得像非洲一样；用 t-SNE 或 UMAP 把几百维数据压到二维散点图也一样，图上靠得近的点在高维空间可能其实隔着十万八千里，失真研究就是用“体检表”标出哪些地方被压变形了。",
+    "workflow": {
+      "input": "高维特征矩阵（如单细胞基因、大模型嵌入）及 PCA/t-SNE/UMAP 生成的二维投影",
+      "action": "计算邻域保持率（Trustworthiness/Continuity）、全局距离相关性并绘制局部拉伸/撕裂热力图",
+      "output": "多维投影保真度对比榜单及叠加在散点图上的失真诊断视觉编码"
+    },
+    "researchStyle": [
+      {
+        "label": "保真度量与视觉诊断",
+        "percentage": 45
+      },
+      {
+        "label": "多算法超参实证评测",
+        "percentage": 30
+      },
+      {
+        "label": "交互式前端可视化原型",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：UMAP 统一流形逼近与投影降维算法",
+        "url": "https://arxiv.org/abs/1802.03426",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "PeerJ CS 综述：降维算法的挑战、局限与创新方案",
+        "url": "https://openalex.org/W4412177632",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与降维算法",
+        "信息可视化基础",
+        "Python（umap-learn）或 D3.js"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规高维数据集降维与邻域保持率计算在普通笔记本上即可完成",
+      "topVenues": [
+        "IEEE VIS",
+        "TVCG",
+        "EuroVis",
+        "CHI"
+      ]
+    }
+  },
+  "ds-11-1-2": {
+    "nodeId": "ds-11-1-2",
+    "title": "不确定性表达",
+    "englishTitle": "Uncertainty Visualization & Perceptual Accuracy",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "可视分析",
+      "可视编码"
+    ],
+    "analogy": "台风路径预报图如果只画一条实线，大家会以为台风只砸那个点；但画上大喇叭“误差锥”，又容易让人误以为台风本身在变胖。不确定性可视化研究用分位数带、假设结果动画（HOPs）还是模糊渐变，才能让普通人最不容易看错做错决定。",
+    "workflow": {
+      "input": "带概率分布或预测区间的科学/业务数据及多种不确定性视觉编码方案",
+      "action": "设计对照可视化图表并开展受控用户感知实验，测量受试者的概率判断误差与决策质量",
+      "output": "不同编码在各类阅读任务下的认知偏差对比及面向真实场景的设计规范"
+    },
+    "researchStyle": [
+      {
+        "label": "视觉编码与原型设计",
+        "percentage": 35
+      },
+      {
+        "label": "受控感知用户实验",
+        "percentage": 45
+      },
+      {
+        "label": "贝叶斯/统计实验分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CACM 经典论文：叙事表达能为信息可视化带来什么",
+        "url": "https://openalex.org/W2112468969",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data and Information Visualization（数据与信息可视化）",
+        "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息可视化与视觉感知",
+        "概率统计与实验设计",
+        "D3.js / Vega-Lite / Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯浏览器前端原型与统计分析，普通笔记本即可完成全部研究",
+      "topVenues": [
+        "IEEE VIS",
+        "TVCG",
+        "CHI",
+        "EuroVis"
+      ]
+    }
+  },
+  "ds-11-2-1": {
+    "nodeId": "ds-11-2-1",
+    "title": "关联视图探索",
+    "englishTitle": "Multiple Coordinated Views & Cross-Filtering",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "可视分析",
+      "交互分析"
+    ],
+    "analogy": "像汽车仪表盘加导航大屏的联动：你在地图上用鼠标框选“海淀区”，旁边的柱状图瞬间只高亮海淀的房价分布，折线图也同步切到海淀近五年的走势；研究联动探索就是要让多张图既配合丝滑不卡顿，又不会把用户眼球晃花。",
+    "workflow": {
+      "input": "多维结构化数据集（时间、空间、类别、数值）及多视图交互分析界面",
+      "action": "优化刷选联动（Cross-filtering）后台预聚合与查询延迟，并通过用户实验评估任务用时与发现深度",
+      "output": "低延迟（<100ms）关联视图原型系统、交互日志模式与探索效率评测"
+    },
+    "researchStyle": [
+      {
+        "label": "交互系统设计与实现",
+        "percentage": 45
+      },
+      {
+        "label": "用户探索实验与日志分析",
+        "percentage": 35
+      },
+      {
+        "label": "预聚合与响应延迟优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Technometrics 经典论文：Brushing Scatterplots（Becker & Cleveland）",
+        "url": "https://openalex.org/W2914973542",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Brushing and Linking（刷选与联动）",
+        "url": "https://en.wikipedia.org/wiki/Brushing_and_linking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "前端开发（JS/D3/Vega-Lite/Mosaic）",
+        "DuckDB-Wasm 或 SQL 基础",
+        "人机交互评测基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可流畅构建浏览器端联动视图原型与延迟基准测试",
+      "topVenues": [
+        "IEEE VIS",
+        "TVCG",
+        "CHI",
+        "EuroVis"
+      ]
+    }
+  },
+  "ds-11-2-2": {
+    "nodeId": "ds-11-2-2",
+    "title": "大规模散点渲染",
+    "englishTitle": "Large-Scale Scatterplot Rendering & Progressive Sampling",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "可视分析",
+      "交互分析"
+    ],
+    "analogy": "往一块普通屏幕上直接画一千万个散点，不仅浏览器瞬间卡死，而且所有点叠在一起糊成一团黑（过度绘制）；六边形分箱、密度栅格化（Datashader）和渐进采样就像先粗后细地逐层显影，既保住 60 帧流畅拖动，又能看清内部浓淡和离群孤点。",
+    "workflow": {
+      "input": "百万至十亿级二维带类别/属性散点坐标数据",
+      "action": "结合六边形分箱、蓝噪声/保留离群点的渐进采样及 WebGL/GPU 并行栅格化实现交互渲染",
+      "output": "首帧极速呈现、无过度绘制失真的散点渲染器及帧率/视觉保真度对比"
+    },
+    "researchStyle": [
+      {
+        "label": "采样与聚合渲染算法",
+        "percentage": 40
+      },
+      {
+        "label": "WebGL/GPU 工程与测速",
+        "percentage": 40
+      },
+      {
+        "label": "视觉保真与离群点评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "JCGS 论文：广义散点图矩阵（The Generalized Pairs Plot）",
+        "url": "https://openalex.org/W2082695959",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Scatter Plot（散点图）",
+        "url": "https://en.wikipedia.org/wiki/Scatter_plot",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机图形学/WebGL 基础",
+        "数据结构（四叉树/R树）",
+        "Python（Datashader）或 JS"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "测试千万级点集的 GPU 交互渲染帧率建议配备独立显卡（含主流集显对比）",
+      "topVenues": [
+        "IEEE VIS",
+        "TVCG",
+        "EuroVis",
+        "SIGMOD"
+      ]
+    }
+  },
+  "ds-12-1-1": {
+    "nodeId": "ds-12-1-1",
+    "title": "血缘追踪",
+    "englishTitle": "Column-Level Data Lineage Tracking",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据治理",
+      "数据管理"
+    ],
+    "analogy": "发现老板日报里的“净利润”数字突然错了，血缘追踪就像给每一列数据画了一张“族谱”：顺着上游一查，就能追到它是哪三条 SQL 从哪个订单表算出来的；反之，改一张底层表前也能先查族谱，提前通知下游所有会受影响的报表。",
+    "workflow": {
+      "input": "数据仓库/ETL 管道中的海量 SQL 脚本、Spark 作业代码与查询审计日志",
+      "action": "解析 SQL 抽象语法树（如 SQLGlot）与执行计划，构建跨表跨作业的列级有向依赖图",
+      "output": "交互式列级血缘拓扑图、变更影响范围分析及复杂 UDF 场景下的解析准确率"
+    },
+    "researchStyle": [
+      {
+        "label": "SQL 解析与静态分析",
+        "percentage": 50
+      },
+      {
+        "label": "图谱构建与影响评测",
+        "percentage": 30
+      },
+      {
+        "label": "真实数仓复杂场景工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FnTDB 经典综述：Provenance in Databases（Why, How, and Where）",
+        "url": "https://openalex.org/W2167541073",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "Springer 数据工程条目：Data Lineage（数据血缘）",
+        "url": "https://openalex.org/W4253160273",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "SQL 与数据库原理",
+        "编译原理/AST 基础",
+        "Python（sqlglot）与图数据库入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可解析上万条 SQL 脚本并构建列级血缘图",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "SoCC"
+      ]
+    }
+  },
+  "ds-12-1-2": {
+    "nodeId": "ds-12-1-2",
+    "title": "元数据检索",
+    "englishTitle": "Dataset Discovery & Metadata Search",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据治理",
+      "数据管理"
+    ],
+    "analogy": "大公司数据湖里躺着几十万张表，名字全是“tmp_t1_final_v2”，分析师找张能用的表比大海捞针还难；元数据检索把表结构、业务术语表、字段样例和血缘热度建好语义索引，让你像用搜索引擎一样一搜“活跃用户”就找到最权威的那张表。",
+    "workflow": {
+      "input": "企业数据湖的表/列元数据、业务术语表、数据画像统计及用户自然语言检索需求",
+      "action": "融合关键词、语义向量索引与基于内容重叠的表格关联发现（Union/Join Search）完成排序",
+      "output": "按相关性与可信度排序的候选数据表榜单及 NDCG/Recall 检索评估"
+    },
+    "researchStyle": [
+      {
+        "label": "表格发现与语义检索",
+        "percentage": 45
+      },
+      {
+        "label": "数据湖基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "元数据目录系统工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "面向商业智能数据湖的元数据管理框架",
+        "url": "https://openalex.org/W4408848465",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Metadata Management（元数据管理）",
+        "url": "https://en.wikipedia.org/wiki/Metadata_management",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息检索（BM25/向量检索）",
+        "数据库元数据与 SQL",
+        "Python 与数据治理概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开数据湖发现基准（如 Santos/TUS），单机即可完成索引与评测",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "SIGIR"
+      ]
+    }
+  },
+  "ds-12-2-1": {
+    "nodeId": "ds-12-2-1",
+    "title": "统计发布误差",
+    "englishTitle": "Differentially Private Statistical Release",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据治理",
+      "隐私与公平"
+    ],
+    "analogy": "医院想对外公布各科室平均年龄做科研，又怕坏人通过“对比昨天和今天”反推出某位新病人的真实年龄；差分隐私就像往统计结果里撒一把精心算好剂量的随机噪声，隐私预算 ε 越紧，噪声越大、隐私越安全，但数据可用度也越低。",
+    "workflow": {
+      "input": "含个人敏感信息的原始统计表、待发布查询负载（计数/直方图/边际）与隐私预算 (ε, δ)",
+      "action": "计算查询敏感度，应用拉普拉斯/高斯机制及后处理一致性优化，平衡严格隐私保证与发布误差",
+      "output": "满足 (ε, δ)-差分隐私的发布统计表/合成数据及“隐私预算-误差”权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "隐私机制与数学证明",
+        "percentage": 55
+      },
+      {
+        "label": "隐私-效用权衡评测",
+        "percentage": 30
+      },
+      {
+        "label": "后处理一致性优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TCC 2006 奠基论文：向私有数据分析的敏感度校准噪声（差分隐私）",
+        "url": "https://openalex.org/W1873763122",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Differential Privacy（差分隐私）",
+        "url": "https://en.wikipedia.org/wiki/Differential_privacy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与微积分",
+        "差分隐私基础定义",
+        "Python（OpenDP/Diffprivlib）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "绝大多数统计发布与隐私-效用仿真可在普通笔记本上完成",
+      "topVenues": [
+        "CCS",
+        "IEEE S&P",
+        "USENIX Security",
+        "VLDB"
+      ]
+    }
+  },
+  "ds-12-2-2": {
+    "nodeId": "ds-12-2-2",
+    "title": "分群预测偏差",
+    "englishTitle": "Subgroup Prediction Bias & Calibration Fairness",
+    "breadcrumb": [
+      "数据科学与大数据技术",
+      "数据治理",
+      "隐私与公平"
+    ],
+    "analogy": "把一款违约预测模型用在全网用户上看似整体很准，但按地区或年龄切开看校准曲线，却发现给甲群打 0.8 分的人实际违约八成，给乙群打 0.8 分的人其实只违约五成；分群偏差分析专门照出这种隐藏的“双重标准”，并权衡校准与机会均等。",
+    "workflow": {
+      "input": "带多维受保护/业务分组属性的数据集、模型预测概率得分与真实观测标签",
+      "action": "分群绘制校准曲线并计算机会均等差、误报率差与多校准（Multicalibration）偏差",
+      "output": "跨交叉子群的预测偏差体检报告、不可能性权衡分析及分组后处理校准方案"
+    },
+    "researchStyle": [
+      {
+        "label": "分群校准与公平度量",
+        "percentage": 45
+      },
+      {
+        "label": "统计审计与可视化诊断",
+        "percentage": 35
+      },
+      {
+        "label": "后处理去偏算法评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2016 经典论文：监督学习中的机会均等（Hardt 等）",
+        "url": "https://arxiv.org/abs/1610.02413",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "ITCS 2012 经典论文：Fairness Through Awareness（Dwork 等）",
+        "url": "https://openalex.org/W2100960835",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与校准曲线",
+        "机器学习分类与阈值",
+        "Python（Fairlearn/sklearn）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可在 Folktables 等真实社会经济基准上完成分群审计",
+      "topVenues": [
+        "FAccT",
+        "NeurIPS",
+        "KDD",
+        "ICML"
+      ]
+    }
+  }
+}

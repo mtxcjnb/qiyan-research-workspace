@@ -1,0 +1,6432 @@
+{
+  "cs-1-1-1": {
+    "nodeId": "cs-1-1-1",
+    "title": "算子开发与内核优化",
+    "englishTitle": "Kernel Optimization",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "AI 基础设施"
+    ],
+    "analogy": "大模型运行就像厨师按菜谱做菜，算子开发就是帮厨师把“切菜、起锅、翻炒”合并成一步，通过榨干 GPU 显卡的硬件极限，让大模型生成速度翻倍、显存占用减半。",
+    "workflow": {
+      "input": "PyTorch 等框架里写好的深度学习模型代码",
+      "action": "用 C++ / CUDA / Triton 重写底层计算逻辑，精细控制 GPU 显存读写与线程调度",
+      "output": "速度提升 2–5 倍的高性能自定义算子库（如 FlashAttention）"
+    },
+    "researchStyle": [
+      {
+        "label": "底层系统工程",
+        "percentage": 75
+      },
+      {
+        "label": "硬件架构分析",
+        "percentage": 20
+      },
+      {
+        "label": "数学公式推导",
+        "percentage": 5
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness（NeurIPS 2022）",
+        "url": "https://arxiv.org/abs/2205.14135",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：Dao-AILab/flash-attention（CUDA 高性能注意力算子库）",
+        "url": "https://github.com/Dao-AILab/flash-attention",
+        "tag": "开源仓库"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C/C++ 编程基础",
+        "计算机组成原理（理解缓存、线程与内存层级）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张消费级 NVIDIA 显卡即可入门，无需百卡集群",
+      "topVenues": [
+        "MLSys",
+        "OSDI",
+        "SOSP",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-1-1-2": {
+    "nodeId": "cs-1-1-2",
+    "title": "分布式训练与并行计算",
+    "englishTitle": "Distributed Training & Parallel Computing",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "AI 基础设施"
+    ],
+    "analogy": "训练千亿大模型就像几百名木匠合造一艘巨轮，既要把图纸分摊到不同工位，又要精准错开搬运木料的走廊，哪怕中途有工匠请假也能秒级顶上，不让全船停工。",
+    "workflow": {
+      "input": "超大规模神经网络架构、TB 级训练语料与多机多卡集群拓扑",
+      "action": "组合数据/张量/流水线/专家并行策略，重叠通信与计算并设计容错恢复机制",
+      "output": "扩展效率接近线性、支持断点秒级续训的分布式训练框架"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式系统工程",
+        "percentage": 60
+      },
+      {
+        "label": "性能剖析与调优",
+        "percentage": 25
+      },
+      {
+        "label": "调度与建模分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models（SC 2020）",
+        "url": "https://arxiv.org/abs/1910.02054",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data parallelism（数据并行基础概念）",
+        "url": "https://en.wikipedia.org/wiki/Data_parallelism",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "并行计算与计算机网络基础",
+        "CUDA 编程常识"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "原理可用多卡机验证，大规模扩展实验通常依赖课题组多机集群",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "MLSys",
+        "SC"
+      ]
+    }
+  },
+  "cs-1-1-3": {
+    "nodeId": "cs-1-1-3",
+    "title": "推理引擎与模型加速",
+    "englishTitle": "Inference Engines & Model Acceleration",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "AI 基础设施"
+    ],
+    "analogy": "如果说训练是供模型寒窗苦读，推理加速就是帮它在考场用速记法答题：把精装词典压缩成口袋本（量化）、随手整理草稿纸（KV Cache 管理），让上千考生同时交卷不排队。",
+    "workflow": {
+      "input": "已训练完成的大模型权重、并发推理请求与延迟/吞吐约束",
+      "action": "实施低比特量化、剪枝、PagedAttention 显存分页与投机解码等加速技术",
+      "output": "吞吐大幅提升、首字延迟更低的高并发推理服务引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "系统实现与优化",
+        "percentage": 55
+      },
+      {
+        "label": "算法压缩与实验",
+        "percentage": 30
+      },
+      {
+        "label": "数值分析与理论",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention（SOSP 2023）",
+        "url": "https://arxiv.org/abs/2309.06180",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：vllm-project/vllm（高吞吐大模型推理与服务引擎）",
+        "url": "https://github.com/vllm-project/vllm",
+        "tag": "开源仓库"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "PyTorch 与 Transformer 结构",
+        "C++/CUDA 基础",
+        "操作系统内存管理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张至四张 24GB 显卡即可复现主流 7B–70B 推理优化实验",
+      "topVenues": [
+        "SOSP",
+        "OSDI",
+        "MLSys",
+        "ICML"
+      ]
+    }
+  },
+  "cs-1-1-4": {
+    "nodeId": "cs-1-1-4",
+    "title": "AI 编译器与图优化",
+    "englishTitle": "AI Compilers & Graph Optimization",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "AI 基础设施"
+    ],
+    "analogy": "AI 编译器就像精通多国厨艺的自动化翻译总管：你只需用统一的菜单写出模型，它就能自动删掉多余工序、重新排好火候，并翻译成 GPU、TPU 或手机芯片最擅长的指令。",
+    "workflow": {
+      "input": "来自 PyTorch/ONNX 的高层计算图与目标硬件的架构描述",
+      "action": "在 MLIR/TVM/XLA 上做图重写、算子融合、循环调度搜索与后端代码生成",
+      "output": "跨异构芯片高效运行、免手工调参的编译后模型执行代码"
+    },
+    "researchStyle": [
+      {
+        "label": "编译器设计与开发",
+        "percentage": 60
+      },
+      {
+        "label": "自动搜索与调优",
+        "percentage": 25
+      },
+      {
+        "label": "形式化与程序分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MLIR: Scaling Compiler Infrastructure for Domain Specific Computation（CGO 2021）",
+        "url": "https://openalex.org/W3122286897",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：MLIR (software)（多级中间表示编译器基础设施）",
+        "url": "https://en.wikipedia.org/wiki/MLIR_(software)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C++ 编程",
+        "编译原理基础（IR、Pass）",
+        "计算机体系结构"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "常规开发与 CPU/单卡 GPU 验证无需大型集群，适合个人起步",
+      "topVenues": [
+        "ASPLOS",
+        "PLDI",
+        "CGO",
+        "MLSys"
+      ]
+    }
+  },
+  "cs-1-1-5": {
+    "nodeId": "cs-1-1-5",
+    "title": "AI 集群调度与算力管理",
+    "englishTitle": "AI Cluster Scheduling & Resource Management",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "AI 基础设施"
+    ],
+    "analogy": "面对成百上千张昂贵显卡，集群调度器就像繁忙机场的塔台：白天把跑道优先让给赶时间的在线推理航班，深夜则安排耗时长的训练货运机起飞，避免机位空置和连环延误。",
+    "workflow": {
+      "input": "多租户提交的训练/推理作业队列、异构 GPU 状态与网络拓扑",
+      "action": "设计拓扑感知放置、抢占式弹性调度与训推混部策略，权衡公平性与利用率",
+      "output": "显著降低排队等待时间与集群空转成本的智能算力调度系统"
+    },
+    "researchStyle": [
+      {
+        "label": "系统架构与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "调度算法与优化",
+        "percentage": 35
+      },
+      {
+        "label": "真实负载数据分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Entropy-Guided Hierarchical Scheduling for Elastic Distributed Deep Learning（2026）",
+        "url": "https://openalex.org/W7153257298",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Job scheduler（作业调度器原理与分类）",
+        "url": "https://en.wikipedia.org/wiki/Job_scheduler",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统与分布式系统",
+        "运筹学与组合优化基础",
+        "Go 或 Python 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可基于公开集群 Trace 做离散事件仿真，并用小规模 GPU 集群实测",
+      "topVenues": [
+        "NSDI",
+        "OSDI",
+        "EuroSys",
+        "ATC"
+      ]
+    }
+  },
+  "cs-1-2-1": {
+    "nodeId": "cs-1-2-1",
+    "title": "基础模型架构与预训练",
+    "englishTitle": "Foundation Model Architecture & Pre-training",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "自然语言处理与大语言模型"
+    ],
+    "analogy": "设计基础模型就像在建造一座超级图书馆的大脑：与其让它每读一页都回头翻遍整馆（标准注意力），不如改用精简笔记（Mamba）或按学科分派专家（MoE），用更少能耗读透人类知识。",
+    "workflow": {
+      "input": "万亿级清洗后的多语言网页、代码与科学文献语料",
+      "action": "提出线性注意力、SSM 或 MoE 路由新结构，调试词表、数据配比与缩放规律",
+      "output": "在同等算力预算下困惑度更低、长程建模能力更强的开源基座模型"
+    },
+    "researchStyle": [
+      {
+        "label": "模型设计与消融实验",
+        "percentage": 45
+      },
+      {
+        "label": "大规模训练工程",
+        "percentage": 35
+      },
+      {
+        "label": "数据工程与配比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces（2023）",
+        "url": "https://arxiv.org/abs/2312.00752",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transformer (deep learning)（Transformer 架构详解）",
+        "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与 Transformer 原理",
+        "PyTorch 与线性代数",
+        "概率统计基础"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "架构验证可从百兆参数起步，但预训练对比实验通常需要多卡甚至多机集群",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "ACL"
+      ]
+    }
+  },
+  "cs-1-2-2": {
+    "nodeId": "cs-1-2-2",
+    "title": "模型对齐与后训练",
+    "englishTitle": "Model Alignment & Post-Training",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "自然语言处理与大语言模型"
+    ],
+    "analogy": "刚预训练完的大模型像博览群书却不懂礼数的百科全书，后训练就是请导师做“实习带教”：通过打分纠偏（RLHF/DPO）和鼓励打草稿慢思考，教会它既说得准确又合乎人类意图。",
+    "workflow": {
+      "input": "基础语言模型、人类偏好对比数据与可验证的数学/代码推理题库",
+      "action": "运行监督微调、DPO/GRPO 强化学习与过程奖励建模，探索推理时算力扩展",
+      "output": "指令遵循可靠、具备深度推理链且回答符合安全偏好的对齐模型"
+    },
+    "researchStyle": [
+      {
+        "label": "强化学习与对齐算法",
+        "percentage": 45
+      },
+      {
+        "label": "数据构建与评测",
+        "percentage": 35
+      },
+      {
+        "label": "训练稳定性调优",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model（NeurIPS 2023）",
+        "url": "https://arxiv.org/abs/2305.18290",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reinforcement learning from human feedback（RLHF 词条）",
+        "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习基础（策略梯度）",
+        "PyTorch 与大模型微调",
+        "NLP 基本概念"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "对 7B 模型做 LoRA/DPO 或 GRPO 通常需要 1–8 张高显存 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "ICML",
+        "ACL"
+      ]
+    }
+  },
+  "cs-1-2-3": {
+    "nodeId": "cs-1-2-3",
+    "title": "检索增强生成与长上下文",
+    "englishTitle": "RAG & Long-Context",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "自然语言处理与大语言模型"
+    ],
+    "analogy": "大模型本身像闭卷考试，容易记混细节；RAG 和长上下文就像允许它带一本可快速翻查的参考书进考场，先准确定位关键段落再作答，大幅降低胡编乱造的概率。",
+    "workflow": {
+      "input": "领域文档库（论文、百科、代码仓）与用户的复杂多跳问题",
+      "action": "设计文档切分、稠密/图结构检索与重排序流程，或改进长序列位置编码与注意力压缩策略",
+      "output": "答案带原文依据、事实准确率更高且推理开销可控的检索问答系统"
+    },
+    "researchStyle": [
+      {
+        "label": "实验设计与评测",
+        "percentage": 45
+      },
+      {
+        "label": "系统工程与检索管线",
+        "percentage": 35
+      },
+      {
+        "label": "模型与算法改进",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（NeurIPS 2020）",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Retrieval-augmented generation（检索增强生成百科）",
+        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 编程",
+        "信息检索与向量相似度基础",
+        "PyTorch / HuggingFace 基本用法"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开 API 或单张 16GB/24GB 显卡跑中小规模模型验证",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "SIGIR",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-1-2-4": {
+    "nodeId": "cs-1-2-4",
+    "title": "智能体与自主规划",
+    "englishTitle": "AI Agents & Autonomous Planning",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "自然语言处理与大语言模型"
+    ],
+    "analogy": "普通聊天机器人只会纸上谈兵，智能体则是给大脑装上了手脚和记事本：接到“策划一次出差”后，它会自己拆解步骤、查航班比价、出错后反思改方案，甚至叫上多个伙伴分工协作。",
+    "workflow": {
+      "input": "开放式复杂目标、外部工具接口（浏览器/终端/API）与交互环境",
+      "action": "构建任务分解、记忆检索、工具调用、反思纠错与多智能体协同通信架构",
+      "output": "能在真实或沙盒环境中自主完成多步长周期任务的智能体系统"
+    },
+    "researchStyle": [
+      {
+        "label": "架构设计与系统集成",
+        "percentage": 40
+      },
+      {
+        "label": "基准评测与案例分析",
+        "percentage": 35
+      },
+      {
+        "label": "规划与微调算法",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Survey on Large Language Model based Autonomous Agents（大模型自主智能体综述）",
+        "url": "https://arxiv.org/abs/2308.11432",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Intelligent agent（智能体基础概念）",
+        "url": "https://en.wikipedia.org/wiki/Intelligent_agent",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与软件工程基础",
+        "大模型提示词与 API 调用",
+        "搜索与规划基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "大量原型与评测可直接调用模型 API，本地微调时才需多卡 GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ACL",
+        "ICML"
+      ]
+    }
+  },
+  "cs-1-2-5": {
+    "nodeId": "cs-1-2-5",
+    "title": "可解释性、幻觉治理与模型编辑",
+    "englishTitle": "Interpretability, Hallucination & Model Editing",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "自然语言处理与大语言模型"
+    ],
+    "analogy": "大模型常被当作黑箱，这项研究就像给它做“脑部 CT”和微创手术：先定位哪几个神经元记住了错误事实或引发了胡言乱语，再精准修改那一小块权重，而不伤及它的其他记忆。",
+    "workflow": {
+      "input": "开源大模型权重、探测样本集以及待更新或核验的事实三元组",
+      "action": "用激活修补与稀疏自编码器解剖内部回路，设计局部知识编辑与幻觉检测方法",
+      "output": "清晰的模型机理诊断报告、低副作用编辑工具与事实性校验器"
+    },
+    "researchStyle": [
+      {
+        "label": "机理实验与归因分析",
+        "percentage": 50
+      },
+      {
+        "label": "算法与干预方法",
+        "percentage": 30
+      },
+      {
+        "label": "数学与统计工具",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Locating and Editing Factual Associations in GPT（ROME，NeurIPS 2022）",
+        "url": "https://arxiv.org/abs/2202.05262",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Explainable artificial intelligence（可解释人工智能）",
+        "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与微积分",
+        "Transformer 内部结构",
+        "PyTorch 钩子与调试"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张或两张 24GB–80GB 显卡即可分析 GPT-2 至 8B 级开源模型",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ACL",
+        "EMNLP"
+      ]
+    }
+  },
+  "cs-1-3-1": {
+    "nodeId": "cs-1-3-1",
+    "title": "多模态理解与统一建模",
+    "englishTitle": "Multimodal Understanding & Unified Modeling",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "计算机视觉与多模态"
+    ],
+    "analogy": "人类看图、听歌、读文字用的是同一套世界观，统一多模态建模就是把像素、声波和汉字翻译成同一种“思想普通话”，让模型看懂长视频里的前因后果，还能指哪答哪。",
+    "workflow": {
+      "input": "图文对、长视频字幕、音频及细粒度框选标注等跨模态数据",
+      "action": "设计视觉-语言对齐桥接器、统一离散词表与长视频时空 Token 压缩策略",
+      "output": "支持任意模态输入与细粒度定位问答的通用多模态大模型"
+    },
+    "researchStyle": [
+      {
+        "label": "模型架构与训练",
+        "percentage": 45
+      },
+      {
+        "label": "数据构建与清洗",
+        "percentage": 35
+      },
+      {
+        "label": "多模态基准评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Visual Instruction Tuning（LLaVA，NeurIPS 2023 Oral）",
+        "url": "https://arxiv.org/abs/2304.08485",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multimodal learning（多模态学习概览）",
+        "url": "https://en.wikipedia.org/wiki/Multimodal_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与计算机视觉基础",
+        "PyTorch 与 Transformer",
+        "NLP 基础知识"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "微调 7B 视觉语言模型通常需要 4–8 张高显存 GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-1-3-2": {
+    "nodeId": "cs-1-3-2",
+    "title": "生成式视觉建模",
+    "englishTitle": "Generative Visual Modeling",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "计算机视觉与多模态"
+    ],
+    "analogy": "扩散模型画画就像雕塑家从一块满是雪花噪点的大理石里，一步步凿掉杂乱颗粒，最终显露出逼真画面；进阶研究还要让它听懂构图指令、画得更快，甚至连续拍出符合物理规律的长视频。",
+    "workflow": {
+      "input": "大规模图文/视频数据集、文本提示词与姿态/深度等控制条件",
+      "action": "改进扩散与流匹配（Flow Matching）采样器、时空注意力及可控编辑模块",
+      "output": "高保真、时空一致且生成迅速的图像/视频生成模型或世界模型"
+    },
+    "researchStyle": [
+      {
+        "label": "生成算法与数学建模",
+        "percentage": 40
+      },
+      {
+        "label": "大规模视觉训练",
+        "percentage": 40
+      },
+      {
+        "label": "可控性与质量评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Flow Matching for Generative Modeling（ICLR 2023）",
+        "url": "https://arxiv.org/abs/2210.02747",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Diffusion model（扩散模型原理）",
+        "url": "https://en.wikipedia.org/wiki/Diffusion_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与随机过程基础",
+        "PyTorch 与深度学习",
+        "微分方程基本概念"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "图像微调单卡可做，视频生成从头训练通常需要多卡高显存集群",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "NeurIPS",
+        "SIGGRAPH"
+      ]
+    }
+  },
+  "cs-1-3-3": {
+    "nodeId": "cs-1-3-3",
+    "title": "三维视觉与空间重建",
+    "englishTitle": "3D Vision & Spatial Reconstruction",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "计算机视觉与多模态"
+    ],
+    "analogy": "你绕着一座雕像拍几十张照片，三维重建就像在电脑里瞬间还原出可 360 度旋转的数字雕塑：3DGS 甚至用成千上万个半透明彩色“小气泡”拼出逼真光影，连动态场景也能实时回放。",
+    "workflow": {
+      "input": "多视角或单目 RGB 图像、视频序列及相机位姿标定信息",
+      "action": "基于 NeRF 或 3D Gaussian Splatting 优化空间几何、材质辐射场与动态变形场",
+      "output": "支持自由视角实时渲染的三维/四维场景模型或可用 3D 资产"
+    },
+    "researchStyle": [
+      {
+        "label": "三维表征与算法",
+        "percentage": 45
+      },
+      {
+        "label": "渲染工程与 CUDA 优化",
+        "percentage": 30
+      },
+      {
+        "label": "多视角几何数学",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering（SIGGRAPH 2023）",
+        "url": "https://arxiv.org/abs/2308.04079",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Neural radiance field（NeRF 神经辐射场）",
+        "url": "https://en.wikipedia.org/wiki/Neural_radiance_field",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与三维几何",
+        "计算机视觉（相机成像）",
+        "Python/PyTorch 与 C++"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张消费级 24GB 显卡即可流畅训练和渲染大多数 3DGS/NeRF 场景",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "SIGGRAPH"
+      ]
+    }
+  },
+  "cs-1-3-4": {
+    "nodeId": "cs-1-3-4",
+    "title": "目标检测、分割与开放世界视觉",
+    "englishTitle": "Detection, Segmentation & Open-World Vision",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "计算机视觉与多模态"
+    ],
+    "analogy": "早期视觉模型像只背过 80 个单词的识图员，碰到没见过的物体就抓瞎；开放世界检测与分割则让它看懂自然语言描述，哪怕在拥挤遮挡的街头，也能像拿剪刀一样精准抠出任意指定目标。",
+    "workflow": {
+      "input": "带边界框、像素掩码或文本短语标注的复杂图像与视频流",
+      "action": "融合视觉基础模型与文本编码器，优化开放词汇对齐、提示分割与跨帧跟踪",
+      "output": "能精准框选、分割并持续跟踪未知类别目标的通用感知模型"
+    },
+    "researchStyle": [
+      {
+        "label": "感知算法与架构",
+        "percentage": 45
+      },
+      {
+        "label": "实验调优与消融",
+        "percentage": 35
+      },
+      {
+        "label": "数据标注与增强",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation（R-CNN，CVPR 2014）",
+        "url": "https://arxiv.org/abs/1311.2524",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Object detection（目标检测方法综述）",
+        "url": "https://en.wikipedia.org/wiki/Object_detection",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "深度学习基础（CNN/ViT）",
+        "数字图像处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "微调检测与分割模型通常需要 1–4 张中高端 GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "TPAMI"
+      ]
+    }
+  },
+  "cs-1-3-5": {
+    "nodeId": "cs-1-3-5",
+    "title": "边缘端与事件视觉",
+    "englishTitle": "Edge & Event-Based Vision",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "计算机视觉与多模态"
+    ],
+    "analogy": "普通相机像每隔一会儿拍一张全家福，拍高速飞球容易拖影；事件相机像蜻蜓的复眼，只在某个像素亮度变化时才微秒级报告，再配上瘦身后的轻量网络，让无人机和手机省电又眼疾手快。",
+    "workflow": {
+      "input": "事件相机异步脉冲流、高速视频及移动端算力/功耗约束",
+      "action": "设计稀疏异步神经网络、事件-图像融合算法与端侧轻量化 ViT 架构搜索",
+      "output": "抗运动模糊、超低延迟且可在嵌入式芯片实时运行的视觉模型"
+    },
+    "researchStyle": [
+      {
+        "label": "轻量化算法与建模",
+        "percentage": 45
+      },
+      {
+        "label": "端侧部署与硬件实验",
+        "percentage": 35
+      },
+      {
+        "label": "传感器数据仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "N-DriverMotion: Driver Motion Learning and Prediction Using an Event-Based Camera（2024）",
+        "url": "https://arxiv.org/abs/2408.13379",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Event camera（事件相机工作原理）",
+        "url": "https://en.wikipedia.org/wiki/Event_camera",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉与深度学习",
+        "PyTorch 与模型压缩",
+        "信号处理或嵌入式基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开事件数据集与单卡训练，实测部署需嵌入式板卡或事件相机",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "TPAMI"
+      ]
+    }
+  },
+  "cs-1-4-1": {
+    "nodeId": "cs-1-4-1",
+    "title": "视觉-语言-动作模型",
+    "englishTitle": "Vision-Language-Action Models (VLA)",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "具身智能与机器人学习"
+    ],
+    "analogy": "传统机器人像按固定剧本跳舞，换个桌子就抓空；VLA 模型让机器人像人一样先看清桌面、听懂“把杯子放到托盘里”，再直接输出机械臂每一步该怎么动。",
+    "workflow": {
+      "input": "摄像头采集的实时画面、自然语言任务指令，以及人类遥操作示范轨迹数据",
+      "action": "在多模态大模型底座上接入动作解码头（离散 Token 或扩散策略），微调并评估跨场景泛化能力",
+      "output": "能在新物体、新摆放位置下完成抓取、折叠等任务的端到端控制策略"
+    },
+    "researchStyle": [
+      {
+        "label": "多模态模型训练",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与真机实验",
+        "percentage": 40
+      },
+      {
+        "label": "控制与几何基础",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model（CoRL 2024）",
+        "url": "https://arxiv.org/abs/2406.09246",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：openvla/openvla（开源 7B 视觉-语言-动作模型与代码）",
+        "url": "https://github.com/openvla/openvla",
+        "tag": "开源仓库"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "深度学习与视觉-语言模型基础",
+        "基础线性代数与三维坐标变换"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "仿真验证需中高端 GPU；真机实验通常依赖课题组机械臂平台",
+      "topVenues": [
+        "RSS",
+        "CoRL",
+        "ICRA",
+        "CVPR"
+      ]
+    }
+  },
+  "cs-1-4-2": {
+    "nodeId": "cs-1-4-2",
+    "title": "仿真环境与虚实迁移",
+    "englishTitle": "Simulation & Sim-to-Real Transfer",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "具身智能与机器人学习"
+    ],
+    "analogy": "直接让真机器人摔一万次学走路既贵又危险，仿真与虚实迁移就像给它建一座高度逼真的“飞行模拟器”：在里面故意随机改摩擦力、光线和风速，让它出舱后也能无缝适应真实世界。",
+    "workflow": {
+      "input": "三维物体资产、机器人运动学/动力学模型与真实环境传感器样本",
+      "action": "构建高保真可微物理引擎、自动生成数字孪生场景并施加域随机化与系统辨识",
+      "output": "在虚拟中训练后可直接零样本或少样本部署到真机的策略与仿真平台"
+    },
+    "researchStyle": [
+      {
+        "label": "物理仿真与系统工程",
+        "percentage": 45
+      },
+      {
+        "label": "策略迁移与实验",
+        "percentage": 35
+      },
+      {
+        "label": "力学与图形学基础",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robot Learning From Randomized Simulations: A Review（域随机化与虚实迁移综述）",
+        "url": "https://arxiv.org/abs/2111.00956",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Domain adaptation（域适应与迁移学习）",
+        "url": "https://en.wikipedia.org/wiki/Domain_adaptation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python/C++ 编程",
+        "经典力学与刚体动力学",
+        "强化学习或计算机图形学基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "GPU 并行仿真需中高端显卡，真机迁移验证依赖实验室机器人硬件",
+      "topVenues": [
+        "RSS",
+        "CoRL",
+        "ICRA",
+        "IROS"
+      ]
+    }
+  },
+  "cs-1-4-3": {
+    "nodeId": "cs-1-4-3",
+    "title": "强化学习与运动控制",
+    "englishTitle": "Reinforcement Learning & Motor Control",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "具身智能与机器人学习"
+    ],
+    "analogy": "教机器狗跑酷或让五指灵巧手转魔方，就像小孩学骑自行车：没人能手写每一度脚踝角度，只能靠“摔倒扣分、稳住加分”的强化学习反复试错，结合触觉与平衡感练出肌肉记忆。",
+    "workflow": {
+      "input": "机器人关节本体状态、IMU 姿态、触觉读数与任务奖励函数",
+      "action": "在并行仿真中训练全身协调或灵巧手强化学习策略，结合课程学习与控制约束",
+      "output": "能在复杂地形稳定行走或完成精细抓取操作的实时运动控制器"
+    },
+    "researchStyle": [
+      {
+        "label": "强化学习与奖励设计",
+        "percentage": 45
+      },
+      {
+        "label": "真机调试与仿真",
+        "percentage": 35
+      },
+      {
+        "label": "控制理论与动力学",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dexterous Manipulation for Multi-Fingered Robotic Hands With Reinforcement Learning: A Review",
+        "url": "https://openalex.org/W4224862098",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Robot locomotion（机器人运动控制基础）",
+        "url": "https://en.wikipedia.org/wiki/Robot_locomotion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习（PPO/SAC）",
+        "机器人学与控制理论基础",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "大规模并行仿真单张 RTX 4090 可起步，真机验证需四足/人形/灵巧手平台",
+      "topVenues": [
+        "RSS",
+        "CoRL",
+        "ICRA",
+        "IJRR"
+      ]
+    }
+  },
+  "cs-1-4-4": {
+    "nodeId": "cs-1-4-4",
+    "title": "空间感知、SLAM 与自主导航",
+    "englishTitle": "Spatial Perception, SLAM & Autonomous Navigation",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "具身智能与机器人学习"
+    ],
+    "analogy": "把机器人蒙眼丢进陌生商场，SLAM 就像让它一边拿手电筒（相机/激光雷达）照路、一边在纸上画平面图并标出“我现在在哪”，接着避开来往行人，规划出一条安全快捷的路线。",
+    "workflow": {
+      "input": "相机图像、激光雷达点云、IMU 惯性测量数据与导航目标点",
+      "action": "执行多传感器融合定位、语义建图、动态障碍物预测与局部轨迹规划优化",
+      "output": "高精度三维语义地图、厘米级实时位姿估计与平滑无碰撞导航轨迹"
+    },
+    "researchStyle": [
+      {
+        "label": "几何优化与算法",
+        "percentage": 40
+      },
+      {
+        "label": "实时系统工程（C++）",
+        "percentage": 40
+      },
+      {
+        "label": "实景数据与真车测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Visual SLAM: What Are the Current Trends and What to Expect?（视觉 SLAM 综述）",
+        "url": "https://arxiv.org/abs/2210.10491",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Simultaneous localization and mapping（SLAM 词条）",
+        "url": "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C++ 与 ROS 基础",
+        "线性代数与非线性优化",
+        "概率论（卡尔曼滤波）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开 SLAM 数据集与普通电脑起步，外场实验需移动底盘与传感器",
+      "topVenues": [
+        "ICRA",
+        "IROS",
+        "RSS",
+        "TRO"
+      ]
+    }
+  },
+  "cs-1-5-1": {
+    "nodeId": "cs-1-5-1",
+    "title": "泛化理论与优化动力学",
+    "englishTitle": "Generalization Theory & Optimization Dynamics",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "机器学习基础理论"
+    ],
+    "analogy": "深度神经网络参数比样本还多，按传统统计学早该“死记硬背考砸”，现实中却举一反三。这个方向就像用严谨的数学显微镜，揭示梯度下降在崎岖损失山谷里为何总能找到好答案。",
+    "workflow": {
+      "input": "抽象的神经网络模型、数据分布假设与随机梯度下降优化规则",
+      "action": "运用神经正切核、平均场理论与非凸分析推导收敛速度、双下降与缩放定律",
+      "output": "解释深度学习现象并指导算法超参设计的严格数学定理与泛化界"
+    },
+    "researchStyle": [
+      {
+        "label": "数学证明与理论推导",
+        "percentage": 75
+      },
+      {
+        "label": "验证性合成实验",
+        "percentage": 15
+      },
+      {
+        "label": "文献综合与抽象建模",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Neural tangent kernel: convergence and generalization in neural networks（STOC 2021）",
+        "url": "https://openalex.org/W3169336656",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Double descent（双下降泛化现象）",
+        "url": "https://en.wikipedia.org/wiki/Double_descent",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等概率论与随机过程",
+        "矩阵分析与凸/非凸优化",
+        "统计学习理论基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以纸笔推导为主，普通笔记本或单卡即可跑小规模验证实验",
+      "topVenues": [
+        "COLT",
+        "NeurIPS",
+        "ICML",
+        "JMLR"
+      ]
+    }
+  },
+  "cs-1-5-2": {
+    "nodeId": "cs-1-5-2",
+    "title": "因果推断与分布外泛化",
+    "englishTitle": "Causal Inference & Out-of-Distribution Generalization",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "机器学习基础理论"
+    ],
+    "analogy": "只看相关性时，模型会误以为“买冰淇淋导致溺水”（忽略了共同原因夏天）。因果推断帮模型分清“因为所以”和“碰巧一起”，让它在换了背景、医院或季节后依然判断准确。",
+    "workflow": {
+      "input": "多环境观测数据、领域因果图先验与可能含分布偏移的测试集",
+      "action": "构建结构因果模型、开展因果发现与反事实推理，设计不变特征表示学习算法",
+      "output": "可识别真实因果效应的估计器与在分布外场景下更稳健的预测模型"
+    },
+    "researchStyle": [
+      {
+        "label": "统计与因果理论推导",
+        "percentage": 55
+      },
+      {
+        "label": "算法设计与实验验证",
+        "percentage": 35
+      },
+      {
+        "label": "跨学科问题建模",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On the Identifiability of the Post-Nonlinear Causal Model（因果可识别性经典论文）",
+        "url": "https://arxiv.org/abs/1205.2599",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Causal inference（因果推断概览）",
+        "url": "https://en.wikipedia.org/wiki/Causal_inference",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "机器学习基础",
+        "图模型与基本线性代数"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论与合成实验轻量，在视觉/文本 OOD 基准评测时需单张普通 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "JMLR"
+      ]
+    }
+  },
+  "cs-1-5-3": {
+    "nodeId": "cs-1-5-3",
+    "title": "图机器学习与几何深度学习",
+    "englishTitle": "Graph Machine Learning & Geometric Deep Learning",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "机器学习基础理论"
+    ],
+    "analogy": "照片是规整的像素格子，而社交网络、分子结构和三维曲面像随意缠绕的蜘蛛网。图与几何深度学习把对称性写入网络基因：哪怕把分子在空中旋转平移，模型依然一眼认出它。",
+    "workflow": {
+      "input": "图结构数据（节点/边特征）、动态超图或带三维坐标的几何流形/分子",
+      "action": "设计消息传递机制与群等变神经网络，从图同构理论分析模型表达能力上界",
+      "output": "兼具对称不变性与高表达能力的图/几何表示模型及理论证明"
+    },
+    "researchStyle": [
+      {
+        "label": "数学理论与表达分析",
+        "percentage": 45
+      },
+      {
+        "label": "架构设计与实验",
+        "percentage": 40
+      },
+      {
+        "label": "科学/网络应用建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges（综述专著）",
+        "url": "https://arxiv.org/abs/2104.13478",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Graph neural network（图神经网络词条）",
+        "url": "https://en.wikipedia.org/wiki/Graph_neural_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与图论",
+        "线性代数（群论基础更佳）",
+        "PyTorch 与深度学习"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多数图与分子基准在单张消费级 GPU 上即可快速完成训练",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "KDD"
+      ]
+    }
+  },
+  "cs-1-5-4": {
+    "nodeId": "cs-1-5-4",
+    "title": "强化学习理论与博弈",
+    "englishTitle": "Reinforcement Learning Theory & Game Theory",
+    "breadcrumb": [
+      "计算机科学",
+      "人工智能与机器学习",
+      "机器学习基础理论"
+    ],
+    "analogy": "在陌生城市找最好吃的馆子，既要敢于尝试新店（探索），又要常去老字号（利用）；若桌上还有对手一起抢位子，就成了多方博弈。这门研究用数学保证智能体用最少试错找到均衡赢法。",
+    "workflow": {
+      "input": "马尔可夫决策过程（MDP）、离线历史轨迹或多智能体博弈收益矩阵",
+      "action": "分析样本复杂度与遗憾界，设计离线保守策略与求解纳什均衡的收敛算法",
+      "output": "有严格收敛性与样本效率保证的强化学习及博弈求解理论算法"
+    },
+    "researchStyle": [
+      {
+        "label": "数学证明与复杂度分析",
+        "percentage": 65
+      },
+      {
+        "label": "算法设计与仿真",
+        "percentage": 25
+      },
+      {
+        "label": "博弈机制建模",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hierarchical Deep Reinforcement Learning: Integrating Temporal Abstraction and Intrinsic Motivation（NeurIPS 2016）",
+        "url": "https://arxiv.org/abs/1604.06057",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reinforcement learning（强化学习基础理论）",
+        "url": "https://en.wikipedia.org/wiki/Reinforcement_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与马尔可夫链",
+        "博弈论与优化基础",
+        "强化学习基础概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "偏理论推导，普通电脑即可运行验证性的棋类或离线 RL 基准实验",
+      "topVenues": [
+        "COLT",
+        "NeurIPS",
+        "ICML",
+        "AAMAS"
+      ]
+    }
+  },
+  "cs-2-1-1": {
+    "nodeId": "cs-2-1-1",
+    "title": "AI 专用加速器与异构芯片",
+    "englishTitle": "AI Accelerators & Heterogeneous Chips",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "计算机体系结构"
+    ],
+    "analogy": "通用 CPU 像什么菜都会做的家常厨师，但面对海量矩阵乘法就忙不过来；AI 加速器就像专为流水线切土豆定制的巨型机器，存算一体更是把切刀直接装在菜篮里，省去反复端盘子的功耗。",
+    "workflow": {
+      "input": "目标 AI 算子负载特征、芯片面积/功耗预算与工艺库参数",
+      "action": "设计脉动阵列、片上缓存与数据流映射，用周期精确仿真器或 FPGA 验证吞吐能效",
+      "output": "高能效比 NPU/PIM 微架构方案、RTL 原型及面积功耗评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "架构仿真与建模",
+        "percentage": 45
+      },
+      {
+        "label": "硬件设计（RTL/FPGA）",
+        "percentage": 35
+      },
+      {
+        "label": "负载分析与映射优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "McDRAM v2: In-DRAM Systolic Array Accelerator for Deep Neural Networks on the Edge（2020）",
+        "url": "https://openalex.org/W3044083334",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tensor Processing Unit（TPU 与脉动阵列）",
+        "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机组成原理与体系结构",
+        "数字逻辑与 Verilog/Chisel",
+        "C/C++ 与 Python"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "架构仿真需多核 CPU 服务器，原型验证需 FPGA 开发板，流片由课题组承担",
+      "topVenues": [
+        "ISCA",
+        "MICRO",
+        "HPCA",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-2-1-2": {
+    "nodeId": "cs-2-1-2",
+    "title": "处理器微架构与开源指令集",
+    "englishTitle": "Processor Microarchitecture & Open ISAs",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "计算机体系结构"
+    ],
+    "analogy": "指令集就像汽车的驾驶规则，RISC-V 是向所有人开放的免费标准；微架构则是引擎盖下的精密机械——通过提前猜下一个路口怎么拐（分支预测）并插队执行空闲指令，让 CPU 跑得飞快。",
+    "workflow": {
+      "input": "SPEC 等标准处理器基准测试集与 RISC-V 指令集扩展规范",
+      "action": "在 gem5 或开源核中改进乱序执行流水线、分支预测器与硬件预取器并评估 IPC",
+      "output": "指令吞吐更高、延迟更低的处理器微架构模块或可综合开源 CPU 核"
+    },
+    "researchStyle": [
+      {
+        "label": "周期精确仿真与分析",
+        "percentage": 50
+      },
+      {
+        "label": "RTL 硬件实现与验证",
+        "percentage": 35
+      },
+      {
+        "label": "基准剖析与瓶颈定位",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Predictor-Dependent Amplification of Branch Mispredictions in Out-of-Order Superscalar Processors: A RISC-V gem5 O3 Study",
+        "url": "https://openalex.org/W7203451069",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：RISC-V（开源精简指令集架构）",
+        "url": "https://en.wikipedia.org/wiki/RISC-V",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机体系结构（流水线/缓存）",
+        "数字电路与 Verilog/Chisel",
+        "C++ 与汇编语言"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "gem5 仿真对多核 CPU 与内存需求较高，FPGA 验证需专用开发板",
+      "topVenues": [
+        "ISCA",
+        "MICRO",
+        "HPCA",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-2-1-3": {
+    "nodeId": "cs-2-1-3",
+    "title": "新型存储系统与内存池化",
+    "englishTitle": "Emerging Memory Systems & Memory Pooling",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "计算机体系结构"
+    ],
+    "analogy": "每台服务器自带的内存条就像各自的课桌，有的堆满有的空着；CXL 内存池化就像在教室中间放了一张高速共享大书桌，谁作业多就随时借一块，并重新设计固态硬盘底层搬运规则来减少卡顿。",
+    "workflow": {
+      "input": "内存密集型工作负载、CXL/SSD 硬件特性与访存延迟轨迹",
+      "action": "设计冷热页分层迁移、CXL 池化一致性管理或 NVMe SSD 闪存转换层（FTL）算法",
+      "output": "降低内存闲置成本且尾延迟可控的新型存储/内存子系统原型"
+    },
+    "researchStyle": [
+      {
+        "label": "系统原型与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "内核与固件编程",
+        "percentage": 35
+      },
+      {
+        "label": "访存特征量化分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Opportunities and Challenges of CXL Memory Disaggregation Technology in Intelligent Computing Centers（2026）",
+        "url": "https://openalex.org/W7127532457",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Compute Express Link（CXL 互联与内存池化）",
+        "url": "https://en.wikipedia.org/wiki/Compute_Express_Link",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统（虚拟内存/文件系统）",
+        "计算机体系结构",
+        "C/C++ 与 Linux 内核基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用 NUMA 模拟或 FEMU 等开源模拟器起步，实测需 CXL 服务器硬件",
+      "topVenues": [
+        "ASPLOS",
+        "ISCA",
+        "FAST",
+        "OSDI"
+      ]
+    }
+  },
+  "cs-2-1-4": {
+    "nodeId": "cs-2-1-4",
+    "title": "芯片能效、可靠性与敏捷设计",
+    "englishTitle": "Chip Efficiency, Reliability & Agile Design",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "计算机体系结构"
+    ],
+    "analogy": "芯片塞进上百亿晶体管后，全亮会瞬间过热烧毁（暗硅），得像智能楼宇一样轮流关灯控温；敏捷芯片设计则用 Chisel 甚至大模型当绘图助手，把过去数年的手工画电路周期大幅缩短。",
+    "workflow": {
+      "input": "芯片热功耗模型、容错需求以及自然语言或高层次功能规约",
+      "action": "研究近似计算与动态热管理策略，或用 Chisel/LLM 自动生成并验证 RTL 代码",
+      "output": "更省电抗故障的硬件设计方案，或端到端自动化芯片设计工具链"
+    },
+    "researchStyle": [
+      {
+        "label": "EDA 工具与流程开发",
+        "percentage": 45
+      },
+      {
+        "label": "架构评估与验证",
+        "percentage": 35
+      },
+      {
+        "label": "AI 辅助生成算法",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Toward Agile Hardware Designs With Chisel: A Network Use Case（IEEE Design & Test 2021）",
+        "url": "https://openalex.org/W3133904215",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Approximate computing（近似计算与能效）",
+        "url": "https://en.wikipedia.org/wiki/Approximate_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字逻辑与 Verilog/Scala",
+        "计算机体系结构",
+        "Python 与基础 EDA 流程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "综合仿真与 LLM 辅助生成可在常规服务器完成，无需 GPU 大集群",
+      "topVenues": [
+        "DAC",
+        "ICCAD",
+        "ISCA",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-2-2-1": {
+    "nodeId": "cs-2-2-1",
+    "title": "异构算力调度与 GPU 虚拟化",
+    "englishTitle": "Heterogeneous Scheduling & GPU Virtualization",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "操作系统与虚拟化"
+    ],
+    "analogy": "一张顶级 GPU 动辄几十万，给一个小任务独占太浪费。GPU 虚拟化就像把一栋大别墅改造成隔音良好的精装公寓：多位租客同时入住、按需借用客厅空间（显存超卖），且谁开派对都不会吵到邻居。",
+    "workflow": {
+      "input": "多租户 GPU 作业流、显存峰值曲线与服务质量（QoS）指标",
+      "action": "在驱动或运行时层拦截 CUDA 调用，实现细粒度算力切分、显存换出与强性能隔离",
+      "output": "高利用率、低尾延迟干扰的 GPU 虚拟化与共享调度框架"
+    },
+    "researchStyle": [
+      {
+        "label": "操作系统与驱动开发",
+        "percentage": 60
+      },
+      {
+        "label": "隔离与调度机制设计",
+        "percentage": 25
+      },
+      {
+        "label": "微基准与并发测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scheduling Deep Learning Jobs in Multi-Tenant GPU Clusters via Wise Resource Sharing（IWQoS 2024）",
+        "url": "https://arxiv.org/abs/2407.13088",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hardware virtualization（硬件虚拟化原理）",
+        "url": "https://en.wikipedia.org/wiki/Hardware_virtualization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统（进程调度与虚拟内存）",
+        "C/C++ 与 Linux 系统编程",
+        "CUDA 编程基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张或两张支持虚拟化的 NVIDIA GPU 即可开展驱动与隔离实验",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "EuroSys",
+        "ATC"
+      ]
+    }
+  },
+  "cs-2-2-2": {
+    "nodeId": "cs-2-2-2",
+    "title": "内核态扩展与系统可观测性",
+    "englishTitle": "Kernel Extensions & System Observability",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "操作系统与虚拟化"
+    ],
+    "analogy": "传统修改操作系统内核像给飞行中的飞机拆发动机，一不小心就蓝屏坠毁；eBPF 像通过严格安检的微型摄像头与插件，能安全热插拔进 Linux 内核，实时透视每行系统调用并加速网络收发。",
+    "workflow": {
+      "input": "运行中的 Linux 内核、高并发网络/存储流量与监控或安全策略",
+      "action": "编写通过验证器的 eBPF 程序或内核旁路（DPDK/io_uring）栈，采集低开销剖析数据",
+      "output": "开销极低的全链路性能剖析器、内核安全卫士或高速 I/O 扩展模块"
+    },
+    "researchStyle": [
+      {
+        "label": "内核与底层系统编程",
+        "percentage": 65
+      },
+      {
+        "label": "验证器与安全分析",
+        "percentage": 20
+      },
+      {
+        "label": "线上开销基准评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "eBPF: Pioneering Kernel Programmability and System Observability - Past, Present, and Future Insights",
+        "url": "https://openalex.org/W4403919243",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：eBPF（Linux 内核态扩展与可观测性）",
+        "url": "https://en.wikipedia.org/wiki/EBPF",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C 语言与 Linux 内核基础",
+        "操作系统与计算机网络",
+        "编译验证基础概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通 Linux 电脑或虚拟机即可上手，高速网络实验需 10G/100G 网卡",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "SIGCOMM",
+        "EuroSys"
+      ]
+    }
+  },
+  "cs-2-2-3": {
+    "nodeId": "cs-2-2-3",
+    "title": "轻量级虚拟化与云原生运行时",
+    "englishTitle": "Lightweight Virtualization & Cloud-Native Runtimes",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "操作系统与虚拟化"
+    ],
+    "analogy": "传统虚拟机安全但笨重，像每次寄快递都要造一辆卡车；容器轻便但隔离较弱。轻量级虚拟化（如 MicroVM、Wasm）追求鱼与熊掌兼得：像防弹快递盒一样几毫秒就能拆封启动，又严防病毒逃逸。",
+    "workflow": {
+      "input": "多租户无服务器函数代码、容器镜像与安全隔离/冷启动要求",
+      "action": "精简 VMM 与客户机内核，结合快照恢复、内存去重与 Wasm 沙箱优化启动路径",
+      "output": "毫秒级冷启动、极低内存开销且具备硬件级或语言级强隔离的运行时"
+    },
+    "researchStyle": [
+      {
+        "label": "系统与虚拟化工程",
+        "percentage": 65
+      },
+      {
+        "label": "安全隔离机制设计",
+        "percentage": 20
+      },
+      {
+        "label": "高密度性能评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Cold Start Latency in Serverless Computing: Snapshotting, Fork-Based Models, and Firecracker MicroVM",
+        "url": "https://openalex.org/W7169674759",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：WebAssembly（Wasm 轻量级沙箱运行时）",
+        "url": "https://en.wikipedia.org/wiki/WebAssembly",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统与虚拟化原理（KVM）",
+        "C/Rust 系统编程",
+        "Linux 容器与网络基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "支持硬件虚拟化的普通多核 Linux 服务器或个人电脑即可开发测试",
+      "topVenues": [
+        "NSDI",
+        "OSDI",
+        "ASPLOS",
+        "EuroSys"
+      ]
+    }
+  },
+  "cs-2-2-4": {
+    "nodeId": "cs-2-2-4",
+    "title": "内存安全操作系统内核",
+    "englishTitle": "Memory-Safe Operating System Kernels",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "操作系统与虚拟化"
+    ],
+    "analogy": "C 语言写的内核像没有护栏的高空走钢丝，一个空指针就能引发系统崩溃或漏洞。这个方向一边用 Rust 的“编译期安全带”重写内核和驱动，一边用数学定理给微内核开具“永不越界”的证明。",
+    "workflow": {
+      "input": "操作系统核心子系统需求、硬件设备驱动规范与安全不变量",
+      "action": "利用 Rust 所有权类型封装 unsafe 边界，或结合 Verus/Isabelle 做形式化验证",
+      "output": "从编译期杜绝内存漏洞、性能接近传统内核的安全操作系统组件"
+    },
+    "researchStyle": [
+      {
+        "label": "Rust/C 内核开发",
+        "percentage": 55
+      },
+      {
+        "label": "形式化验证与类型设计",
+        "percentage": 30
+      },
+      {
+        "label": "性能与安全性评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The nucleus of a multiprogramming system（CACM 1970，微内核思想经典）",
+        "url": "https://openalex.org/W2039804807",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Microkernel（微内核与内存安全操作系统）",
+        "url": "https://en.wikipedia.org/wiki/Microkernel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统原理",
+        "Rust 与 C 语言编程",
+        "编程语言类型系统或形式化基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合 QEMU 模拟器即可完成全部内核开发与验证实验",
+      "topVenues": [
+        "SOSP",
+        "OSDI",
+        "EuroSys",
+        "PLDI"
+      ]
+    }
+  },
+  "cs-2-3-1": {
+    "nodeId": "cs-2-3-1",
+    "title": "领域特定语言 (DSL) 编译器",
+    "englishTitle": "Domain-Specific Language (DSL) Compilers",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "编译原理与程序分析"
+    ],
+    "analogy": "如果让物理学家或图像专家自己写汇编调优，门槛太高；DSL 编译器就像一套“把算法和干活方式分开”的乐高——你只管用几行直观公式写计算，编译器靠多面体数学自动排布出极速并行代码。",
+    "workflow": {
+      "input": "面向张量、图形、图计算或科学仿真的领域特定高级代码",
+      "action": "设计领域语法与中间表示，应用多面体循环变换、分块并行与向量化代码生成",
+      "output": "代码量锐减却能媲美甚至超越专家手写性能的专属编译工具链"
+    },
+    "researchStyle": [
+      {
+        "label": "编译器 Pass 实现",
+        "percentage": 55
+      },
+      {
+        "label": "调度抽象与语言设计",
+        "percentage": 25
+      },
+      {
+        "label": "循环变换数学理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A practical automatic polyhedral parallelizer and locality optimizer（Pluto，PLDI 2008）",
+        "url": "https://openalex.org/W2034761517",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Polytope model（多面体循环变换模型）",
+        "url": "https://en.wikipedia.org/wiki/Polytope_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "编译原理（AST/IR/优化）",
+        "C++ 编程（LLVM/MLIR）",
+        "线性代数与并行计算"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑或单张 GPU 即可完成编译器开发与性能对比",
+      "topVenues": [
+        "PLDI",
+        "OOPSLA",
+        "CGO",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-2-3-2": {
+    "nodeId": "cs-2-3-2",
+    "title": "静态与动态程序分析",
+    "englishTitle": "Static & Dynamic Program Analysis",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "编译原理与程序分析"
+    ],
+    "analogy": "程序分析就像给软件做体检：静态分析是不通电只看电路图纸，推算出哪里可能漏电（指针别名、内存泄漏）；动态分析则是开机插表实测，在运行瞬间抓住多线程抢数据引起的隐蔽 Bug。",
+    "workflow": {
+      "input": "待检大型软件源代码、字节码或可执行程序与测试用例",
+      "action": "构建指针分析、数据流/污点追踪图或插桩运行时监控，权衡精度与分析速度",
+      "output": "低误报率、可扩展至百万行代码的缺陷与并发竞争自动检测工具"
+    },
+    "researchStyle": [
+      {
+        "label": "分析算法与工具开发",
+        "percentage": 50
+      },
+      {
+        "label": "形式化语义与理论",
+        "percentage": 30
+      },
+      {
+        "label": "真实软件漏洞评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A survey on automated dynamic malware-analysis techniques and tools（ACM Computing Surveys）",
+        "url": "https://openalex.org/W2066220442",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Static program analysis（静态程序分析）",
+        "url": "https://en.wikipedia.org/wiki/Static_program_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "编译原理与数据结构",
+        "Java/C++/LLVM 编程",
+        "离散数学与格论基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑可起步，分析百万行级大型项目时需大内存 CPU 服务器",
+      "topVenues": [
+        "PLDI",
+        "POPL",
+        "ISSTA",
+        "ICSE"
+      ]
+    }
+  },
+  "cs-2-3-3": {
+    "nodeId": "cs-2-3-3",
+    "title": "二进制翻译与运行时优化",
+    "englishTitle": "Binary Translation & Runtime Optimization",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "编译原理与程序分析"
+    ],
+    "analogy": "想在新的 ARM 或 RISC-V 电脑上直接跑老的 x86 软件，二进制翻译就像“同声传译”：一边运行一边把老指令翻译成新芯片听懂的话，并把高频热点段落偷偷缓存成精简版本（JIT）加速。",
+    "workflow": {
+      "input": "无源码的跨架构二进制程序、字节码及实时运行热点剖析信息",
+      "action": "设计动态指令翻译、热点即时编译（JIT）与低停顿并发垃圾回收（GC）算法",
+      "output": "高兼容性、低翻译开销的跨架构模拟器或高性能语言虚拟机"
+    },
+    "researchStyle": [
+      {
+        "label": "底层虚拟机工程",
+        "percentage": 65
+      },
+      {
+        "label": "优化与内存管理算法",
+        "percentage": 20
+      },
+      {
+        "label": "架构兼容性剖析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FX!32: A profile-directed binary translator（IEEE Micro 1998）",
+        "url": "https://openalex.org/W2089131124",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Binary translation（二进制翻译与动态优化）",
+        "url": "https://en.wikipedia.org/wiki/Binary_translation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汇编语言与计算机体系结构",
+        "C/C++ 编程与编译原理",
+        "操作系统内存管理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通 x86/ARM/RISC-V 开发机或 QEMU 环境即可进行研发评测",
+      "topVenues": [
+        "PLDI",
+        "CGO",
+        "ASPLOS",
+        "OOPSLA"
+      ]
+    }
+  },
+  "cs-2-4-1": {
+    "nodeId": "cs-2-4-1",
+    "title": "分布式存储与对象存储",
+    "englishTitle": "Distributed Storage & Object Storage",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "存储系统与文件系统"
+    ],
+    "analogy": "云盘要安全存下几十亿张照片，又不能把每张都存三份占满硬盘。分布式存储用纠删码把文件拆成带校验的碎片（丢几块也能拼回），同时把常看的照片放高速 SSD、老照片挪进廉价冷库。",
+    "workflow": {
+      "input": "EB 级文件/对象读写请求、硬件故障模式与多介质存储集群",
+      "action": "优化纠删码编码与修复带宽、冷热数据自动分层及分布式元数据树横向扩展",
+      "output": "高可靠、低冗余成本且支持高并发元数据访问的云原生存储系统"
+    },
+    "researchStyle": [
+      {
+        "label": "存储系统设计与实现",
+        "percentage": 55
+      },
+      {
+        "label": "编码理论与容错算法",
+        "percentage": 25
+      },
+      {
+        "label": "大规模 I/O 性能测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Network Coding for Distributed Storage Systems（IEEE TIT 2010，再生码经典）",
+        "url": "https://arxiv.org/abs/0803.0632",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Erasure code（纠删码与分布式存储容错）",
+        "url": "https://en.wikipedia.org/wiki/Erasure_code",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统（文件系统）",
+        "分布式系统基础",
+        "C/C++ 或 Go/Rust 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "功能与小规模测试可用数台虚拟机/节点，满载吞吐评测需多节点集群",
+      "topVenues": [
+        "FAST",
+        "OSDI",
+        "SOSP",
+        "ATC"
+      ]
+    }
+  },
+  "cs-2-4-2": {
+    "nodeId": "cs-2-4-2",
+    "title": "面向 AI 负载的存储引擎",
+    "englishTitle": "Storage Engines for AI Workloads",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机系统与体系结构",
+      "存储系统与文件系统"
+    ],
+    "analogy": "千卡 GPU 就像胃口极好的巨兽，如果硬盘喂数据（海量小图片）太慢，昂贵显卡只能干等；而且万一断电，还得瞬间把 TB 级训练存档写进硬盘。AI 存储引擎就是专为它们打造的极速传送带。",
+    "workflow": {
+      "input": "海量小文件数据集、大模型 Checkpoint 快照与高并发训练读取模式",
+      "action": "设计异步分级 Checkpoint 持久化、分布式元数据缓存与绕过内核的存算协同预取",
+      "output": "消除训练“数据饥饿”、将存档停顿压缩至秒级的 AI 专用存储系统"
+    },
+    "researchStyle": [
+      {
+        "label": "高性能存储工程",
+        "percentage": 60
+      },
+      {
+        "label": "I/O 路径剖析与优化",
+        "percentage": 25
+      },
+      {
+        "label": "缓存与预取策略",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimizing Multi-Level Checkpointing for Distributed Deep Learning Workloads（2024）",
+        "url": "https://openalex.org/W4401871039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Application checkpointing（检查点与容错机制）",
+        "url": "https://en.wikipedia.org/wiki/Application_checkpointing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "文件系统与存储基础",
+        "C/C++ 与 Linux I/O 编程",
+        "分布式训练基本流程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可基于 NVMe SSD 服务器与小规模 GPU 节点评测，无需百卡集群",
+      "topVenues": [
+        "FAST",
+        "SC",
+        "OSDI",
+        "MLSys"
+      ]
+    }
+  },
+  "cs-3-1-1": {
+    "nodeId": "cs-3-1-1",
+    "title": "分布式一致性与容错协议",
+    "englishTitle": "Distributed Consensus & Fault-Tolerant Protocols",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "分布式系统与云计算"
+    ],
+    "analogy": "十位将军驻扎在不同山头，信使可能迟到、迷路，甚至山头里有叛徒（拜占庭故障）。一致性协议（如 Paxos、Raft、BFT）就是一套严密的表决规则，确保所有忠心将军最终对“进攻时间”达成完全一致。",
+    "workflow": {
+      "input": "网络异步/部分同步模型、节点故障假设与并发客户端操作请求",
+      "action": "设计低通信轮次的共识变种，用 TLA+ 形式化验证安全性与活性并实现高速复制引擎",
+      "output": "在跨广域网或恶意节点环境下依然强一致、高吞吐的状态机复制协议"
+    },
+    "researchStyle": [
+      {
+        "label": "协议设计与正确性证明",
+        "percentage": 45
+      },
+      {
+        "label": "分布式系统实现",
+        "percentage": 35
+      },
+      {
+        "label": "故障注入与广域网评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "In Search of a Scalable Raft-based Replication Architecture（PaPoC 2019）",
+        "url": "https://openalex.org/W2953649134",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Raft (algorithm)（Raft 分布式共识算法）",
+        "url": "https://en.wikipedia.org/wiki/Raft_(algorithm)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分布式系统基础",
+        "Go/Rust/C++ 并发编程",
+        "离散数学与形式化逻辑"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "本地模拟或租用少量云主机即可完成跨地域延迟与吞吐测试",
+      "topVenues": [
+        "SOSP",
+        "OSDI",
+        "PODC",
+        "NSDI"
+      ]
+    }
+  },
+  "cs-3-1-2": {
+    "nodeId": "cs-3-1-2",
+    "title": "智算集群网络与集合通信",
+    "englishTitle": "AI Cluster Networking & Collective Communication",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "分布式系统与云计算"
+    ],
+    "analogy": "上千张 GPU 同步梯度时，瞬间涌入网络的流量堪比春运大迁徙。一旦某根光纤堵车或有一台机器慢半拍，全集群都要停着等它。智算网络用 RDMA 直达专线和拓扑导航，让所有显卡整齐划一地交换数据。",
+    "workflow": {
+      "input": "多机 NVLink/RDMA 物理拓扑、集合通信原语与集群拥塞/丢包日志",
+      "action": "调优 RoCEv2 无损传输、合成拓扑感知 NCCL 通信树并设计慢节点动态绕行机制",
+      "output": "降低集合通信尾延迟、提升千卡训练有效算力利用率的高速通信库"
+    },
+    "researchStyle": [
+      {
+        "label": "网络与通信库工程",
+        "percentage": 55
+      },
+      {
+        "label": "路由与拓扑算法",
+        "percentage": 25
+      },
+      {
+        "label": "仿真与实机压测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimizing Collective Communication Performance of FPGA-based RNIC in GPUDirect RDMA Systems",
+        "url": "https://openalex.org/W7169814897",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Remote direct memory access（RDMA 远程直接内存访问）",
+        "url": "https://en.wikipedia.org/wiki/Remote_direct_memory_access",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与传输协议",
+        "C/C++ 与 CUDA/NCCL 基础",
+        "并行计算基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "可用网络仿真器起步，实测通常依赖带 RDMA/InfiniBand 的多机 GPU 集群",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "OSDI",
+        "SC"
+      ]
+    }
+  },
+  "cs-3-1-3": {
+    "nodeId": "cs-3-1-3",
+    "title": "无服务器与微服务治理",
+    "englishTitle": "Serverless Computing & Microservice Governance",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "分布式系统与云计算"
+    ],
+    "analogy": "把大型网站拆成上百个微服务，就像把全能饭店拆成专门切菜、炒菜、打包的小档口；Serverless 更是“来客才开火、走人就关灯”。治理系统负责追踪每道菜卡在哪个档口，并在客流暴增时秒级加人。",
+    "workflow": {
+      "input": "微服务调用链路 Trace、Serverless 工作流 DAG 与突发请求流量",
+      "action": "设计自适应熔断限流、函数合并/预热编排与细粒度自动扩缩容控制算法",
+      "output": "资源账单更省、故障隔离更快且满足 SLA 尾延迟的云原生治理平台"
+    },
+    "researchStyle": [
+      {
+        "label": "云原生系统开发",
+        "percentage": 50
+      },
+      {
+        "label": "调度与控制算法",
+        "percentage": 30
+      },
+      {
+        "label": "线上 Trace 分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Cloud Programming Simplified: A Berkeley View on Serverless Computing（2019）",
+        "url": "https://arxiv.org/abs/1902.03383",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Serverless computing（无服务器计算概览）",
+        "url": "https://en.wikipedia.org/wiki/Serverless_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分布式系统与云计算",
+        "Go/Python 编程",
+        "Docker/Kubernetes 基本使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数台普通服务器或小型 Kubernetes 集群即可部署开源框架开展评测",
+      "topVenues": [
+        "NSDI",
+        "SoCC",
+        "EuroSys",
+        "ATC"
+      ]
+    }
+  },
+  "cs-3-1-4": {
+    "nodeId": "cs-3-1-4",
+    "title": "边缘计算与云边端协同",
+    "englishTitle": "Edge Computing & Cloud-Edge-Device Collaboration",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "分布式系统与云计算"
+    ],
+    "analogy": "所有计算都传回远方云端，不仅网费贵还延迟高；全塞进手机又跑不动大模型。云边端协同就像医院分级诊疗：小病在手机端就地解决，难题交给小区附近的边缘服务器，疑难杂症再送往云端大医院。",
+    "workflow": {
+      "input": "端侧设备算力/电量状态、波动的无线带宽与待推理的 AI 任务",
+      "action": "优化模型切分点、动态任务卸载决策与跨端云的协同缓存和推理调度",
+      "output": "兼顾低响应延迟、隐私保护与端侧省电的云边端协同推理系统"
+    },
+    "researchStyle": [
+      {
+        "label": "协同调度与优化算法",
+        "percentage": 45
+      },
+      {
+        "label": "端边原型系统搭建",
+        "percentage": 35
+      },
+      {
+        "label": "网络与能耗仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Distributed Edge Computing Offloading Algorithm Based on Deep Reinforcement Learning（2020）",
+        "url": "https://openalex.org/W3022369195",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Edge computing（边缘计算与云边协同）",
+        "url": "https://en.wikipedia.org/wiki/Edge_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络基础",
+        "机器学习与移动端推理基础",
+        "Python 与优化方法"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑配树莓派/Jetson 开发板或网络限速模拟即可复现实验",
+      "topVenues": [
+        "MobiCom",
+        "MobiSys",
+        "INFOCOM",
+        "SenSys"
+      ]
+    }
+  },
+  "cs-3-2-1": {
+    "nodeId": "cs-3-2-1",
+    "title": "数据中心网络与拥塞控制",
+    "englishTitle": "Data Center Networking & Congestion Control",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "计算机网络与传输协议"
+    ],
+    "analogy": "数据中心里每秒飞过数以亿计的数据包，一旦多条车流同时汇入同一个交换机口就会“微突发”堵车。拥塞控制与带内遥测就像给每个包裹贴上实时路况贴纸，指导发车速度并秒级切到空闲车道。",
+    "workflow": {
+      "input": "数据中心网络拓扑、长短流混合负载分布与交换机队列遥测信号",
+      "action": "在 ns-3 仿真与 Linux/DPDK 上设计低延迟传输协议（Homa/QUIC）及负载均衡路由",
+      "output": "显著压低 99 分位流完成时间（FCT）且高带宽利用的传输方案"
+    },
+    "researchStyle": [
+      {
+        "label": "协议设计与控制理论",
+        "percentage": 45
+      },
+      {
+        "label": "网络仿真（ns-3）与实测",
+        "percentage": 40
+      },
+      {
+        "label": "队列动力学分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "In-Band Network Telemetry-Based Congestion Control for Cross-Datacenter Networks（IEEE/ACM TON 2025）",
+        "url": "https://openalex.org/W4415743605",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：QUIC（低延迟现代传输协议）",
+        "url": "https://en.wikipedia.org/wiki/QUIC",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（TCP/IP）",
+        "C/C++ 编程",
+        "排队论与概率统计基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "大规模拓扑可用 ns-3 仿真完成，硬件实测需实验室高速交换机与网卡",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "TON"
+      ]
+    }
+  },
+  "cs-3-2-2": {
+    "nodeId": "cs-3-2-2",
+    "title": "可编程网络与智能网卡卸载",
+    "englishTitle": "Programmable Networks & SmartNIC Offloading",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "计算机网络与传输协议"
+    ],
+    "analogy": "传统交换机和网卡功能在出厂时就焊死了，只能按固定规则转发；可编程交换机和 DPU/SmartNIC 像把网络设备变成“可编程的高速收费站”，能在数据包飞过的一瞬间顺手完成防火墙拦截、缓存甚至梯度聚合。",
+    "workflow": {
+      "input": "网络协议逻辑、加解密/存储卸载需求与交换机/DPU 硬件流水线约束",
+      "action": "用 P4 语言编写数据平面程序或开发 SmartNIC 固件，平衡片上内存与线速转发",
+      "output": "释放主机 CPU 算力、实现微秒级在网计算或安全过滤的硬件卸载方案"
+    },
+    "researchStyle": [
+      {
+        "label": "P4 与硬件平台开发",
+        "percentage": 60
+      },
+      {
+        "label": "系统与在网算法设计",
+        "percentage": 25
+      },
+      {
+        "label": "线速吞吐与资源评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Offloading IP Packet Fragmentation from CPU to SmartNIC Using P4（ICC 2026）",
+        "url": "https://openalex.org/W7168259063",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：P4 (programming language)（可编程数据平面语言）",
+        "url": "https://en.wikipedia.org/wiki/P4_(programming_language)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与操作系统",
+        "C/C++ 编程",
+        "基础硬件流水线概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用 BMv2 软件交换机入门，实测需 Tofino 交换机或 BlueField 等智能网卡",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "OSDI",
+        "ASPLOS"
+      ]
+    }
+  },
+  "cs-3-2-3": {
+    "nodeId": "cs-3-2-3",
+    "title": "无线通信、物联网与空天地网络",
+    "englishTitle": "Wireless, IoT & Space-Air-Ground Networks",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机网络与分布式系统",
+      "计算机网络与传输协议"
+    ],
+    "analogy": "低轨卫星以每秒七公里高速飞过头顶，Wi-Fi 信号不仅能上网还能像雷达一样“感知”人的呼吸。这个方向把天上的卫星、地上的汽车和屋内设备织成一张永不断线的立体智慧网。",
+    "workflow": {
+      "input": "无线信道状态信息（CSI）、卫星轨道星历、车联网移动轨迹与频谱约束",
+      "action": "设计通感一体化信号处理算法、LEO 动态拓扑路由与低功耗物联网接入协议",
+      "output": "在高速移动或复杂遮挡环境下依然稳健低延迟的无线通信与感知系统"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与协议设计",
+        "percentage": 45
+      },
+      {
+        "label": "外场/软件无线电实验",
+        "percentage": 35
+      },
+      {
+        "label": "信道与拓扑仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Use of store and forward metrics for service-oriented routing in satellite constellations",
+        "url": "https://openalex.org/W2096983065",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Satellite internet constellation（低轨卫星互联网星座）",
+        "url": "https://en.wikipedia.org/wiki/Satellite_internet_constellation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统与通信原理",
+        "计算机网络基础",
+        "Python/MATLAB 或 C++"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "卫星路由可用仿真平台，无线感知实测常需商用网卡或 USRP 软件无线电",
+      "topVenues": [
+        "MobiCom",
+        "SIGCOMM",
+        "NSDI",
+        "INFOCOM"
+      ]
+    }
+  },
+  "cs-4-1-1": {
+    "nodeId": "cs-4-1-1",
+    "title": "自动化漏洞挖掘与分析",
+    "englishTitle": "Automated Vulnerability Discovery & Analysis",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "系统与软件安全"
+    ],
+    "analogy": "人工找软件漏洞像在大海里捞针；模糊测试（Fuzzing）像派出一支不知疲倦的“胡乱按键大军”，每秒向程序狂喂成千上万个畸形输入，一旦触发新代码路径或崩溃，就顺藤摸瓜揪出隐藏漏洞。",
+    "workflow": {
+      "input": "目标开源/闭源软件（内核、浏览器、协议栈）与初始种子输入语料",
+      "action": "结合覆盖率引导模糊测试、混合符号执行与大模型审计，探索深层难达分支",
+      "output": "可复现的真实漏洞触发样本（PoC）、CVE 编号与成因定位报告"
+    },
+    "researchStyle": [
+      {
+        "label": "安全工具与插桩开发",
+        "percentage": 55
+      },
+      {
+        "label": "测试策略与引导算法",
+        "percentage": 25
+      },
+      {
+        "label": "真实目标实测与复现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Art, Science, and Engineering of Fuzzing: A Survey（IEEE TSE 2021）",
+        "url": "https://arxiv.org/abs/1812.00140",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fuzzing（模糊测试与漏洞挖掘）",
+        "url": "https://en.wikipedia.org/wiki/Fuzzing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C/C++ 与 Python 编程",
+        "操作系统与编译原理基础",
+        "Linux 调试与逆向常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多核 CPU 服务器即可长时间并行跑 Fuzzing，通常无需高端 GPU",
+      "topVenues": [
+        "S&P",
+        "USENIX Security",
+        "CCS",
+        "NDSS"
+      ]
+    }
+  },
+  "cs-4-1-2": {
+    "nodeId": "cs-4-1-2",
+    "title": "二进制安全与攻防对抗",
+    "englishTitle": "Binary Security & Offensive/Defensive Analysis",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "系统与软件安全"
+    ],
+    "analogy": "没有源码的可执行文件就像被拆掉说明书的密室机关。二进制安全研究者像拆弹专家和法医：一边给伪装的恶意软件自动“剥壳”还原作案手法、排查开源依赖里的投毒，一边自动生成补丁封死后门。",
+    "workflow": {
+      "input": "编译后的恶意软件样本、开源依赖包、漏洞 PoC 及反汇编二进制流",
+      "action": "研发自动脱壳、沙箱行为追踪、供应链投毒检测与自动化补丁修复（APR）引擎",
+      "output": "精准的恶意代码家族归因、供应链风险预警或安全无回归的自动修复补丁"
+    },
+    "researchStyle": [
+      {
+        "label": "逆向工程与系统开发",
+        "percentage": 55
+      },
+      {
+        "label": "攻防对抗与案例分析",
+        "percentage": 25
+      },
+      {
+        "label": "程序分析与检测算法",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "GenProg: A Generic Method for Automatic Software Repair（IEEE TSE，自动补丁修复经典）",
+        "url": "https://openalex.org/W2145373440",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Supply chain attack（软件供应链攻击）",
+        "url": "https://en.wikipedia.org/wiki/Supply_chain_attack",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汇编语言与可执行文件格式",
+        "C/C++ 与 Python",
+        "操作系统与内存安全机制"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑配合隔离虚拟机与常规服务器即可开展分析与补丁验证",
+      "topVenues": [
+        "S&P",
+        "USENIX Security",
+        "CCS",
+        "NDSS"
+      ]
+    }
+  },
+  "cs-4-1-3": {
+    "nodeId": "cs-4-1-3",
+    "title": "硬件安全与机密计算",
+    "englishTitle": "Hardware Security & Confidential Computing",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "系统与软件安全"
+    ],
+    "analogy": "把机密数据放进别人家的云服务器，哪怕运维人员也不可信怎么办？机密计算（TEE）像在 CPU 里建了一间“加密保险箱”，连操作系统都偷看不了；而侧信道研究者则专门测试贴墙听心跳（缓存延迟/功耗）能否泄密。",
+    "workflow": {
+      "input": "Intel TDX/AMD SEV 等处理器硬件平台、机密应用负载与攻击者威胁模型",
+      "action": "挖掘微架构缓存/功耗侧信道，或构建基于 TEE 的低开销隔离运行时与远程证明",
+      "output": "新硬件侧信道漏洞披露与缓解方案，或可信可用的云端机密计算系统"
+    },
+    "researchStyle": [
+      {
+        "label": "底层软硬件攻防实验",
+        "percentage": 50
+      },
+      {
+        "label": "系统安全架构设计",
+        "percentage": 35
+      },
+      {
+        "label": "威胁建模与信号分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Demystifying Arm TrustZone: A Comprehensive Survey（ACM Computing Surveys 2019）",
+        "url": "https://openalex.org/W2913096406",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Trusted execution environment（可信执行环境 TEE）",
+        "url": "https://en.wikipedia.org/wiki/Trusted_execution_environment",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机体系结构（缓存/乱序）",
+        "C 语言与汇编",
+        "操作系统与密码学基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需配备支持 TDX/SEV/CCA 的服务器 CPU 或侧信道测量仪器",
+      "topVenues": [
+        "S&P",
+        "USENIX Security",
+        "CCS",
+        "ISCA"
+      ]
+    }
+  },
+  "cs-4-2-1": {
+    "nodeId": "cs-4-2-1",
+    "title": "大模型安全对齐与红队测试",
+    "englishTitle": "LLM Safety Alignment & Red-Teaming",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "人工智能安全与隐私"
+    ],
+    "analogy": "红队测试就像请专业“安全演习黑客”反复用角色扮演、暗语等套路诱导大模型说不该说的话（越狱），再帮模型升级“安全护栏”并打上肉眼看不见的隐形水印，守住可用与安全的底线。",
+    "workflow": {
+      "input": "待测大语言模型、有害风险分类手册与多轮对抗交互环境",
+      "action": "设计自动化红队越狱生成、提示词注入拦截护栏、表征级安全对齐与文本水印算法",
+      "output": "高检出率的安全评估基准、抗越狱对齐模型与可溯源水印工具"
+    },
+    "researchStyle": [
+      {
+        "label": "攻防算法与对齐实验",
+        "percentage": 45
+      },
+      {
+        "label": "安全评测与数据构建",
+        "percentage": 35
+      },
+      {
+        "label": "威胁分析与统计检验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Impact of Prompting Techniques on the Security of LLMs and the Systems to Which They Belong（2024）",
+        "url": "https://openalex.org/W4402859278",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Prompt injection（提示词注入攻击与防御）",
+        "url": "https://en.wikipedia.org/wiki/Prompt_injection",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "大语言模型与微调基础",
+        "信息安全基本概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开 API 或 1–4 张 24GB–80GB 显卡对主流开源模型开展攻防测试",
+      "topVenues": [
+        "S&P",
+        "NeurIPS",
+        "ICLR",
+        "CCS"
+      ]
+    }
+  },
+  "cs-4-2-2": {
+    "nodeId": "cs-4-2-2",
+    "title": "模型鲁棒性与数据安全",
+    "englishTitle": "Model Robustness & Data Security",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "人工智能安全与隐私"
+    ],
+    "analogy": "在“停车”路标上贴两张不起眼的小贴纸，自动驾驶模型就可能把它认成“限速 80”（对抗样本）；若训练数据被混入“毒药”还会埋下后门。机器遗忘则要求模型在不重新训练的前提下，彻底忘掉某位用户的隐私数据。",
+    "workflow": {
+      "input": "训练数据集、目标深度模型、对抗扰动约束与待遗忘数据子集",
+      "action": "研究对抗训练、后门触发器检测与投毒溯源，以及高效精确的机器遗忘算法",
+      "output": "在恶意扰动与数据投毒下依然稳健的防御方法与合规遗忘验证工具"
+    },
+    "researchStyle": [
+      {
+        "label": "攻防算法设计与实验",
+        "percentage": 50
+      },
+      {
+        "label": "鲁棒性理论界证明",
+        "percentage": 30
+      },
+      {
+        "label": "数据审计与分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Poisoning Attacks against Support Vector Machines（数据投毒经典论文）",
+        "url": "https://arxiv.org/abs/1206.6389",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Adversarial machine learning（对抗机器学习）",
+        "url": "https://en.wikipedia.org/wiki/Adversarial_machine_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与深度学习基础",
+        "PyTorch 与优化基础",
+        "概率统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "视觉与中小语言模型的鲁棒性与遗忘实验在单张 GPU 上即可完成",
+      "topVenues": [
+        "S&P",
+        "CCS",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "cs-4-2-3": {
+    "nodeId": "cs-4-2-3",
+    "title": "隐私保护计算技术",
+    "englishTitle": "Privacy-Preserving Computing",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "人工智能安全与隐私"
+    ],
+    "analogy": "多家医院想联合训练癌症诊断模型，又绝不能泄露各自病人的病历。隐私计算就像给数据戴上“神奇手套”：联邦学习只交换学习心得不传原件，同态加密甚至能让服务器隔着密码箱直接算出结果。",
+    "workflow": {
+      "input": "多方分布式敏感数据、机器学习模型结构与隐私预算/安全模型",
+      "action": "结合差分隐私、联邦学习抗拜占庭聚合、安全多方计算（MPC）与同态加密（FHE）加速",
+      "output": "兼顾严格隐私保证、高模型精度与可接受通信/计算开销的密态计算系统"
+    },
+    "researchStyle": [
+      {
+        "label": "密码协议与隐私算法",
+        "percentage": 45
+      },
+      {
+        "label": "系统加速与工程实现",
+        "percentage": 35
+      },
+      {
+        "label": "隐私预算与安全证明",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Federated Learning Based on Dynamic Regularization（ICLR 2021）",
+        "url": "https://arxiv.org/abs/2111.04263",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Federated learning（联邦学习概览）",
+        "url": "https://en.wikipedia.org/wiki/Federated_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "密码学与概率论基础",
+        "机器学习基础",
+        "C++/Python 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "差分隐私与联邦学习单卡可模拟，密态 FHE/MPC 大模型推理需多核或 GPU 加速",
+      "topVenues": [
+        "S&P",
+        "CCS",
+        "USENIX Security",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-4-3-1": {
+    "nodeId": "cs-4-3-1",
+    "title": "现代密码学理论与后量子密码",
+    "englishTitle": "Modern Cryptography & Post-Quantum Cryptography",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "密码学与区块链技术"
+    ],
+    "analogy": "如今保护网银的 RSA 密码靠“大数分解很难”，但未来大型量子计算机能轻松破解它。后量子密码把锁芯换成连量子计算机也束手无策的高维“数学格迷宫”（格密码），同时设计可搜索、按属性授权的新型加密。",
+    "workflow": {
+      "input": "数学困难问题假设（如 LWE/SIS）、安全归约定义与协议效率目标",
+      "action": "构造格密码加密/签名或属性基方案，撰写可证明安全归约并做恒定时间实现",
+      "output": "具备抗量子安全性证明、密钥更紧凑且计算高效的新型密码算法与标准"
+    },
+    "researchStyle": [
+      {
+        "label": "数学构造与安全归约",
+        "percentage": 75
+      },
+      {
+        "label": "算法实现与基准测试",
+        "percentage": 15
+      },
+      {
+        "label": "密码分析与攻击研究",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Institutional Approaches to Post-Quantum Cryptography: A Comparative Analysis of Migration Frameworks",
+        "url": "https://openalex.org/W7118009993",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Post-quantum cryptography（后量子密码学）",
+        "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "抽象代数与初等数论",
+        "线性代数与概率论",
+        "算法复杂度与密码学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以严谨数学推导和证明为主，普通电脑即可完成 C/Rust 参考实现与测速",
+      "topVenues": [
+        "CRYPTO",
+        "EUROCRYPT",
+        "ASIACRYPT",
+        "CCS"
+      ]
+    }
+  },
+  "cs-4-3-2": {
+    "nodeId": "cs-4-3-2",
+    "title": "零知识证明工程应用",
+    "englishTitle": "Zero-Knowledge Proof Systems & Applications",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "密码学与区块链技术"
+    ],
+    "analogy": "你想向保安证明自己已满 18 岁，却不想让他看到身份证号和生日。零知识证明就像一张防伪数学凭证：你只需几毫秒就能让对方确信“某段复杂计算（甚至 AI 推理）确实按规矩算对了”，却丝毫不泄露原始秘密。",
+    "workflow": {
+      "input": "待验证的计算程序或机器学习模型、私密见证输入与硬件加速平台",
+      "action": "将程序编译为算术电路，改进 ZK-SNARK/STARK 证明系统并用 GPU/FPGA 加速 MSM/NTT",
+      "output": "证明生成更快、验证极短的通用零知识证明引擎（如 ZK-Rollup/ZKML）"
+    },
+    "researchStyle": [
+      {
+        "label": "密码系统设计与推导",
+        "percentage": 40
+      },
+      {
+        "label": "Rust/CUDA 加速工程",
+        "percentage": 40
+      },
+      {
+        "label": "电路编译与性能评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SoK: What don't we know? Understanding Security Vulnerabilities in SNARKs（USENIX Security 2024）",
+        "url": "https://arxiv.org/abs/2402.15293",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Zero-knowledge proof（零知识证明原理）",
+        "url": "https://en.wikipedia.org/wiki/Zero-knowledge_proof",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "密码学与有限域代数",
+        "Rust 或 C++ 编程",
+        "编译原理或 GPU 并行基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "协议与电路开发用普通电脑，大规模证明 GPU 加速需大内存/单张高端显卡",
+      "topVenues": [
+        "S&P",
+        "CCS",
+        "CRYPTO",
+        "USENIX Security"
+      ]
+    }
+  },
+  "cs-4-3-3": {
+    "nodeId": "cs-4-3-3",
+    "title": "智能合约安全与去中心化系统",
+    "englishTitle": "Smart Contract Security & Decentralized Systems",
+    "breadcrumb": [
+      "计算机科学",
+      "网络与信息安全",
+      "密码学与区块链技术"
+    ],
+    "analogy": "区块链上的智能合约像一旦通电就无法撤回的自动售货机，代码里少写一行检查就可能被黑客几秒搬空数千万资产。这项研究用程序分析与形式化验证提前排雷，并揭秘去中心化金融里的抢跑套利（MEV）博弈。",
+    "workflow": {
+      "input": "链上智能合约源码/字节码、历史交易日志与跨链桥协议规范",
+      "action": "开发针对重入/逻辑漏洞的符号执行与形式化验证器，建模分析 MEV 交易排序博弈",
+      "output": "高精度合约审计工具、链上异常攻击拦截器与更公平的去中心化协议"
+    },
+    "researchStyle": [
+      {
+        "label": "程序分析与安全审计",
+        "percentage": 45
+      },
+      {
+        "label": "链上数据实证测量",
+        "percentage": 35
+      },
+      {
+        "label": "协议与博弈机制设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Smart Contract Vulnerabilities: Vulnerable Does Not Imply Exploited（USENIX Security）",
+        "url": "https://arxiv.org/abs/1902.06710",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Smart contract（智能合约词条）",
+        "url": "https://en.wikipedia.org/wiki/Smart_contract",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Solidity/Python/Rust 基础",
+        "程序分析或形式化验证",
+        "区块链与经济学常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通服务器配合公开链上 RPC 数据或归档节点即可开展测量与验证",
+      "topVenues": [
+        "S&P",
+        "CCS",
+        "NDSS",
+        "FC"
+      ]
+    }
+  },
+  "cs-5-1-1": {
+    "nodeId": "cs-5-1-1",
+    "title": "向量数据库与多模态检索引擎",
+    "englishTitle": "Vector Databases & Multimodal Retrieval Engines",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "现代数据库内核"
+    ],
+    "analogy": "传统数据库像按姓名拼音查字典，向量数据库则把图片、文本变成上千维空间里的“语义坐标”。面对十亿个点，它用 HNSW 等高维高速公路，几毫秒就能捞出“长相最像且价格低于 100 元”的候选商品。",
+    "workflow": {
+      "input": "亿级高维稠密向量、结构化属性标签与高并发混合过滤检索请求",
+      "action": "设计图索引（HNSW/DiskANN）、乘积量化压缩、标量-向量联合过滤与动态增删机制",
+      "output": "高召回率、低延迟且内存/磁盘成本可控的向量数据库与检索引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "索引算法与数据结构",
+        "percentage": 45
+      },
+      {
+        "label": "C++/Rust 内核工程",
+        "percentage": 40
+      },
+      {
+        "label": "大规模召回/延迟评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms",
+        "url": "https://openalex.org/W2757662681",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Vector database（向量数据库概览）",
+        "url": "https://en.wikipedia.org/wiki/Vector_database",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与算法",
+        "C/C++ 或 Rust 编程",
+        "数据库系统基础与线性代数"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "百万级测试普通电脑即可，亿级向量索引需大内存（128GB+）与高速 SSD 服务器",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-5-1-2": {
+    "nodeId": "cs-5-1-2",
+    "title": "云原生存算分离与 HTAP 引擎",
+    "englishTitle": "Cloud-Native Disaggregated & HTAP Engines",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "现代数据库内核"
+    ],
+    "analogy": "早年公司管收银的账本（OLTP）和管财务分析的报表库（OLAP）是分开的，得半夜拷贝数据。云原生 HTAP 像把所有书搬进共享大厅，让收银员和分析师实时看同一份数据，还能随客流单独扩充人手。",
+    "workflow": {
+      "input": "混合高并发事务（OLTP）与复杂分析查询（OLAP）负载及共享云存储",
+      "action": "优化存算分离下的日志回放、分布式并发控制（MVCC/OCC）与行列混存实时同步",
+      "output": "既保事务强一致与高吞吐、又支持秒级新鲜度实时分析的云数据库内核"
+    },
+    "researchStyle": [
+      {
+        "label": "数据库内核系统开发",
+        "percentage": 60
+      },
+      {
+        "label": "并发控制与存储算法",
+        "percentage": 25
+      },
+      {
+        "label": "基准压测（TPC-C/H）",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TiDB: a Raft-based HTAP database（VLDB 2020）",
+        "url": "https://openalex.org/W3085924233",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hybrid transactional/analytical processing（HTAP 引擎）",
+        "url": "https://en.wikipedia.org/wiki/Hybrid_transactional/analytical_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库系统原理（事务/锁/日志）",
+        "分布式系统基础",
+        "C++/Go/Rust 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单机或 3–5 台常规服务器/云主机即可部署 TiDB/DuckDB 类内核开展实验",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "SOSP"
+      ]
+    }
+  },
+  "cs-5-1-3": {
+    "nodeId": "cs-5-1-3",
+    "title": "专用数据管理系统",
+    "englishTitle": "Specialized Data Management Systems",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "现代数据库内核"
+    ],
+    "analogy": "关系型表格像规整的格子间，但装社交关系网或每秒百万条的物联网传感器读数就显得笨拙。专用数据库是对症下药的定制仓库：图数据库顺着藤蔓极速查关联，时序库把重复波动压缩成极小的空间。",
+    "workflow": {
+      "input": "超大规模属性图、高频物联网时序流或持续到达的实时事件流",
+      "action": "设计高效图存储与子图匹配算子、时序高压缩编码与低延迟增量流式计算引擎",
+      "output": "在特定数据形态下比通用数据库快数个数量级的专用存储与查询系统"
+    },
+    "researchStyle": [
+      {
+        "label": "系统内核与算子实现",
+        "percentage": 55
+      },
+      {
+        "label": "图/压缩/流计算算法",
+        "percentage": 30
+      },
+      {
+        "label": "真实负载性能评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Survey of graph database models（ACM Computing Surveys 2008）",
+        "url": "https://openalex.org/W2114507260",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Graph database（图数据库基础）",
+        "url": "https://en.wikipedia.org/wiki/Graph_database",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库原理与数据结构",
+        "图论基础",
+        "C/C++ 或 Java/Rust 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多核大内存服务器即可运行 LDBC 图基准或时序压缩实验",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "EDBT"
+      ]
+    }
+  },
+  "cs-5-2-1": {
+    "nodeId": "cs-5-2-1",
+    "title": "数据库自治与智能调优",
+    "englishTitle": "Autonomous Databases & Intelligent Tuning",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "AI 与数据库双向赋能"
+    ],
+    "analogy": "大型数据库有几百个像“旋钮”一样的性能参数，过去全靠经验老道的 DBA 工程师半夜凭直觉调优。AI4DB 就像给数据库装上自动驾驶：用机器学习自动推荐索引、猜数据行数并挑出最快的查询路线。",
+    "workflow": {
+      "input": "SQL 查询负载、数据库内部统计信息与数百维可调配置旋钮",
+      "action": "训练学习型基数估计器与查询优化器，用贝叶斯优化或强化学习自动推荐索引与参数",
+      "output": "免人工干预、能随业务负载变化自适应提速的自治数据库组件"
+    },
+    "researchStyle": [
+      {
+        "label": "机器学习与优化算法",
+        "percentage": 45
+      },
+      {
+        "label": "数据库内核集成开发",
+        "percentage": 35
+      },
+      {
+        "label": "多基准消融评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An overview of query optimization in relational systems（PODS 1998 经典综述）",
+        "url": "https://openalex.org/W1991271936",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Query plan（数据库查询计划与优化）",
+        "url": "https://en.wikipedia.org/wiki/Query_plan",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库系统原理（查询优化）",
+        "机器学习与强化学习基础",
+        "Python 与 C/SQL"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "PostgreSQL + 单张普通 GPU 或多核服务器即可完成绝大多数调优实验",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-5-2-2": {
+    "nodeId": "cs-5-2-2",
+    "title": "自然语言数据交互与智能分析",
+    "englishTitle": "Natural Language Data Interfaces & Analytics",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "AI 与数据库双向赋能"
+    ],
+    "analogy": "以前业务人员想查“上季度华东区复购最高的商品”，得求程序员写一长串 SQL。这个方向让大模型充当“双语数据分析师”，听懂口语提问、弄清几十张表的隐含关系，甚至直接翻阅 PDF 和表格混合的数据湖。",
+    "workflow": {
+      "input": "复杂多表数据库 Schema、非结构化数据湖文档与用户自然语言提问",
+      "action": "设计 Schema 链接、语义消歧、多轮 NL2SQL 生成与执行反馈纠错或语义算子",
+      "output": "准确生成可执行 SQL/分析代码并返回带依据洞察的智能数据助手"
+    },
+    "researchStyle": [
+      {
+        "label": "大模型方法与管线设计",
+        "percentage": 45
+      },
+      {
+        "label": "基准评测与错误分析",
+        "percentage": 35
+      },
+      {
+        "label": "数据库语义算子工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Leveraging Large Language Model for Enhanced Text-to-SQL Parsing（IEEE Access 2025）",
+        "url": "https://openalex.org/W4407304324",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Natural-language user interface（自然语言交互界面）",
+        "url": "https://en.wikipedia.org/wiki/Natural-language_user_interface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "SQL 与关系数据库基础",
+        "Python 与 NLP/LLM 基础",
+        "数据结构"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用大模型 API 或单张 24GB GPU 在 Spider/BIRD 等基准上开展实验",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ACL",
+        "EMNLP"
+      ]
+    }
+  },
+  "cs-5-2-3": {
+    "nodeId": "cs-5-2-3",
+    "title": "库内机器学习与数据准备",
+    "englishTitle": "In-Database Machine Learning & Data Preparation",
+    "breadcrumb": [
+      "计算机科学",
+      "数据库与数据管理",
+      "AI 与数据库双向赋能"
+    ],
+    "analogy": "传统做 AI 像把整车蔬菜从冷库搬到几十公里外的厨房清洗切配，搬运和序列化耗掉大半时间。DB4AI 直接把“切菜机和炉灶”搬进数据库冷库里，借助 SQL 优化器在数据原地完成清洗、特征拼接与模型训练。",
+    "workflow": {
+      "input": "存储在关系表中的原始脏数据、特征工程逻辑与待训练/推理的 ML 模型",
+      "action": "将张量运算与矩阵分解下推至数据库执行引擎，消除跨系统导出与重复扫描开销",
+      "output": "端到端耗时更短、支持 SQL 统一治理的数据准备与库内 AI 引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "查询与张量引擎融合",
+        "percentage": 50
+      },
+      {
+        "label": "代数重写与优化算法",
+        "percentage": 30
+      },
+      {
+        "label": "端到端数据管线评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The MADlib Analytics Library or MAD Skills, the SQL（VLDB 2012，库内机器学习经典）",
+        "url": "https://arxiv.org/abs/1208.4165",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data stream mining（数据流与库内挖掘）",
+        "url": "https://en.wikipedia.org/wiki/Data_stream_mining",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据库执行引擎与关系代数",
+        "线性代数与机器学习基础",
+        "C++/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多核服务器或配单张 GPU 即可完成库内执行与对比基准测试",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "MLSys"
+      ]
+    }
+  },
+  "cs-6-1-1": {
+    "nodeId": "cs-6-1-1",
+    "title": "仓库级代码生成与理解",
+    "englishTitle": "Repository-Level Code Generation & Understanding",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "智能化软件工程"
+    ],
+    "analogy": "让 AI 写一段 20 行的排序函数很容易，但要在几百个文件的大型项目里修一个 Bug，得先理清谁调用了谁、接口怎么约定。仓库级代码智能就像能自己翻阅整座代码大楼图纸、精准改动多处文件并跑通测试的高级工程师。",
+    "workflow": {
+      "input": "完整 Git 代码仓库、跨文件依赖图、Issue 缺陷描述或产品需求文档",
+      "action": "结合代码图检索、抽象语法树上下文筛选与智能体多步编辑-测试迭代生成补丁",
+      "output": "符合仓库规范、跨文件一致且通过全部单元测试的功能代码或修复 PR"
+    },
+    "researchStyle": [
+      {
+        "label": "智能体与检索系统设计",
+        "percentage": 45
+      },
+      {
+        "label": "基准评测（SWE-bench）",
+        "percentage": 35
+      },
+      {
+        "label": "代码模型微调与分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?（ICLR 2024）",
+        "url": "https://arxiv.org/abs/2310.06770",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automatic programming（自动编程与代码生成）",
+        "url": "https://en.wikipedia.org/wiki/Automatic_programming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件工程与 Git 工作流",
+        "Python 及主流编程语言",
+        "大模型应用与 AST 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用大模型 API 配合 Docker 沙盒跑 SWE-bench，微调代码模型时需多卡 GPU",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ASE",
+        "ICLR"
+      ]
+    }
+  },
+  "cs-6-1-2": {
+    "nodeId": "cs-6-1-2",
+    "title": "自动化测试与智能运维",
+    "englishTitle": "Automated Testing & AIOps",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "智能化软件工程"
+    ],
+    "analogy": "大型网站半夜突然变慢，海量监控日志像暴雨般倾泻。自动化测试在上线前就替程序员写好刁钻的边界考题，AIOps 则在故障发生时秒级从千万行报警里挑出“第一张倒下的多米诺骨牌”，精准定位根因。",
+    "workflow": {
+      "input": "待测软件源码、历史缺陷记录以及线上日志、指标（Metrics）与调用链 Trace",
+      "action": "自动生成高覆盖率单元测试与模糊种子，并用图/时序/大模型做异常检测与根因定位",
+      "output": "能捕获隐蔽 Bug 的自动化测试套件与分钟级故障诊断恢复引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "测试生成与检测算法",
+        "percentage": 45
+      },
+      {
+        "label": "工具工程与实证研究",
+        "percentage": 35
+      },
+      {
+        "label": "真实系统日志分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Survey of AIOps Methods for Failure Management（ACM TIST 2021）",
+        "url": "https://openalex.org/W3217360625",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：AIOps（智能运维概览）",
+        "url": "https://en.wikipedia.org/wiki/AIOps",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试与软件工程基础",
+        "Python/Java 编程",
+        "机器学习与分布式系统常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "公开微服务故障数据集与开源项目测试可在常规多核服务器或单卡上完成",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ISSTA",
+        "ASE"
+      ]
+    }
+  },
+  "cs-6-1-3": {
+    "nodeId": "cs-6-1-3",
+    "title": "软件维护与代码演化",
+    "englishTitle": "Software Maintenance & Code Evolution",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "智能化软件工程"
+    ],
+    "analogy": "运行了二十年的银行老系统像一栋不断加盖违建的老楼，拆不得又改不动。软件维护与演化就像“在不让住户搬家的前提下翻新承重墙”——自动把杂乱代码重构整洁，甚至把不安全的 C/C++ 老代码批量搬迁成 Rust。",
+    "workflow": {
+      "input": "长期演化的遗留代码库、提交历史与目标编程语言/架构迁移规范",
+      "action": "结合程序变换、大模型翻译与等价性测试验证，自动消除坏味道并量化技术债务",
+      "output": "行为等价、可维护性更高且内存更安全的重构后或跨语言迁移代码库"
+    },
+    "researchStyle": [
+      {
+        "label": "实证研究与挖掘分析",
+        "percentage": 40
+      },
+      {
+        "label": "自动化迁移工具开发",
+        "percentage": 40
+      },
+      {
+        "label": "等价性与质量验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Framework for the Assessment and Training of Software Refactoring Competences",
+        "url": "https://openalex.org/W2977990593",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Code refactoring（代码重构与演化）",
+        "url": "https://en.wikipedia.org/wiki/Code_refactoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件工程与设计模式",
+        "至少两门编程语言（如 C/Rust）",
+        "程序分析基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于 GitHub 历史仓库与常规服务器/API 即可开展实验",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ASE",
+        "TSE"
+      ]
+    }
+  },
+  "cs-6-2-1": {
+    "nodeId": "cs-6-2-1",
+    "title": "形式化验证与交互式定理证明",
+    "englishTitle": "Formal Verification & Interactive Theorem Proving",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "编程语言与形式化方法"
+    ],
+    "analogy": "普通测试只能证明“测过的 1000 个用例没出错”，却保不了第 1001 个。形式化验证像把数学定理或航空编译器翻译成 Lean 4/Coq 的严谨逻辑语言，由电脑像最铁面无私的裁判一样逐行检查，从数学上保证零缺陷。",
+    "workflow": {
+      "input": "前沿数学命题或关键系统软件（编译器/内核/协议）及其形式化规约",
+      "action": "在 Lean 4、Coq 或 Isabelle 中编写定义、引理与证明策略，构建机检验证链",
+      "output": "经定理证明器内核完全核验的数学形式化库或零缺陷认证软件"
+    },
+    "researchStyle": [
+      {
+        "label": "交互式定理证明编写",
+        "percentage": 55
+      },
+      {
+        "label": "逻辑与语义理论设计",
+        "percentage": 30
+      },
+      {
+        "label": "验证自动化策略开发",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Formal verification at Intel（LICS 2003 工业界形式化验证）",
+        "url": "https://openalex.org/W2166031850",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Formal verification（形式化验证基础）",
+        "url": "https://en.wikipedia.org/wiki/Formal_verification",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与数理逻辑",
+        "函数式编程基础",
+        "编程语言语义或编译基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本电脑即可流畅运行 Lean 4、Coq 或 Isabelle",
+      "topVenues": [
+        "POPL",
+        "PLDI",
+        "CAV",
+        "ITP"
+      ]
+    }
+  },
+  "cs-6-2-2": {
+    "nodeId": "cs-6-2-2",
+    "title": "类型系统与并发安全",
+    "englishTitle": "Type Systems & Concurrency Safety",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "编程语言与形式化方法"
+    ],
+    "analogy": "类型系统就像电路板上不同形状的插头——两孔插不进三孔，防止接错烧毁。现代类型系统把“谁此刻拥有这块内存”“多线程会不会互相死锁”也做成插头形状，让并发 Bug 在编译按下回车的瞬间就无所遁形。",
+    "workflow": {
+      "input": "编程语言核心语法、操作语义与内存/并发安全属性（如无数据竞争、无死锁）",
+      "action": "设计线性/所有权/会话类型规则与模型检测算法，证明类型可靠性（Soundness）",
+      "output": "更安全且兼具表达力的语言扩展原型与完备的形式化可靠性证明"
+    },
+    "researchStyle": [
+      {
+        "label": "类型理论与语义证明",
+        "percentage": 60
+      },
+      {
+        "label": "类型检查器原型实现",
+        "percentage": 25
+      },
+      {
+        "label": "案例建模与对比评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dependent types in practical programming（POPL 1999 经典论文）",
+        "url": "https://openalex.org/W2005192022",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Substructural type system（线性与所有权类型系统）",
+        "url": "https://en.wikipedia.org/wiki/Substructural_type_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与数理逻辑",
+        "函数式编程（OCaml/Haskell）",
+        "编译原理与 Rust 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯理论与轻量级语言原型，普通个人电脑即可满足全部研究需求",
+      "topVenues": [
+        "POPL",
+        "PLDI",
+        "OOPSLA",
+        "ICFP"
+      ]
+    }
+  },
+  "cs-6-2-3": {
+    "nodeId": "cs-6-2-3",
+    "title": "程序合成",
+    "englishTitle": "Program Synthesis",
+    "breadcrumb": [
+      "计算机科学",
+      "软件工程与编程语言",
+      "编程语言与形式化方法"
+    ],
+    "analogy": "传统编程是人写“怎么做”，程序合成是人只说“要什么”——就像在表格里给两个整理姓名的例子，Excel 自动猜出公式填满整列。神经符号合成结合了大模型的直觉和求解器的严谨，自动造出保证正确的程序。",
+    "workflow": {
+      "input": "输入-输出示例、自然语言规约或逻辑约束以及目标领域语言语法",
+      "action": "在庞大程序空间中结合语法引导搜索、SMT 求解器与大模型直觉进行剪枝与验证",
+      "output": "严格满足给定规约或全部示例的可执行、可读目标程序"
+    },
+    "researchStyle": [
+      {
+        "label": "搜索与求解算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "神经符号与语言建模",
+        "percentage": 35
+      },
+      {
+        "label": "合成基准评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Neuro-Symbolic Program Synthesis for Multi-Hop Natural Language Navigation（ICAA 2024）",
+        "url": "https://openalex.org/W4404788962",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Program synthesis（程序合成概览）",
+        "url": "https://en.wikipedia.org/wiki/Program_synthesis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "算法与数据结构（搜索/剪枝）",
+        "数理逻辑与 SMT 基础",
+        "Python 或 OCaml/C++"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规多核电脑即可运行 SMT 求解与搜索，结合大模型时调用 API 或单卡",
+      "topVenues": [
+        "PLDI",
+        "POPL",
+        "CAV",
+        "OOPSLA"
+      ]
+    }
+  },
+  "cs-7-1-1": {
+    "nodeId": "cs-7-1-1",
+    "title": "实时渲染与神经渲染",
+    "englishTitle": "Real-Time Rendering & Neural Rendering",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "计算机图形学与物理仿真"
+    ],
+    "analogy": "电影级画面靠追踪几百万条光线的真实反弹，一帧要算几小时；实时与神经渲染就像请一位既懂光学又擅长速写的画家，只画几条关键光线，再用神经网络补全细腻的间接光影与丝绸质感，让游戏每秒狂飙 60 帧。",
+    "workflow": {
+      "input": "三维场景几何、光源布置、材质外观测量数据与相机视角轨迹",
+      "action": "设计路径追踪实时降噪、时空重采样（ReSTIR）、神经辐射缓存与神经材质模型",
+      "output": "兼顾电影级照片真实感与毫秒级帧率的实时渲染管线与着色器"
+    },
+    "researchStyle": [
+      {
+        "label": "图形学算法与渲染管线",
+        "percentage": 50
+      },
+      {
+        "label": "GPU/Shader/CUDA 工程",
+        "percentage": 35
+      },
+      {
+        "label": "光学与蒙特卡洛数学",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Some techniques for shading machine renderings of solids（光线投射奠基论文）",
+        "url": "https://openalex.org/W2083126079",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ray tracing (graphics)（光线追踪与渲染）",
+        "url": "https://en.wikipedia.org/wiki/Ray_tracing_(graphics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机图形学基础",
+        "线性代数与微积分/概率论",
+        "C++ 与 CUDA/Vulkan/OpenGL"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张支持硬件光线追踪的消费级 NVIDIA RTX 显卡即可开展研究",
+      "topVenues": [
+        "SIGGRAPH",
+        "SIGGRAPH Asia",
+        "TOG",
+        "EGSR"
+      ]
+    }
+  },
+  "cs-7-1-2": {
+    "nodeId": "cs-7-1-2",
+    "title": "物理引擎与科学仿真",
+    "englishTitle": "Physics Engines & Scientific Simulation",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "计算机图形学与物理仿真"
+    ],
+    "analogy": "让动画里的海浪翻涌、丝绸飘动或布丁弹跳显得真实，全靠在电脑里求解牛顿力学和流体方程。可微物理仿真更进一步：它还能倒推“该用多大力度推积木，才能让它正好落进目标盒子”，成为机器人训练利器。",
+    "workflow": {
+      "input": "物体几何网格、材料物理参数（弹性/黏度）与初始受力边界条件",
+      "action": "实现物质点法（MPM）、有限元与碰撞接触求解器，并推导可微反向梯度与 GPU 加速",
+      "output": "数值稳定、计算高速且支持逆向参数优化的物理仿真引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "数值计算与物理建模",
+        "percentage": 45
+      },
+      {
+        "label": "高性能仿真工程（GPU）",
+        "percentage": 40
+      },
+      {
+        "label": "视觉与精度对比实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A particle method for history-dependent materials（物质点法 MPM 奠基论文）",
+        "url": "https://openalex.org/W2036767781",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Material point method（物质点法物理仿真）",
+        "url": "https://en.wikipedia.org/wiki/Material_point_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与数值分析",
+        "微积分与连续介质力学基础",
+        "C++/CUDA 或 Python/Taichi"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张消费级 GPU 或高性能工作站即可完成大多数 GPU 仿真开发",
+      "topVenues": [
+        "SIGGRAPH",
+        "SIGGRAPH Asia",
+        "TOG",
+        "SCA"
+      ]
+    }
+  },
+  "cs-7-1-3": {
+    "nodeId": "cs-7-1-3",
+    "title": "几何处理与数字人动作生成",
+    "englishTitle": "Geometry Processing & Digital Human Animation",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "计算机图形学与物理仿真"
+    ],
+    "analogy": "三维模型表面像用无数小三角形缝成的布偶，几何处理负责把褶皱熨平、破洞补好；数字人动作生成则给布偶注入灵魂——只要输入一句“开心地跳过水坑”，它就能自然协调地摆动手臂、做出微表情。",
+    "workflow": {
+      "input": "三维点云/网格、人体动作捕捉数据集与文本/音频驱动条件",
+      "action": "研究网格拓扑重建与参数化、面部绑定，以及结合物理约束或扩散模型的动作合成",
+      "output": "高质量可编辑三维网格与自然流畅、不穿模不滑步的数字人动画"
+    },
+    "researchStyle": [
+      {
+        "label": "几何/生成算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "模型训练与实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "微分几何与数学基础",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bounded biharmonic weights for real-time deformation（SIGGRAPH 2011）",
+        "url": "https://openalex.org/W3137158176",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Geometry processing（几何处理概览）",
+        "url": "https://en.wikipedia.org/wiki/Geometry_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与微分几何基础",
+        "计算机图形学基础",
+        "Python/PyTorch 或 C++"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "动作生成与网格处理在单张至两张 24GB 显卡上即可顺利训练",
+      "topVenues": [
+        "SIGGRAPH",
+        "TOG",
+        "CVPR",
+        "SGP"
+      ]
+    }
+  },
+  "cs-7-2-1": {
+    "nodeId": "cs-7-2-1",
+    "title": "智能交互与生成式用户界面",
+    "englishTitle": "Intelligent Interaction & Generative UI",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "人机交互与扩展现实"
+    ],
+    "analogy": "传统 App 像印好菜单的餐馆，所有人只能点固定按钮；生成式 UI 像会读心术的贴心管家，根据你此刻的意图、视线或手势，现场为你量身变出一个最顺手的临时界面，还能帮视障、老年群体无障碍使用科技。",
+    "workflow": {
+      "input": "用户任务意图、多模态输入（语音/手势/眼动）与目标群体需求调研",
+      "action": "设计自适应/生成式界面原型，结合大模型与前端框架并开展对照用户实验评估",
+      "output": "降低认知负荷、提升操作效率或无障碍体验的交互系统与设计准则"
+    },
+    "researchStyle": [
+      {
+        "label": "交互原型设计与开发",
+        "percentage": 40
+      },
+      {
+        "label": "用户实验与统计分析",
+        "percentage": 40
+      },
+      {
+        "label": "形成性调研与理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Utility and usability: research issues and development contexts（HCI 经典论文）",
+        "url": "https://openalex.org/W2013129514",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Human–computer interaction（人机交互概览）",
+        "url": "https://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "前端开发或 Python 基础",
+        "人机交互与实验设计",
+        "基础统计学（假设检验）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合大模型 API 即可，眼动仪等外设视具体实验由实验室提供",
+      "topVenues": [
+        "CHI",
+        "UIST",
+        "IMWUT",
+        "TOCHI"
+      ]
+    }
+  },
+  "cs-7-2-2": {
+    "nodeId": "cs-7-2-2",
+    "title": "空间计算与沉浸式系统",
+    "englishTitle": "Spatial Computing & Immersive Systems",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "人机交互与扩展现实"
+    ],
+    "analogy": "戴上 AR/VR 眼镜时，画面稍微卡顿或光照不对劲就会让人头晕“出戏”。空间计算靠“只把你眼睛正盯着的区域画超清”（注视点渲染）、毫秒级手势追踪和匹配真实房间光影，让虚拟物体像真摆在桌上一样自然。",
+    "workflow": {
+      "input": "头显 IMU/眼动/摄像头数据、三维虚拟内容与真实室内环境光照",
+      "action": "开发注视点渲染、低延迟手势/全身追踪与虚实光照一致算法，并开展沉浸感评测",
+      "output": "低眩晕、高帧率且交互自然流畅的 VR/AR/MR 空间计算系统"
+    },
+    "researchStyle": [
+      {
+        "label": "XR 系统与图形工程",
+        "percentage": 45
+      },
+      {
+        "label": "感知追踪与渲染算法",
+        "percentage": 35
+      },
+      {
+        "label": "用户舒适度实验评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Foveated rendering: A state-of-the-art survey（注视点渲染综述 2023）",
+        "url": "https://arxiv.org/abs/2211.07969",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Foveated rendering（VR/AR 注视点渲染）",
+        "url": "https://en.wikipedia.org/wiki/Foveated_rendering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Unity/Unreal 或图形学基础",
+        "C#/C++ 与三维数学",
+        "人机交互实验基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需消费级 VR/AR 头显（如 Quest/Vision Pro）及支持渲染的 GPU 主机",
+      "topVenues": [
+        "IEEE VR",
+        "ISMAR",
+        "CHI",
+        "UIST"
+      ]
+    }
+  },
+  "cs-7-2-3": {
+    "nodeId": "cs-7-2-3",
+    "title": "人机协同与社交计算",
+    "englishTitle": "Human-AI Collaboration & Social Computing",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机图形学与人机交互",
+      "人机交互与扩展现实"
+    ],
+    "analogy": "AI 不是要取代人类，而是要成为好搭档。这个方向一边研究作家、设计师怎么和 AI 配合最能激发灵感又不丧失主导权，一边像“数字社会学家”一样，观察谣言和潮流如何在微博、维基百科等在线社区扩散演化。",
+    "workflow": {
+      "input": "在线社区行为日志、众包任务数据或人类与 AI 协同创作的交互记录",
+      "action": "开展定量实证建模、定性访谈编码，并设计更高效的协同工作流与群体激励机制",
+      "output": "揭示人机协作规律或社区治理机制的实证论文与协同工具原型"
+    },
+    "researchStyle": [
+      {
+        "label": "用户研究与定性分析",
+        "percentage": 40
+      },
+      {
+        "label": "定量统计与数据挖掘",
+        "percentage": 35
+      },
+      {
+        "label": "协同系统原型构建",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Co-creating judgment: human-AI collaboration in adaptive decision support systems（2026）",
+        "url": "https://openalex.org/W7207737543",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Social computing（社交计算与群体智能）",
+        "url": "https://en.wikipedia.org/wiki/Social_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "统计学与数据分析（Python/R）",
+        "人机交互或社会科学研究方法",
+        "基础 Web 开发"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以普通电脑数据分析与访谈实验为主，无需 GPU 算力集群",
+      "topVenues": [
+        "CHI",
+        "CSCW",
+        "ICWSM",
+        "WWW"
+      ]
+    }
+  },
+  "cs-8-1-1": {
+    "nodeId": "cs-8-1-1",
+    "title": "大规模图算法与组合优化",
+    "englishTitle": "Large-Scale Graph Algorithms & Combinatorial Optimization",
+    "breadcrumb": [
+      "计算机科学",
+      "理论计算机科学",
+      "算法设计与计算复杂性"
+    ],
+    "analogy": "面对每秒都在修路封路的全国交通网，重新算一遍全局最短路太慢了；动态图算法像只修补受影响的几条支路。面对海量数据流或公认无极速解的 NP 难问题，则用极小内存快速给出接近最优的可靠答案。",
+    "workflow": {
+      "input": "动态图、数据流或 NP 难组合优化问题的严格数学形式化定义",
+      "action": "构造精巧数据结构、随机采样与线性规划舍入方案，严格证明时间/空间与近似比",
+      "output": "刷新已知渐近复杂度或近似比纪录的理论算法与完备数学证明"
+    },
+    "researchStyle": [
+      {
+        "label": "算法构造与数学证明",
+        "percentage": 85
+      },
+      {
+        "label": "数学抽象与文献研读",
+        "percentage": 10
+      },
+      {
+        "label": "少量验证性实现",
+        "percentage": 5
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On graph problems in a semi-streaming model（图流算法经典论文）",
+        "url": "https://openalex.org/W2165753192",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Streaming algorithm（流算法与次线性空间）",
+        "url": "https://en.wikipedia.org/wiki/Streaming_algorithm",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "算法设计与分析",
+        "离散数学与图论",
+        "概率论与线性规划基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯理论方向，纸笔、白板与一台普通电脑即可开展研究",
+      "topVenues": [
+        "STOC",
+        "FOCS",
+        "SODA",
+        "ICALP"
+      ]
+    }
+  },
+  "cs-8-1-2": {
+    "nodeId": "cs-8-1-2",
+    "title": "算法博弈论与机制设计",
+    "englishTitle": "Algorithmic Game Theory & Mechanism Design",
+    "breadcrumb": [
+      "计算机科学",
+      "理论计算机科学",
+      "算法设计与计算复杂性"
+    ],
+    "analogy": "切蛋糕时“一个人切、另一个人先挑”，哪怕两人都自私也能分得绝对公平。算法博弈论把这种智慧搬进互联网：设计广告拍卖、网约车派单和频谱分配规则，让每个精明的参与者“说真话、按规矩来”才是对自己最划算的选择。",
+    "workflow": {
+      "input": "多方自利参与者的效用模型、私密偏好与社会福利/收益优化目标",
+      "action": "设计激励相容拍卖与公平分割机制，分析无政府代价（PoA）与在线竞争比",
+      "output": "防策略操纵、计算高效且具备严格效率界限的市场或资源分配机制"
+    },
+    "researchStyle": [
+      {
+        "label": "数学建模与定理证明",
+        "percentage": 75
+      },
+      {
+        "label": "机制与算法设计",
+        "percentage": 20
+      },
+      {
+        "label": "数值仿真与验证",
+        "percentage": 5
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Introduction to Mechanism Design (for Computer Scientists)（算法博弈论经典章节）",
+        "url": "https://openalex.org/W2137906183",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Algorithmic game theory（算法博弈论）",
+        "url": "https://en.wikipedia.org/wiki/Algorithmic_game_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "算法分析与概率论",
+        "微观经济学与博弈论基础",
+        "线性代数与组合数学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以纸笔推演与数学证明为主，普通电脑即可满足需求",
+      "topVenues": [
+        "EC",
+        "STOC",
+        "FOCS",
+        "SODA"
+      ]
+    }
+  },
+  "cs-8-1-3": {
+    "nodeId": "cs-8-1-3",
+    "title": "计算复杂性理论",
+    "englishTitle": "Computational Complexity Theory",
+    "breadcrumb": [
+      "计算机科学",
+      "理论计算机科学",
+      "算法设计与计算复杂性"
+    ],
+    "analogy": "算法研究是在问“我能算多快”，计算复杂性理论则在探寻宇宙的“计算极限”：某些难题究竟是人类还没想到聪明办法，还是像造永动机一样从数学上根本不可能在多项式时间内算完（如著名的 P vs NP）？",
+    "workflow": {
+      "input": "计算模型（电路/通信/随机图灵机）与复杂性类或细粒度猜想（如 SETH）",
+      "action": "通过精妙归约、伪随机生成器构造与下界论证刻画问题间的固有难度联系",
+      "output": "揭示计算、随机性与通信资源本质极限的严格复杂性下界或分离定理"
+    },
+    "researchStyle": [
+      {
+        "label": "纯数学证明与归约",
+        "percentage": 80
+      },
+      {
+        "label": "猜想探索与讨论",
+        "percentage": 15
+      },
+      {
+        "label": "复杂性模型抽象",
+        "percentage": 5
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Graph Isomorphism in Quasipolynomial Time（图同构准多项式时间突破）",
+        "url": "https://arxiv.org/abs/1512.03547",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Computational complexity theory（计算复杂性理论）",
+        "url": "https://en.wikipedia.org/wiki/Computational_complexity_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算理论与形式语言",
+        "高等概率论与组合数学",
+        "抽象代数与分析基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "最纯粹的理论方向之一，无需任何专用算力设备",
+      "topVenues": [
+        "STOC",
+        "FOCS",
+        "CCC",
+        "ITCS"
+      ]
+    }
+  },
+  "cs-8-2-1": {
+    "nodeId": "cs-8-2-1",
+    "title": "量子算法与量子机器学习",
+    "englishTitle": "Quantum Algorithms & Quantum Machine Learning",
+    "breadcrumb": [
+      "计算机科学",
+      "理论计算机科学",
+      "量子计算与量子信息"
+    ],
+    "analogy": "经典比特像开关，只能非 0 即 1；量子比特像同时朝多个方向旋转的陀螺，借着叠加与干涉，能把错误答案相互抵消、正确答案放大。研究者寻找哪些化学模拟、优化或机器学习难题能借此实现“指数级超车”。",
+    "workflow": {
+      "input": "分子哈密顿量、组合优化目标或线性系统问题与量子电路模型",
+      "action": "设计 VQE/QAOA 或容错量子算法，分析查询复杂度、贫瘠高原与量子优势边界",
+      "output": "相比已知经典算法有明确加速或实用潜力的量子算法与复杂度证明"
+    },
+    "researchStyle": [
+      {
+        "label": "量子算法与理论证明",
+        "percentage": 60
+      },
+      {
+        "label": "经典模拟器数值实验",
+        "percentage": 30
+      },
+      {
+        "label": "物理与化学问题建模",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Quantum algorithms for algebraic problems（Reviews of Modern Physics 综述）",
+        "url": "https://arxiv.org/abs/0812.0380",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum algorithm（量子算法概览）",
+        "url": "https://en.wikipedia.org/wiki/Quantum_algorithm",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（希尔伯特空间）",
+        "量子计算基础（无需深厚物理）",
+        "概率论与 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑或单卡 GPU 用 Qiskit 即可模拟中小量子比特，真机可通过云平台申请",
+      "topVenues": [
+        "QIP",
+        "STOC",
+        "FOCS",
+        "PRX Quantum"
+      ]
+    }
+  },
+  "cs-8-2-2": {
+    "nodeId": "cs-8-2-2",
+    "title": "量子编译与量子纠错码",
+    "englishTitle": "Quantum Compilation & Quantum Error Correction",
+    "breadcrumb": [
+      "计算机科学",
+      "理论计算机科学",
+      "量子计算与量子信息"
+    ],
+    "analogy": "真实的量子比特娇气得像肥皂泡，一点热噪声就容易算错。量子纠错码用几十个“脆皮”物理比特联手保护一个“金刚”逻辑比特；量子编译器则负责把抽象量子电路精简并映射到芯片受限的连线拓扑上，抢在气泡破灭前算完。",
+    "workflow": {
+      "input": "抽象量子算法线路、真实芯片耦合拓扑图与物理门噪声模型",
+      "action": "优化量子比特路由映射与门合成，设计表面码/LDPC 纠错码及其低延迟解码器",
+      "output": "逻辑错误率更低、线路深度更浅的量子编译器与容错纠错架构"
+    },
+    "researchStyle": [
+      {
+        "label": "编译/解码算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "纠错码理论与分析",
+        "percentage": 35
+      },
+      {
+        "label": "噪声仿真与硬件评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bosonic quantum error correction codes in superconducting quantum circuits（2021）",
+        "url": "https://arxiv.org/abs/2010.08699",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum error correction（量子纠错码）",
+        "url": "https://en.wikipedia.org/wiki/Quantum_error_correction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子计算基础与线性代数",
+        "编码理论或编译原理基础",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "用 Stim 等开源工具在多核 CPU 上即可开展大规模纠错码与编译仿真",
+      "topVenues": [
+        "ASPLOS",
+        "ISCA",
+        "QIP",
+        "MICRO"
+      ]
+    }
+  },
+  "cs-9-1-1": {
+    "nodeId": "cs-9-1-1",
+    "title": "神经检索与稠密向量表示",
+    "englishTitle": "Neural Retrieval & Dense Vector Representations",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "信息检索与生成式搜索"
+    ],
+    "analogy": "老式搜索引擎靠死板对字面：搜“手机掉水里怎么办”可能漏掉写着“进液急救”的帖子。神经检索用双塔或 ColBERT 模型把词句变成理解意思的向量，哪怕一个字不重合，也能跨语言、跨图文精准捞出最相关答案。",
+    "workflow": {
+      "input": "大规模查询-文档相关性标注集、多语言/多模态语料与难负样本",
+      "action": "对比学习训练双塔/多向量嵌入模型与交叉编码器重排器，优化零样本泛化与效率",
+      "output": "在 MTEB/BEIR 等基准上召回更高、推理更轻量的通用语义检索引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "表示学习与训练算法",
+        "percentage": 45
+      },
+      {
+        "label": "负样本挖掘与数据工程",
+        "percentage": 30
+      },
+      {
+        "label": "检索效率与基准评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering（DPR，EMNLP 2020）",
+        "url": "https://arxiv.org/abs/2004.04906",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Information retrieval（信息检索基础）",
+        "url": "https://en.wikipedia.org/wiki/Information_retrieval",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息检索基础（BM25/评测指标）",
+        "Python 与 PyTorch",
+        "NLP 与对比学习基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "对比学习需要较大 Batch，通常 1–4 张 24GB–80GB GPU 即可流畅实验",
+      "topVenues": [
+        "SIGIR",
+        "WWW",
+        "ACL",
+        "EMNLP"
+      ]
+    }
+  },
+  "cs-9-1-2": {
+    "nodeId": "cs-9-1-2",
+    "title": "对话式搜索与生成式引擎",
+    "englishTitle": "Conversational Search & Generative Engines",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "信息检索与生成式搜索"
+    ],
+    "analogy": "传统搜索给你丢十条蓝色链接让你自己点开拼凑答案；生成式搜索像一位博学的图书管理员，听不懂你的模糊问题时会先主动反问澄清，接着跑去翻遍网页，把整理好、句句带出处编号的答案直接递到你手里。",
+    "workflow": {
+      "input": "多轮用户对话历史、实时网页/文档索引与真实用户满意度反馈",
+      "action": "研发查询改写、主动澄清策略、多文档综合生成与细粒度引用溯源核验机制",
+      "output": "交互自然、信息忠实且每条结论均可追溯原文的生成式搜索引擎"
+    },
+    "researchStyle": [
+      {
+        "label": "系统管线与模型设计",
+        "percentage": 45
+      },
+      {
+        "label": "引用与质量评测研究",
+        "percentage": 35
+      },
+      {
+        "label": "用户交互建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Enabling Large Language Models to Generate Text with Citations（ALCE，EMNLP 2023）",
+        "url": "https://arxiv.org/abs/2305.14627",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：princeton-nlp/ALCE（生成式检索引用评测基准）",
+        "url": "https://github.com/princeton-nlp/ALCE",
+        "tag": "开源仓库"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息检索与 NLP 基础",
+        "Python 与大模型/RAG 使用",
+        "评测指标与实验设计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "结合开源检索器与模型 API 或单张 24GB GPU 即可搭建完整实验系统",
+      "topVenues": [
+        "SIGIR",
+        "WWW",
+        "ACL",
+        "WSDM"
+      ]
+    }
+  },
+  "cs-9-2-1": {
+    "nodeId": "cs-9-2-1",
+    "title": "生成式推荐与序列建模",
+    "englishTitle": "Generative Recommendation & Sequential Modeling",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "推荐系统与计算广告"
+    ],
+    "analogy": "刷短视频时，你刚看完露营攻略又点了咖啡机，推荐系统从你的浏览轨迹猜出你下个兴趣。生成式推荐不再把千万商品挨个打分，而是像大模型“续写下一句话”一样，直接生成下一个最懂你心意的物品语义编号。",
+    "workflow": {
+      "input": "亿级用户历史点击/购买序列、物品多模态内容特征与跨域交互日志",
+      "action": "构建物品语义 ID（RQ-VAE）、Transformer/扩散序列模型或融合 LLM 的生成式推荐器",
+      "output": "在长尾冷启动与跨域迁移场景下点击率与多样性更优的新一代推荐模型"
+    },
+    "researchStyle": [
+      {
+        "label": "序列/生成架构设计",
+        "percentage": 45
+      },
+      {
+        "label": "离线/在线实验调优",
+        "percentage": 35
+      },
+      {
+        "label": "特征与数据工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Evolution of Deep Learning-Based Sequential Recommender Systems（序列推荐综述 2023）",
+        "url": "https://openalex.org/W4379053239",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Recommender system（推荐系统概览）",
+        "url": "https://en.wikipedia.org/wiki/Recommender_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与深度学习基础",
+        "PyTorch 与 Transformer",
+        "推荐系统基础概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "学术公开数据集单卡可跑，融合大模型或百万级物品实验需 2–4 张 GPU",
+      "topVenues": [
+        "SIGIR",
+        "KDD",
+        "WWW",
+        "RecSys"
+      ]
+    }
+  },
+  "cs-9-2-2": {
+    "nodeId": "cs-9-2-2",
+    "title": "推荐系统的公平性、去偏与因果效应",
+    "englishTitle": "Fairness, Debiasing & Causal RecSys",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "推荐系统与计算广告"
+    ],
+    "analogy": "排在首页第一条的商品点击多，是因为它真的好，还是仅仅因为它最显眼（曝光偏差）？如果不管，系统就会越推热门越热门、形成“信息茧房”。去偏与因果推荐帮系统剥离表面假象，平衡短期点击、长期留存与小众创作者的公平。",
+    "workflow": {
+      "input": "带选择偏差的平台曝光/点击日志、随机流量小样本与多目标业务指标",
+      "action": "应用逆倾向加权（IPS）、反事实离线评估与多目标帕累托优化消除流行度偏差",
+      "output": "离线评估更贴近线上 A/B 测试、兼顾生态公平与长期收益的去偏算法"
+    },
+    "researchStyle": [
+      {
+        "label": "因果推断与统计建模",
+        "percentage": 50
+      },
+      {
+        "label": "算法设计与仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "公平性度量与分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SUPER: Smart User-Centric Popularity Exposure Reduction for Fair and Diverse Recommendations（2026）",
+        "url": "https://openalex.org/W7134107384",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cold start (recommender systems)（推荐冷启动与偏差）",
+        "url": "https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与因果推断基础",
+        "推荐系统基础",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "偏统计建模与中小规模公开基准，普通电脑或单张 GPU 即可完成",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "SIGIR",
+        "RecSys"
+      ]
+    }
+  },
+  "cs-9-3-1": {
+    "nodeId": "cs-9-3-1",
+    "title": "城市计算与时空预测",
+    "englishTitle": "Urban Computing & Spatio-Temporal Forecasting",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "社会计算与时空数据挖掘"
+    ],
+    "analogy": "城市像一个会呼吸的巨型有机体：早高峰地铁口人流涌动、暴雨天商圈打车排长队。时空预测把路网地图和历史客流塞进时空图网络，提前半小时预判哪里会堵车，并动态调度网约车和外卖骑手把城市捋顺。",
+    "workflow": {
+      "input": "GPS 车辆轨迹、路网拓扑、POI 兴趣点、气象数据与历史订单/流量序列",
+      "action": "设计时空图神经网络、轨迹表示学习与结合强化学习的实时派单/路径调度算法",
+      "output": "高精度城市流量/到达时间预测模型与降本增效的交通物流调度系统"
+    },
+    "researchStyle": [
+      {
+        "label": "时空深度学习建模",
+        "percentage": 45
+      },
+      {
+        "label": "数据挖掘与调度优化",
+        "percentage": 35
+      },
+      {
+        "label": "跨城市实证与仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Graph Neural Networks for Traffic Flow Prediction in Spatio-Temporal Forecasting（2025）",
+        "url": "https://openalex.org/W7117764791",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Urban computing（城市计算概览）",
+        "url": "https://en.wikipedia.org/wiki/Urban_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "图神经网络与时间序列基础",
+        "数据挖掘与地理数据常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多数公开交通与轨迹数据集在单张消费级 GPU 上即可高效训练",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "ICDE",
+        "SIGSPATIAL"
+      ]
+    }
+  },
+  "cs-9-3-2": {
+    "nodeId": "cs-9-3-2",
+    "title": "图挖掘与异常检测",
+    "englishTitle": "Graph Mining & Anomaly Detection",
+    "breadcrumb": [
+      "计算机科学",
+      "信息检索、数据挖掘与推荐系统",
+      "社会计算与时空数据挖掘"
+    ],
+    "analogy": "单个诈骗账号伪装成普通人很难识破，但把转账、设备和手机号连成一张关系网，就会发现它们共享同一部路由器、在同一秒互转资金。图挖掘与异常检测就是在这张千万节点的网里揪出伪装团伙和谣言源头。",
+    "workflow": {
+      "input": "大规模异构交易/社交/评论网络与极度不平衡的少量欺诈或谣言标签",
+      "action": "设计抗伪装的异构图神经网络、子图异常检测与信息传播动力学溯源模型",
+      "output": "低误杀率、可扩展至亿级节点的金融反欺诈团伙识别与谣言溯源系统"
+    },
+    "researchStyle": [
+      {
+        "label": "图挖掘与检测算法",
+        "percentage": 45
+      },
+      {
+        "label": "不平衡学习与实验",
+        "percentage": 35
+      },
+      {
+        "label": "大规模图系统优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Anomaly detection: A survey（ACM Computing Surveys 2009 经典综述）",
+        "url": "https://openalex.org/W2122646361",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Anomaly detection（异常检测词条）",
+        "url": "https://en.wikipedia.org/wiki/Anomaly_detection",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与数据结构",
+        "机器学习与图神经网络基础",
+        "Python 与 PyTorch Geometric"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规公开异常检测图数据集在单张 GPU 上即可完成训练评测",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "ICDM",
+        "NeurIPS"
+      ]
+    }
+  },
+  "cs-10-1-1": {
+    "nodeId": "cs-10-1-1",
+    "title": "端到端语音大模型",
+    "englishTitle": "End-to-End Spoken Language Models",
+    "breadcrumb": [
+      "计算机科学",
+      "音频、语音与多媒体计算",
+      "语音处理与口语大模型"
+    ],
+    "analogy": "老式语音助手得先“听写转文字 → 大模型想答案 → 念出来”，不仅慢半拍，还丢掉了你语气里的焦急或玩笑。端到端语音大模型直接听懂声音里的情绪与停顿，甚至能像打电话一样全双工随时插话打断。",
+    "workflow": {
+      "input": "海量多语种对话音频、说话人音色片段与语义/声学对齐标注",
+      "action": "设计低帧率离散音频分词器（Audio Tokenizer），端到端训练全双工语音对话与 TTS 模型",
+      "output": "延迟仅数百毫秒、富有情感表现力且支持随时打断的原生口语大模型"
+    },
+    "researchStyle": [
+      {
+        "label": "多模态语音架构训练",
+        "percentage": 45
+      },
+      {
+        "label": "音频表征与分词算法",
+        "percentage": 35
+      },
+      {
+        "label": "主客观听感评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving Audio Codec-based Zero-Shot Text-to-Speech Synthesis with Multi-Modal Context and LLM（Interspeech 2024）",
+        "url": "https://arxiv.org/abs/2406.03706",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Speech synthesis（语音合成基础）",
+        "url": "https://en.wikipedia.org/wiki/Speech_synthesis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与 Transformer",
+        "数字信号处理（声谱图）",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "单卡可做 Tokenizer/微调实验，完整端到端语音大模型训练需多卡 GPU 集群",
+      "topVenues": [
+        "ICASSP",
+        "INTERSPEECH",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "cs-10-1-2": {
+    "nodeId": "cs-10-1-2",
+    "title": "鲁棒语音识别与声学前端",
+    "englishTitle": "Robust Speech Recognition & Acoustic Front-End",
+    "breadcrumb": [
+      "计算机科学",
+      "音频、语音与多媒体计算",
+      "语音处理与口语大模型"
+    ],
+    "analogy": "在嘈杂的菜市场里和朋友聊天，人耳能神奇地自动过滤背景吆喝只听清对方（鸡尾酒会效应）。声学前端用多麦克风波束成形和神经网络降噪，替设备把混杂在一起的歌声、回声和多人对话剥离得干干净净，再准确转成文字。",
+    "workflow": {
+      "input": "远场多通道含噪/混响录音、多人重叠语音与对应转录及说话人时间戳",
+      "action": "结合阵列信号处理波束成形与深度时频网络，联合优化语音增强、分离、识别与日志",
+      "output": "在强噪、远场和多人同时发言场景下依然低词错率的语音前端与识别系统"
+    },
+    "researchStyle": [
+      {
+        "label": "声学与信号处理建模",
+        "percentage": 45
+      },
+      {
+        "label": "深度网络训练与评测",
+        "percentage": 35
+      },
+      {
+        "label": "真实声场数据采集",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust Beamforming for Speech Recognition Using DNN-Based Time-Frequency Masks Estimation",
+        "url": "https://openalex.org/W2891759647",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Speech recognition（语音识别概览）",
+        "url": "https://en.wikipedia.org/wiki/Speech_recognition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统/数字信号处理",
+        "概率论与深度学习基础",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "增强与分离基准通常单张或两张 24GB GPU 即可高效完成训练",
+      "topVenues": [
+        "ICASSP",
+        "INTERSPEECH",
+        "TASLP",
+        "ASRU"
+      ]
+    }
+  },
+  "cs-10-2-1": {
+    "nodeId": "cs-10-2-1",
+    "title": "可控音乐与音效生成",
+    "englishTitle": "Controllable Music & Sound Effects Generation",
+    "breadcrumb": [
+      "计算机科学",
+      "音频、语音与多媒体计算",
+      "音频生成与多媒体压缩"
+    ],
+    "analogy": "给一段雨夜追逐的视频配乐，以前需要作曲家编曲加拟音师敲椰子壳。如今只需输入视频画面或一句“带大提琴的紧张配乐、120 拍”，生成模型就能严丝合缝地卡点产出高保真配乐、雨声甚至 3D 环绕音效。",
+    "workflow": {
+      "input": "文本描述、视频画面、和弦/旋律控制信号与大规模带标注音乐/音效库",
+      "action": "设计潜空间扩散或自回归音频生成模型，融入节拍/音色/视觉同步与空间渲染条件",
+      "output": "乐理连贯、音画精准同步且支持细粒度编辑的高保真音频生成系统"
+    },
+    "researchStyle": [
+      {
+        "label": "生成模型与条件控制",
+        "percentage": 45
+      },
+      {
+        "label": "音频数据与特征工程",
+        "percentage": 30
+      },
+      {
+        "label": "主客观质量评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "BinauralLM: spatial prompted text-to-binaural audio generation with large language model（2026）",
+        "url": "https://openalex.org/W7225658766",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Artificial intelligence in music（AI 音乐生成）",
+        "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_music",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习（扩散/自回归）",
+        "数字音频信号处理基础",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可控微调单卡可做，从头训练高采样率音乐生成模型通常需 4–8 张 GPU",
+      "topVenues": [
+        "ISMIR",
+        "ICASSP",
+        "NeurIPS",
+        "ACM MM"
+      ]
+    }
+  },
+  "cs-10-2-2": {
+    "nodeId": "cs-10-2-2",
+    "title": "神经媒体编解码",
+    "englishTitle": "Neural Media Coding & Compression",
+    "breadcrumb": [
+      "计算机科学",
+      "音频、语音与多媒体计算",
+      "音频生成与多媒体压缩"
+    ],
+    "analogy": "传统的 MP4 和 JPEG 是人类专家手写几十年攒下的压缩规则；神经编解码直接让神经网络学会“用最少的比特记住画面的精髓”，甚至针对 AI 看图的场景（VCM），只传机器识别需要的特征，让弱网视频通话也丝滑清晰。",
+    "workflow": {
+      "input": "未压缩高清图像/视频/语音流与目标码率-失真（RD）或任务精度约束",
+      "action": "构建端到端自编码器、超先验熵模型与面向机器视觉的语义压缩编解码架构",
+      "output": "在极低码率下画质或机器任务精度超越传统标准（H.266）的神经编解码器"
+    },
+    "researchStyle": [
+      {
+        "label": "信息论与熵建模算法",
+        "percentage": 45
+      },
+      {
+        "label": "模型训练与低延迟优化",
+        "percentage": 35
+      },
+      {
+        "label": "码率-失真基准评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MOVI-Codec: Deep Video Compression without Motion（PCS 2021）",
+        "url": "https://openalex.org/W3184955079",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：视频编解码器（音视频压缩基础）",
+        "url": "https://zh.wikipedia.org/wiki/%E8%A7%86%E9%A2%91%E7%BC%96%E8%A7%A3%E7%A0%81%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息论与概率统计基础",
+        "数字图像/视频处理",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "图像/语音压缩单卡可做，端到端神经视频编解码训练通常需 2–4 张 GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ACM MM",
+        "TPAMI"
+      ]
+    }
+  },
+  "cs-11-1-1": {
+    "nodeId": "cs-11-1-1",
+    "title": "科学假设生成与文献挖掘",
+    "englishTitle": "Scientific Hypothesis Generation & Literature Mining",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "自动化科学发现与 AI 科学家"
+    ],
+    "analogy": "全世界每天发表上万篇论文，任何科学家一辈子也读不完。这个方向训练 AI 当“跨学科超级博士后”：它通读化学、生物和材料文献织成知识图谱，专门发现没人连起来的隐藏线索，提出既新颖又可验证的新猜想。",
+    "workflow": {
+      "input": "海量跨学科科学论文全文、引文网络、实验专利与领域知识图谱",
+      "action": "抽取实体与因果关系，结合科学大模型与图谱推理识别研究空白并生成新假设",
+      "output": "带文献溯源、逻辑自洽且具新颖性的科学假设清单与实验方案草案"
+    },
+    "researchStyle": [
+      {
+        "label": "大模型与图谱推理",
+        "percentage": 45
+      },
+      {
+        "label": "假设新颖性与专家评测",
+        "percentage": 35
+      },
+      {
+        "label": "文献数据挖掘工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "AI, agentic models and lab automation for scientific discovery — the beginning of scAInce（2025）",
+        "url": "https://openalex.org/W4413803484",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "Dyport: dynamic importance-based biomedical hypothesis generation benchmarking technique（2024）",
+        "url": "https://arxiv.org/abs/2312.03303",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 NLP/RAG 基础",
+        "信息抽取与知识图谱常识",
+        "实验设计与统计基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用大模型 API 与公开论文库（如 arXiv/S2ORC）在常规服务器上起步",
+      "topVenues": [
+        "ACL",
+        "NeurIPS",
+        "ICLR",
+        "KDD"
+      ]
+    }
+  },
+  "cs-11-1-2": {
+    "nodeId": "cs-11-1-2",
+    "title": "闭环自动化实验室",
+    "englishTitle": "Self-Driving Labs & Closed-Loop Automation",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "自动化科学发现与 AI 科学家"
+    ],
+    "analogy": "传统化学家配试剂、等反应、测光谱，一天只能试几次；闭环自动化实验室像 24 小时连轴转的“无人科研工厂”：AI 大脑根据上一批结果用贝叶斯优化挑出最有希望的新配方，机械臂立刻移液合成并把检测数据传回大脑迭代。",
+    "workflow": {
+      "input": "实验配方参数空间、历史测试反馈、安全约束与实验室自动化设备接口",
+      "action": "用贝叶斯优化/主动学习规划下一批实验，调度机械臂与表征仪器执行闭环迭代",
+      "output": "将新材料或合成路径发现周期缩短数倍的自主实验调度平台与新配方"
+    },
+    "researchStyle": [
+      {
+        "label": "主动学习与贝叶斯优化",
+        "percentage": 40
+      },
+      {
+        "label": "机器人与软硬件集成",
+        "percentage": 35
+      },
+      {
+        "label": "跨学科湿实验协同",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Autonomous 'self-driving' laboratories: a review of technology and policy implications（2025）",
+        "url": "https://openalex.org/W4412468430",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Laboratory automation（实验室自动化）",
+        "url": "https://en.wikipedia.org/wiki/Laboratory_automation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与贝叶斯优化",
+        "Python 与自动化控制基础",
+        "基础化学或生物常识"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "算法可在公开仿真基准上验证，真实闭环需依托交叉学科的无人实验室平台",
+      "topVenues": [
+        "Nature",
+        "Science Robotics",
+        "NeurIPS",
+        "Digital Discovery"
+      ]
+    }
+  },
+  "cs-11-1-3": {
+    "nodeId": "cs-11-1-3",
+    "title": "多模态科学基础模型",
+    "englishTitle": "Multimodal Scientific Foundation Models",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "自动化科学发现与 AI 科学家"
+    ],
+    "analogy": "科学语言远不止文字，还有数学公式、分子结构图、蛋白质序列和红外光谱。多模态科学大模型把这些彼此割裂的“科学方言”翻译进同一个大脑，让它既能看懂光谱反推分子结构，也能读懂公式设计新材料。",
+    "workflow": {
+      "input": "配对的科学文本、分子图/SMILES、基因序列、光谱曲线与实验表格数据",
+      "action": "设计兼顾物理对称性的跨模态编码器与统一预训练目标，开展多任务科学微调",
+      "output": "支持跨模态科学理解、性质预测与条件生成的通用科学基础模型"
+    },
+    "researchStyle": [
+      {
+        "label": "多模态架构与预训练",
+        "percentage": 45
+      },
+      {
+        "label": "科学数据清洗与对齐",
+        "percentage": 35
+      },
+      {
+        "label": "跨领域基准评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Enhancing foundation models for scientific discovery via multimodal knowledge graph representations（2024）",
+        "url": "https://openalex.org/W4405613039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Foundation model（基础模型词条）",
+        "url": "https://en.wikipedia.org/wiki/Foundation_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与 Transformer/GNN",
+        "Python 与 PyTorch",
+        "某一基础学科（理/化/生）常识"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "微调与评测单卡可做，大规模跨模态科学预训练通常需 4–8 张高显存 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "Nature Machine Intelligence"
+      ]
+    }
+  },
+  "cs-11-2-1": {
+    "nodeId": "cs-11-2-1",
+    "title": "蛋白质工程与从头设计",
+    "englishTitle": "Protein Engineering & De Novo Design",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算生物学、生命科学与智慧医疗"
+    ],
+    "analogy": "如果说 AlphaFold 是看着一串氨基酸“折纸说明书”精准猜出最终三维造型，那么从头蛋白质设计就是反过来：先指定“我要一把能精准锁住新冠病毒的钥匙”，让扩散模型从零发明出自然界从未存在过的全新蛋白质。",
+    "workflow": {
+      "input": "蛋白质氨基酸序列、三维结构（PDB）与目标结合位点或催化功能要求",
+      "action": "利用等变图网络与 SE(3) 扩散/流匹配模型预测复合物结构或反向设计序列与骨架",
+      "output": "经计算筛选的高亲和力、高稳定性候选抗体、酶或功能蛋白设计方案"
+    },
+    "researchStyle": [
+      {
+        "label": "生成/几何深度学习",
+        "percentage": 45
+      },
+      {
+        "label": "生物信息数据与评测",
+        "percentage": 35
+      },
+      {
+        "label": "湿实验协作验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The latest AI breakthroughs in structural biology: protein binder design and conformational state prediction（2026）",
+        "url": "https://openalex.org/W7160614923",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：AlphaFold（蛋白质结构预测突破）",
+        "url": "https://en.wikipedia.org/wiki/AlphaFold",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "深度学习（图网络/扩散模型）",
+        "基础分子生物学概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单张至四张 GPU 即可运行 RFdiffusion/ESM 等开源模型微调与设计",
+      "topVenues": [
+        "Nature",
+        "Science",
+        "NeurIPS",
+        "ICLR"
+      ]
+    }
+  },
+  "cs-11-2-2": {
+    "nodeId": "cs-11-2-2",
+    "title": "基因组学与虚拟细胞",
+    "englishTitle": "Genomics & Virtual Cells",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算生物学、生命科学与智慧医疗"
+    ],
+    "analogy": "把数十亿碱基对的 DNA 当作“生命的源代码”，基因组大模型就像通读各种生物源码的程序员。虚拟细胞则更宏大：在电脑里构建一颗活生生的数字细胞，提前模拟“敲除某个基因或滴入一种药后，细胞会变好还是癌变”。",
+    "workflow": {
+      "input": "多物种 DNA/RNA 序列、单细胞多组学表达矩阵与基因/药物扰动实验数据",
+      "action": "训练超长序列基础模型与细胞状态扰动预测器，融合空间转录组与调控网络先验",
+      "output": "可预测基因变异功能与未见药物扰动响应的数字虚拟细胞模型"
+    },
+    "researchStyle": [
+      {
+        "label": "序列/组学模型训练",
+        "percentage": 45
+      },
+      {
+        "label": "生物数据预处理与分析",
+        "percentage": 35
+      },
+      {
+        "label": "跨数据集泛化评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：bowang-lab/scGPT（单细胞多组学基础大模型）",
+        "url": "https://github.com/bowang-lab/scGPT",
+        "tag": "开源仓库"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Single-cell sequencing（单细胞测序技术）",
+        "url": "https://en.wikipedia.org/wiki/Single-cell_sequencing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "机器学习与长序列模型基础",
+        "基础遗传学与细胞生物学"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单细胞模型可在 1–4 张 GPU 上训练，超长全基因组预训练需更大集群",
+      "topVenues": [
+        "Nature Methods",
+        "Cell",
+        "NeurIPS",
+        "ISMB"
+      ]
+    }
+  },
+  "cs-11-2-3": {
+    "nodeId": "cs-11-2-3",
+    "title": "AI 辅助药物发现",
+    "englishTitle": "AI-Aided Drug Discovery (AIDD)",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算生物学、生命科学与智慧医疗"
+    ],
+    "analogy": "传统研发一款新药像在宇宙星辰般庞大的分子海洋里盲捞，平均耗时十年、花费十亿美元。AI 辅助制药就像带上了三维声呐：先看清致病靶点蛋白的“锁孔”形状，直接生成严丝合缝且低毒、好吸收、易合成的候选小分子钥匙。",
+    "workflow": {
+      "input": "靶点蛋白口袋三维结构、小分子活性数据库与 ADMET 药代/毒性约束",
+      "action": "研发基于口袋结构的分子生成模型、深度学习分子对接与多性质联合优化算法",
+      "output": "高结合亲和力、成药性优异且结构新颖的苗头/先导化合物候选集"
+    },
+    "researchStyle": [
+      {
+        "label": "分子建模与生成算法",
+        "percentage": 45
+      },
+      {
+        "label": "化学信息学与基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "物理化学与药学先验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Conformational Space Profiling Enhances Generic Molecular Representation for AI-Powered Drug Discovery（2024）",
+        "url": "https://openalex.org/W4402007131",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Drug discovery（药物发现流程）",
+        "url": "https://en.wikipedia.org/wiki/Drug_discovery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch（GNN/扩散）",
+        "基础有机化学与 RDKit 常识",
+        "机器学习基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "绝大多数小分子生成与对接基准在单张消费级 GPU 上即可流畅实验",
+      "topVenues": [
+        "ICML",
+        "NeurIPS",
+        "JCIM",
+        "Nature Biotechnology"
+      ]
+    }
+  },
+  "cs-11-2-4": {
+    "nodeId": "cs-11-2-4",
+    "title": "智慧医疗与临床辅助决策",
+    "englishTitle": "Smart Healthcare & Clinical Decision Support",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算生物学、生命科学与智慧医疗"
+    ],
+    "analogy": "一名放射科医生每天要看上千张 CT 切片，难免眼花疲惫；数字病理切片更是高达十亿像素。智慧医疗模型像经验丰富的“AI 主治助手”，能秒级圈出微小病灶、综合化验单和病历预警重症风险，同时给出可解释依据供医生拍板。",
+    "workflow": {
+      "input": "脱敏 CT/MRI 影像、超大尺寸病理全切片（WSI）与电子病历（EHR）时序记录",
+      "action": "设计三维医学分割、多示例病理学习（MIL）、多模态临床融合与不确定性校准模型",
+      "output": "经多中心外部验证、高精度且可解释的病灶诊断与临床预后预警系统"
+    },
+    "researchStyle": [
+      {
+        "label": "多模态医学建模",
+        "percentage": 45
+      },
+      {
+        "label": "数据治理与临床评测",
+        "percentage": 35
+      },
+      {
+        "label": "可靠性与可解释分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Medical image fusion: A survey of the state of the art（Information Fusion）",
+        "url": "https://arxiv.org/abs/1401.0166",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Medical imaging（医学影像基础）",
+        "url": "https://en.wikipedia.org/wiki/Medical_imaging",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉与深度学习基础",
+        "Python 与 PyTorch",
+        "医学统计与合规伦理常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "3D 影像与十亿像素病理切片需较大存储与 1–4 张 24GB+ 显存 GPU",
+      "topVenues": [
+        "MICCAI",
+        "TMI",
+        "MedIA",
+        "Nature Medicine"
+      ]
+    }
+  },
+  "cs-11-3-1": {
+    "nodeId": "cs-11-3-1",
+    "title": "偏微分方程神经求解器",
+    "englishTitle": "Neural PDE Solvers",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能物理、天文与地球系统科学"
+    ],
+    "analogy": "飞机机翼周围的气流、热量传导和电磁波全由偏微分方程（PDE）统治，传统数值解法要在超算上把空间切碎算上几天。神经求解器（如 PINNs、FNO）把物理定律直接写进神经网络的“考题”或学会方程映射，毫秒级就能算出高精度流场。",
+    "workflow": {
+      "input": "偏微分方程控制形式、几何边界条件、物理参数与数值仿真参考解",
+      "action": "构建物理信息神经网络或傅里叶/图神经算子，保障能量守恒、跨分辨率泛化与精度",
+      "output": "比传统有限元快数个数量级且满足物理约束的高维 PDE 代理求解器"
+    },
+    "researchStyle": [
+      {
+        "label": "科学计算与物理建模",
+        "percentage": 40
+      },
+      {
+        "label": "神经网络架构与训练",
+        "percentage": 40
+      },
+      {
+        "label": "数值误差与稳定性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving ideal MHD equilibrium accuracy with physics-informed neural networks（Nuclear Fusion）",
+        "url": "https://arxiv.org/abs/2507.03119",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Physics-informed neural networks（物理信息神经网络 PINNs）",
+        "url": "https://en.wikipedia.org/wiki/Physics-informed_neural_networks",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微积分与偏微分方程基础",
+        "数值分析与傅里叶变换",
+        "Python 与 PyTorch/JAX"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维问题单卡即可，三维高雷诺数湍流等基准通常需 1–4 张高端 GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "JCP"
+      ]
+    }
+  },
+  "cs-11-3-2": {
+    "nodeId": "cs-11-3-2",
+    "title": "高能物理、核聚变与天体物理",
+    "englishTitle": "AI for High-Energy Physics, Fusion & Astrophysics",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能物理、天文与地球系统科学"
+    ],
+    "analogy": "人造太阳（托卡马克）里上亿度的等离子体像一团极不听话的闪电球，强化学习能在毫秒内调节几十组磁铁把它稳稳托住；而在粒子对撞机与望远镜前，AI 每秒从海量宇宙噪点里敏锐捞出引力波和稀有新粒子的踪迹。",
+    "workflow": {
+      "input": "托卡马克磁场传感信号、对撞机探测器事件流或望远镜巡天光谱与图像",
+      "action": "设计毫秒级强化学习磁控策略、抗噪异常/信号触发网络与物理仿真加速模型",
+      "output": "可部署于科学大装置的高速触发筛选器、等离子体控制器或天体反演模型"
+    },
+    "researchStyle": [
+      {
+        "label": "物理建模与信号处理",
+        "percentage": 40
+      },
+      {
+        "label": "深度学习/RL 算法",
+        "percentage": 40
+      },
+      {
+        "label": "跨学科大装置协作",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Demonstration of reconstruction-free static magnetic control of DIII-D plasma with deep RL（Nuclear Fusion）",
+        "url": "https://arxiv.org/abs/2506.13267",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tokamak（托卡马克核聚变装置）",
+        "url": "https://en.wikipedia.org/wiki/Tokamak",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "大学物理与信号处理基础",
+        "机器学习/强化学习基础",
+        "Python 与 C++/PyTorch"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "公开天文/对撞机/聚变仿真数据集可用 1–4 张 GPU 研究，真机部署需科研合作",
+      "topVenues": [
+        "Nature",
+        "Science",
+        "NeurIPS",
+        "PRL"
+      ]
+    }
+  },
+  "cs-11-3-3": {
+    "nodeId": "cs-11-3-3",
+    "title": "气象预测与地球系统科学",
+    "englishTitle": "Weather Forecasting & Earth System Science",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能物理、天文与地球系统科学"
+    ],
+    "analogy": "传统天气预报要在国家级超算上求解大气流体方程跑好几个小时；AI 气象大模型（如 GraphCast、盘古）吃透了过去四十年的全球气候档案，如今用一张 GPU 不到一分钟就能画出未来十天的台风路径与降雨图，准确度还屡破纪录。",
+    "workflow": {
+      "input": "ERA5 等全球再分析气象网格数据、气象卫星遥感影像与极端事件记录",
+      "action": "训练球面图网络或三维时空 Transformer/扩散集合预报模型，兼顾长时物理一致",
+      "output": "分钟级出图的中期/次季节天气预报大模型或高精度遥感解译与预警系统"
+    },
+    "researchStyle": [
+      {
+        "label": "时空大模型与物理约束",
+        "percentage": 45
+      },
+      {
+        "label": "海量地球数据处理",
+        "percentage": 35
+      },
+      {
+        "label": "气象技巧指标评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "GraphCast: Learning skillful medium-range global weather forecasting（Science 2023）",
+        "url": "https://arxiv.org/abs/2212.12794",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "GitHub 开源仓库：google-deepmind/weathernext（GraphCast 全球天气预报模型仓库）",
+        "url": "https://github.com/google-deepmind/weathernext",
+        "tag": "开源仓库"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与时空建模",
+        "Python 与 PyTorch/JAX",
+        "基础大气科学或遥感常识"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "低分辨率基准（WeatherBench）单卡可做，全球高分辨率训练需多卡与 TB 存储",
+      "topVenues": [
+        "Science",
+        "Nature",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "cs-11-4-1": {
+    "nodeId": "cs-11-4-1",
+    "title": "晶体结构生成与新型材料发现",
+    "englishTitle": "Crystal Structure Generation & Materials Discovery",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能化学、材料与新能源"
+    ],
+    "analogy": "如果把元素周期表当成一百多种乐高积木，寻找新型超导或半导体材料就像在无限种拼法里找最稳固、性能最炸裂的造型。AI 材料生成模型用图网络和扩散模型直接按周期性晶体对称规则“画”出稳定新晶体，大大加速发现。",
+    "workflow": {
+      "input": "已知晶体结构数据库（如 Materials Project）、对称群先验与目标性能指标",
+      "action": "设计周期性等变扩散/流匹配生成模型，结合形成能预测与 DFT 稳定性筛选",
+      "output": "位于能量凸包下方、具备目标导电/催化/光学潜力的新型候选晶体材料"
+    },
+    "researchStyle": [
+      {
+        "label": "等变生成与图网络",
+        "percentage": 45
+      },
+      {
+        "label": "DFT 计算筛选与评测",
+        "percentage": 35
+      },
+      {
+        "label": "晶体对称性数学建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "InvDesFlow-AL: active learning-based workflow for inverse design of functional materials（npj Comput. Mater. 2025）",
+        "url": "https://arxiv.org/abs/2505.09203",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Materials informatics（材料信息学）",
+        "url": "https://en.wikipedia.org/wiki/Materials_informatics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习（GNN/扩散模型）",
+        "Python 与 PyTorch",
+        "基础固体物理或材料化学常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "生成模型 1–2 张 GPU 即可训练，后续 DFT 验证需课题组多核 CPU 计算节点",
+      "topVenues": [
+        "Nature",
+        "ICLR",
+        "NeurIPS",
+        "npj Computational Materials"
+      ]
+    }
+  },
+  "cs-11-4-2": {
+    "nodeId": "cs-11-4-2",
+    "title": "量子化学与分子动力学加速",
+    "englishTitle": "Quantum Chemistry & Molecular Dynamics Acceleration",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能化学、材料与新能源"
+    ],
+    "analogy": "用量子力学（DFT）精确计算几百个原子的受力准得惊人，但慢到连一纳秒的化学反应都模拟不完；传统经验力场快却不准。机器学习势函数（MLIP）把 DFT 算好的结果喂给等变神经网络，既保量子级精度，又把速度狂飙上万倍。",
+    "workflow": {
+      "input": "DFT/高精度量子化学标注的原子三维坐标、体系总能量、原子受力与应力张量",
+      "action": "训练 SE(3) 等变神经网络势函数与通用原子基础模型，嵌入 LAMMPS 开展大规模模拟",
+      "output": "可模拟百万原子、微秒尺度的化学反应与相变的高精度通用神经势函数"
+    },
+    "researchStyle": [
+      {
+        "label": "等变网络与架构设计",
+        "percentage": 45
+      },
+      {
+        "label": "分子动力学评测与加速",
+        "percentage": 35
+      },
+      {
+        "label": "量子化学与物理先验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "AtomProNet: data flow to and from machine learning interatomic potentials in materials science",
+        "url": "https://arxiv.org/abs/2501.14039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Density functional theory（密度泛函理论 DFT）",
+        "url": "https://en.wikipedia.org/wiki/Density_functional_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch/JAX",
+        "图神经网络与线性代数",
+        "基础物理化学与量子力学常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单体系势函数单卡可训，通用跨元素大模型训练需 4–8 张高端 GPU",
+      "topVenues": [
+        "Nature Communications",
+        "NeurIPS",
+        "ICLR",
+        "JACS"
+      ]
+    }
+  },
+  "cs-11-4-3": {
+    "nodeId": "cs-11-4-3",
+    "title": "有机合成与新能源系统",
+    "englishTitle": "Organic Synthesis & New Energy Systems",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "智能化学、材料与新能源"
+    ],
+    "analogy": "逆合成规划像看着一道成品满汉全席反推买菜清单和下锅顺序，AI 能在几秒内为复杂新药规划出几步低成本的合成路线；在新能源领域，它则像“电池医生”和电网调度员，精准预测电池何时老化并平滑风光发电的波动。",
+    "workflow": {
+      "input": "化学反应数据库（SMILES）、电池充放电循环曲线或风光发电与电网负荷时序",
+      "action": "设计逆合成树搜索与反应条件预测模型，或训练电池寿命预测与电网强化学习调度器",
+      "output": "高可行性多步有机合成路线，或降本延寿的固态电池管理与微电网调度方案"
+    },
+    "researchStyle": [
+      {
+        "label": "搜索/图/时序建模",
+        "percentage": 45
+      },
+      {
+        "label": "跨学科数据与实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "化学/能源约束建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Data-driven Chemical Reaction Prediction and Retrosynthesis（CHIMIA 2019）",
+        "url": "https://openalex.org/W2998659621",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Retrosynthetic analysis（逆合成分析）",
+        "url": "https://en.wikipedia.org/wiki/Retrosynthetic_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与搜索/强化学习",
+        "Python 与 PyTorch",
+        "基础有机化学或电力/电化学常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "公开反应集（USPTO）与电池/电网基准在单张消费级 GPU 上即可完成",
+      "topVenues": [
+        "Nature",
+        "NeurIPS",
+        "ICML",
+        "Nature Energy"
+      ]
+    }
+  },
+  "cs-11-5-1": {
+    "nodeId": "cs-11-5-1",
+    "title": "自动定理证明",
+    "englishTitle": "Automated Theorem Proving (ATP)",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "人工智能与数学"
+    ],
+    "analogy": "普通大模型做数学题偶尔会“一本正经地跳步胡扯”，但把大模型接上 Lean 4 形式化验证器后，每写一步证明都要经过铁面无私的编译器核验。就像下围棋一样，AI 用直觉猜下一步引理、靠树搜索反复试错，攻克奥数甚至前沿数学难题。",
+    "workflow": {
+      "input": "自然语言数学竞赛/研究命题及 Lean 4/Isabelle 形式化定理库（如 Mathlib）",
+      "action": "结合自动形式化、大模型策略生成、强化学习与蒙特卡洛树搜索（MCTS）寻找完整证明",
+      "output": "经形式化内核 100% 机检验真的数学定理证明脚本与高通过率证明智能体"
+    },
+    "researchStyle": [
+      {
+        "label": "神经符号与强化学习",
+        "percentage": 45
+      },
+      {
+        "label": "搜索系统与并发验证",
+        "percentage": 35
+      },
+      {
+        "label": "数学形式化与数据构建",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ax-Prover: a deep reasoning agentic framework for theorem proving in mathematics and quantum physics",
+        "url": "https://arxiv.org/abs/2510.12787",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automated theorem proving（自动定理证明）",
+        "url": "https://en.wikipedia.org/wiki/Automated_theorem_proving",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等数学与严谨证明思维",
+        "Python 与大模型/搜索基础",
+        "Lean 4 或形式化逻辑入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "并行跑树搜索验证需多核 CPU 服务器与 1–8 张 GPU（规模视采样预算而定）",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "Nature"
+      ]
+    }
+  },
+  "cs-11-5-2": {
+    "nodeId": "cs-11-5-2",
+    "title": "数学猜想发现与反例构造",
+    "englishTitle": "Mathematical Conjecture Discovery & Counterexamples",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "人工智能与数学"
+    ],
+    "analogy": "在数学史上，推翻一个猜想只需要找到一个“反例”，或者从海量数据里提炼出一条优雅公式。这个方向让大模型和进化搜索（如 FunSearch）联手：AI 不断改写并进化候选程序，快速在天文数字般的结构里挖出人类未曾见过的新下界和反例。",
+    "workflow": {
+      "input": "开放组合数学/图论问题、快速自动评分验证器或物理实验观测数据",
+      "action": "驱动大模型进化搜索、强化学习图构造或符号回归，持续突破已知数学常数界限",
+      "output": "刷新数学界纪录的可读构造代码、图论反例或简洁精确的符号公式"
+    },
+    "researchStyle": [
+      {
+        "label": "进化搜索与 RL 算法",
+        "percentage": 45
+      },
+      {
+        "label": "数学问题抽象与评分器",
+        "percentage": 35
+      },
+      {
+        "label": "人工解读与定理提炼",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "LLM-Driven Evolutionary Program Search: From FunSearch to Automated Scientific Discovery",
+        "url": "https://openalex.org/W7165647483",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Symbolic regression（符号回归）",
+        "url": "https://en.wikipedia.org/wiki/Symbolic_regression",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "组合数学与图论基础",
+        "算法与 Python 编程",
+        "机器学习或大模型使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多核 CPU 配合大模型 API 或少量 GPU 即可运行进化搜索与符号回归",
+      "topVenues": [
+        "Nature",
+        "NeurIPS",
+        "ICML",
+        "ICLR"
+      ]
+    }
+  },
+  "cs-11-6-1": {
+    "nodeId": "cs-11-6-1",
+    "title": "脉冲神经网络与类脑芯片",
+    "englishTitle": "Spiking Neural Networks & Neuromorphic Chips",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "类脑计算与脑机接口"
+    ],
+    "analogy": "人脑只消耗约 20 瓦（一盏小灯泡）却能完成复杂思考，而大模型集群却要几座发电站。脉冲神经网络（SNN）模仿大脑神经元：平时保持安静省电，只有收到足够刺激才发出一记短暂的“电脉冲”（0/1 信号），配上事件驱动的类脑芯片实现极致节能。",
+    "workflow": {
+      "input": "静态/事件视觉与听觉数据集、脉冲神经元动力学模型及类脑芯片硬件约束",
+      "action": "研究替代梯度训练、ANN-to-SNN 无损转换及低功耗稀疏映射，在 Loihi 等芯片部署",
+      "output": "精度逼近传统深度网络、能耗降低一到两个数量级的脉冲模型或类脑架构"
+    },
+    "researchStyle": [
+      {
+        "label": "SNN 训练算法与建模",
+        "percentage": 45
+      },
+      {
+        "label": "神经形态硬件/仿真",
+        "percentage": 35
+      },
+      {
+        "label": "计算神经科学启发",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EdgeMap: An Optimized Mapping Toolchain for Spiking Neural Network in Edge Computing（2023）",
+        "url": "https://openalex.org/W4384931333",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Neuromorphic computing（神经形态与类脑计算）",
+        "url": "https://en.wikipedia.org/wiki/Neuromorphic_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与反向传播",
+        "Python 与 PyTorch（SpikingJelly）",
+        "数字电路或神经科学入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "SNN 算法可在单张 GPU 仿真训练，实测能效需 Loihi/天机芯等类脑开发板",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "Nature",
+        "TPAMI"
+      ]
+    }
+  },
+  "cs-11-6-2": {
+    "nodeId": "cs-11-6-2",
+    "title": "脑机接口与神经解码",
+    "englishTitle": "Brain-Computer Interfaces & Neural Decoding",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "类脑计算与脑机接口"
+    ],
+    "analogy": "脑机接口就像在大脑和电脑之间架起一座“意念翻译桥”：通过头皮脑电帽（EEG）或植入芯片捕捉微弱的脑电波，神经网络从中破译出你想动的手指、想说的话甚至脑海里看到的画面，帮助瘫痪或失语患者重新与世界沟通。",
+    "workflow": {
+      "input": "非侵入式（EEG/fMRI）或侵入式（ECoG/Spike）神经信号与对应行为/刺激标签",
+      "action": "进行去噪滤波、跨被试域适应与时序/生成式深度解码，或设计闭环神经刺激策略",
+      "output": "高准确率、低延迟且跨个体稳健的运动/语音/视觉意念解码系统"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与深度解码",
+        "percentage": 45
+      },
+      {
+        "label": "脑电实验与数据采集",
+        "percentage": 30
+      },
+      {
+        "label": "跨被试泛化与统计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimal sensor set for MEG-based spontaneous and intended speech decoding（Frontiers 2026）",
+        "url": "https://openalex.org/W7214074484",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Brain–computer interface（脑机接口概览）",
+        "url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（滤波/频谱）",
+        "机器学习与深度学习基础",
+        "Python 与基础神经科学"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "公开 EEG/fMRI/Spike 数据集可在单卡 GPU 上研究，新数据采集需实验室设备",
+      "topVenues": [
+        "Nature",
+        "NeurIPS",
+        "TNSRE",
+        "JNE"
+      ]
+    }
+  },
+  "cs-11-7-1": {
+    "nodeId": "cs-11-7-1",
+    "title": "基于大模型的社会模拟",
+    "englishTitle": "LLM-Based Social Simulation",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算社会科学、金融与数字人文"
+    ],
+    "analogy": "现实中不可能为了测试一项税收或防疫政策，就拿整座城市做实验。大模型社会模拟就像建一座高拟真的“《模拟人生》数字沙盘”：放进成百上千个有不同性格、职业和记忆的 AI 居民，观察他们聊天、消费与投票后涌现出的群体现象。",
+    "workflow": {
+      "input": "人口统计画像、历史社会/经济事件数据、交互环境规则与待测政策干预",
+      "action": "构建多智能体记忆、信念与决策框架，校准微观行为真实性并加速大规模并行仿真",
+      "output": "可复现真实社会动力学、辅助政策沙盘推演的多智能体社会模拟平台"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真系统与智能体设计",
+        "percentage": 40
+      },
+      {
+        "label": "真实世界对齐与评测",
+        "percentage": 35
+      },
+      {
+        "label": "社会学/经济学理论建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Generative Agents: Interactive Simulacra of Human Behavior（UIST 2023）",
+        "url": "https://arxiv.org/abs/2304.03442",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Computational social science（计算社会科学）",
+        "url": "https://en.wikipedia.org/wiki/Computational_social_science",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与大模型 API 使用",
+        "社会科学或经济学常识",
+        "统计学与仿真分析基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "主要依赖大模型 API 并发调用或少量 GPU 本地部署开源模型，无需超算",
+      "topVenues": [
+        "UIST",
+        "ACL",
+        "NeurIPS",
+        "WWW"
+      ]
+    }
+  },
+  "cs-11-7-2": {
+    "nodeId": "cs-11-7-2",
+    "title": "计算金融与智能风控",
+    "englishTitle": "Computational Finance & Intelligent Risk Control",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算社会科学、金融与数字人文"
+    ],
+    "analogy": "金融市场瞬息万变，一家上游芯片厂停电，风险可能顺着供应链传染给几十家车企。计算金融用模型从海量财报、新闻和订单簿里提炼微弱信号辅助交易，并用图神经网络提前画出风险传导链条，防止多米诺骨牌式的金融危机。",
+    "workflow": {
+      "input": "高频行情订单簿、公司财报与新闻研报文本、企业股权及供应链关系图",
+      "action": "设计多模态情绪抽取、时序/强化学习投资组合策略与动态图风险传导预警模型",
+      "output": "经严格防未来函数回测的量化策略、信用评分或系统性风险监控系统"
+    },
+    "researchStyle": [
+      {
+        "label": "时序/图/NLP 建模",
+        "percentage": 45
+      },
+      {
+        "label": "严格回测与特征工程",
+        "percentage": 35
+      },
+      {
+        "label": "金融市场机制分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance",
+        "url": "https://arxiv.org/abs/2011.09607",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Algorithmic trading（算法交易与量化金融）",
+        "url": "https://en.wikipedia.org/wiki/Algorithmic_trading",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与时间序列/机器学习",
+        "概率统计与随机过程基础",
+        "基础金融学常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多核服务器或单张 GPU 即可完成历史行情回测与模型训练",
+      "topVenues": [
+        "KDD",
+        "WWW",
+        "ICAIF",
+        "AAAI"
+      ]
+    }
+  },
+  "cs-11-7-3": {
+    "nodeId": "cs-11-7-3",
+    "title": "数字人文与计算法学",
+    "englishTitle": "Digital Humanities & Computational Law",
+    "breadcrumb": [
+      "计算机科学",
+      "科学智能与新兴交叉前沿",
+      "计算社会科学、金融与数字人文"
+    ],
+    "analogy": "千年古籍被虫蛀缺字、石窟造像风化残缺，AI 就像不知疲倦的“数字文物修复师”，能识读异体字、结合上下文补全残卷并重建 3D 模型；在法学领域，它则帮法官和律师瞬间检索千万份判决书，梳理类案逻辑与法条依据。",
+    "workflow": {
+      "input": "古籍扫描图像、文物三维点云、法律法规条文与海量历史司法裁判文书",
+      "action": "研发古文字 OCR 与残缺文本补全、跨模态文物重建，以及法条检索与类案推理模型",
+      "output": "高精度古籍数字化与修复工具、可交互文化遗产库或可解释智能司法助手"
+    },
+    "researchStyle": [
+      {
+        "label": "领域 NLP/CV 建模",
+        "percentage": 45
+      },
+      {
+        "label": "跨学科数据集构建",
+        "percentage": 35
+      },
+      {
+        "label": "专家人工定性评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mining and discovering biographical information in Difangzhi with a language-model-based approach（古籍挖掘）",
+        "url": "https://arxiv.org/abs/1504.02148",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Digital humanities（数字人文概览）",
+        "url": "https://en.wikipedia.org/wiki/Digital_humanities",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 NLP/CV 基础",
+        "数据结构与检索基础",
+        "对历史人文或法律文本的兴趣"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "OCR、文本修复与法律检索通常在单张至两张 24GB GPU 上即可完成",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "SIGIR",
+        "Nature"
+      ]
+    }
+  },
+  "cs-12-1-1": {
+    "nodeId": "cs-12-1-1",
+    "title": "自动化编程辅导与评测",
+    "englishTitle": "Automated Programming Tutoring & Assessment",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机教育与计算伦理",
+      "智能化计算机教育"
+    ],
+    "analogy": "初学者写代码报错时，直接给标准答案只会让他抄完就忘。好老师会像苏格拉底一样反问引导：“如果数组是空的，第 5 行会发生什么？”自动化编程辅导把这种耐心且个性化的启发式教学规模化，让上千名学生同时拥有专属助教。",
+    "workflow": {
+      "input": "学生提交的带错编程作业、测试用例、题目讲解意图与多轮求助对话",
+      "action": "结合程序修复定位逻辑误区，训练不剧透答案的苏格拉底式提示模型与防抄袭评分器",
+      "output": "能显著提升学习成效且减少学生偷懒依赖的智能编程助教与自动评测系统"
+    },
+    "researchStyle": [
+      {
+        "label": "教育 AI 系统与提示设计",
+        "percentage": 40
+      },
+      {
+        "label": "真实课堂对照实验",
+        "percentage": 40
+      },
+      {
+        "label": "学生代码数据挖掘",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Personalized Learning Analytics Through Static Code Analysis in Computer Science Education（2025）",
+        "url": "https://openalex.org/W4413743337",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Intelligent tutoring system（智能辅导系统）",
+        "url": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python/C++ 编程与程序分析",
+        "NLP/大模型应用基础",
+        "实验设计与基础统计学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合大模型 API 或开源代码库即可开展原型设计与教学评测",
+      "topVenues": [
+        "SIGCSE",
+        "ICER",
+        "AIED",
+        "EDM"
+      ]
+    }
+  },
+  "cs-12-1-2": {
+    "nodeId": "cs-12-1-2",
+    "title": "自适应学习路径规划",
+    "englishTitle": "Adaptive Learning Path Planning",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机教育与计算伦理",
+      "智能化计算机教育"
+    ],
+    "analogy": "每个学生卡壳的地方各不相同，传统刷题像给所有病人开同一副药。自适应学习先用“认知诊断”给你的知识树做全面体检，摸清哪几个前置概念没吃透，再像私人教练一样动态编排由浅入深的专属练习路线。",
+    "workflow": {
+      "input": "学科知识图谱（先修关系）、学生历史答题轨迹（对错/耗时）与习题库",
+      "action": "训练知识追踪（KT）与认知诊断模型，结合强化学习规划个性化最优学习路径",
+      "output": "能实时追踪能力成长、精准定位薄弱点并推荐合适难度习题的自适应平台"
+    },
+    "researchStyle": [
+      {
+        "label": "认知诊断与序列建模",
+        "percentage": 45
+      },
+      {
+        "label": "离线/在线教育实验",
+        "percentage": 35
+      },
+      {
+        "label": "教育心理测量理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Learning Path Recommendation Enhanced by Knowledge Tracing and Large Language Model（2025）",
+        "url": "https://openalex.org/W4416088940",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bayesian knowledge tracing（知识追踪模型）",
+        "url": "https://en.wikipedia.org/wiki/Bayesian_knowledge_tracing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与机器学习/PyTorch",
+        "概率统计与图谱基础",
+        "基础教育测量或推荐常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "公开教育答题数据集体量适中，普通电脑或单张 GPU 即可快速训练",
+      "topVenues": [
+        "KDD",
+        "AAAI",
+        "AIED",
+        "EDM"
+      ]
+    }
+  },
+  "cs-12-2-1": {
+    "nodeId": "cs-12-2-1",
+    "title": "算法公平性与偏见审计",
+    "englishTitle": "Algorithmic Fairness & Bias Auditing",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机教育与计算伦理",
+      "人工智能伦理、治理与社会影响"
+    ],
+    "analogy": "算法看似客观中立，但如果训练用的历史招聘或信贷数据本身藏着性别、种族或地域偏见，模型就会把旧偏见伪装成“科学打分”无限放大。研究者像独立审计师，用数学尺子量出系统里的隐性歧视，并在不大幅牺牲准确率的前提下修复它。",
+    "workflow": {
+      "input": "高风险决策模型（招聘/医疗/信贷）、敏感群体属性与真实决策日志",
+      "action": "定义并检验多维度公平性指标，开展黑盒偏见审计，设计前/中/后处理去偏算法",
+      "output": "可审计的公平性诊断报告、开源评测工具包与更均衡的决策模型"
+    },
+    "researchStyle": [
+      {
+        "label": "实证审计与统计分析",
+        "percentage": 40
+      },
+      {
+        "label": "去偏算法与权衡理论",
+        "percentage": 40
+      },
+      {
+        "label": "伦理与社会影响剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Survey on Bias and Fairness in Machine Learning（ACM Computing Surveys 2021）",
+        "url": "https://arxiv.org/abs/1908.09635",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fairness (machine learning)（算法公平性）",
+        "url": "https://en.wikipedia.org/wiki/Fairness_(machine_learning)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与概率统计",
+        "因果推断基础（加分）",
+        "Python 与数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规表格与审计实验在普通电脑即可完成，审计大模型时需 API 或单卡",
+      "topVenues": [
+        "FAccT",
+        "AIES",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "cs-12-2-2": {
+    "nodeId": "cs-12-2-2",
+    "title": "AI 治理与数字版权保护",
+    "englishTitle": "AI Governance & Digital Copyright Protection",
+    "breadcrumb": [
+      "计算机科学",
+      "计算机教育与计算伦理",
+      "人工智能伦理、治理与社会影响"
+    ],
+    "analogy": "AI 换脸视频真假难辨，画家也担心作品被偷偷拿去训练模型却没署名。这个方向一边打造“防伪验钞机”识别深度伪造、为原创作品加上隐形版权溯源印记，一边设计严苛的“能力安全体检”，在大模型部署前摸清它的潜在风险边界。",
+    "workflow": {
+      "input": "AIGC 图像/音视频/文本样本、受版权保护的原始语料与前沿待测大模型",
+      "action": "开发鲁棒深度伪造检测、成员推理与数据归因溯源，以及危险能力边界评测基准",
+      "output": "抗篡改的版权保护与真伪鉴定技术、可落地的 AI 安全评估报告与治理框架"
+    },
+    "researchStyle": [
+      {
+        "label": "检测/溯源技术研发",
+        "percentage": 45
+      },
+      {
+        "label": "安全评测基准构建",
+        "percentage": 35
+      },
+      {
+        "label": "政策法律与治理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Face2Face: Real-time Face Capture and Reenactment of RGB Videos（深度伪造代表研究）",
+        "url": "https://arxiv.org/abs/2007.14808",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Deepfake（深度伪造与检测）",
+        "url": "https://en.wikipedia.org/wiki/Deepfake",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与深度学习基础",
+        "Python 与多模态/安全常识",
+        "对科技政策与伦理的关注"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "伪造检测与版权溯源通常在单张至两张 GPU 上即可开展实验",
+      "topVenues": [
+        "FAccT",
+        "NeurIPS",
+        "S&P",
+        "CVPR"
+      ]
+    }
+  }
+}

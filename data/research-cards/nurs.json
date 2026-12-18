@@ -1,0 +1,415 @@
+{
+  "nurs-1-1-1": {
+    "nodeId": "nurs-1-1-1",
+    "title": "ICU 护理与安全管理",
+    "englishTitle": "ICU Nursing and Patient Safety Management",
+    "breadcrumb": [
+      "护理学",
+      "临床专科与急危重症护理",
+      "急危重症与围术期护理"
+    ],
+    "analogy": "在 ICU 闯过鬼门关后，许多患者仍会面临呼吸机感染、肌肉萎缩甚至长期谵妄。ICU 护理研究就像给重症病房搭建一套“防错安全网”，把床头抬高角度、早期下床活动与镇静唤醒做成环环相扣的标准化流程，守住生命与康复质量。",
+    "workflow": {
+      "input": "重症病房住院患者临床记录、呼吸机使用时长、管路滑脱/VAP 发生率及出院后 PICS 随访量表",
+      "action": "设计集束化预防或早期活动干预方案，在临床科室开展前后对照或随机对照试验，并运用统计学检验结局改善",
+      "output": "可降低呼吸机相关性肺炎、谵妄与 ICU 后综合征发生率的标准化护理核查表与实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "临床干预与对照研究",
+        "percentage": 45
+      },
+      {
+        "label": "量表随访与统计分析",
+        "percentage": 35
+      },
+      {
+        "label": "循证方案构建与质控",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of Implementing Modified Bundle of Care on Early Detection and Prevention of Ventilators Associated Pneumonia (2024)",
+        "url": "https://openalex.org/W4392125502",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ventilator-associated pneumonia",
+        "url": "https://en.wikipedia.org/wiki/Ventilator-associated_pneumonia",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "急危重症护理学",
+        "护理研究方法与医学统计学",
+        "SPSS / R 统计软件基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "数据分析仅需普通电脑；临床干预需依托附属医院 ICU 病房与伦理审查批准",
+      "topVenues": [
+        "International Journal of Nursing Studies",
+        "Intensive and Critical Care Nursing",
+        "American Journal of Critical Care",
+        "中华护理杂志"
+      ]
+    }
+  },
+  "nurs-1-1-2": {
+    "nodeId": "nurs-1-1-2",
+    "title": "肿瘤与安宁疗护",
+    "englishTitle": "Oncology Nursing and Palliative Care",
+    "breadcrumb": [
+      "护理学",
+      "临床专科与急危重症护理",
+      "急危重症与围术期护理"
+    ],
+    "analogy": "癌症化疗的痛苦很少单独敲门，乏力、失眠、恶心和焦虑往往手拉手成群袭来（症状群）。肿瘤与安宁疗护用网络分析找出其中最关键的“核心症状”精准拆弹，并在生命终末期以规范止痛和尊严陪伴，让患者少受折磨、安详告别。",
+    "workflow": {
+      "input": "肿瘤患者纵向症状评估量表、癌痛评分、家属照护负担问卷及终末期患者深度访谈文本",
+      "action": "运用潜类别增长模型或症状网络识别高危群组，结合质性现象学访谈与精准症状管理/安宁疗护干预评估疗效",
+      "output": "靶向核心症状的非药物/综合护理方案、预立医疗照护计划（ACP）本土化路径及高质量质性洞察"
+    },
+    "researchStyle": [
+      {
+        "label": "纵向问卷与网络统计",
+        "percentage": 40
+      },
+      {
+        "label": "临床症状干预试验",
+        "percentage": 35
+      },
+      {
+        "label": "质性访谈与文本分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Symptom clusters in patients receiving chemotherapy: A systematic review (2021)",
+        "url": "https://openalex.org/W4200469801",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Palliative care",
+        "url": "https://en.wikipedia.org/wiki/Palliative_care",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内科/肿瘤护理学",
+        "量性与质性护理研究方法",
+        "SPSS / R / NVivo 统计与编码软件"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合统计/质性软件即可，核心资源是肿瘤科/安宁疗护病房的伦理与随访协作",
+      "topVenues": [
+        "International Journal of Nursing Studies",
+        "Cancer Nursing",
+        "Palliative Medicine",
+        "European Journal of Oncology Nursing"
+      ]
+    }
+  },
+  "nurs-2-1-1": {
+    "nodeId": "nurs-2-1-1",
+    "title": "衰弱与认知障碍干预",
+    "englishTitle": "Frailty and Cognitive Impairment Care",
+    "breadcrumb": [
+      "护理学",
+      "老年护理与慢病管理",
+      "老年综合征与失能照护"
+    ],
+    "analogy": "老年衰弱像一辆长期损耗却还没彻底抛锚的汽车，平时看着能开，一次普通感冒或轻轻摔倒就可能让它彻底卧床。这个方向研究如何在社区和养老院提前识别“早期衰弱”与认知下滑，用抗阻运动、营养补充和防跌倒辅具把老人拉回自立。",
+    "workflow": {
+      "input": "社区/养老机构老年人步速握力测试、衰弱/认知量表、跌倒记录及居家照护者访谈资料",
+      "action": "开发本土化筛查与跌倒预警模型，开展多组分运动-营养-认知联合干预随机对照试验，并追踪 3–12 个月结局",
+      "output": "可逆转或延缓老年衰弱的居家非药物干预包、失智老人照护指导手册及跌倒风险评估工具"
+    },
+    "researchStyle": [
+      {
+        "label": "社区/机构干预实验",
+        "percentage": 45
+      },
+      {
+        "label": "风险筛查与队列统计",
+        "percentage": 35
+      },
+      {
+        "label": "照护需求质性研究",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Biological basis and treatment of frailty and sarcopenia (2024)",
+        "url": "https://openalex.org/W4399301804",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Frailty syndrome",
+        "url": "https://en.wikipedia.org/wiki/Frailty_syndrome",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "老年护理学与康复护理基础",
+        "医学统计学与实验设计",
+        "常用老年综合评估量表"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规研究只需电脑与握力计等便携评估工具；公开老化队列（如 CHARLS）也易于开展分析",
+      "topVenues": [
+        "International Journal of Nursing Studies",
+        "Age and Ageing",
+        "JAMDA",
+        "Geriatric Nursing"
+      ]
+    }
+  },
+  "nurs-2-2-1": {
+    "nodeId": "nurs-2-2-1",
+    "title": "延续性护理模式",
+    "englishTitle": "Transitional and Continuity of Care Models",
+    "breadcrumb": [
+      "护理学",
+      "老年护理与慢病管理",
+      "慢性病自我管理"
+    ],
+    "analogy": "许多心衰和糖尿病患者在医院里指标调得好好的，一出院回家没人叮嘱吃药、不会看症状，没过两月又因加重反复住院。延续性护理像把医院和家庭之间的“断头路”修成接力桥，联动社区护士和小程序，帮患者真正学会自我管理。",
+    "workflow": {
+      "input": "出院慢病患者基线健康素养、用药依从性、自我效能评分及 30/90 天非计划再入院记录",
+      "action": "设计“医院-社区-家庭”三级联动或远程随访干预路径，通过对照试验与卫生经济学分析检验再入院率变化",
+      "output": "低成本、可复制的慢病出院过渡期护理流程、患者自我管理教育材料及成本-效果评价报告"
+    },
+    "researchStyle": [
+      {
+        "label": "干预模式设计与试验",
+        "percentage": 45
+      },
+      {
+        "label": "随访数据与依从性分析",
+        "percentage": 35
+      },
+      {
+        "label": "过程评价与卫生经济",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effectiveness of Nurse-Led Motivational Interviewing on Self-Management and Self-Care in Patients with Chronic Diseases: A Systematic Review of Randomized Controlled Trials (2026)",
+        "url": "https://openalex.org/W7213745329",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transitional care",
+        "url": "https://en.wikipedia.org/wiki/Transitional_care",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "社区护理学与慢病管理",
+        "健康行为改变理论（如知信行）",
+        "医学统计学与问卷设计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、随访问卷工具及医院-社区合作联络渠道",
+      "topVenues": [
+        "International Journal of Nursing Studies",
+        "Journal of Clinical Nursing",
+        "Patient Education and Counseling",
+        "中华护理杂志"
+      ]
+    }
+  },
+  "nurs-3-1-1": {
+    "nodeId": "nurs-3-1-1",
+    "title": "医患心理健康",
+    "englishTitle": "Psychosocial Health of Patients and Nurses",
+    "breadcrumb": [
+      "护理学",
+      "心理护理与护理管理",
+      "护理心理与人文关怀"
+    ],
+    "analogy": "治病不只修补身体，还得接住情绪：新手妈妈可能悄悄陷入产后抑郁，而长期面对生离死别的护士自己也会经历“共情疲劳”。医患心理健康研究用结构方程模型和叙事护理，既帮患者走出焦虑阴霾，也给白衣天使筑起心理防线。",
+    "workflow": {
+      "input": "患者或护士的焦虑、抑郁、职业倦怠与心理弹性量表数据，以及半结构化深度访谈录音",
+      "action": "运用结构方程模型（SEM）检验中介/调节机制，或开展正念减压、叙事护理等心理干预试验并进行质性主题编码",
+      "output": "高危心理风险早期筛查指标、可缓解职业倦怠或围产期抑郁的心理护理方案及人文关怀路径"
+    },
+    "researchStyle": [
+      {
+        "label": "问卷调查与结构方程",
+        "percentage": 45
+      },
+      {
+        "label": "质性访谈与叙事分析",
+        "percentage": 30
+      },
+      {
+        "label": "心理干预对照试验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Compassion fatigue: A meta-narrative review of the healthcare literature (2017)",
+        "url": "https://openalex.org/W2578834272",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Compassion fatigue",
+        "url": "https://en.wikipedia.org/wiki/Compassion_fatigue",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "护理心理学与精神科护理",
+        "心理测量与量表信效度分析",
+        "SPSS / Mplus / AMOS / NVivo"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合统计和质性编码软件即可，无需特殊实验室设备",
+      "topVenues": [
+        "Journal of Advanced Nursing",
+        "International Journal of Mental Health Nursing",
+        "Journal of Nursing Management",
+        "中华护理杂志"
+      ]
+    }
+  },
+  "nurs-3-2-1": {
+    "nodeId": "nurs-3-2-1",
+    "title": "护理管理与证据转化",
+    "englishTitle": "Nursing Management and Evidence Implementation",
+    "breadcrumb": [
+      "护理学",
+      "心理护理与护理管理",
+      "循证护理与质量安全"
+    ],
+    "analogy": "顶级期刊里明明发表了更好的临床护理方法，病房里却可能拖上十几年才用上；发生给药差错时，光靠批评单个护士也挡不住下次再犯。这个方向用实施科学把纸面证据落地到病床边，并用根因分析修复系统漏洞、优化弹性排班。",
+    "workflow": {
+      "input": "国内外临床实践指南、护理不良事件案例库、科室排班与工作量指标及一线护士障碍因素调研",
+      "action": "遵循 JBI 或 i-PARIHS 等实施科学框架开展证据总结、审查指标制定与临床变革，或运用运筹优化改进排班",
+      "output": "本土化循证护理实践指南、不良事件根因改进闭环及提升护患安全与满意度的质量管理方案"
+    },
+    "researchStyle": [
+      {
+        "label": "循证汇总与证据实施",
+        "percentage": 45
+      },
+      {
+        "label": "障碍分析与质量改进",
+        "percentage": 35
+      },
+      {
+        "label": "管理数据与运筹建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effects of implementation strategies on nursing practice and patient outcomes: a comprehensive systematic review and meta-analysis (2024)",
+        "url": "https://openalex.org/W4402987645",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Evidence-based nursing",
+        "url": "https://en.wikipedia.org/wiki/Evidence-based_nursing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "护理管理学与循证护理学",
+        "文献检索与指南质量评价（AGREE II）",
+        "实施科学框架与基础统计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、文献数据库权限及临床科室质量改进协作支持",
+      "topVenues": [
+        "Journal of Nursing Management",
+        "Worldviews on Evidence-Based Nursing",
+        "International Journal of Nursing Studies",
+        "Implementation Science"
+      ]
+    }
+  },
+  "nurs-4-1-1": {
+    "nodeId": "nurs-4-1-1",
+    "title": "数字化护理工具",
+    "englishTitle": "Digital Health and Nursing Informatics",
+    "breadcrumb": [
+      "护理学",
+      "智慧护理与护理信息学",
+      "移动健康与智能辅具"
+    ],
+    "analogy": "护士每天要写大量护理记录，同时照看几十张病床。数字化护理工具像给护士装上“智能外骨骼”：用 NLP 自动从病历里嗅出压疮和跌倒隐患，用智能手表和微信小程序远程盯住居家老人，并评估康复护理机器人好不好用、老不放心。",
+    "workflow": {
+      "input": "脱敏护理电子病历文本、可穿戴设备生理流数据、mHealth 小程序原型及医护/患者可用性测试反馈",
+      "action": "采用以用户为中心的设计（UCD）迭代工具，运用 NLP/机器学习构建护理风险预警模型并开展临床可用性评估",
+      "output": "可落地的护理风险预警算法、高接受度的移动健康干预 App 原型或智能辅具人机交互评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "原型设计与可用性测试",
+        "percentage": 40
+      },
+      {
+        "label": "健康数据与 NLP 建模",
+        "percentage": 35
+      },
+      {
+        "label": "临床试点效果验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Wearable Technology in Remote Patient Monitoring – A Narrative Review (2025)",
+        "url": "https://openalex.org/W7203709795",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Remote patient monitoring",
+        "url": "https://en.wikipedia.org/wiki/Remote_patient_monitoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "护理信息学与临床护理流程",
+        "Python / R 与基础机器学习",
+        "人机交互可用性评估与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规原型与表格/轻文本模型普通电脑即可；大规模电子病历 NLP 或机器人测试需医工合作平台",
+      "topVenues": [
+        "Journal of Medical Internet Research",
+        "International Journal of Medical Informatics",
+        "JAMIA",
+        "International Journal of Nursing Studies"
+      ]
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "chn-1-1-1": {
+    "nodeId": "chn-1-1-1",
+    "title": "诗文词曲与小说戏曲",
+    "englishTitle": "Classical Chinese Poetry, Prose, Fiction, and Drama",
+    "breadcrumb": [
+      "汉语言文学",
+      "中国古代文学与文献学",
+      "断代文学与文体研究"
+    ],
+    "analogy": "读古诗词不只是背诵“床前明月光”和赏析意境，古代文学研究更像带着放大镜做一场“文化考古”：追问这首词当年怎么在歌楼与书坊间抄录流传、不同朝代的读者为何读出截然不同的滋味，以及《红楼梦》的叙事视角为何如此精巧。",
+    "workflow": {
+      "input": "历代别集/总集刻本、诗话词话、明清小说戏曲评点本、地方志及既有学术史论著",
+      "action": "比勘异文版本、考证作家生平与交游，结合文本细读、叙事学或接受史视角梳理文体演变与地域文化脉络",
+      "output": "论证绵密、史料扎实的学术论文、作家年谱或断代文体演变研究专著"
+    },
+    "researchStyle": [
+      {
+        "label": "文本细读与美学阐释",
+        "percentage": 45
+      },
+      {
+        "label": "史料爬梳与文献考据",
+        "percentage": 35
+      },
+      {
+        "label": "学术史对话与写作",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Psychological mechanisms through which classical tang and song poetry moves contemporary readers: a qualitative study based on the aesthetics of reception (2026)",
+        "url": "https://openalex.org/W7212010826",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chinese literature",
+        "url": "https://en.wikipedia.org/wiki/Chinese_literature",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国古代文学史",
+        "古代汉语与文献阅读能力",
+        "古典诗文格律与目录学入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、纸质古籍与高校古籍数据库权限（如爱如生、中国哲学书电子化计划）",
+      "topVenues": [
+        "文学评论",
+        "文学遗产",
+        "中国社会科学",
+        "清华大学学报（哲学社会科学版）"
+      ]
+    }
+  },
+  "chn-1-2-1": {
+    "nodeId": "chn-1-2-1",
+    "title": "文献整理与计算文学",
+    "englishTitle": "Classical Philology and Computational Literary Studies",
+    "breadcrumb": [
+      "汉语言文学",
+      "中国古代文学与文献学",
+      "古典文献与数字人文"
+    ],
+    "analogy": "以前考证苏轼一生去过多少地方、和哪些朋友唱和最多，学者要翻烂几十箱线装书；数字人文把出土简帛与传世古籍数字化后，用 GIS 地图和社交网络一键画出古代文人的“朋友圈”与行迹，再结合风格计量检验谁才是真作者。",
+    "workflow": {
+      "input": "出土简帛图像、传世古籍善本电子文本、中国历代人物传记资料库（CBDB）与历史地理数据",
+      "action": "开展古籍校勘辑佚与结构化标注，运用 Python、Gephi 或 GIS 进行社交网络、时空轨迹与词汇风格计量分析",
+      "output": "精良的古籍点校整理本、可交互古代文学地理/交游可视化图谱及定量与考据互证的论文"
+    },
+    "researchStyle": [
+      {
+        "label": "古典文献校勘与考证",
+        "percentage": 40
+      },
+      {
+        "label": "数字人文建模与可视化",
+        "percentage": 35
+      },
+      {
+        "label": "数据清洗与语料标注",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Digital Humanities and Classical Chinese Literature (2024)",
+        "url": "https://openalex.org/W4415506266",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：數位人文",
+        "url": "https://zh.wikipedia.org/wiki/%E6%95%B8%E4%BD%8D%E4%BA%BA%E6%96%87",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国古典文献学与古文字基础",
+        "古代汉语与版本目录学",
+        "Python / GIS / Gephi 数字人文入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合古籍数据库、CBDB/CHGIS 公开数据及轻量编程工具即可开展",
+      "topVenues": [
+        "数字人文",
+        "数字人文研究",
+        "文献",
+        "Digital Scholarship in the Humanities"
+      ]
+    }
+  },
+  "chn-2-1-1": {
+    "nodeId": "chn-2-1-1",
+    "title": "现当代经典重读",
+    "englishTitle": "Rereading Modern and Contemporary Chinese Classics",
+    "breadcrumb": [
+      "汉语言文学",
+      "中国现当代文学",
+      "文学思潮与作家作品"
+    ],
+    "analogy": "鲁迅、张爱玲或莫言的小说并不是考完试就能合上的陈年旧书。每一代人站在不同的社会现场重读经典，都会像换了一盏聚光灯：今天人们用现代性、城乡变迁、女性主义或生态视角重新照亮那些曾被忽略的细节与裂缝。",
+    "workflow": {
+      "input": "现当代作家初版本/修改本、民国报刊副刊、作家日记书信以及近百年文学批评史文献",
+      "action": "重返原始发表语境考辨文本修改差异，结合社会史、思想史与当代批评理论开展深度细读与问题意识提炼",
+      "output": "打破刻板印象的经典重读论文、作家思想谱系研究或现当代文学史重构专著"
+    },
+    "researchStyle": [
+      {
+        "label": "深度文本细读与阐释",
+        "percentage": 50
+      },
+      {
+        "label": "理论对话与思潮分析",
+        "percentage": 30
+      },
+      {
+        "label": "报刊档案与版本考辨",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Agents of May Fourth. Jing Yinyu, Xu Zhongnian, and the Early Introduction of Modern Chinese Literature in France (2020)",
+        "url": "https://openalex.org/W3126418453",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：New Culture Movement",
+        "url": "https://en.wikipedia.org/wiki/New_Culture_Movement",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国现当代文学史",
+        "西方/当代文学理论基础",
+        "近代报刊档案检索能力"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及民国期刊、CNKI 与图书馆纸质初版本文献权限",
+      "topVenues": [
+        "文学评论",
+        "中国现代文学研究丛刊",
+        "当代作家评论",
+        "文艺研究"
+      ]
+    }
+  },
+  "chn-2-2-1": {
+    "nodeId": "chn-2-2-1",
+    "title": "新媒介文学形态",
+    "englishTitle": "New Media Literature and Popular Culture",
+    "breadcrumb": [
+      "汉语言文学",
+      "中国现当代文学",
+      "网络文学与大众文化"
+    ],
+    "analogy": "你熬夜追更的网文“爽点”、弹幕吐槽、科幻小说里的 AI 伦理，甚至一分钟反转的微短剧，在今天都是鲜活的文学研究对象。研究者既分析这些新形态怎样重写了故事的讲述规则，也剖析它们背后年轻人的情绪结构与 IP 产业链。",
+    "workflow": {
+      "input": "起点/晋江等平台连载网文、读者弹幕与本章说评论、科幻作品、微短剧剧本及影视游戏改编样本",
+      "action": "运用类型叙事学、媒介文化理论与数字民族志，结合爬虫抓取的读者互动数据追踪“爽感机制”与跨媒介改编规律",
+      "output": "揭示当代大众文化心态、网络文学类型演进与新媒介叙事美学的学术论文或行业观察报告"
+    },
+    "researchStyle": [
+      {
+        "label": "文化批评与媒介分析",
+        "percentage": 45
+      },
+      {
+        "label": "类型叙事与文本细读",
+        "percentage": 35
+      },
+      {
+        "label": "读者社群田野/数据观察",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Doing feminism through Chinese online fiction fandom (2023)",
+        "url": "https://openalex.org/W4389728509",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：网络文学",
+        "url": "https://zh.wikipedia.org/wiki/%E7%BD%91%E7%BB%9C%E6%96%87%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国当代文学与文化研究导论",
+        "叙事学与媒介理论基础",
+        "基础质性访谈或文本分析方法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑与网络平台阅读权限即可，无需特殊实验设施",
+      "topVenues": [
+        "文艺理论与批评",
+        "中国当代文学研究",
+        "文学评论",
+        "现代中文学刊"
+      ]
+    }
+  },
+  "chn-3-1-1": {
+    "nodeId": "chn-3-1-1",
+    "title": "古今汉语演变",
+    "englishTitle": "Historical Chinese Linguistics and Dialectology",
+    "breadcrumb": [
+      "汉语言文学",
+      "汉语言文字学与语言学",
+      "汉语史与方言学"
+    ],
+    "analogy": "为什么“走”在古代指“跑”、“江”原本专指长江？为什么用粤语或闽南语读唐诗反而更押韵？语言就像一条活着的河流，这个方向一边破译甲骨文和韵书里的古音密码，一边扛着录音笔深入村镇抢救记录濒危方言。",
+    "workflow": {
+      "input": "甲骨/金文拓片、传世韵书与历代文献语料，以及田野调查采集的各地汉语方言发音录音",
+      "action": "运用文字构形考释、历史比较法与语法化理论，配合 Praat 等语音实验软件测绘方言声调曲线与音位系统",
+      "output": "古文字疑难字考释、汉语词汇/语法历时演变规律，以及濒危方言有声语料库与音系调查报告"
+    },
+    "researchStyle": [
+      {
+        "label": "文献语料与古文字考释",
+        "percentage": 40
+      },
+      {
+        "label": "方言田野调查与记音",
+        "percentage": 35
+      },
+      {
+        "label": "语音实验与演变理论",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Reconstructing Chinese Characters of “Filial Piety”, “Goodness”, “Oldness” and “Longevity” from Oracle Bone Script to Small Seal Script (2022)",
+        "url": "https://openalex.org/W4285229876",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：漢語史",
+        "url": "https://zh.wikipedia.org/wiki/%E6%BC%A2%E8%AA%9E%E5%8F%B2",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "古代汉语与文字学/音韵学/训诂学",
+        "国际音标（IPA）与现代语言学导论",
+        "Praat 语音分析软件入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、专业便携录音笔及古文字/历代语料数据库权限",
+      "topVenues": [
+        "中国语文",
+        "方言",
+        "语言研究",
+        "古汉语研究"
+      ]
+    }
+  },
+  "chn-3-2-1": {
+    "nodeId": "chn-3-2-1",
+    "title": "语料库与中文信息处理",
+    "englishTitle": "Corpus Linguistics and Chinese Information Processing",
+    "breadcrumb": [
+      "汉语言文学",
+      "汉语言文字学与语言学",
+      "现代汉语与计算语言学"
+    ],
+    "analogy": "想研究“绝绝子”“City 不 City”或“把字句”的真实用法，光靠脑补造句很容易有偏差。语料库语言学像把几十亿字的新闻、微博、教材和留学生作文装进“语言显微镜”，用统计频次和搭配规律揭示汉语的隐藏语法，也让机器更懂中文。",
+    "workflow": {
+      "input": "大规模通用/社交媒体语料库（如 BCC、CCL）、汉语二语学习者中介语作文库及构式标注样本",
+      "action": "编写正则表达式或 Python 脚本检索清洗语料，统计词频、搭配强度与偏误分布，结合构式语法或 NLP 模型做定性定量阐释",
+      "output": "基于真实大数据的新兴构式/流行语语用机制论文、二语偏误标注规范或中文分词/语义计算资源"
+    },
+    "researchStyle": [
+      {
+        "label": "语料检索与定量统计",
+        "percentage": 40
+      },
+      {
+        "label": "语法/语用定性分析",
+        "percentage": 35
+      },
+      {
+        "label": "语言资源标注与脚本",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "9 Modals in the network model of Construction Grammar (2023)",
+        "url": "https://openalex.org/W4366091657",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：语料库语言学",
+        "url": "https://zh.wikipedia.org/wiki/%E8%AF%AD%E6%96%99%E5%BA%93%E8%AF%AD%E8%A8%80%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代汉语与语言学纲要",
+        "认知/构式语法基础",
+        "Python / R 与基础统计学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规语料检索与统计普通电脑即可；若微调中文大语言模型做语言学评测需单卡 GPU",
+      "topVenues": [
+        "中国语文",
+        "世界汉语教学",
+        "语言教学与研究",
+        "中文信息学报"
+      ]
+    }
+  },
+  "chn-4-1-1": {
+    "nodeId": "chn-4-1-1",
+    "title": "中西文论对话",
+    "englishTitle": "Chinese-Western Literary Theory and Aesthetics",
+    "breadcrumb": [
+      "汉语言文学",
+      "文艺学与比较文学",
+      "文学理论与美学"
+    ],
+    "analogy": "“什么才算好作品？”“AI 写出的催泪诗算不算文学，它有作者主体性吗？”文艺学与美学不局限于点评某一本书，而是追问艺术本身的底层定义——把中国古代的“意境”“风骨”与西方现代哲学美学摆在同一张圆桌前展开思想交锋。",
+    "workflow": {
+      "input": "中国古代文论典籍（如《文心雕龙》）、西方哲学与美学原著，以及当代视觉艺术、电影与 AIGC 文本案例",
+      "action": "开展跨语境概念史溯源、严密哲学思辨与文本互证，检验古老美学范畴在数字图像与人工智能时代的解释力",
+      "output": "具有原创理论提炼的概念辨析论文、美学批评专著或前沿文艺现象的哲学阐释"
+    },
+    "researchStyle": [
+      {
+        "label": "哲学思辨与理论建构",
+        "percentage": 55
+      },
+      {
+        "label": "经典原著精读与概念史",
+        "percentage": 30
+      },
+      {
+        "label": "当代艺术/AIGC 案例分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dual Variations of Globalization and Localization: The Discursive Paradigm Shift of “Wenqi Theory” and Its Aesthetic Integration (2026)",
+        "url": "https://openalex.org/W7140306490",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：文艺学",
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E8%89%BA%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "文学理论与西方美学史",
+        "中国古代文论基础",
+        "良好的哲学思辨与外语阅读能力"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯人文思辨研究，普通电脑与中外文图书馆/期刊数据库权限即可",
+      "topVenues": [
+        "文艺研究",
+        "文艺理论研究",
+        "文学评论",
+        "New Literary History"
+      ]
+    }
+  },
+  "chn-4-2-1": {
+    "nodeId": "chn-4-2-1",
+    "title": "跨文化传播与形象学",
+    "englishTitle": "Cross-Cultural Communication and Imagology",
+    "breadcrumb": [
+      "汉语言文学",
+      "文艺学与比较文学",
+      "比较文学与世界文学"
+    ],
+    "analogy": "《三体》和《西游记》走出国门后，外国读者为什么会为其中某些桥段着迷、又误解了另一些细节？比较文学就像在世界各国的文学作品之间架起一面“双向镜”，既比较中外相似的母题原型，也观察不同文明如何通过想象“他者”来认识自己。",
+    "workflow": {
+      "input": "中国文学外语译本、海外书评与读者评论（如 Goodreads/Amazon）、外国文学作品中的中国形象文本及档案",
+      "action": "运用影响研究、平行研究与形象学方法，结合海外媒体传播数据与译介策略对比，剖析文化折扣与跨界再造机制",
+      "output": "揭示中国文学海外接受实效、中外母题互文或国家文化形象建构规律的学术论文与专著"
+    },
+    "researchStyle": [
+      {
+        "label": "跨文化文本比较与阐释",
+        "percentage": 50
+      },
+      {
+        "label": "译介史料与接受追踪",
+        "percentage": 30
+      },
+      {
+        "label": "世界文学理论对话",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Variation in the Translation of Jin Ping Mei (2023)",
+        "url": "https://openalex.org/W4384299836",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：比较文学",
+        "url": "https://zh.wikipedia.org/wiki/%E6%AF%94%E8%BE%83%E6%96%87%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "外国文学史与比较文学概论",
+        "至少一门熟练外语阅读能力",
+        "基础翻译学与传播学常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、中外文电子数据库与海外公开书评/档案访问渠道",
+      "topVenues": [
+        "外国文学评论",
+        "中国比较文学",
+        "外国文学研究",
+        "Comparative Literature Studies"
+      ]
+    }
+  }
+}

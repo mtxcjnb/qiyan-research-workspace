@@ -1,0 +1,2834 @@
+{
+  "food-1-1-1": {
+    "nodeId": "food-1-1-1",
+    "title": "淀粉回生动力学",
+    "englishTitle": "Starch Retrogradation Kinetics",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品化学",
+      "碳水化合物"
+    ],
+    "analogy": "刚煮好的米饭软糯蓬松，因为淀粉链吸水打散成了乱糟糟的网；放进冰箱凉透后，米饭变硬发散（回生），是因为直链和支链淀粉又悄悄手拉手重新排成硬邦邦的晶体。摸清它们“抱团”的速度曲线，就能研发出冷藏三天依然软糯的饭团和馒头。",
+    "workflow": {
+      "input": "不同植物来源（大米/玉米/马铃薯）糊化淀粉凝胶，在 4°C 低温下储藏不同天数的样品",
+      "action": "用 DSC 测回生吸热焓（ΔH）、XRD 测 B 型相对结晶度、质构仪测凝胶硬度，并运用 Avrami 方程拟合直链/支链淀粉结晶速率常数 k 与指数 n",
+      "output": "回生度随储藏时间演化曲线、Avrami 动力学参数，以及糖类、脂质或酶制剂延缓老化的抑制率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "DSC/XRD/质构多维表征实验",
+        "percentage": 50
+      },
+      {
+        "label": "Avrami 动力学拟合分析",
+        "percentage": 30
+      },
+      {
+        "label": "淀粉分子结构与抗老化调控",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Starch Retrogradation in Rice Cake: Influences of Sucrose Stearate and Glycerol (2020)",
+        "url": "https://openalex.org/W3109976027",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Retrogradation (starch)",
+        "url": "https://en.wikipedia.org/wiki/Retrogradation_(starch)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（淀粉糊化与回生）",
+        "基础热分析与质构测试",
+        "Origin/Python 非线性拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "质构仪与低温恒温箱易获取；DSC 与 XRD 需依赖学院或校级公共分析测试中心",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Carbohydrate Polymers",
+        "Food Chemistry",
+        "Journal of Agricultural and Food Chemistry"
+      ]
+    }
+  },
+  "food-1-1-2": {
+    "nodeId": "food-1-1-2",
+    "title": "果胶凝胶特性",
+    "englishTitle": "Pectin Gelation Characteristics and Rheology",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品化学",
+      "碳水化合物"
+    ],
+    "analogy": "苹果皮和柑橘皮里藏着天然增稠高手“果胶”，熬果酱、做酸奶全靠它搭出能兜住水分的三维鱼网。高酯果胶像怕羞的绅士，得靠高糖和强酸才肯牵手结网；低酯果胶则像手拉手的磁铁，加一点钙离子就能搭出经典的“蛋盒”结构，是低糖无糖果酱的秘密武器。",
+    "workflow": {
+      "input": "不同酯化度（DE）、分子量及果胶浓度的溶液，设定糖度、pH 或钙离子浓度梯度",
+      "action": "用旋转流变仪进行温度/时间/频率扫描追踪储能模量 G' 与损耗模量 G'' 交点（凝胶点），辅以质构穿刺与离心持水率测试",
+      "output": "凝胶温度/时间与临界浓度、G' 凝胶强度相图（糖-酸或钙-果胶）、脱水收缩率，以及低糖低卡果酱配方窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "流变学与凝胶质构测试",
+        "percentage": 50
+      },
+      {
+        "label": "配方因子设计与统计建模",
+        "percentage": 30
+      },
+      {
+        "label": "多糖交联网络机理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hydrogel Encapsulation of Lactobacillus casei by Block Charge Modified Pectin and Improved Gastric and Storage Stability (2021)",
+        "url": "https://openalex.org/W3166079851",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pectin",
+        "url": "https://en.wikipedia.org/wiki/Pectin",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（果胶与食品亲水胶体）",
+        "食品物性学（黏弹性与模量）",
+        "基础实验设计与数据处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "核心设备为旋转流变仪与质构仪（入门也可先用质构穿刺+倒置试管法），高校食品院系普遍配备",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Carbohydrate Polymers",
+        "Food Chemistry",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-1-2-1": {
+    "nodeId": "food-1-2-1",
+    "title": "蛋白热聚集",
+    "englishTitle": "Thermal Aggregation Behavior of Food Proteins",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品化学",
+      "蛋白与脂质"
+    ],
+    "analogy": "生鸡蛋清透明流动，下锅一煮就变成白嫩固态——因为高温把原本卷成精致毛线球的蛋白质抖散，露出里面怕水的“疏水内芯”，彼此拉扯抱团成网。但在高温灭菌的乳清蛋白饮料里，这种抱团却会让瓶底结出难看的絮状沉淀，研究它就是精准控制“该凝时凝、该溶时溶”。",
+    "workflow": {
+      "input": "不同 pH、离子强度（NaCl/CaCl2）与浓度的大豆、乳清或豌豆蛋白溶液，经梯度温度与时长水浴加热",
+      "action": "测溶解度、浊度、动态光散射（DLS）粒径分布与 Zeta 电位，辅以游离巯基测定、表面疏水性（ANS 荧光）及 SDS-PAGE 区分二硫键与非共价聚集",
+      "output": "热变性-聚集温度曲线、可溶性聚集体向不可溶性沉淀转变的 pH/盐度边界，以及提升蛋白饮料热稳定性的调控策略"
+    },
+    "researchStyle": [
+      {
+        "label": "蛋白理化与光谱/粒径表征",
+        "percentage": 50
+      },
+      {
+        "label": "聚集动力学与分子作用分析",
+        "percentage": 30
+      },
+      {
+        "label": "工艺条件（pH/盐/糖）优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Measurement of Heat and Pressure Induced Denaturation of Whey Protein Isolate Using Reversed-Phase HPLC and FTIR-Spectroscopy (2019)",
+        "url": "https://openalex.org/W2977356416",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Denaturation (biochemistry)",
+        "url": "https://en.wikipedia.org/wiki/Denaturation_(biochemistry)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（蛋白质变性与功能性质）",
+        "基础生物化学（二硫键与等电点）",
+        "常规分光光度计与离心操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "水浴锅、离心机、紫外/荧光分光光度计与 DLS 粒度仪为食品化学实验室常见配置",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "Journal of Agricultural and Food Chemistry",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-1-2-2": {
+    "nodeId": "food-1-2-2",
+    "title": "油脂氧化趋势",
+    "englishTitle": "Lipid Oxidation Kinetics and Shelf-Life Monitoring",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品化学",
+      "蛋白与脂质"
+    ],
+    "analogy": "一桶食用油或一袋坚果放久了会泛起刺鼻的“哈喇味”，因为不饱和脂肪酸在氧气、光线和金属离子催动下发生了连锁自由基反应。前期产物（氢过氧化物）像越吹越大的气球，测出来的过氧化值先升后降；气球一破，就裂变成挥发性醛酮等真正发臭的次级产物，所以必须两头一起盯。",
+    "workflow": {
+      "input": "经 Schaal 烘箱加速氧化（如 60°C）或 Rancimat 诱导试验的植物油、鱼油或富脂坚果定期取样样本",
+      "action": "同步测定过氧化值（POV）、共轭二烯（初级）与硫代巴比妥酸反应物（TBARS）、茴香胺值、己醛（次级），结合 Arrhenius 模型推算常温诱导期",
+      "output": "初级/次级氧化特征曲线、总氧化值（TOTOX）、抗氧化剂（如迷迭香提取物/生育酚）保护因子（PF）及酸败预警窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "加速氧化实验与化学指标滴定",
+        "percentage": 45
+      },
+      {
+        "label": "氧化动力学拟合与外推建模",
+        "percentage": 35
+      },
+      {
+        "label": "天然抗氧化剂筛选与机制分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of Rosmarinus officinalis and Origanum majorana extracts on stability of sunflower oil during storage and repeated heating (2024)",
+        "url": "https://zenodo.org/records/15592870",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rancidification",
+        "url": "https://en.wikipedia.org/wiki/Rancidification",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（脂质自动氧化自由基链式反应）",
+        "分析化学（滴定与紫外光谱）",
+        "Excel/Python 回归分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "恒温烘箱、常规滴定装置与紫外分光光度计即可开展；Rancimat 仪与 GC-MS 挥发性醛分析用于进阶",
+      "topVenues": [
+        "Food Chemistry",
+        "Journal of Agricultural and Food Chemistry",
+        "European Journal of Lipid Science and Technology",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-2-1-1": {
+    "nodeId": "food-2-1-1",
+    "title": "果浆流动特性",
+    "englishTitle": "Rheological Flow Behavior of Fruit Purees",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品物性",
+      "流变学"
+    ],
+    "analogy": "往盘子里挤番茄酱或芒果浆时，力气小了它纹丝不动，只有超过某个“启动门槛”（屈服应力）才会突然流出来，而且拌得越快越顺滑。果浆的这种脾气既决定了它在工厂管道里需要多大马力的泵、会不会糊在换热器壁上，也直接决定了喝进嘴里是“挂杯丝滑”还是“稀汤寡水”。",
+    "workflow": {
+      "input": "不同可溶性固形物含量（°Brix）、均质压力与温度下的番茄/芒果/苹果果浆样品",
+      "action": "用旋转流变仪采集稳态剪切应力-剪切速率曲线（注意防壁面滑移，采用粗糙板或浆式转子），用 Herschel-Bulkley 与 Casson 模型拟合，并做 Arrhenius 温变分析",
+      "output": "屈服应力 τ0、稠度系数 K、流动指数 n、黏度活化能，以及果浆微粒粒径与果胶含量对泵送压降的定量关联"
+    },
+    "researchStyle": [
+      {
+        "label": "旋转流变仪稳态测试",
+        "percentage": 50
+      },
+      {
+        "label": "流变本构模型拟合与比较",
+        "percentage": 30
+      },
+      {
+        "label": "微观果肉颗粒与温变分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Excursion in the World of Food Rheology (2006)",
+        "url": "https://openalex.org/W4233505226",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Food rheology",
+        "url": "https://en.wikipedia.org/wiki/Food_rheology",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品物性学（非牛顿流体流变）",
+        "食品工程原理（流体输送基础）",
+        "Origin/Python 非线性拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "核心设备为控制应力/速率旋转流变仪（带帕尔贴控温与防滑转子），配手持折光仪即可",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Food Hydrocolloids",
+        "Journal of Texture Studies",
+        "Innovative Food Science & Emerging Technologies"
+      ]
+    }
+  },
+  "food-2-1-2": {
+    "nodeId": "food-2-1-2",
+    "title": "面团黏弹性",
+    "englishTitle": "Viscoelastic Properties of Wheat Dough",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品物性",
+      "流变学"
+    ],
+    "analogy": "揉好的面包面团既像橡皮筋（拉长了能弹回来，靠麦谷蛋白提供“弹性”），又像麦芽糖（能慢慢拉成薄片不破，靠麦醇溶蛋白提供“黏性”）。太弹的面团烤出来像死面疙瘩发不起个，太黏的面团又塌成一滩大饼——用流变仪轻轻摇晃它，就能把这对矛盾特质精准量成数字。",
+    "workflow": {
+      "input": "不同筋度面粉、加水量、醒发时间或添加膳食纤维/改良剂揉制的小麦面团样品",
+      "action": "先做应变扫描确定线性黏弹区（LVR），再执行频率扫描测 G'、G'' 与 tanδ，辅以蠕变-回复测试及粉质仪/拉伸仪大变形指标对比",
+      "output": "黏弹模量频率幂律曲线、损耗角正切 tanδ、弹性恢复率，以及面团黏弹性与成品面包比容、面条断条率的相关性"
+    },
+    "researchStyle": [
+      {
+        "label": "动态小振幅振荡与蠕变测试",
+        "percentage": 50
+      },
+      {
+        "label": "面团制备与粉质/烘焙验证",
+        "percentage": 30
+      },
+      {
+        "label": "面筋蛋白网络与本构拟合",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Oscillatory Rheology and Creep-Recovery Behaviour of Grape Seed-Wheat Flour Dough: Effect of Grape Seed Particle Size, Variety and Addition Level (2019)",
+        "url": "https://openalex.org/W2975527203",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Viscoelasticity",
+        "url": "https://en.wikipedia.org/wiki/Viscoelasticity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品物性学（黏弹性与 Burgers 模型）",
+        "粮油加工工艺学（面筋蛋白）",
+        "基础统计学与回归分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "旋转流变仪与小型和面机为核心；粉质仪/吹泡仪/质构仪（Kieffer 夹具）为粮油实验室常见配套",
+      "topVenues": [
+        "Journal of Cereal Science",
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-2-2-1": {
+    "nodeId": "food-2-2-1",
+    "title": "脆性食品断裂",
+    "englishTitle": "Fracture Mechanics and Acoustic Emission of Crispy Foods",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品物性",
+      "质构分析"
+    ],
+    "analogy": "咬一口刚开封的薯片或威化饼干，“咔嚓”一声脆响是最让人上头的感官享受；可受潮后咬起来只剩软塌塌的“噗嗤”声。用质构仪压碎饼干的同时架一支高灵敏度麦克风（声发射），把力-位移曲线上的锯齿尖峰和咔嚓声波同步对上号，就能用机器精准打分“到底有多酥脆”。",
+    "workflow": {
+      "input": "经不同水分活度（aw，用饱和盐溶液平衡）储藏的饼干、薯片或膨化谷物片样品",
+      "action": "利用质构仪三点弯曲/穿刺探头耦合声学包络探测器（AED），同步采集力学力-位移曲线与声发射事件，计算力峰数、声峰数、线长与断裂功",
+      "output": "酥脆度随水分活度突变的临界失脆点（如 aw ≈ 0.45–0.55）、力学-声学特征与感官评价脆度的多元回归模型"
+    },
+    "researchStyle": [
+      {
+        "label": "力-声耦合质构同步测试",
+        "percentage": 50
+      },
+      {
+        "label": "锯齿信号特征提取与感官关联",
+        "percentage": 30
+      },
+      {
+        "label": "吸湿等温线与玻璃转变分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "THE TERMINOLOGY OF FOOD TEXTURE (1974)",
+        "url": "https://openalex.org/W2006456394",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Crispiness",
+        "url": "https://en.wikipedia.org/wiki/Crispiness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品物性学（质构与玻璃化转变）",
+        "水分活度与吸湿平衡基础",
+        "Python/Origin 信号寻峰与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规质构仪配三点弯曲探头与水分活度仪即可开展；声发射模块（AED）为许多食品院系标准选配",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Journal of Texture Studies",
+        "Food Research International",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-2-2-2": {
+    "nodeId": "food-2-2-2",
+    "title": "凝胶口感关联",
+    "englishTitle": "Correlating Gel Texture Profile with Sensory Mouthfeel",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品物性",
+      "质构分析"
+    ],
+    "analogy": "果冻、嫩豆腐、魔芋爽和软糖都是凝胶，但吃进嘴里有的“入口即化”，有的“Q 弹脆爽”。单靠请几十位品尝员打分又贵又容易累，而质构剖面分析（TPA）用探头模拟牙齿连咬两口，测出硬度、弹性、内聚性、咀嚼性——找到仪器数字和人类舌头之间的“翻译词典”，就能大幅加速新口感研发。",
+    "workflow": {
+      "input": "不同胶体复配（明胶/卡拉胶/结冷胶/魔芋胶）制备的凝胶样品，同步收集仪器 TPA 与感官定量描述分析（QDA）评分",
+      "action": "标准化压缩比与下压速度执行两次压缩 TPA 测试，并通过偏最小二乘回归（PLSR）或相关矩阵建立仪器指标与感官词（硬、脆、弹、滑、粘牙）的映射",
+      "output": "TPA 特征参数与感官属性双标图、关键口感预测方程（R² 与交叉验证误差）及避免压缩比失真的操作规范"
+    },
+    "researchStyle": [
+      {
+        "label": "TPA 质构仪与感官品评实验",
+        "percentage": 50
+      },
+      {
+        "label": "多元统计（PLSR/PCA）关联建模",
+        "percentage": 30
+      },
+      {
+        "label": "食品凝胶配方复配设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "3D Food Printing: Effect of Apricot Pulp Concentration on Texture Analysis Profile and Image Analysis in a Gel Cylinder (2022)",
+        "url": "https://openalex.org/W4313195036",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mouthfeel",
+        "url": "https://en.wikipedia.org/wiki/Mouthfeel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品物性学（TPA 质构剖面）",
+        "食品感官评价基础",
+        "Python/R（PCA/PLS）或 SPSS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "物性质构仪几乎是每个食品实验室的入门标配，配合小型感官品评小组即可完成高质量研究",
+      "topVenues": [
+        "Journal of Texture Studies",
+        "Food Hydrocolloids",
+        "Food Quality and Preference",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-3-1-1": {
+    "nodeId": "food-3-1-1",
+    "title": "加热均匀性",
+    "englishTitle": "Heating Uniformity and Cold-Spot Modeling in Thermal Processing",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品加工原理",
+      "热加工"
+    ],
+    "analogy": "微波炉热便当时，常出现边上烫嘴、中间还冰凉的尴尬。在罐头和预制菜杀菌釜里，这种温差更致命：为了保证最慢热起来的“冷点”细菌全被杀光，外层食物往往被煮得过度软烂、营养流失。模拟温度场分布并精准锁定冷点，就能在守住食品安全底线的同时把外层烤糊煮烂的损失降到最低。",
+    "workflow": {
+      "input": "食品几何形状（罐头/蒸煮袋）、热物性（热导率、比热、密度、热扩散率）、加热介质温度曲线及热电偶/光纤测温实测点",
+      "action": "建立非稳态导热（或自然对流）传热方程，用 COMSOL/Fluent 仿真三维温度场，积分计算冷点致死率 F0 值（基于 D/z 值）与表层营养素 C 值",
+      "output": "杀菌全过程冷点位置与温度-时间曲线、冷热点温差均匀性指数、达标（F0）所需最短保温时间及旋转/分段升温改善方案"
+    },
+    "researchStyle": [
+      {
+        "label": "传热有限元/CFD 数值模拟",
+        "percentage": 50
+      },
+      {
+        "label": "热电偶测温与热物性验证实验",
+        "percentage": 30
+      },
+      {
+        "label": "杀菌致死率（F0）与品质优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dynamic Temperature-Responsive MW Pulsing for Uniform and Energy-Efficient Plant-Based Food Drying (2025)",
+        "url": "https://openalex.org/W4413283580",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Canning",
+        "url": "https://en.wikipedia.org/wiki/Canning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品工程原理（非稳态传热）",
+        "食品工艺学（热杀菌 D/z/F0 值）",
+        "COMSOL/Fluent 或 Python 有限差分"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维轴对称传热仿真可在普通电脑运行；实验验证需水浴/小型杀菌锅与多通道无线温度记录仪",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Innovative Food Science & Emerging Technologies",
+        "LWT - Food Science and Technology",
+        "International Journal of Heat and Mass Transfer"
+      ]
+    }
+  },
+  "food-3-1-2": {
+    "nodeId": "food-3-1-2",
+    "title": "色泽热降解",
+    "englishTitle": "Thermal Degradation Kinetics of Food Color",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品加工原理",
+      "热加工"
+    ],
+    "analogy": "鲜绿的菠菜一焯过头就发黄发暗，鲜红的草莓酱一熬久了就变棕褐，因为叶绿素、花青素和番茄红素都很怕热。给不同温度下的颜色变化“拍延时录像”并算出反应速率和活化能，就能像查天气预报一样，精准比较“高温短时杀菌”和“低温长时杀菌”哪个更能保住食物的诱人颜值。",
+    "workflow": {
+      "input": "经不同恒定温度（如 70–120°C）与加热时长处理的果蔬汁、果酱或蔬菜样品的 CIE L*a*b* 色度值与总色差 ΔE",
+      "action": "拟合零级、一级与分数阶转化色泽降解动力学模型，通过 Arrhenius 或 Eyring 方程回归活化能 Ea 与温度系数 Q10，并与非等温升温曲线对比校验",
+      "output": "不同色度参数（a*、b*、ΔE）最佳动力学级数、速率常数 k、Ea 与半衰期 t1/2，以及杀菌与护色兼顾的 HTST 工艺窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "恒温热处理与色差仪测定",
+        "percentage": 45
+      },
+      {
+        "label": "动力学与 Arrhenius 模型拟合",
+        "percentage": 35
+      },
+      {
+        "label": "色素降解化学路径与工艺对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Thermal and storage degradation kinetics of corn anthocyanin-based natural red colorants in a model beverage system, and their gastrointestinal behavior (2026)",
+        "url": "https://openalex.org/W7160881292",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Browning Reactions (2012)",
+        "url": "https://openalex.org/W2912267661",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（天然色素与美拉德反应）",
+        "物理化学/食品工程（反应动力学）",
+        "Excel/Python 非线性拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "恒温水浴/油浴锅与便携式色差仪即可完成全套实验，数据量清晰，非常适合本科生科研入门",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Food Chemistry",
+        "LWT - Food Science and Technology",
+        "Food and Bioprocess Technology"
+      ]
+    }
+  },
+  "food-3-2-1": {
+    "nodeId": "food-3-2-1",
+    "title": "高压处理质构变化",
+    "englishTitle": "Texture Modification under High Pressure Processing (HPP)",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品加工原理",
+      "非热加工"
+    ],
+    "analogy": "超高压加工（HPP）把真空包装好的鲜榨果汁或虾仁泡进水里，施加相当于马里亚纳海沟底部五倍的静水压力（300–600 MPa）。神奇的是，它不靠高温就能把细菌压死、保留鲜活维生素，同时还能专门拆散蛋白质的弱氢键和疏水键，让牡蛎自动开壳、肉类嫩化，却又不破坏小分子风味。",
+    "workflow": {
+      "input": "经不同压力梯度（100–600 MPa）与保压时间处理的肉类、水产或果蔬样品（对比未处理与常规热处理）",
+      "action": "测定蒸煮损失、离心持水性（WHC）、剪切力/TPA 硬度与色泽，辅以低场核磁共振（LF-NMR）追踪水分分布迁移及 SEM/光镜观察肌纤维/细胞壁破损",
+      "output": "压力-质构/持水性响应曲线、自由水/不易流动水占比变化，以及既杀菌又避免肉质过度硬化或果蔬“失脆”的压强窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "超高压处理与质构/持水测试",
+        "percentage": 45
+      },
+      {
+        "label": "LF-NMR 水分分布与显微表征",
+        "percentage": 35
+      },
+      {
+        "label": "非热加工蛋白/细胞壁机理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of high-pressure processing on colour, texture and flavour of fruit- and vegetable-based food products: a review (2008)",
+        "url": "https://openalex.org/W1981562801",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pascalization",
+        "url": "https://en.wikipedia.org/wiki/Pascalization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品新技术/非热加工原理",
+        "食品物性学（质构与持水性）",
+        "基础方差分析（ANOVA）与统计"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "实验室级超高压设备（HPP）与低场核磁（LF-NMR）造价较高，通常依托高校食品学院中试或公共平台",
+      "topVenues": [
+        "Innovative Food Science & Emerging Technologies",
+        "Food Chemistry",
+        "Meat Science",
+        "Journal of Food Engineering"
+      ]
+    }
+  },
+  "food-3-2-2": {
+    "nodeId": "food-3-2-2",
+    "title": "超声辅助乳化",
+    "englishTitle": "Ultrasound-Assisted Emulsification and Stability",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品加工原理",
+      "非热加工"
+    ],
+    "analogy": "把高强度超声波探头插进油水混合物里，液体会瞬间产生亿万个肉眼看不见的微小真空泡，随后剧烈炸裂（空化效应），释放出堪比微型炸弹的冲击波和微射流，把大油滴生生撕成亚微米级细珠。但轰得太久反而会让刚打碎的小油滴撞在一起重新抱团（过度加工），必须找准停手时机。",
+    "workflow": {
+      "input": "含不同乳化剂（蛋白/多糖/吐温）的粗乳液，设定超声功率密度、占空比、处理时间及冰浴控温条件",
+      "action": "量热法标定真实输入声能密度，测平均液滴径（d32、d43）、多分散指数（PDI）、Zeta 电位及储藏期分层指数（CI），并对比高压均质能耗",
+      "output": "粒径随能量密度的 U 型拐点曲线（识别过度加工区）、分层稳定性动力学，以及兼顾低能耗与纳米级细液滴的最优超声工艺"
+    },
+    "researchStyle": [
+      {
+        "label": "超声乳化实验与能量密度标定",
+        "percentage": 45
+      },
+      {
+        "label": "粒径/电位与分层稳定性监测",
+        "percentage": 35
+      },
+      {
+        "label": "空化破碎-聚并竞争机理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Structuring functional mayonnaise incorporated with Himalayan walnut oil Pickering emulsions by ultrasound assisted emulsification (2022)",
+        "url": "https://openalex.org/W4225371838",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pickering emulsion",
+        "url": "https://en.wikipedia.org/wiki/Pickering_emulsion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品物理加工（超声空化）",
+        "食品胶体与乳液基础",
+        "响应面/正交实验设计与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "探头式超声波细胞粉碎机、冰浴槽与激光粒度仪/离心机均为高校食品实验室常规设备",
+      "topVenues": [
+        "Ultrasonics Sonochemistry",
+        "Food Hydrocolloids",
+        "Journal of Food Engineering",
+        "Food Chemistry"
+      ]
+    }
+  },
+  "food-4-1-1": {
+    "nodeId": "food-4-1-1",
+    "title": "果片干燥曲线",
+    "englishTitle": "Thin-Layer Drying Kinetics of Fruit Slices",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品工程单元操作",
+      "干燥技术"
+    ],
+    "analogy": "把苹果片放进热风烘干机里，表面水分一开始顺畅蒸发（恒速阶段），但很快表面发干结壳，剩下绝大部分时间都是躲在果肉细胞深处的水分像走迷宫一样慢慢往外挤（降速阶段）。画好干燥曲线并算出有效水分扩散系数，就能算出既省电又不会把果干烤焦发硬的最佳风温与切片厚度。",
+    "workflow": {
+      "input": "不同热风温度（50–80°C）、风速与切片厚度的苹果/香蕉/芒果片定时称重失水数据及绝干基质量",
+      "action": "换算干基含水率与无量纲水分比（MR），拟合 Lewis、Page、Henderson-Pabis 等薄层干燥模型，并用菲克第二定律求解有效扩散系数 Deff 与活化能 Ea",
+      "output": "干燥曲线与干燥速率曲线、最优模型统计指标（R²、RMSE、χ²）、Deff-温度关系及切片厚度/超声预处理对干燥时间的缩短率"
+    },
+    "researchStyle": [
+      {
+        "label": "薄层干燥称重实验",
+        "percentage": 45
+      },
+      {
+        "label": "薄层模型与菲克扩散拟合",
+        "percentage": 35
+      },
+      {
+        "label": "能耗与干制品色泽品质权衡",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modeling the Thin‐Layer Drying of Fruits and Vegetables: A Review (2016)",
+        "url": "https://openalex.org/W2300534598",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Food drying",
+        "url": "https://en.wikipedia.org/wiki/Food_drying",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品工程原理（物料干燥与传质）",
+        "微积分与菲克扩散定律基础",
+        "Excel/Python/Origin 非线性拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需鼓风干燥箱、切片器与精密电子天平，实验极其稳健，是食品工程最经典的入门课题之一",
+      "topVenues": [
+        "Drying Technology",
+        "Journal of Food Engineering",
+        "LWT - Food Science and Technology",
+        "Food and Bioprocess Technology"
+      ]
+    }
+  },
+  "food-4-1-2": {
+    "nodeId": "food-4-1-2",
+    "title": "冻干品质评价",
+    "englishTitle": "Quality Evaluation of Freeze-Dried Foods",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品工程单元操作",
+      "干燥技术"
+    ],
+    "analogy": "热风烘干的草莓干皱巴巴还发黑，而真空冷冻干燥的草莓干依然圆滚滚、鲜红酥脆，泡水一秒复活。奥秘在于先冻结成冰，再在真空下让冰直接“升华”跳过液态变成水蒸气，留下蜂窝般的微孔骨架。但要是搁板温度不小心高过了“塌陷温度”，冰还没跑完骨架就先化了，成品立刻缩成硬糖块。",
+    "workflow": {
+      "input": "经不同预冻速率（慢冻/液氮速冻）与搁板加热曲线冻干的果蔬或咖啡/酸奶块样品",
+      "action": "测体积收缩率、堆密度/孔隙率、复水比曲线、质构脆度与维生素 C/色泽保留率，结合 SEM 观察孔径大小（对比冰晶模板）及 DSC 测定最大冻结浓缩玻璃转变温度 Tg'",
+      "output": "预冻速率与孔径/复水速度的定量对应关系、防结构塌陷的安全升华温度上限，以及缩短冻干耗时的高能效曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "真空冻干工艺与理化/复水测试",
+        "percentage": 45
+      },
+      {
+        "label": "SEM 孔隙结构与 DSC 表征",
+        "percentage": 30
+      },
+      {
+        "label": "升华传热传质与节能权衡",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Freeze-Drying of Foods—The Characteristic of the Process Course and the Effect of Its Parameters on the Physical Properties of Food Materials (2020)",
+        "url": "https://openalex.org/W3094240985",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Freeze drying",
+        "url": "https://en.wikipedia.org/wiki/Freeze_drying",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品工程原理（冷冻干燥与相图）",
+        "食品物性学（玻璃转变与孔隙率）",
+        "基础统计与图像处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要实验室台式/中试真空冷冻干燥机与真空泵（食品院系常规配置），SEM 用于孔隙形貌观察",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Drying Technology",
+        "Food Chemistry",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-4-2-1": {
+    "nodeId": "food-4-2-1",
+    "title": "果汁膜浓缩",
+    "englishTitle": "Membrane Concentration of Fruit Juices",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品工程单元操作",
+      "浓缩与分离"
+    ],
+    "analogy": "把鲜榨橙汁烧开熬成浓缩汁，最迷人的果香和维生素 C 早就跟着水蒸气跑光了。膜浓缩（反渗透 RO、正向渗透 FO 或膜蒸馏 MD）像一场常温“无火脱水”，靠压力或渗透压只让水分子钻过半透膜，把糖分、果酸和天然香气牢牢留在杯子里——最大挑战是越浓缩渗透压越高、果胶还爱堵膜。",
+    "workflow": {
+      "input": "经酶解澄清预处理或未处理的苹果/橙/莓果汁，以及不同操作压力、温度与错流流速下的 RO/NF/MD 膜浓缩运行数据",
+      "action": "追踪渗透通量随浓缩倍数（VCF）与 °Brix 的衰减，测定可溶性固形物、总酚、花青素与维生素 C 截留率，并用膜阻力模型拆解果胶污染与渗透压限制",
+      "output": "不同膜工艺可达的最高浓缩倍数与通量曲线、活性营养成分保留率（对比真空蒸发）及最优酶解澄清预处理方案"
+    },
+    "researchStyle": [
+      {
+        "label": "错流膜浓缩实验与品质检测",
+        "percentage": 45
+      },
+      {
+        "label": "通量衰减与渗透压建模",
+        "percentage": 35
+      },
+      {
+        "label": "营养保留与能耗经济对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Chemical and Sensory Evaluation of Blackberry (Rubus sp.) Juice Concentrated by Reverse Osmosis and Osmotic Evaporation (2025)",
+        "url": "https://openalex.org/W4406084809",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reverse osmosis",
+        "url": "https://en.wikipedia.org/wiki/Reverse_osmosis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品工程原理（膜分离与渗透压）",
+        "食品工艺学（果蔬汁澄清与酶解）",
+        "基础折光仪/分光光度计操作"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "小型平板/卷式错流膜浓缩评价装置配合高压泵（RO）或循环温控浴（FO/MD）及折光仪",
+      "topVenues": [
+        "Journal of Membrane Science",
+        "Journal of Food Engineering",
+        "Separation and Purification Technology",
+        "Food Chemistry"
+      ]
+    }
+  },
+  "food-4-2-2": {
+    "nodeId": "food-4-2-2",
+    "title": "蒸发能耗比较",
+    "englishTitle": "Energy Efficiency Comparison of Multiple-Effect Evaporation",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品工程单元操作",
+      "浓缩与分离"
+    ],
+    "analogy": "做牛奶粉和番茄酱前得先蒸掉七八成水分，如果只用一口锅烧一次，滚烫的水蒸气直接放进大气太浪费了。多效蒸发就像“能量套娃”：把第一效锅里冒出的二次蒸汽引去加热第二效（气压更低、沸点更低）的锅，再串联第三、第四效，甚至加装机械再压缩（MVR），一份生蒸汽能当好几份使。",
+    "workflow": {
+      "input": "液态食品（牛乳/番茄汁/蔗糖液）进料流量与固形物浓度、目标出料浓度、生蒸汽压力、各效真空度、沸点升高（BPE）与总传热系数",
+      "action": "建立单效、二至五效（顺流/逆流/平流）及 TVR/MVR 蒸发器的联立物料、能量与传热面积衡算方程，求解蒸汽经济性（SE）与单位脱水能耗",
+      "output": "不同效数与进料流程下的蒸汽耗量、所需总传热面积、各效温差分配与总年化成本（TAC）对比，及最经济效数选择"
+    },
+    "researchStyle": [
+      {
+        "label": "多效联立衡算与流程模拟",
+        "percentage": 60
+      },
+      {
+        "label": "沸点升高与热力学能耗分析",
+        "percentage": 20
+      },
+      {
+        "label": "设备投资与蒸汽/电费经济权衡",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Energy reduction schemes for multiple effect evaporator systems (2009)",
+        "url": "https://openalex.org/W1975435177",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multiple-effect evaporator",
+        "url": "https://en.wikipedia.org/wiki/Multiple-effect_evaporator",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品工程原理（蒸发与蒸汽经济性）",
+        "工程热力学（饱和蒸汽表与焓）",
+        "Python/MATLAB 或 Aspen Plus"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全可在普通笔记本电脑上通过 Python 求解非线性方程组或流程模拟软件完成",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Applied Thermal Engineering",
+        "Energy",
+        "Food and Bioproducts Processing"
+      ]
+    }
+  },
+  "food-5-1-1": {
+    "nodeId": "food-5-1-1",
+    "title": "碾磨精度影响",
+    "englishTitle": "Effect of Milling Degree on Grain Quality and Yield",
+    "breadcrumb": [
+      "食品科学与工程",
+      "粮油与烘焙",
+      "谷物加工"
+    ],
+    "analogy": "一粒小麦或稻谷像个穿着营养外套的胖娃娃：最外层麸皮和糊粉层富含膳食纤维、B 族维生素和矿物质（灰分），但颜色发暗、口感粗糙；里面胚乳雪白细腻。磨得越精细，面粉大米越白越顺口，可出粉率和宝贵营养也跟着刷刷往下掉——碾磨精度研究就是找好“适度加工”的平衡点。",
+    "workflow": {
+      "input": "经不同碾磨时间/碾白度（大米）或不同磨辊间距/筛网提取率（小麦）加工的梯度样品",
+      "action": "测定出粉率/整精米率、灰分含量、白度（L*）、淀粉损伤率、膳食纤维与维生素 B1 保留率，并绘制灰分-出粉率曲线与对比食味",
+      "output": "碾磨精度与营养流失、出品率及食味品质的多维折衷曲线，以及符合国标且减少粮食隐性损耗的适度加工参数"
+    },
+    "researchStyle": [
+      {
+        "label": "谷物制粉/碾米与理化测定",
+        "percentage": 50
+      },
+      {
+        "label": "出粉率-灰分曲线统计建模",
+        "percentage": 30
+      },
+      {
+        "label": "营养保留与适度加工评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "THE BAKING QUALITY OF WHEAT FLOUR STREAMS AS RELATED TO ASH, PROTEIN CONTENT AND GRANULARITY (2007)",
+        "url": "https://openalex.org/W3214734461",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：麵粉",
+        "url": "https://zh.wikipedia.org/wiki/%E9%BA%B5%E7%B2%89",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "粮油加工工艺学（稻谷碾米与小麦制粉）",
+        "食品分析（马弗炉灰分测定与白度）",
+        "基础方差分析与回归"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "实验碾米机/实验磨粉机、马弗炉（测灰分）与色差仪为粮油加工实验室常规配置",
+      "topVenues": [
+        "Journal of Cereal Science",
+        "Food Chemistry",
+        "LWT - Food Science and Technology",
+        "Cereal Chemistry"
+      ]
+    }
+  },
+  "food-5-1-2": {
+    "nodeId": "food-5-1-2",
+    "title": "米饭食味分析",
+    "englishTitle": "Cooked Rice Eating Quality and Texture Analysis",
+    "breadcrumb": [
+      "食品科学与工程",
+      "粮油与烘焙",
+      "谷物加工"
+    ],
+    "analogy": "为什么泰国香米煮出来粒粒分明、东北五常大米却软糯弹牙？头号主角是“直链淀粉”：直链淀粉越高（如籼米），米粒骨架越硬、不粘牙；越低（如粳米、糯米），口感越软糯粘连。再配上蛋白质含量、蒸煮水米比和吸水糊化曲线，就能用一组理化指标提前预测一碗饭好不好吃。",
+    "workflow": {
+      "input": "多品种稻米样品（覆盖低/中/高直链淀粉），采集原料成分（直链淀粉、蛋白）、RVA 糊化谱及标准化蒸煮后米饭的质构与感官评分",
+      "action": "测定单粒/多粒米饭硬度、黏附性与弹性，结合快速黏度分析仪（RVA）崩解值/消减值，用 PCA 与多元回归（PLSR）映射感官食味值",
+      "output": "米饭食味关键预测因子排序（直链淀粉、崩解值、硬黏比）、不同品种食味聚类图及对应最佳米水比推荐"
+    },
+    "researchStyle": [
+      {
+        "label": "理化/RVA/质构与蒸煮品评",
+        "percentage": 50
+      },
+      {
+        "label": "PLSR 预测与品种聚类统计",
+        "percentage": 30
+      },
+      {
+        "label": "淀粉微结构与食味机理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effects of Variations in Starch Synthase on Starch Properties and Eating Quality of Rice (2008)",
+        "url": "https://openalex.org/W2011122753",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Amylose",
+        "url": "https://en.wikipedia.org/wiki/Amylose",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "粮油加工工艺学",
+        "食品化学（直链/支链淀粉）",
+        "基础多元统计（PCA/PLS）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "质构仪与碘蓝比色法分光光度计易获取；RVA 快速黏度分析仪在粮油食品院系较常见",
+      "topVenues": [
+        "Food Chemistry",
+        "Journal of Cereal Science",
+        "Food Hydrocolloids",
+        "Journal of Texture Studies"
+      ]
+    }
+  },
+  "food-5-2-1": {
+    "nodeId": "food-5-2-1",
+    "title": "面包老化评价",
+    "englishTitle": "Bread Staling Evaluation and Moisture Migration",
+    "breadcrumb": [
+      "食品科学与工程",
+      "粮油与烘焙",
+      "烘焙食品"
+    ],
+    "analogy": "刚出炉的法棍和吐司“外脆里软”，可放上两天就尴尬地反转成“外皮发韧、内芯发硬掉渣”。哪怕装在密封袋里一滴水都没蒸发，面包照样会变老——因为一场双线变化正在发生：内芯的湿气悄悄往干爽表皮搬家（水分迁移），同时内芯淀粉和面筋蛋白重新结晶变硬。",
+    "workflow": {
+      "input": "不同储藏温度（室温/4°C/-18°C）与包装条件下第 0–7 天的切片面包表皮（Crust）与芯部（Crumb）样品",
+      "action": "同步测定芯/皮水分含量与水分活度梯度、TPA 芯部硬度增长、DSC 支链淀粉重结晶焓，以及 LF-NMR 横向弛豫时间 T2 追踪淀粉-面筋间水分转移",
+      "output": "水分迁移曲线与 Avrami 硬化动力学参数、4°C 加速老化效应量化，以及麦芽糖 α-淀粉酶/乳化剂（SSL/单甘酯）的抗老化延长天数"
+    },
+    "researchStyle": [
+      {
+        "label": "烘焙制作与储藏期追踪测试",
+        "percentage": 45
+      },
+      {
+        "label": "Avrami 动力学与水分梯度分析",
+        "percentage": 35
+      },
+      {
+        "label": "DSC/LF-NMR 老化机理表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bread Staling: Molecular Basis and Control (2003)",
+        "url": "https://openalex.org/W2068324523",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Staling",
+        "url": "https://en.wikipedia.org/wiki/Staling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "烘焙食品工艺学",
+        "食品化学（淀粉回生与水分活度）",
+        "基础动力学拟合与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "烘焙烤箱、质构仪、水分活度仪与烘箱即可完成核心老化曲线；DSC/LF-NMR 用于进阶机理",
+      "topVenues": [
+        "Journal of Cereal Science",
+        "Food Chemistry",
+        "Food Hydrocolloids",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-5-2-2": {
+    "nodeId": "food-5-2-2",
+    "title": "饼干酥脆性",
+    "englishTitle": "Crispness and Shortening Mechanisms in Biscuits",
+    "breadcrumb": [
+      "食品科学与工程",
+      "粮油与烘焙",
+      "烘焙食品"
+    ],
+    "analogy": "做饼干时如果只放面粉和水，烤出来会像硬鞋底一样咬不动；加入黄油或植物油（起酥油）就像给面粉颗粒穿上一层防水滑衣，阻止它们连成强韧的面筋大网，烤好后就变成一碰就碎、入口即化的酥脆结构。如今还要解决健康难题：把高饱和脂肪砍掉一半后，怎么用油凝胶或膳食纤维保住那口酥脆？",
+    "workflow": {
+      "input": "含不同油脂比例/种类（黄油、油凝胶、乳液）与糖粉含量的曲奇/韧性饼干配方样品",
+      "action": "测焙烤延展率（直径/厚度比）、色泽与水分活度，用质构仪三点弯曲测最大断裂力与断裂功（折断能量），辅以激光共聚焦/SEM 观察油脂包裹与孔隙结构",
+      "output": "油脂比例与延展率、断裂功的响应面图谱，以及低脂低糖替代配方在酥脆度与感官接受度上的差距与优化点"
+    },
+    "researchStyle": [
+      {
+        "label": "烘焙配方实验与响应面设计",
+        "percentage": 45
+      },
+      {
+        "label": "三点弯曲质构与几何/色差测定",
+        "percentage": 35
+      },
+      {
+        "label": "油脂-面筋微结构相互作用分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Shortening",
+        "url": "https://en.wikipedia.org/wiki/Shortening",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Biscuit",
+        "url": "https://en.wikipedia.org/wiki/Biscuit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "烘焙食品工艺学",
+        "食品物性学（断裂力与断裂功）",
+        "基础方差分析与响应面设计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "实验烤箱、和面机、游标卡尺与质构仪即可完整开展，门槛极低且贴近食品工业研发",
+      "topVenues": [
+        "LWT - Food Science and Technology",
+        "Food Chemistry",
+        "Journal of Food Engineering",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-6-1-1": {
+    "nodeId": "food-6-1-1",
+    "title": "果蔬褐变表征",
+    "englishTitle": "Characterization of Enzymatic and Non-Enzymatic Browning",
+    "breadcrumb": [
+      "食品科学与工程",
+      "果蔬加工",
+      "色泽保持"
+    ],
+    "analogy": "切开的苹果和土豆片在空气里放几分钟就变锈红发黑，是因为细胞破损后，原本隔开的“多酚”和“多酚氧化酶”碰了面，在氧气助攻下迅速合成黑色素（酶促褐变）；而浓缩果汁在货架上慢慢变暗则是糖和氨基酸的反应（非酶褐变）。把颜色变化定量成褐变指数，就能精准测试柠檬汁、烫漂或护色剂的拦阻效果。",
+    "workflow": {
+      "input": "经不同护色处理（抗坏血酸、柠檬酸、热烫、气调包装）的鲜切苹果/马铃薯/蘑菇或储藏果汁样品",
+      "action": "用色差仪定期采集 L*a*b* 并计算褐变指数（BI）与总色差 ΔE（果汁测 420 nm 吸光度），同步测多酚氧化酶（PPO）残余活性与总酚消耗",
+      "output": "BI 随时间增长动力学曲线、PPO 抑制率与失活速率，以及无硫安全护色复配方案与最优冷链保鲜期"
+    },
+    "researchStyle": [
+      {
+        "label": "护色处理与色差/酶活测定",
+        "percentage": 50
+      },
+      {
+        "label": "褐变动力学拟合与对比",
+        "percentage": 30
+      },
+      {
+        "label": "酶促/非酶褐变机理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Early signaling events as vital regulators of enzymatic browning in fresh-cut fruits and vegetables: a mini-review (2026)",
+        "url": "https://openalex.org/W7220833422",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Food browning",
+        "url": "https://en.wikipedia.org/wiki/Food_browning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（酶促褐变与美拉德反应）",
+        "果蔬加工工艺学",
+        "常规色差仪与分光光度计操作"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需色差仪、紫外-可见分光光度计、匀浆机与离心机，非常适合本科生独立完成完整课题",
+      "topVenues": [
+        "Postharvest Biology and Technology",
+        "Food Chemistry",
+        "LWT - Food Science and Technology",
+        "Journal of Agricultural and Food Chemistry"
+      ]
+    }
+  },
+  "food-6-1-2": {
+    "nodeId": "food-6-1-2",
+    "title": "天然色素稳定性",
+    "englishTitle": "Stability and Copigmentation of Natural Food Pigments",
+    "breadcrumb": [
+      "食品科学与工程",
+      "果蔬加工",
+      "色泽保持"
+    ],
+    "analogy": "蓝莓、紫甘蓝里的花青素像一位敏感的“变色龙艺术家”：在强酸汽水里是鲜艳宝石红，中性水里变成暗紫，碱性水里变蓝绿，而且一晒太阳、一加热或遇到维生素 C 就迅速褪色。给它找个“护花使者”分子（如多酚辅色剂或蛋白微胶囊）搭伴，就能稳住它的结构、让颜值和抗氧化力更持久。",
+    "workflow": {
+      "input": "含花青素、类胡萝卜素或甜菜红素的模型缓冲液/饮料，设定 pH、温度、光照及辅色剂/包埋壁材梯度",
+      "action": "采用 pH 示差法与紫外-可见全波长扫描追踪单体花青素保留率、红移/增色效应及聚合色素占比，拟合一级降解动力学与色度偏移",
+      "output": "不同 pH 与温度下的半衰期 t1/2 与活化能 Ea、辅色剂稳定化倍率，以及基于花青素变色特性的智能保鲜指示膜应用评估"
+    },
+    "researchStyle": [
+      {
+        "label": "光谱扫描与 pH 示差法测定",
+        "percentage": 50
+      },
+      {
+        "label": "降解动力学与色度统计分析",
+        "percentage": 30
+      },
+      {
+        "label": "辅色相互作用与包埋保护设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improvement of Anthocyanin Stability in Butterfly Pea Flower Extract by Co-pigmentation with Catechin (2020)",
+        "url": "https://openalex.org/W2999552580",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Anthocyanin",
+        "url": "https://en.wikipedia.org/wiki/Anthocyanin",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品化学（花青素与天然色素）",
+        "物理化学（酸碱平衡与一级动力学）",
+        "紫外-可见分光光度计基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "紫外-可见分光光度计、pH 计、光照/恒温箱即可完成全部实验，色彩直观、极易上手",
+      "topVenues": [
+        "Food Chemistry",
+        "Journal of Agricultural and Food Chemistry",
+        "Food Hydrocolloids",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-6-2-1": {
+    "nodeId": "food-6-2-1",
+    "title": "果汁浑浊稳定性",
+    "englishTitle": "Cloud Stability of Fruit and Vegetable Juices",
+    "breadcrumb": [
+      "食品科学与工程",
+      "果蔬加工",
+      "组织与风味"
+    ],
+    "analogy": "鲜榨橙汁和胡萝卜汁如果放一晚就变成“上面一汪清水、底下厚厚一层渣”，消费者会以为变质了。根据斯托克斯定律，让微米级果肉小颗粒稳稳悬在半空不往下掉有三大法宝：把颗粒打得更细（高压均质）、给颗粒带足负电互相推开（保留果胶、钝化果胶甲酯酶 PME）、以及稍微增加果汁黏度。",
+    "workflow": {
+      "input": "经不同均质压力、热/超高压钝酶或添加果胶/黄原胶稳定剂的橙汁、番茄汁或桃汁样品",
+      "action": "测离心沉淀率与浊度（660 nm 吸光度）、PME 残余酶活、激光粒度（d43）、Zeta 电位、表观黏度及多重光散射（Turbiscan）背散射曲线",
+      "output": "浊度保持率随储藏天数变化曲线、颗粒沉降速率（TSI），以及消除“清液分层”与血清分离的最佳钝酶-均质-稳态工艺"
+    },
+    "researchStyle": [
+      {
+        "label": "果汁加工与浑浊稳定性测定",
+        "percentage": 45
+      },
+      {
+        "label": "粒度/电位/流变与沉降建模",
+        "percentage": 35
+      },
+      {
+        "label": "果胶酶活与胶体界面分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Juice",
+        "url": "https://en.wikipedia.org/wiki/Juice",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pectinesterase",
+        "url": "https://en.wikipedia.org/wiki/Pectinesterase",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "果蔬加工工艺学（浑浊汁稳定化）",
+        "胶体化学与斯托克斯沉降定律",
+        "基础分光光度与离心操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "均质机、离心机、分光光度计与粒度仪即可完成核心评价；Turbiscan 稳定性分析仪为进阶设备",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "Journal of Food Engineering",
+        "Innovative Food Science & Emerging Technologies"
+      ]
+    }
+  },
+  "food-6-2-2": {
+    "nodeId": "food-6-2-2",
+    "title": "果蔬软化规律",
+    "englishTitle": "Softening Kinetics and Cell Wall Degradation of Produce",
+    "breadcrumb": [
+      "食品科学与工程",
+      "果蔬加工",
+      "组织与风味"
+    ],
+    "analogy": "脆生生的苹果、水蜜桃和草莓在货架上慢慢变绵发软，就像砖房里的“水泥砂浆”悄悄溶化了：果蔬细胞像砖块，把它们粘在一起的是原果胶。成熟过程中一系列细胞壁降解酶（PG、PME、纤维素酶）轮番剪断果胶链，同时细胞失水塌陷（膨压下降），让果肉失去咔嚓脆感。",
+    "workflow": {
+      "input": "不同采后成熟期、储藏温度（如 4°C vs 20°C）或 1-MCP/钙处理下的桃、猕猴桃、番茄或草莓样品",
+      "action": "用质构仪测定果肉穿刺硬度与弹性模量，分级提取水溶性果胶（WSP）、螯合性果胶（CSP）与共价性果胶（NSP），并测 PG/PME 酶活与失重率",
+      "output": "硬度下降一级/双指数动力学曲线、原果胶向水溶性果胶转化比例与硬度的相关性，以及保脆延衰的采后贮藏窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "采后储藏追踪与质构穿刺测试",
+        "percentage": 45
+      },
+      {
+        "label": "细胞壁多糖分级提取与酶活测定",
+        "percentage": 35
+      },
+      {
+        "label": "软化动力学拟合与保鲜评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Elucidation of pineapple softening based on cell wall polysaccharides degradation during storage (2024)",
+        "url": "https://openalex.org/W4403990992",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ripening",
+        "url": "https://en.wikipedia.org/wiki/Ripening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "果蔬采后生理与贮藏学",
+        "食品化学（果胶与细胞壁多糖）",
+        "基础统计学与曲线拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "恒温恒湿储藏箱、质构仪/果实硬度计、离心机与分光光度计即可完整开展",
+      "topVenues": [
+        "Postharvest Biology and Technology",
+        "Food Chemistry",
+        "Scientia Horticulturae",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-7-1-1": {
+    "nodeId": "food-7-1-1",
+    "title": "乳液失稳分析",
+    "englishTitle": "Milk Emulsion Instability and Creaming Analysis",
+    "breadcrumb": [
+      "食品科学与工程",
+      "乳肉与水产品",
+      "乳品科学"
+    ],
+    "analogy": "刚挤出的生牛奶静置一会儿，上面就会浮起一层厚厚的奶油（脂肪上浮/乳析），因为脂肪球比水轻，且天然免疫球蛋白会把脂肪球拽成大团块。超高温灭菌乳和植物奶必须通过高压均质把脂肪球打到 1 微米以下，再靠酪蛋白和乳化剂包裹稳住，才能在超市货架放半年都不分层不挂壁。",
+    "workflow": {
+      "input": "经不同均质压力/温度（一级/二级均质）或 UHT 杀菌处理的牛乳、奶油或燕麦/大豆植物奶样品",
+      "action": "测脂肪球粒径分布（d43、d32、Span）、Zeta 电位、储藏期乳析指数（CI）与 LUMiSizer 加速离心透光率曲线，并用激光共聚焦显微镜观察絮凝与脂肪簇",
+      "output": "不同均质与杀菌工艺下的乳析速率与货架期预测、可逆絮凝与不可逆聚并/“上浮挂壁”区分，及稳定剂复配改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "乳品均质加工与加速失稳测试",
+        "percentage": 45
+      },
+      {
+        "label": "粒径/电位与显微结构表征",
+        "percentage": 35
+      },
+      {
+        "label": "脂肪球界面膜化学与胶体分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The interaction of milk sphingomyelin and proteins on stability and microstructure of dairy emulsions (2022)",
+        "url": "https://openalex.org/W4220981336",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Homogenization (chemistry)",
+        "url": "https://en.wikipedia.org/wiki/Homogenization_(chemistry)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "乳品工艺学（均质与脂肪球膜）",
+        "食品胶体与乳液化学",
+        "基础激光粒度与统计分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "高压均质机、激光粒度仪与离心机为乳品/食品工程实验室常见设备；LUMiSizer 为加速评价进阶设备",
+      "topVenues": [
+        "Journal of Dairy Science",
+        "International Dairy Journal",
+        "Food Hydrocolloids",
+        "Food Chemistry"
+      ]
+    }
+  },
+  "food-7-1-2": {
+    "nodeId": "food-7-1-2",
+    "title": "乳粉冲调性能",
+    "englishTitle": "Reconstitution Properties of Milk Powder",
+    "breadcrumb": [
+      "食品科学与工程",
+      "乳肉与水产品",
+      "乳品科学"
+    ],
+    "analogy": "冲泡奶粉或蛋白粉时最烦遇到“漂在水面抱成干疙瘩、用勺子死活压不散”。速溶奶粉其实要连过四道关：水先浸湿颗粒表面（润湿性）、颗粒自己沉入水底（下沉性）、团块迅速散开（分散性）、最后彻底化进水里（溶解度）。通过喷雾造粒把细粉粘成多孔“小爆米花”并喷一层卵磷脂，就能实现秒溶。",
+    "workflow": {
+      "input": "不同喷雾干燥进风温度、附聚造粒工艺或表面卵磷脂/储藏吸湿结块条件下的全脂/脱脂乳粉样品",
+      "action": "按 IDF 标准测定润湿时间（Wettability）、分散性指数、不溶物指数（INS）、粒径分布、休止角与表面游离脂肪含量，辅以接触角与 SEM 观察团聚孔隙",
+      "output": "四项冲调性雷达图、表面游离脂肪/乳糖玻璃化结块对润湿时间的定量影响，以及提升速溶性的附聚粒径窗口（200–400 μm）"
+    },
+    "researchStyle": [
+      {
+        "label": "IDF 标准冲调性与粉体物性测试",
+        "percentage": 50
+      },
+      {
+        "label": "表面成分与 SEM 微观形貌分析",
+        "percentage": 30
+      },
+      {
+        "label": "喷雾干燥工艺与结块相关性",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Surface composition of industrial spray-dried milk powders. 2. Effects of spray drying conditions on the surface composition (2008)",
+        "url": "https://openalex.org/W2055765301",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Powdered milk",
+        "url": "https://en.wikipedia.org/wiki/Powdered_milk",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "乳品工艺学（喷雾干燥与速溶乳粉）",
+        "食品粉体工程与表面润湿基础",
+        "基础实验统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "标准润湿/分散/溶解度测试仅需秒表、标准筛、烧杯、离心机与常规天平；自制样品才需喷雾干燥机",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "International Dairy Journal",
+        "Journal of Dairy Science",
+        "Powder Technology"
+      ]
+    }
+  },
+  "food-7-2-1": {
+    "nodeId": "food-7-2-1",
+    "title": "冻融品质损失",
+    "englishTitle": "Freeze-Thaw Quality Deterioration in Muscle Foods",
+    "breadcrumb": [
+      "食品科学与工程",
+      "乳肉与水产品",
+      "肌肉食品"
+    ],
+    "analogy": "一块新鲜牛肉在冰箱里反复解冻又冻回去，最后煎出来又干又柴、盘底积满血水。因为缓慢冻结和反复冻融会让肉里的水分长成又大又尖的冰晶，像无数把微型冰刀把肌纤维细胞膜扎得千疮百孔；一化冻，锁不住的汁液带着鲜味氨基酸和肌红蛋白哗哗流出，蛋白质也随之变性氧化。",
+    "workflow": {
+      "input": "经不同冻结速率（慢冻/速冻/液氮/静电场辅助）或 1–5 次反复冻融循环的猪肉、牛肉或鱼片样品",
+      "action": "测解冻损失率、蒸煮损失、离心持水性、TBARS（脂质氧化）、羰基/总巯基（蛋白氧化）与剪切力，辅以组织切片（H&E 染色）定量冰晶孔洞等效直径",
+      "output": "汁液流失与冰晶尺寸随冻融次数的增长曲线、肌纤维间隙定量统计，以及抗冻蛋白/速冻工艺对减少汁液损失的保护效果"
+    },
+    "researchStyle": [
+      {
+        "label": "冻融循环与持水/氧化/质构测定",
+        "percentage": 50
+      },
+      {
+        "label": "组织切片冰晶孔洞图像定量",
+        "percentage": 30
+      },
+      {
+        "label": "蛋白变性与冰晶重结晶机理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effects of aging and repeated freeze-thaw cycles on quality attributes, physicochemical and biochemical properties, and sensory characteristics of beef sirloins (2024)",
+        "url": "https://openalex.org/W4404456088",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Frozen food",
+        "url": "https://en.wikipedia.org/wiki/Frozen_food",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "畜产/水产品加工工艺学",
+        "食品化学（蛋白质与脂质氧化）",
+        "ImageJ 图像测量与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "超低温/普通冰箱、离心机、质构仪与分光光度计即可完成核心指标；冰晶石蜡切片可送样或用切片机",
+      "topVenues": [
+        "Meat Science",
+        "Food Chemistry",
+        "LWT - Food Science and Technology",
+        "Trends in Food Science & Technology"
+      ]
+    }
+  },
+  "food-7-2-2": {
+    "nodeId": "food-7-2-2",
+    "title": "鱼糜凝胶性能",
+    "englishTitle": "Gelation Performance of Surimi and Myofibrillar Proteins",
+    "breadcrumb": [
+      "食品科学与工程",
+      "乳肉与水产品",
+      "肌肉食品"
+    ],
+    "analogy": "做鱼丸、蟹柳时，把细鱼糜加盐擂溃再经 40°C 保温和 90°C 蒸煮，就能变成弹牙爽口的“白胖子”。加盐是为了把肌原纤维蛋白溶解出来，40°C 靠内源转谷氨酰胺酶（TGase）像织毛衣一样搭起结实网格；但要是在 60°C 磨蹭太久，耐热蛋白酶就会把网啃烂（“凝胶劣化”），鱼丸瞬间变得绵软无力。",
+    "workflow": {
+      "input": "不同盐浓度（低盐/常规盐）、两段式加热温度曲线或添加淀粉/TGase/多糖/植物蛋白的淡水/海水鱼糜凝胶样品",
+      "action": "用质构仪球形探头测穿刺破断力与凹陷距离（计算凝胶强度 g·mm），测白度、持水率与化学作用力（离子键/氢键/疏水/二硫键），辅以 SEM 观察三维网孔致密度",
+      "output": "不同工艺与减盐/增弹配方下的凝胶强度与持水率对比、交联化学键占比拆解，以及避开 60°C 劣化区的最优加热制度"
+    },
+    "researchStyle": [
+      {
+        "label": "鱼糜擂溃/加热与凝胶强度测试",
+        "percentage": 50
+      },
+      {
+        "label": "蛋白交联化学键与 SEM 表征",
+        "percentage": 30
+      },
+      {
+        "label": "低盐健康配方与工艺优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Insights into HIU enhancement of salt-reduced surimi gelation properties: Dual regulation of endogenous transglutaminase activation and protease inhibition (2025)",
+        "url": "https://openalex.org/W4413275336",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Surimi",
+        "url": "https://en.wikipedia.org/wiki/Surimi",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "水产品加工工艺学（鱼糜制品）",
+        "食品化学（肌原纤维蛋白热凝胶）",
+        "常规质构仪与分光光度计操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "斩拌机/擂溃机、恒温水浴锅、质构仪与色差仪即可开展完整实验，SEM 与流变仪用于进阶表征",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "LWT - Food Science and Technology",
+        "Journal of Food Engineering"
+      ]
+    }
+  },
+  "food-8-1-1": {
+    "nodeId": "food-8-1-1",
+    "title": "公开菌群数据比较",
+    "englishTitle": "Meta-Analysis of Public Food Microbiome Datasets",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品微生物与发酵",
+      "微生物生态"
+    ],
+    "analogy": "全世界实验室把泡菜、奶酪、酱油和生鲜肉的 16S rRNA 菌群测序数据传到了 NCBI 公开库里。直接把五家实验室的数据拼在一起对比，往往会发现“样本不是按泡菜种类分群，而是按测序仪型号分群”（批次效应）。用生信工具剔除这些实验背景噪声，才能真正看清跨地域发酵食品共享的核心微生物。",
+    "workflow": {
+      "input": "来自 NCBI SRA/Qiita 等公开数据库的同类型发酵或生鲜食品多研究 16S rRNA 扩增子序列及样本元数据",
+      "action": "用 QIIME 2（DADA2）统一去噪并注释分类学，计算 α 多样性（Shannon/Chao1）与 β 多样性（Bray-Curtis PCoA），用 ConQuR/MMUPHin 校正批次效应并做 PERMANOVA 检验",
+      "output": "校正前后 PCoA 批次占比对比、跨研究稳健的核心菌属（Core microbiome）热图及差异富集菌群（ANCOM-BC/LEfSe）清单"
+    },
+    "researchStyle": [
+      {
+        "label": "生物信息学流水线与统计编程",
+        "percentage": 60
+      },
+      {
+        "label": "公开元数据整理与质控筛选",
+        "percentage": 25
+      },
+      {
+        "label": "食品微生态与发酵机理阐释",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Consumption of Fermented Foods Is Associated with Systematic Differences in the Gut Microbiome and Metabolome (2020)",
+        "url": "https://openalex.org/W3011493793",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fermentation in food processing",
+        "url": "https://en.wikipedia.org/wiki/Fermentation_in_food_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品微生物学基础",
+        "基础统计学（多样性与多元检验）",
+        "Linux 命令行、QIIME 2 与 R/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "纯干实验无需湿实验费用；下游 R 分析普通笔记本即可，大规模 DADA2 序列去噪建议多核服务器/工作站",
+      "topVenues": [
+        "Food Microbiology",
+        "International Journal of Food Microbiology",
+        "mSystems",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-8-1-2": {
+    "nodeId": "food-8-1-2",
+    "title": "储藏品质关联",
+    "englishTitle": "Microbiome-Quality Correlation Networks during Storage",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品微生物与发酵",
+      "微生物生态"
+    ],
+    "analogy": "一块冷藏鸡胸肉或鲜鱼上住着几百种细菌，但真正把肉变臭变黏的往往只是其中两三个“头号破坏王”（特定腐败菌 SSO）。把历史储藏检测中的菌群丰度和挥发性盐基氮（TVB-N）、pH、臭味胺类摆在一起画一张相关网络，就能揪出究竟是哪几个菌在同步飙升并拉响变质警报。",
+    "workflow": {
+      "input": "生鲜肉/水产/果蔬在不同储藏温度与包装（托盘/气调/真空）下的历史菌群丰度表与同步理化品质数据（TVB-N、pH、色泽、挥发物）",
+      "action": "计算经过中心对数比（CLR）变换后的 Spearman/SparCC 相关性与 FDR 校正，构建菌群-品质二分共现网络并用 Mantel 检验与随机森林回归识别关键指示菌",
+      "output": "Cytoscape/Gephi 菌群-腐败指标关联网络图、核心特定腐败菌（SSO）排序及区分新鲜/次新鲜/腐败阶段的预测模型"
+    },
+    "researchStyle": [
+      {
+        "label": "相关性网络与成分数据分析",
+        "percentage": 55
+      },
+      {
+        "label": "历史检测数据集清洗与整合",
+        "percentage": 25
+      },
+      {
+        "label": "食品腐败生态与指示物解读",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Exploring the Dynamic Changes of Microorganisms and Quality in Ningxiang Pork during Chilled and Fresh Storage Based on Illumina MiSeq Sequencing and Correlation Analysis (2025)",
+        "url": "https://openalex.org/W7225874401",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Food spoilage",
+        "url": "https://en.wikipedia.org/wiki/Food_spoilage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品微生物学（腐败菌与储藏）",
+        "概率统计（相关性与多重检验校正）",
+        "R/Python 与 Gephi/Cytoscape"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全基于文献公开或课题组历史检测数据集，在普通笔记本电脑即可完成全套网络构建与可视化",
+      "topVenues": [
+        "Food Microbiology",
+        "International Journal of Food Microbiology",
+        "Food Chemistry",
+        "Food Control"
+      ]
+    }
+  },
+  "food-8-2-1": {
+    "nodeId": "food-8-2-1",
+    "title": "酸奶风味差异",
+    "englishTitle": "Organic Acid and Flavor Profiling of Yogurt",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品微生物与发酵",
+      "发酵食品"
+    ],
+    "analogy": "同样是用牛奶发酵，有的酸奶喝起来清冽酸爽带奶香，有的却寡淡或发涩，秘密藏在乳酸菌“吐”出来的代谢物配方里。乳酸和柠檬酸撑起酸甜骨架，乙醛带来标志性的清新酸奶香，双乙酰贡献醇厚奶油味——把这些有机酸和香气成分与感官打分连起来，就能帮企业挑出最讨喜的发酵菌株组合。",
+    "workflow": {
+      "input": "不同商业/分离乳酸菌菌株复配或不同发酵终点 pH 制备的酸奶样品，采集滴定酸度、有机酸 HPLC 谱、挥发物 GC-MS 及感官评分",
+      "action": "定量乳酸、柠檬酸、乙酸等有机酸与乙醛/双乙酰/乙偶姻等特征风味物，计算香气活度值（OAV）并用 OPLS-DA/PLSR 关联感官酸味、奶香与后酸化趋势",
+      "output": "不同菌株发酵酸奶的风味差异热图与 VIP 标志物、冷藏 21 天后酸化速率对比，以及温和不尖酸的菌株复配建议"
+    },
+    "researchStyle": [
+      {
+        "label": "酸奶发酵与感官/酸度评价",
+        "percentage": 40
+      },
+      {
+        "label": "HPLC/GC-MS 风味化学分析",
+        "percentage": 35
+      },
+      {
+        "label": "多元统计（OPLS-DA/PLS）关联",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Microbial impact on the volatolomic profile of fermented milks: a case study with the application of industrial starter cultures (2025)",
+        "url": "https://openalex.org/W4413161904",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Yogurt",
+        "url": "https://en.wikipedia.org/wiki/Yogurt",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "发酵食品工艺学（乳酸菌发酵）",
+        "食品分析（滴定酸度与色谱基础）",
+        "基础多元统计与感官评价"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "发酵培养箱、pH 计与滴定管易获取；HPLC（有机酸）与 GC-MS（香气）依赖学院或校级测试中心",
+      "topVenues": [
+        "Journal of Dairy Science",
+        "Food Chemistry",
+        "International Dairy Journal",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-8-2-2": {
+    "nodeId": "food-8-2-2",
+    "title": "发酵面食品质",
+    "englishTitle": "Quality and Crumb Porosity Analysis of Fermented Wheat Foods",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品微生物与发酵",
+      "发酵食品"
+    ],
+    "analogy": "一个好馒头或好吐司切开后，里面应该像均匀细腻的蜂窝海绵；如果发酵不足会死板沉重，发过头则会塌陷并出现难看的空心大洞。用菜籽置换法量出“比容”（胖不胖），再把切片放进扫描仪拍高清图用 ImageJ 自动数清几千个气孔的大小和壁厚，就能把老师傅“看蜂窝”的手艺彻底量化。",
+    "workflow": {
+      "input": "经不同酵母/老面（酸面团）发酵时间、温度或杂粮粉添加比例制作的馒头/面包成品切片",
+      "action": "测比容（体积/质量）、高径比与质构（TPA），用平板扫描仪获取切片高分辨率图像，借助 ImageJ 阈值分割提取气孔密度、平均孔径、孔隙率与气孔壁厚分布",
+      "output": "不同发酵工艺下的比容与气孔均匀度（CV）对比图、二值化气孔形态演化图谱，以及兼顾蓬松柔软与麦香的最佳醒发终点"
+    },
+    "researchStyle": [
+      {
+        "label": "发酵蒸烤实验与物性测定",
+        "percentage": 45
+      },
+      {
+        "label": "切片图像气孔定量分析（ImageJ）",
+        "percentage": 35
+      },
+      {
+        "label": "工艺参数统计优化与感官验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bread technology and sourdough technology (2005)",
+        "url": "https://openalex.org/W2039274074",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sourdough",
+        "url": "https://en.wikipedia.org/wiki/Sourdough",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "发酵食品/烘焙工艺学",
+        "ImageJ 数字图像处理基础",
+        "基础实验设计与方差分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "醒发箱、蒸箱/烤箱、电子秤、普通平板扫描仪与 ImageJ 即可完成核心定量，非常接地气且易出成果",
+      "topVenues": [
+        "Journal of Cereal Science",
+        "LWT - Food Science and Technology",
+        "Food Chemistry",
+        "Journal of Texture Studies"
+      ]
+    }
+  },
+  "food-9-1-1": {
+    "nodeId": "food-9-1-1",
+    "title": "加工营养保留率",
+    "englishTitle": "True Nutrient Retention Factor during Food Processing",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品营养",
+      "营养成分"
+    ],
+    "analogy": "把 100 克鲜菠菜炒熟后只剩 60 克，一测每百克维生素 C 含量，咦，好像居然“变高”了？其实是因为水分蒸发浓缩了！计算真实营养保留率（True Retention Factor）必须乘上烹饪前后的质量比（或干基校正），才能揭开“缩水浓缩”的假象，公平比较清蒸、水煮、微波和爆炒到底哪个最锁营养。",
+    "workflow": {
+      "input": "经蒸、煮、炒、微波或空气炸锅等不同方式烹调前后的蔬菜/肉类/谷物样品，精确称量生熟质量及水分、维生素 C/B 族/多酚/矿物质含量",
+      "action": "按 USDA 标准公式对比表观保留率（AR，干基）与真实保留率（TR，湿基质量校正），核算溶出进汤汁的流失比例与热降解损失比例",
+      "output": "不同烹调方式下各营养素真实保留率对比柱状图、AR 与 TR 偏差分析，以及减少水溶性维生素流失的家庭/工业烹调指南"
+    },
+    "researchStyle": [
+      {
+        "label": "烹调加工与营养素含量测定",
+        "percentage": 50
+      },
+      {
+        "label": "质量衡算（TR/AR）与统计对比",
+        "percentage": 30
+      },
+      {
+        "label": "热降解与溶出流失路径分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Blanching (cooking)",
+        "url": "https://en.wikipedia.org/wiki/Blanching_(cooking)",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Food processing",
+        "url": "https://en.wikipedia.org/wiki/Food_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品营养学基础",
+        "食品分析（水分与维生素测定）",
+        "Excel/Python 质量衡算与统计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规烹调器具、分析天平、烘箱与分光光度计/滴定仪即可开展；进阶维生素分析可用 HPLC",
+      "topVenues": [
+        "Food Chemistry",
+        "Journal of Food Composition and Analysis",
+        "LWT - Food Science and Technology",
+        "International Journal of Gastronomy and Food Science"
+      ]
+    }
+  },
+  "food-9-1-2": {
+    "nodeId": "food-9-1-2",
+    "title": "蛋白质组成评价",
+    "englishTitle": "Protein Quality and Amino Acid Score Evaluation",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品营养",
+      "营养成分"
+    ],
+    "analogy": "人体拼装自身蛋白质就像用 9 种必需氨基酸积木搭乐高，少了一块赖氨酸，哪怕其他 8 种堆成山也搭不完（“木桶短板”——第一限制氨基酸）。比如大米缺赖氨酸、大豆缺蛋氨酸，单吃都略逊一筹，把谷物和豆类按比例搭在一起吃就能“蛋白质互补”，把木桶短板瞬间补齐。",
+    "workflow": {
+      "input": "单源或复配植物/动物/昆虫/微藻蛋白的氨基酸组成谱（来自实测氨基酸分析仪或 USDA/FAO 公开数据库）及 FAO/WHO 参考评分模式",
+      "action": "计算必需氨基酸指数（EAAI）、氨基酸评分（AAS）、化学评分（CS）及结合消化率的 PDCAAS/DIAAS，识别第一限制氨基酸并建立线性规划优化谷豆复配比",
+      "output": "不同蛋白源的氨基酸评分雷达图、限制氨基酸清单，以及使复配植物肉/蛋白粉 DIAAS 最接近乳清蛋白的最优混合比例"
+    },
+    "researchStyle": [
+      {
+        "label": "营养评分核算与复配优化编程",
+        "percentage": 55
+      },
+      {
+        "label": "公开营养数据库与文献整理",
+        "percentage": 25
+      },
+      {
+        "label": "氨基酸分析实验与消化率核验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Current Concepts and Unresolved Questions in Dietary Protein Requirements and Supplements in Adults (2017)",
+        "url": "https://openalex.org/W2612886500",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Digestible Indispensable Amino Acid Score",
+        "url": "https://en.wikipedia.org/wiki/Digestible_Indispensable_Amino_Acid_Score",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品营养学（氨基酸评分与 PDCAAS/DIAAS）",
+        "基础生物化学（氨基酸结构）",
+        "Excel/Python 线性规划与统计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 USDA FoodData Central 等公开氨基酸数据库与消化率文献在普通电脑即可完成全套评价与优化",
+      "topVenues": [
+        "Journal of Food Composition and Analysis",
+        "Food Chemistry",
+        "Critical Reviews in Food Science and Nutrition",
+        "British Journal of Nutrition"
+      ]
+    }
+  },
+  "food-9-2-1": {
+    "nodeId": "food-9-2-1",
+    "title": "膳食纤维持水性",
+    "englishTitle": "Water-Holding and Swelling Capacity of Dietary Fiber",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品营养",
+      "食品结构"
+    ],
+    "analogy": "燕麦麸、豆渣和苹果渣里的膳食纤维像一块天然微孔海绵，吃进肚子吸水膨胀后不仅能增加饱腹感、软化肠道内容物，在烘焙和肉丸里还能帮产品锁住水分、减少缩水。但磨得越细并不一定越吸水——适度超微粉碎会打开更多毛细孔提高吸水力，可一旦把蜂窝骨架彻底磨碎，吸水海绵就失效了。",
+    "workflow": {
+      "input": "经不同粉碎粒径（常规/超微粉碎）或酶法/蒸汽爆破改性的果蔬渣、谷物麸皮或豆渣膳食纤维粉体",
+      "action": "测定持水力（WHC）、持油力（OHC）、膨胀力（SC）、可溶性/不溶性膳食纤维（SDF/IDF）比例及粒径分布，辅以 SEM 观察孔隙结构与 FTIR 分析亲水基团",
+      "output": "粒径与 WHC/SC/OHC 的倒 U 型或单调关系曲线、改性后 SDF 转化率提升幅度，以及在减脂肉制品或高纤烘焙中的功能定位"
+    },
+    "researchStyle": [
+      {
+        "label": "纤维改性制备与理化持水测定",
+        "percentage": 50
+      },
+      {
+        "label": "SEM/FTIR 结构-功能关联分析",
+        "percentage": 30
+      },
+      {
+        "label": "副产物高值化与统计对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimization of Fermentation Extraction of Dietary Fiber from Bagasse by Response Surface Methodology and Its Structural Characteristics (2022)",
+        "url": "https://openalex.org/W4385208310",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dietary fiber",
+        "url": "https://en.wikipedia.org/wiki/Dietary_fiber",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品营养学与食品化学（膳食纤维）",
+        "食品物性学基础",
+        "基础离心、过滤与标准筛操作"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "WHC/OHC/SC 仅需量筒、离心机、分析天平与粉碎机/标准筛即可完成；激光粒度仪与 SEM 为进阶表征",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "Carbohydrate Polymers",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-9-2-2": {
+    "nodeId": "food-9-2-2",
+    "title": "淀粉消化特征",
+    "englishTitle": "In Vitro Starch Digestion Kinetics Modeling",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品营养",
+      "食品结构"
+    ],
+    "analogy": "同样是一碗碳水，白粥喝下去血糖像坐过山车一样瞬间冲顶，全麦杂粮饭却像平缓山坡一样慢慢释放能量。按体外消化速度，淀粉被分成三档：20 分钟内秒变葡萄糖的快消化淀粉（RDS）、慢悠悠释放的慢消化淀粉（SDS）和直达大肠喂养益生菌的抗性淀粉（RS）。用动力学曲线拟合它们，就能指导低 GI 食品开发。",
+    "workflow": {
+      "input": "来自 INFOGEST 标准体外模拟消化实验或公开文献的淀粉水解率-时间（C(t)-t）曲线（0–180/360 min）",
+      "action": "应用 Goñi 一级动力学、LOS（对数斜率）图法与双组分平行/串联模型分离快慢消化相，计算水解指数（HI）、预测血糖生成指数（eGI）及 RDS/SDS/RS 比例",
+      "output": "不同加工/冷却回生或复配多酚/脂质后的水解速率常数（k1、k2）、LOS 拐点诊断、eGI 估值及模型残差对比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "水解动力学（LOS）拟合与编程",
+        "percentage": 55
+      },
+      {
+        "label": "公开文献曲线提取或体外消化",
+        "percentage": 25
+      },
+      {
+        "label": "淀粉多尺度结构与低 GI 机理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Resistant starch as a prebiotic and synbiotic: state of the art (2003)",
+        "url": "https://openalex.org/W2047192155",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Resistant starch",
+        "url": "https://en.wikipedia.org/wiki/Resistant_starch",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品营养学（血糖生成指数 GI）",
+        "基础反应动力学与指数拟合",
+        "Python/Origin（或 WebPlotDigitizer 提取公开曲线）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开文献水解曲线的 LOS 建模在普通电脑即可完成；自做 INFOGEST 体外消化则需恒温水浴摇床与酶试剂",
+      "topVenues": [
+        "Food Hydrocolloids",
+        "Carbohydrate Polymers",
+        "Food Chemistry",
+        "Food & Function"
+      ]
+    }
+  },
+  "food-10-1-1": {
+    "nodeId": "food-10-1-1",
+    "title": "产品差异辨别",
+    "englishTitle": "Sensory Discrimination Testing (Triangle & Tetrad Tests)",
+    "breadcrumb": [
+      "食品科学与工程",
+      "感官与风味",
+      "感官评价"
+    ],
+    "analogy": "饮料厂想把白砂糖换成更便宜的代糖，怎么确认普通消费者喝不出区别？最经典的方法叫“三点检验”：递给每位评员三杯盲测饮料（两杯一样、一杯不同），随机编号防止心理暗示。哪怕大家全靠瞎猜，也有 1/3 的概率蒙对——只有当猜对人数显著超过统计门槛（二项分布），才能断言两款产品真有可察觉的差异。",
+    "workflow": {
+      "input": "对照样与改良样（如减糖/换原料），招募 30–60 名评员按平衡随机区组与三位随机码执行三点检验（Triangle）或四点检验（Tetrad）",
+      "action": "运用精确二项分布检验（单尾）计算 p 值与统计功效（Power），并基于信号检测论（Thurstonian 模型）计算感官差异度 d' 及其置信区间",
+      "output": "不同配方改动下的正确辨别率、d' 值、是否通过“差异检验”或“相似性检验”的统计结论，以及样本量规划曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "盲测感官实验设计与组织",
+        "percentage": 45
+      },
+      {
+        "label": "二项分布与 Thurstonian 统计",
+        "percentage": 40
+      },
+      {
+        "label": "工业配方替换决策建议",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Detection theory",
+        "url": "https://en.wikipedia.org/wiki/Detection_theory",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Discrimination testing",
+        "url": "https://en.wikipedia.org/wiki/Discrimination_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品感官评价（差异检验规范）",
+        "概率统计（二项分布、假设检验与功效）",
+        "R（sensR 包）或 Python/Excel"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "几乎零大型仪器门槛，只需安静隔间/独立品评环境、统一无味杯具、盲测编码与 R/Python 统计软件",
+      "topVenues": [
+        "Food Quality and Preference",
+        "Journal of Sensory Studies",
+        "Food Research International",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-10-1-2": {
+    "nodeId": "food-10-1-2",
+    "title": "消费者偏好分群",
+    "englishTitle": "Consumer Preference Mapping and Segmentation",
+    "breadcrumb": [
+      "食品科学与工程",
+      "感官与风味",
+      "感官评价"
+    ],
+    "analogy": "做完 100 位消费者的奶茶盲测，发现微糖款平均 7 分、全糖款也平均 7 分——但细看数据，其实是一半人给全糖打 10 分、另一半人打 4 分，平均数把真实偏好彻底掩盖了！偏好图和聚类就像把消费者分成“重甜党”和“清爽党”两个阵营，再叠加上产品感官图谱，帮品牌决定是做一款大众妥协款还是两款精准爆品。",
+    "workflow": {
+      "input": "80–150 名消费者对 6–12 款同类产品的 9 点喜好标度评分（可附 CATA 特征勾选），以及对应产品的感官描述属性表（QDA）",
+      "action": "执行层次聚类（HCA，Ward 法）识别消费者细分群体，结合内部/外部偏好图（PCA + 线性/二次向量回归）定位各群体的理想点与喜好驱动属性",
+      "output": "消费者细分群体比例与喜好柱状图、外部偏好等高线图、正向驱动/负向惩罚（Penalty analysis）感官属性清单"
+    },
+    "researchStyle": [
+      {
+        "label": "聚类与偏好图多元统计编程",
+        "percentage": 55
+      },
+      {
+        "label": "消费者盲测问卷设计与收集",
+        "percentage": 30
+      },
+      {
+        "label": "新品定位与人群差异洞察",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Internal and external mapping of preferences for commercial lager beers: comparison of hedonic ratings by consumers blind versus with knowledge of brand and price (2001)",
+        "url": "https://openalex.org/W2042919707",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sensory analysis",
+        "url": "https://en.wikipedia.org/wiki/Sensory_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品感官评价（消费者测试与偏好图）",
+        "多元统计（PCA、聚类与回归）",
+        "R（SensoMineR/FactoMineR）或 XLSTAT"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 R 包 SensoMineR 在普通笔记本即可运行；入门也可用其内置公开巧克力/鸡尾酒感官数据集练手",
+      "topVenues": [
+        "Food Quality and Preference",
+        "Food Research International",
+        "Journal of Sensory Studies",
+        "Appetite"
+      ]
+    }
+  },
+  "food-10-2-1": {
+    "nodeId": "food-10-2-1",
+    "title": "关键香气成分",
+    "englishTitle": "Identification of Key Aroma-Active Compounds (OAV)",
+    "breadcrumb": [
+      "食品科学与工程",
+      "感官与风味",
+      "风味分析"
+    ],
+    "analogy": "一杯现磨咖啡里能测出上千种挥发性分子，但真正让你一闻就喊“好香”的往往只有二三十种。含量多不代表味道冲——有些分子（如烤坚果的吡嗪或百香果的硫醇）哪怕只有十亿分之一，鼻子也能瞬间捕捉到。把“实际浓度”除以“人类嗅觉阈值”算出香气活度值（OAV ≥ 1），就能筛出真正的香气主角。",
+    "workflow": {
+      "input": "咖啡、茶叶、酱油或酒类样品经顶空固相微萃取（HS-SPME）或 SAFE 提取后的 GC-MS 挥发物定性定量表（含保留指数 RI）及嗅觉阈值库",
+      "action": "通过内标/标准曲线准确定量，计算各化合物 OAV（辅以 GC-O 嗅闻稀释因子 FD），并借助香气重组与缺失实验验证关键香气对整体轮廓的真实贡献",
+      "output": "OAV ≥ 1 关键香气化合物清单及风味轮（花香/果香/烘焙/坚果）、热加工或产地间的香气指纹差异及缺失验证结论"
+    },
+    "researchStyle": [
+      {
+        "label": "GC-MS/GC-O 挥发物提取与检测",
+        "percentage": 45
+      },
+      {
+        "label": "谱库定性、OAV 计算与统计",
+        "percentage": 35
+      },
+      {
+        "label": "香气重组/缺失感官验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Variation in Volatile Flavor Compounds of Cooked Mutton Meatballs during Storage (2021)",
+        "url": "https://openalex.org/W3206128614",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Gas chromatography–mass spectrometry",
+        "url": "https://en.wikipedia.org/wiki/Gas_chromatography%E2%80%93mass_spectrometry",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品风味化学（OAV 与嗅觉阈值）",
+        "仪器分析（气相色谱-质谱 GC-MS）",
+        "基础统计与热图可视化"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "HS-SPME-GC-MS 依赖学院或校级仪器中心；定性分析与 OAV/多元统计在普通电脑即可完成",
+      "topVenues": [
+        "Journal of Agricultural and Food Chemistry",
+        "Food Chemistry",
+        "Food Research International",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-10-2-2": {
+    "nodeId": "food-10-2-2",
+    "title": "风味指纹识别",
+    "englishTitle": "Flavor Fingerprint Recognition via Electronic Nose",
+    "breadcrumb": [
+      "食品科学与工程",
+      "感官与风味",
+      "风味分析"
+    ],
+    "analogy": "GC-MS 像化学拆解大师，能报出每个分子的名字，但测一次要一小时且设备昂贵。电子鼻则像一条仿生嗅觉警犬：它装了十几个对不同气味敏感的传感器，虽叫不出具体化学名，但闻一下就能输出一张独特的“响应雷达图”（整体气味指纹），配合 PCA 或机器学习，几分钟就能分辨新旧茶叶、产地或肉类是否变质。",
+    "workflow": {
+      "input": "不同品种、焙火度、储藏天数或掺假比例食品样本的电子鼻（E-nose）多传感器阵列响应-时间曲线（可融合电子舌）",
+      "action": "提取稳态响应值、面积与斜率特征，采用 PCA/LDA 降维可视化并训练 SVM、随机森林或 PLS-DA 分类模型，用独立验证集防过拟合并评估传感器漂移",
+      "output": "雷达图风味指纹、PCA 聚类散点图、交叉验证与外部测试集混淆矩阵/准确率，以及关键敏感传感器特征排序"
+    },
+    "researchStyle": [
+      {
+        "label": "电子鼻响应采集与特征提取",
+        "percentage": 40
+      },
+      {
+        "label": "模式识别与机器学习分类",
+        "percentage": 45
+      },
+      {
+        "label": "与理化/GC-MS 指标关联核验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Review on Electronic Nose: Coherent Taxonomy, Classification, Motivations, Challenges, Recommendations and Datasets (2021)",
+        "url": "https://openalex.org/W3173599583",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electronic nose",
+        "url": "https://en.wikipedia.org/wiki/Electronic_nose",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python（scikit-learn）或 MATLAB",
+        "基础模式识别（PCA/LDA/SVM）",
+        "食品风味与快速检测常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "便携式/台式电子鼻在高校食品学院非常普及；模式识别与分类建模在普通笔记本即可完成",
+      "topVenues": [
+        "Sensors and Actuators B: Chemical",
+        "Food Chemistry",
+        "Food Control",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-11-1-1": {
+    "nodeId": "food-11-1-1",
+    "title": "防潮性能预测",
+    "englishTitle": "Moisture Barrier Prediction of Food Packaging Films",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品包装与保藏",
+      "包装材料"
+    ],
+    "analogy": "一包薯片放在梅雨季的广州，和放在干燥的兰州，变软的速度天差地别。塑料包装膜看起来密不透风，其实在分子尺度下水蒸气仍会慢慢渗透进去。把包装膜的水蒸气透过率（WVTR）、膜厚、包装面积和薯片的吸湿等温线连起来，就能用数学公式提前算出换薄 10 微米环保膜后，饼干在潮湿地区还能保持酥脆多少天。",
+    "workflow": {
+      "input": "单层/多层复合包装膜的水蒸气透过率（WVTR）、厚度与阻隔层表面积，食品干重、初始/临界水分活度（aw）、吸湿等温线（GAB 模型）及储藏温湿度",
+      "action": "按 Fick 稳态渗透定律（结合多层串联阻力模型）耦合 GAB 吸湿等温线积分求解防潮货架期，并与实际加速高湿储藏（如 38°C/90% RH）称重验证",
+      "output": "不同气候区（温湿度）与膜厚/材质（OPP/PET/镀铝/PLA）下的水分活度演化曲线及临界失脆货架期预测表"
+    },
+    "researchStyle": [
+      {
+        "label": "渗透传质与 GAB 积分建模",
+        "percentage": 50
+      },
+      {
+        "label": "透湿性（称重杯法）与储藏验证",
+        "percentage": 35
+      },
+      {
+        "label": "减塑降耗与环保膜替代权衡",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Functional, Physical, and Volatile Characterization of Chitosan/Starch Food Films Functionalized with Mango Leaf Extract (2023)",
+        "url": "https://openalex.org/W4385650157",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Moisture vapor transmission rate",
+        "url": "https://en.wikipedia.org/wiki/Moisture_vapor_transmission_rate",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品包装学（阻隔性与透湿定律）",
+        "水分活度与吸湿等温线（GAB/BET）",
+        "Python/Excel 数值积分与拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "称重杯法（ASTM E96）测 WVTR 仅需透湿杯、干燥剂、恒温恒湿箱与天平；建模普通电脑即可完成",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Packaging Technology and Science",
+        "Food Packaging and Shelf Life",
+        "Food Hydrocolloids"
+      ]
+    }
+  },
+  "food-11-1-2": {
+    "nodeId": "food-11-1-2",
+    "title": "抗氧化包装评价",
+    "englishTitle": "Active Antioxidant and Oxygen-Barrier Packaging Evaluation",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品包装与保藏",
+      "包装材料"
+    ],
+    "analogy": "坚果、咖啡豆和鲜肉最怕氧气，传统做法是充氮气并把袋子做厚“被动挡氧”；而活性抗氧化包装则像给袋子请了贴身保镖——既用高阻氧膜把外面氧气挡在门外（低 OTR），又在膜里混入除氧剂或缓慢释放茶多酚、迷迭香精油，主动抓走袋子里残存和渗进来的氧气，让食物更久保持新鲜风味。",
+    "workflow": {
+      "input": "含不同阻氧材质或天然抗氧化剂（多酚/精油/除氧剂）的包装膜，记录氧气透过率（OTR）、活性物释放率及储藏期顶空残氧与食品 POV/TBARS",
+      "action": "追踪顶空气体分析仪测得的 O2 百分比变化，结合食品吸氧动力学（Michaelis-Menten）与膜氧气渗透速率建立顶空氧平衡模型，并评估活性膜 DPPH/ABTS 清除率",
+      "output": "顶空氧浓度与油脂氧化指标同步演化曲线、抗氧化活性膜控释动力学，以及相对普通 PE 袋的货架期延长倍数"
+    },
+    "researchStyle": [
+      {
+        "label": "活性膜制备与储藏顶空监测",
+        "percentage": 45
+      },
+      {
+        "label": "氧渗透-消耗耦合建模",
+        "percentage": 30
+      },
+      {
+        "label": "抗氧化活性与机械/光学表征",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Synthesis of Iminodiacetate Functionalized Polypropylene Films and Their Efficacy as Antioxidant Active-Packaging Materials (2016)",
+        "url": "https://openalex.org/W2417123496",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Active packaging",
+        "url": "https://en.wikipedia.org/wiki/Active_packaging",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品包装学（活性包装与 OTR）",
+        "食品化学（油脂氧化与抗氧化剂）",
+        "基础分光光度与动力学拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "便携式顶空气体分析仪、流延成膜器具与紫外分光光度计较常见；OTR 透氧仪依赖学院或第三方检测",
+      "topVenues": [
+        "Food Packaging and Shelf Life",
+        "Food Hydrocolloids",
+        "Food Chemistry",
+        "Innovative Food Science & Emerging Technologies"
+      ]
+    }
+  },
+  "food-11-2-1": {
+    "nodeId": "food-11-2-1",
+    "title": "温度波动影响",
+    "englishTitle": "Impact of Cold-Chain Temperature Fluctuations on Food Quality",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品包装与保藏",
+      "冷链储运"
+    ],
+    "analogy": "鲜牛奶和冷鲜肉标着“4°C 保质 7 天”，但从工厂到货架的路上，装卸货门一开可能升到 15°C 两小时、冷柜化霜又跳到 8°C。因为变质速率随温度呈指数级飙升，几小时的高温“断链”就能吃掉整整两天的保质期！时间-温度积分（TTI）模型就像给食物装上一块动态倒计时手表，实时扣减每一次温度波动造成的剩余寿命。",
+    "workflow": {
+      "input": "冷链真实或模拟波动的温度-时间（T-t）记录曲线（如 4°C 恒温 vs 周期性断链升温）及目标品质/微生物指标的 Arrhenius 动力学参数（k0、Ea）",
+      "action": "在非等温条件下逐时段积分速率常数预测动态品质衰减与剩余货架期，并与相同平均温度下的恒温对照组及冷链实际取样检测值比对（含智能 TTI 标签响应匹配）",
+      "output": "不同断链幅度与频次下的剩余货架期折损曲线、等温均值假设的严重低估误差，以及基于剩余货架期（LSFO）的智能库存调度策略"
+    },
+    "researchStyle": [
+      {
+        "label": "非等温动力学积分与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "温度波动冷链模拟与品质校验",
+        "percentage": 35
+      },
+      {
+        "label": "TTI 智能标签与物流优化评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Performances of time–temperature indicators in the study of temperature exposure of packaged fresh foods (2001)",
+        "url": "https://openalex.org/W1974817722",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Time temperature indicator",
+        "url": "https://en.wikipedia.org/wiki/Time_temperature_indicator",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品保藏原理（冷链与 Arrhenius 方程）",
+        "微积分（数值积分）",
+        "Python/Excel 或基础温度记录仪"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "动力学仿真与真实温度日志分析普通电脑即可；实验校验仅需几十元的 USB 温度记录仪与常规恒温箱",
+      "topVenues": [
+        "Journal of Food Engineering",
+        "Food Control",
+        "Food Packaging and Shelf Life",
+        "International Journal of Refrigeration"
+      ]
+    }
+  },
+  "food-11-2-2": {
+    "nodeId": "food-11-2-2",
+    "title": "货架期建模",
+    "englishTitle": "Accelerated Shelf-Life Testing (ASLT) and Modeling",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品包装与保藏",
+      "冷链储运"
+    ],
+    "analogy": "一款新推出的饼干或罐头保质期长达 18 个月，企业不可能真干等一年半才敢上市。加速货架期试验（ASLT）把产品放进 35°C、45°C、55°C 的“时光加速器”里让它快速变老，测出各温度下跨过“感官不可接受红线”的天数，再用 Arrhenius 方程或存活分析外推出 25°C 常温下的保质期。",
+    "workflow": {
+      "input": "至少 3 个加速温度下的关键品质指标（POV、色差、酸度、VC 等）时序数据，或消费者“会/不会食用”二元判断截尾数据",
+      "action": "对比一步法（全局非线性回归）与两步法 Arrhenius 外推，计算 Q10 与 95% 预测置信区间；对消费者数据采用威布尔/对数正态存活分析（Survival analysis）确定 25%/50% 拒食终点",
+      "output": "不同温度下的货架期外推直线与不确定性区间、感官拒食终点与理化阈值映射，以及防止高温相变/机理切换的适用边界警告"
+    },
+    "researchStyle": [
+      {
+        "label": "ASLT 回归与存活分析统计建模",
+        "percentage": 55
+      },
+      {
+        "label": "加速储藏与感官/理化数据采集",
+        "percentage": 30
+      },
+      {
+        "label": "外推误差与机理一致性检验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Shelf-Life Prediction of Shallot Powder Using Accelerated Shelf-Life Testing (ASLT) Method by the Arrhenius Equation Approach (2022)",
+        "url": "https://openalex.org/W4283734414",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Shelf life",
+        "url": "https://en.wikipedia.org/wiki/Shelf_life",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品保藏原理（货架期与 Q10）",
+        "概率统计（非线性回归与存活分析）",
+        "R（survival 包）或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于加速储藏公开数据或实验室多台恒温箱实测，全套建模与置信区间计算在普通电脑即可完成",
+      "topVenues": [
+        "Food Packaging and Shelf Life",
+        "Food Quality and Preference",
+        "Food Control",
+        "Journal of Food Engineering"
+      ]
+    }
+  },
+  "food-12-1-1": {
+    "nodeId": "food-12-1-1",
+    "title": "掺假样品识别",
+    "englishTitle": "Food Adulteration Detection via NIR Spectroscopy",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品质量与安全",
+      "食品分析"
+    ],
+    "analogy": "往特级初榨橄榄油里掺便宜大豆油、往蜂蜜里掺糖浆，肉眼完全看不出破绽；传统化学逐项化验又慢又贵。近红外光谱（NIR）像一把“分子透视手电筒”，不用拆开或破坏样品，照一下就能读出 C-H、O-H、N-H 化学键的独特吸收曲线，再用化学计量学模型几秒钟识破以次充好——关键是用全新独立批次验证，防止模型只会死记硬背。",
+    "workflow": {
+      "input": "纯品与梯度掺假比例（如 1%–50%）的橄榄油、蜂蜜、乳粉或牛肉糜近红外/拉曼光谱，注意涵盖多产地/多批次样本",
+      "action": "执行 SNV、MSC、一阶/二阶导数预处理消除散射基线漂移，用 PLS-DA/SVM 判别定性、PLSR 定量掺假比例，并在完全独立外部批次（而非随机切分复测光谱）上验证",
+      "output": "不同预处理与波长筛选（CARS/SPA）组合下的外部测试集准确率、RMSEP 与检出限（LOD），以及随机切分导致的虚假高分警示"
+    },
+    "researchStyle": [
+      {
+        "label": "化学计量学预处理与机器学习",
+        "percentage": 60
+      },
+      {
+        "label": "光谱采集与梯度掺假样本制备",
+        "percentage": 25
+      },
+      {
+        "label": "特征波段化学键归属解释",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Breakthrough Potential in Near-Infrared Spectroscopy: Spectra Simulation. A Review of Recent Developments (2019)",
+        "url": "https://openalex.org/W2914986629",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Near-infrared spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Near-infrared_spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "仪器分析（近红外/拉曼光谱基础）",
+        "Python（scikit-learn）或 MATLAB（PLS）",
+        "基础统计学（交叉验证与防泄漏）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "台式/手持近红外光谱仪在食品院系常见；也可先用大量公开食品 NIR 数据集（如肉类/橄榄油/蜂蜜）开展建模",
+      "topVenues": [
+        "Food Control",
+        "Food Chemistry",
+        "Chemometrics and Intelligent Laboratory Systems",
+        "LWT - Food Science and Technology"
+      ]
+    }
+  },
+  "food-12-1-2": {
+    "nodeId": "food-12-1-2",
+    "title": "产地溯源建模",
+    "englishTitle": "Geographical Origin Traceability via Elemental Fingerprinting",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品质量与安全",
+      "食品分析"
+    ],
+    "analogy": "“一方水土养一方物产”，五常大米、西湖龙井和阳澄湖大闸蟹吸收了当地土壤特有的矿质元素（如铷、锶、稀土）和受气候降雨决定的稳定同位素（δ13C、δ15N、δ2H），就像天生带着一张无法伪造的“地理身份证”。把几十种元素和同位素喂给判别模型，就能在冒牌货混进市场时精准验明正身。",
+    "workflow": {
+      "input": "多产区真实采集的农产品/酒类/茶叶样品的 ICP-MS 多元素含量与 IRMS 稳定同位素比值（δ13C、δ15N、δ18O、δ2H）表格",
+      "action": "做缺失值/检出限处理与对数标准化，通过单因素 ANOVA 与 OPLS-DA/随机森林筛选产地标志元素，训练 LDA、OPLS-DA 或 XGBoost 并按年份/产区做交叉与外部验证",
+      "output": "产区二维/三维得分判别图、各产区混淆矩阵与跨年份鲁棒性准确率，以及受土壤地质主导的 Top-K 溯源标志物清单"
+    },
+    "researchStyle": [
+      {
+        "label": "多元判别与机器学习溯源建模",
+        "percentage": 55
+      },
+      {
+        "label": "公开数据集或 ICP-MS/IRMS 测定",
+        "percentage": 25
+      },
+      {
+        "label": "地球化学特征与跨年稳定性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Classification of Vietnamese Cashew Nut (Anacardium occidentale L.) Products Using Statistical Algorithms Based on ICP/MS Data: A Study of Food Categorization (2023)",
+        "url": "https://openalex.org/W4387956563",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Isotope analysis",
+        "url": "https://en.wikipedia.org/wiki/Isotope_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品分析与质量安全基础",
+        "多元统计（ANOVA/LDA/PLS-DA/随机森林）",
+        "Python/R（ropls/scikit-learn）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "建模普通电脑即可（公开文献及数据库有丰富元素/同位素表格）；自行测样则依赖校级 ICP-MS/IRMS",
+      "topVenues": [
+        "Food Control",
+        "Food Chemistry",
+        "Journal of Agricultural and Food Chemistry",
+        "Food Research International"
+      ]
+    }
+  },
+  "food-12-2-1": {
+    "nodeId": "food-12-2-1",
+    "title": "批次质量波动",
+    "englishTitle": "Batch Quality Variation and Statistical Process Control (SPC)",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品质量与安全",
+      "质量管理"
+    ],
+    "analogy": "饮料灌装线每瓶标称 500 毫升，不可能每瓶都精确到 500.00，总会因温度和阀门有微小随机抖动。统计过程控制（SPC）就像给生产线装上一条“心电监护仪”：一旦出现连续七点偏向一边、或突然冲出 ±3σ 控制线，哪怕还没超出国标红线，也会立刻报警提示设备磨损或原料换批，把废品消灭在萌芽里。",
+    "workflow": {
+      "input": "食品生产线（灌装净含量、饼干水分、巴氏杀菌温度、酸奶 pH 等）按时间顺序采集的多批次子组检测记录及产品规格上下限（USL/LSL）",
+      "action": "绘制 Xbar-R/Xbar-S 或 I-MR 控制图，应用 Western Electric 判异准则排查特殊原因波动，检验正态性后计算过程能力指数 Cp、Cpk 与 Pp、Ppk",
+      "output": "带失控点标注的动态控制图、Cp/Cpk 过程能力评级（及估算不良率 PPM）、均值偏移与方差过大改进优先级报告"
+    },
+    "researchStyle": [
+      {
+        "label": "SPC 控制图与过程能力统计",
+        "percentage": 60
+      },
+      {
+        "label": "生产检测台账清洗与分布检验",
+        "percentage": 25
+      },
+      {
+        "label": "根因诊断（鱼骨图）与工艺纠偏",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IMPROVING QUALITY BY IMPLEMENTING LEAN MANUFACTURING, SPC, AND HACCP IN THE FOOD INDUSTRY: A CASE STUDY (2020)",
+        "url": "https://openalex.org/W3112586469",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Process capability index",
+        "url": "https://en.wikipedia.org/wiki/Process_capability_index",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品质量管理与安全（SPC/六西格玛）",
+        "概率统计（正态分布与控制限）",
+        "Python/R（qcc 包）或 Minitab/Excel"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全基于企业生产质检数据、开源仿真或实验室批量制备记录，在普通笔记本即可完成全套分析",
+      "topVenues": [
+        "Food Control",
+        "Quality Engineering",
+        "Journal of Food Quality",
+        "Journal of Quality Technology"
+      ]
+    }
+  },
+  "food-12-2-2": {
+    "nodeId": "food-12-2-2",
+    "title": "追溯信息完整性",
+    "englishTitle": "Completeness and Audit of Food Traceability Records",
+    "breadcrumb": [
+      "食品科学与工程",
+      "食品质量与安全",
+      "质量管理"
+    ],
+    "analogy": "一旦某批次食品被检出问题，企业必须在几小时内向上查清用了哪批原料、向下查清卖给了哪家超市。如果供应链中间某家仓库漏填了批号，或者把三批原料混进一个大罐子却没记转化比例（“断链”与批号混合），召回范围就会从 10 箱被迫扩大到 10 万箱。评估追溯完整性就是给这条批号链做“压力断链体检”。",
+    "workflow": {
+      "input": "供应链各环节（原料入库-投料混合-加工分装-冷链出库-销售）的批次关联表与关键跟踪事件/数据元（CTE/KDE）记录日志",
+      "action": "构建有向批号追溯图（DAG），统计各节点必填字段缺失率、时间戳逻辑冲突率与“一步向上/一步向下”断链率，并用模拟召回实验计算平均召回范围与耗时",
+      "output": "供应链批号关联图谱（高亮断链与高扇出混合节点）、KDE 完整性评分卡，以及细化内部批次粒度以压缩召回成本的改造方案"
+    },
+    "researchStyle": [
+      {
+        "label": "图网络追溯建模与模拟召回",
+        "percentage": 55
+      },
+      {
+        "label": "记录日志质控与缺失率审计",
+        "percentage": 25
+      },
+      {
+        "label": "追溯标准（GS1/EPCIS）合规评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Blockchain-enabled dynamic traceability and fraud prevention framework for enhancing transparency in global food supply chains (2026)",
+        "url": "https://openalex.org/W7140710101",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Traceability",
+        "url": "https://en.wikipedia.org/wiki/Traceability",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "食品质量与安全管理（追溯与 HACCP）",
+        "图论基础（有向无环图与遍历）",
+        "Python（pandas/NetworkX）或 SQL"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全基于供应链模拟/公开脱敏台账日志，在普通笔记本电脑即可构建与压测追溯图谱",
+      "topVenues": [
+        "Food Control",
+        "Trends in Food Science & Technology",
+        "Journal of Food Engineering",
+        "Computers and Electronics in Agriculture"
+      ]
+    }
+  }
+}

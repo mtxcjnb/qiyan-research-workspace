@@ -1,0 +1,2834 @@
+{
+  "ce-1-1-1": {
+    "nodeId": "ce-1-1-1",
+    "title": "有限码长速率",
+    "englishTitle": "Finite Blocklength Coding Rate",
+    "breadcrumb": [
+      "通信工程",
+      "信息论",
+      "信道容量"
+    ],
+    "analogy": "香农极限好比抛硬币一百万次才敢拍胸脯说正反面各占一半；工业物联网的短包只抛十来次，偶然抖动大得多，必须额外留出安全余量，这就是信道色散带来的速率折损。",
+    "workflow": {
+      "input": "目标码长、允许的误块率上限、信道信噪比以及噪声分布假设",
+      "action": "基于正态近似推导信道色散项，对比有限码长可达界、逆界与短码实际译码曲线",
+      "output": "不同码长与可靠性约束下的最大有效速率包络及短包系统参数设计表"
+    },
+    "researchStyle": [
+      {
+        "label": "信息论数学推导",
+        "percentage": 55
+      },
+      {
+        "label": "数值界计算与仿真",
+        "percentage": 30
+      },
+      {
+        "label": "编码方案对照验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Channel Coding Rate in the Finite Blocklength Regime (2010)",
+        "url": "https://openalex.org/W2106864314",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Noisy-channel coding theorem",
+        "url": "https://en.wikipedia.org/wiki/Noisy-channel_coding_theorem",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "信息论基础（熵与香农容量）",
+        "大数定律与中心极限定理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本运行 MATLAB 或 Python 数值计算即可完成主要实验",
+      "topVenues": [
+        "IEEE TIT",
+        "ISIT",
+        "IEEE TCOM",
+        "IEEE JSAC"
+      ]
+    }
+  },
+  "ce-1-1-2": {
+    "nodeId": "ce-1-1-2",
+    "title": "衰落容量分析",
+    "englishTitle": "Fading Channel Capacity Analysis",
+    "breadcrumb": [
+      "通信工程",
+      "信息论",
+      "信道容量"
+    ],
+    "analogy": "无线信号穿过楼宇时好比山区盘山路，有时宽阔有时塌方。遍历容量算的是跑完一整年的平均车速，中断概率则关心赶飞机那一次恰巧堵死、彻底晚点的风险有多大。",
+    "workflow": {
+      "input": "瑞利、莱斯或 Nakagami 等衰落统计模型、平均信噪比及信道状态已知条件",
+      "action": "通过概率密度积分或注水定理推导遍历容量与中断容量，并结合蒙特卡洛仿真校核",
+      "output": "不同衰落深度与分集阶数下的容量-中断概率权衡曲线及高信噪比渐近式"
+    },
+    "researchStyle": [
+      {
+        "label": "随机过程与解析推导",
+        "percentage": 50
+      },
+      {
+        "label": "蒙特卡洛链路仿真",
+        "percentage": 35
+      },
+      {
+        "label": "资源分配优化建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Rayleigh fading channels in mobile digital communication systems .I. Characterization (1997)",
+        "url": "https://openalex.org/W3147028311",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fading",
+        "url": "https://en.wikipedia.org/wiki/Fading",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "随机过程",
+        "信息论基础",
+        "通信原理（无线衰落概念）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可跑通解析积分与百万次蒙特卡洛统计仿真",
+      "topVenues": [
+        "IEEE TIT",
+        "IEEE TWC",
+        "IEEE TCOM",
+        "ISIT"
+      ]
+    }
+  },
+  "ce-1-2-1": {
+    "nodeId": "ce-1-2-1",
+    "title": "图像压缩极限",
+    "englishTitle": "Image Compression & Rate-Distortion Limits",
+    "breadcrumb": [
+      "通信工程",
+      "信息论",
+      "信源编码"
+    ],
+    "analogy": "打包行李去远行，箱子越小越得割爱：丢掉几双备用袜子几乎不影响出行，丢掉外套就挨冻。率失真理论正是精确标出“每省下一字节体积，画质最少得损失多少”的硬底线。",
+    "workflow": {
+      "input": "标准测试图像集、失真度量（如 PSNR / MS-SSIM）与目标码率区间",
+      "action": "构建变换编码或神经网络压缩模型，估计率失真函数并与量化误差、熵编码开销逐项对照",
+      "output": "率失真（R-D）曲线、不同比特率下的重建图像质量对比与理论差距分析"
+    },
+    "researchStyle": [
+      {
+        "label": "算法与编码实验",
+        "percentage": 45
+      },
+      {
+        "label": "率失真理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "视觉质量主观评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Rethinking Lossy Compression: The Rate-Distortion-Perception Tradeoff (2019)",
+        "url": "https://arxiv.org/abs/1901.07821",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rate–distortion theory",
+        "url": "https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息论（熵编码与率失真）",
+        "数字图像处理基础",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统变换编码 CPU 即可；若涉及神经图像压缩需单张消费级 GPU",
+      "topVenues": [
+        "IEEE TIT",
+        "DCC",
+        "IEEE TIP",
+        "IEEE TCSVT"
+      ]
+    }
+  },
+  "ce-1-2-2": {
+    "nodeId": "ce-1-2-2",
+    "title": "相关信源压缩",
+    "englishTitle": "Distributed & Correlated Source Coding",
+    "breadcrumb": [
+      "通信工程",
+      "信息论",
+      "信源编码"
+    ],
+    "analogy": "两台紧挨着的监控拍到几乎相同的街道，却彼此不能通气。Slepian-Wolf 理论神奇在：哪怕它们各自闷头压缩，只要汇总中心把两段视频放一起解码，总流量依然能省到像提前商量过一样。",
+    "workflow": {
+      "input": "具有统计相关性的多路信源样本（如多视角传感器读数）与联合概率模型",
+      "action": "推导条件熵与 Slepian-Wolf / Wyner-Ziv 可达速率区，用校验子编码结合边信息完成联合译码",
+      "output": "分布式压缩的速率分配区域图、重建失真曲线及编码端复杂度评估"
+    },
+    "researchStyle": [
+      {
+        "label": "多终端信息论推导",
+        "percentage": 50
+      },
+      {
+        "label": "校验子与译码仿真",
+        "percentage": 35
+      },
+      {
+        "label": "传感器数据统计建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nested quantization and slepian-wolf coding: a wyner-ziv coding paradigm for I.I.D. sources (2004)",
+        "url": "https://openalex.org/W2545066438",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Distributed source coding",
+        "url": "https://en.wikipedia.org/wiki/Distributed_source_coding",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息论基础（联合熵与条件熵）",
+        "线性分组码初步",
+        "概率论"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 Python/MATLAB 即可验证分布式信源编码原型",
+      "topVenues": [
+        "IEEE TIT",
+        "ISIT",
+        "DCC",
+        "IEEE TSP"
+      ]
+    }
+  },
+  "ce-2-1-1": {
+    "nodeId": "ce-2-1-1",
+    "title": "稀疏码译码",
+    "englishTitle": "LDPC & Sparse Code Decoding",
+    "breadcrumb": [
+      "通信工程",
+      "信道编码",
+      "纠错编码"
+    ],
+    "analogy": "做高难度数独时，每格只受少数几条行列规则约束，玩家在格子间反复传递“你大概率是 3”的线索，几轮后整盘豁然开朗。LDPC 译码靠的就是这种稀疏校验图上的迭代置信传播。",
+    "workflow": {
+      "input": "LDPC 校验矩阵、加噪接收的对数似然比（LLR）序列与最大迭代次数",
+      "action": "实现和积（SPA）或最小和（Min-Sum）置信传播算法，追踪 Tanner 图消息更新与误码平层",
+      "output": "不同信噪比下的误比特率/误块率瀑布曲线、平均迭代次数与吞吐复杂度权衡"
+    },
+    "researchStyle": [
+      {
+        "label": "译码算法仿真与调优",
+        "percentage": 45
+      },
+      {
+        "label": "图论与密度进化分析",
+        "percentage": 30
+      },
+      {
+        "label": "硬件定点与并行实现",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2102.11089",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Belief-Propagation Decoding of LDPC Codes with Variable Node-Centric Dynamic Schedules (2021)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Low-density parity-check code",
+        "url": "https://en.wikipedia.org/wiki/Low-density_parity-check_code",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "通信原理（差错控制编码）",
+        "线性代数（有限域基础）",
+        "C/C++ 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "低误码率区间需大量帧统计，多核 CPU 或单张 GPU 可显著加速仿真",
+      "topVenues": [
+        "IEEE TIT",
+        "IEEE TCOM",
+        "ISTC",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-2-1-2": {
+    "nodeId": "ce-2-1-2",
+    "title": "极化码性能",
+    "englishTitle": "Polar Code Construction & Performance",
+    "breadcrumb": [
+      "通信工程",
+      "信道编码",
+      "纠错编码"
+    ],
+    "analogy": "把一条半好半坏的泥路巧妙分成几十条支路，经过递归重组后，一部分变得像高速般笔直，另一部分彻底烂成泥潭。极化码干脆把烂路贴上封条作“冻结位”，只把真数据全塞进高速通道。",
+    "workflow": {
+      "input": "目标码长、码率、设计信噪比及串行抵消列表（SCL）译码宽度 L",
+      "action": "通过高斯近似或巴氏参数筛选可靠子信道，结合 CRC 辅助执行 SCL 译码与路径剪枝",
+      "output": "冻结位集合、不同列表宽度下的 BLER 性能曲线及与 5G NR 短码标准的对比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "编码构造与仿真评测",
+        "percentage": 45
+      },
+      {
+        "label": "信道极化理论分析",
+        "percentage": 30
+      },
+      {
+        "label": "译码器架构与剪枝优化",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On design of CRC codes for polar codes with successive cancellation list decoding (2017)",
+        "url": "https://openalex.org/W2743088260",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Polar code (coding theory)",
+        "url": "https://en.wikipedia.org/wiki/Polar_code_(coding_theory)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息论基础（信道容量）",
+        "概率论",
+        "C/C++ 递归与数据结构基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "个人电脑即可跑通中等码长仿真，深误块率测试建议用 C++ 多线程",
+      "topVenues": [
+        "IEEE TIT",
+        "IEEE TCOM",
+        "ISIT",
+        "IEEE CL"
+      ]
+    }
+  },
+  "ce-2-2-1": {
+    "nodeId": "ce-2-2-1",
+    "title": "突发误码缓解",
+    "englishTitle": "Burst Error Mitigation & Interleaving",
+    "breadcrumb": [
+      "通信工程",
+      "信道编码",
+      "编码传输"
+    ],
+    "analogy": "把一页书顺着写寄出去，淋上一滴墨水整句话就废了；先把字按棋盘格打散再寄，同样的墨滴散落成几十个零星污点，收信人按规矩拼回去后，靠上下文就能轻松补全每个缺字。",
+    "workflow": {
+      "input": "突发信道模型（如 Gilbert-Elliott 两状态模型）、纠错码参数与最大允许端到端时延",
+      "action": "设计分组交织器或卷积交织器结构，调节交织深度并联合内外码仿真残余误码分布",
+      "output": "突发长度容忍极限、交织深度-端到端时延-误块率三维权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "信道与传输链路仿真",
+        "percentage": 50
+      },
+      {
+        "label": "交织器设计与复杂度分析",
+        "percentage": 30
+      },
+      {
+        "label": "马尔可夫统计建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Coding Bounds for Multiple Phased-Burst Correction and Single Burst Correction Codes (2011)",
+        "url": "https://arxiv.org/abs/1104.1408",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Burst error-correcting code",
+        "url": "https://en.wikipedia.org/wiki/Burst_error-correcting_code",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "通信原理（信道编码与交织）",
+        "随机过程（马尔可夫链）",
+        "MATLAB 或 Python 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成突发信道建模与交织深度扫描仿真",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TVT",
+        "ICC",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-2-2-2": {
+    "nodeId": "ce-2-2-2",
+    "title": "冗余重传效率",
+    "englishTitle": "HARQ & Retransmission Efficiency",
+    "breadcrumb": [
+      "通信工程",
+      "信道编码",
+      "编码传输"
+    ],
+    "analogy": "讲题时对方没听懂，普通重传是把原话一字不差复读一遍；增量冗余 HARQ 则专门补讲新的例题和提示，听众把前后线索拼在一起，既少费口舌又大大提高一次豁然开朗的几率。",
+    "workflow": {
+      "input": "打孔母码结构、最大重传次数、反馈链路时延及每轮发送的信道条件",
+      "action": "对比 Chase 合并与增量冗余（IR）合并策略，优化各轮重传的冗余版本长度与发射功率",
+      "output": "有效吞吐量、平均重传次数、丢包率及能耗效率随信噪比变化的对照结果"
+    },
+    "researchStyle": [
+      {
+        "label": "协议与物理层联合仿真",
+        "percentage": 45
+      },
+      {
+        "label": "马尔可夫更新理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "跨层功率与码率优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Performance comparison of HARQ with Chase combining and incremental redundancy for HSDPA (2002)",
+        "url": "https://openalex.org/W2142334076",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hybrid automatic repeat request",
+        "url": "https://en.wikipedia.org/wiki/Hybrid_automatic_repeat_request",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "通信原理",
+        "信息论（互信息累积）",
+        "概率论与更新过程基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可运行 HARQ 吞吐量解析模型与链路级蒙特卡洛仿真",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TWC",
+        "IEEE JSAC",
+        "ICC"
+      ]
+    }
+  },
+  "ce-3-1-1": {
+    "nodeId": "ce-3-1-1",
+    "title": "星座整形收益",
+    "englishTitle": "Constellation Shaping Gain",
+    "breadcrumb": [
+      "通信工程",
+      "数字通信",
+      "调制解调"
+    ],
+    "analogy": "传统 QAM 像把所有快递均等地堆满仓库角落，偏远货架往返耗油极高。概率或几何星座整形改让高频包裹全靠近门口，少跑远路，用同样的平均发射功率就能塞进更多比特，逼近香农界。",
+    "workflow": {
+      "input": "调制阶数（如 64/256-QAM）、目标信噪比与分布匹配器（CCDM）块长约束",
+      "action": "求解麦克斯韦-玻尔兹曼最优符号概率或非均匀星座坐标，评估广义互信息与成形速率损失",
+      "output": "整形后星座概率分布图、信噪比整形增益（最高逼近 1.53 dB）与误码性能曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "调制与编码联合仿真",
+        "percentage": 45
+      },
+      {
+        "label": "信息论与优化建模",
+        "percentage": 35
+      },
+      {
+        "label": "分布匹配器工程实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Reducing semiconductor optical Amplifier’s non-linearity through probabilistic amplitude shaping of optical QAM signal (2026)",
+        "url": "https://openalex.org/W7118722800",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quadrature amplitude modulation",
+        "url": "https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字通信（QAM 调制解调）",
+        "信息论（互信息与熵）",
+        "基础最优化方法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成 GMI 计算与 PAS 架构仿真，光纤/无线实验才需仪器",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TIT",
+        "JLT",
+        "OFC"
+      ]
+    }
+  },
+  "ce-3-1-2": {
+    "nodeId": "ce-3-1-2",
+    "title": "软解调近似",
+    "englishTitle": "Soft Demapping & LLR Approximation",
+    "breadcrumb": [
+      "通信工程",
+      "数字通信",
+      "调制解调"
+    ],
+    "analogy": "硬判决像裁判只吹“出界”或“界内”，哪怕球压在边线上也不留余地；软解调则给出“九成概率界内”的置信度。近似算法要在不大幅误判的前提下，把高阶星座指数级的算账步骤化繁为简。",
+    "workflow": {
+      "input": "高阶一维/二维星座映射表、均衡后接收符号与等效噪声方差估计",
+      "action": "推导精确 Log-MAP、Max-Log-MAP 及分段线性或神经软解调公式，统计乘加与查表次数",
+      "output": "各类软解调器输出 LLR 的误差分布、译码后 BER 损失与定点硬件计算量对比表"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与数值近似",
+        "percentage": 45
+      },
+      {
+        "label": "链路级误码率评测",
+        "percentage": 35
+      },
+      {
+        "label": "定点量化与硬件映射",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "LLR Metrics for 16K-QAM Soft-Decision: Implementation in IEEE 802.11bn (Wi-Fi 8) (2023)",
+        "url": "https://openalex.org/W4390189175",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Soft-decision decoder",
+        "url": "https://en.wikipedia.org/wiki/Soft-decision_decoder",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字通信（最大似然检测）",
+        "概率论（贝叶斯公式）",
+        "数字信号处理基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "笔记本即可完成 LLR 近似精度与计算复杂度统计；FPGA 验证可选",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TSP",
+        "IEEE TVLSI",
+        "ICC"
+      ]
+    }
+  },
+  "ce-3-2-1": {
+    "nodeId": "ce-3-2-1",
+    "title": "载波频偏校正",
+    "englishTitle": "Carrier Frequency Offset Estimation & Correction",
+    "breadcrumb": [
+      "通信工程",
+      "数字通信",
+      "同步估计"
+    ],
+    "analogy": "两位合唱手如果起调差了半个音，哪怕唱得再准也会越唱越劈叉。收发端晶振偏差加上移动多普勒效应会让星座图不停打转，载波频偏校正就是靠已知导频迅速定音，把旋转的星点稳稳钉回原位。",
+    "workflow": {
+      "input": "含载波频偏、相位噪声与加性高斯白噪声的基带接收采样序列及导频结构",
+      "action": "结合重复前导粗估计与导频辅助最大似然细估计（如 Moose/Schmidl-Cox），跟踪残余频偏",
+      "output": "频偏估计均方误差与克拉美-罗下界（CRLB）对比、捕获范围及校正后星座图"
+    },
+    "researchStyle": [
+      {
+        "label": "参数估计理论分析",
+        "percentage": 40
+      },
+      {
+        "label": "基带同步算法仿真",
+        "percentage": 40
+      },
+      {
+        "label": "实测射频/SDR 验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Carrier Frequency Offset Estimation and I/Q Imbalance Compensation for OFDM Systems (2007)",
+        "url": "https://openalex.org/W2034826133",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Carrier recovery",
+        "url": "https://en.wikipedia.org/wiki/Carrier_recovery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字通信原理",
+        "数字信号处理（FFT 与复基带）",
+        "统计信号处理（估计理论）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "软件仿真零硬件门槛；若有千元级软件无线电（如 PlutoSDR）可做实测",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TSP",
+        "IEEE TVT",
+        "ICASSP"
+      ]
+    }
+  },
+  "ce-3-2-2": {
+    "nodeId": "ce-3-2-2",
+    "title": "符号定时恢复",
+    "englishTitle": "Symbol Timing Recovery",
+    "breadcrumb": [
+      "通信工程",
+      "数字通信",
+      "同步估计"
+    ],
+    "analogy": "拍秋千荡到最高点的照片，快门早一拍或晚一拍画面都会糊成一团。接收机并不知道每个码元精确的中心时刻，定时恢复环路就像自动追焦器，盯住眼图张得最开的那一瞬间按下采样快门。",
+    "workflow": {
+      "input": "经过脉冲成形、信道失真且存在采样钟频偏与相位偏差的过采样基带信号",
+      "action": "搭建定时误差检测器（如 Gardner / Mueller-Müller）、环路滤波器与 Farrow 插值滤波器",
+      "output": "定时误差抖动方差（S 曲线与跟踪收敛曲线）、收敛时间及恢复后的清晰眼图"
+    },
+    "researchStyle": [
+      {
+        "label": "环路建模与仿真调试",
+        "percentage": 50
+      },
+      {
+        "label": "控制与噪声抖动分析",
+        "percentage": 30
+      },
+      {
+        "label": "多速率滤波与工程实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Architectures for multi-gigabit wire-linked clock and data recovery (2008)",
+        "url": "https://openalex.org/W2131325068",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clock recovery",
+        "url": "https://en.wikipedia.org/wiki/Clock_recovery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（采样与插值）",
+        "数字通信（升余弦滤波与眼图）",
+        "自动控制原理基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "MATLAB/Simulink 或 Python 即可完整仿真；实采波形可借 SDR 获取",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TSP",
+        "IEEE TCAS-I",
+        "ICC"
+      ]
+    }
+  },
+  "ce-4-1-1": {
+    "nodeId": "ce-4-1-1",
+    "title": "室内多径分布",
+    "englishTitle": "Indoor Multipath Channel Modeling",
+    "breadcrumb": [
+      "通信工程",
+      "无线传播",
+      "信道建模"
+    ],
+    "analogy": "在空荡荡的体育馆喊一声，直达声刚落，墙壁和天花板弹回的回声就接踵而至、混成一片。室内无线电波同样会四处反射散射，画清功率时延谱就像为房间里的每一道“无线回声”登记到达时刻与响度。",
+    "workflow": {
+      "input": "室内建筑三维几何与材质参数，或宽带信道探测仪实测的脉冲响应数据",
+      "action": "用射线追踪仿真或 Saleh-Valenzuela 等簇模型拟合功率时延谱，提取均方根时延扩展",
+      "output": "多径簇统计参数表、时延扩展累计分布函数及可用于链路仿真的信道模型"
+    },
+    "researchStyle": [
+      {
+        "label": "信道统计拟合与建模",
+        "percentage": 40
+      },
+      {
+        "label": "实测数据采集与处理",
+        "percentage": 35
+      },
+      {
+        "label": "射线追踪电磁仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Delay spread and time delay jitter for the UHF factory multipath channel (2003)",
+        "url": "https://openalex.org/W1868517592",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Delay spread",
+        "url": "https://en.wikipedia.org/wiki/Delay_spread",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁波传播基础",
+        "无线通信（多径衰落）",
+        "概率统计与曲线拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "公开信道数据集或射线追踪仿真仅需电脑；自主外场实测需矢量网络分析仪",
+      "topVenues": [
+        "IEEE TAP",
+        "IEEE TWC",
+        "IEEE JSAC",
+        "EuCAP"
+      ]
+    }
+  },
+  "ce-4-1-2": {
+    "nodeId": "ce-4-1-2",
+    "title": "移动信道变化",
+    "englishTitle": "Time-Varying Mobile Channel Characterization",
+    "breadcrumb": [
+      "通信工程",
+      "无线传播",
+      "信道建模"
+    ],
+    "analogy": "坐在飞驰的高铁上听站台广播，不仅音调会因相对速度先变尖后变低，窗外信号也随着经过桥墩和楼房剧烈起伏。多普勒谱刻画音调展宽了多少，相干时间则告诉你“信道还能维持原样撑几毫秒”。",
+    "workflow": {
+      "input": "终端运动轨迹与速度、载波频率、散射体角度分布或移动信道实测序列",
+      "action": "计算时变自相关函数与散射函数，推导 Jakes / 非平稳多普勒谱并提取相干时间",
+      "output": "多普勒功率谱密度曲线、相干时间随车速变化规律及高速非平稳信道仿真器"
+    },
+    "researchStyle": [
+      {
+        "label": "非平稳随机过程建模",
+        "percentage": 40
+      },
+      {
+        "label": "时频分析与信道仿真",
+        "percentage": 40
+      },
+      {
+        "label": "外场/公开实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Doppler spectrum of the multipath fading channel in mobile satellite systems with directional terminal antennas (2007)",
+        "url": "https://openalex.org/W2034750023",
+        "tag": "代表论文"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Coherence_time_(communications_systems)",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Coherence time (communications systems)"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "随机过程（自相关与功率谱）",
+        "信号与系统（傅里叶变换）",
+        "无线通信基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真与公开实测数据分析只需个人电脑；高铁/车载实测依赖课题组设备",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TVT",
+        "IEEE TAP",
+        "VTC"
+      ]
+    }
+  },
+  "ce-4-2-1": {
+    "nodeId": "ce-4-2-1",
+    "title": "导频密度选择",
+    "englishTitle": "Pilot Density & Channel Estimation Design",
+    "breadcrumb": [
+      "通信工程",
+      "无线传播",
+      "信道估计"
+    ],
+    "analogy": "在雾天开车，每隔几米插一根反光柱就能看清弯道，但柱子插太密反而把车道全占满了。导频就是已知的“反光柱”，放少了估不准信道导致误码飙升，放多了又白白挤占真正传数据的时频资源。",
+    "workflow": {
+      "input": "信道相干时间、相干带宽、信噪比区间及二维时频资源网格结构",
+      "action": "基于奈奎斯特采样与 LS/LMMSE 估计，联合评估不同导频间隔下的估计误差与有效吞吐",
+      "output": "最优导频排布图样、信道估计 MSE 曲线及扣除导频开销后的净频谱效率包络"
+    },
+    "researchStyle": [
+      {
+        "label": "估计理论与开销权衡",
+        "percentage": 40
+      },
+      {
+        "label": "OFDM 链路级仿真",
+        "percentage": 45
+      },
+      {
+        "label": "矩阵插值算法优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Pilot-aided Bayesian MMSE channel estimation for OFDM systems: algorithm and performance analysis (2005)",
+        "url": "https://openalex.org/W1607283575",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Channel state information",
+        "url": "https://en.wikipedia.org/wiki/Channel_state_information",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字通信（OFDM 帧结构）",
+        "线性代数（最小二乘与矩阵求逆）",
+        "统计信号处理基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成二维时频网格的 LS/MMSE 信道估计扫描仿真",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TCOM",
+        "IEEE TSP",
+        "ICC"
+      ]
+    }
+  },
+  "ce-4-2-2": {
+    "nodeId": "ce-4-2-2",
+    "title": "稀疏信道恢复",
+    "englishTitle": "Sparse Channel Estimation via Compressed Sensing",
+    "breadcrumb": [
+      "通信工程",
+      "无线传播",
+      "信道估计"
+    ],
+    "analogy": "毫米波信道好比一条百米长廊里只亮着三盏聚光灯，其余地方一片漆黑。既然绝大多数方向和时延都是零，压缩感知就不必逐寸拍照，只用少量巧妙设计的随机导频就能把那三盏灯精准反推出来。",
+    "workflow": {
+      "input": "少量导频观测值、角度/时延域过完备字典矩阵及信道稀疏度先验",
+      "action": "运行正交匹配追踪（OMP）、近似消息传递（AMP）或稀疏贝叶斯学习重构非零径参数",
+      "output": "恢复出的稀疏信道冲激/角域响应、归一化均方误差（NMSE）及导频节省比例"
+    },
+    "researchStyle": [
+      {
+        "label": "稀疏优化算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "仿真评测与开销对比",
+        "percentage": 35
+      },
+      {
+        "label": "压缩感知理论分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Sparse channel estimation using orthogonal matching pursuit algorithm (2005)",
+        "url": "https://openalex.org/W1585568489",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Compressed sensing",
+        "url": "https://en.wikipedia.org/wiki/Compressed_sensing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵分析",
+        "无线通信（信道估计）",
+        "凸优化或压缩感知基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规维度可用笔记本 CPU；大规模阵列或深度展开算法建议单卡 GPU",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE TWC",
+        "IEEE TCOM",
+        "ICASSP"
+      ]
+    }
+  },
+  "ce-5-1-1": {
+    "nodeId": "ce-5-1-1",
+    "title": "多流检测比较",
+    "englishTitle": "MIMO Spatial Multiplexing Detection",
+    "breadcrumb": [
+      "通信工程",
+      "多天线通信",
+      "空间复用"
+    ],
+    "analogy": "几个人在同一间屋子同时说话，麦克风阵收到的是一团混音。迫零检测像硬把其他人的声音彻底消音，却容易顺带把底噪放大；MMSE 则更懂得取舍，在残余串扰和放大噪声之间找最听得清的平衡点。",
+    "workflow": {
+      "input": "多天线 MIMO 信道矩阵、叠加噪声的接收向量、调制阶数与算力预算",
+      "action": "实现 ZF、MMSE、串行干扰消除（SIC）及球形译码等检测器，对比误码率与浮点运算量",
+      "output": "不同天线规模与信噪比下的 BER 性能曲线、分集阶数分析及复杂度-性能权衡图"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵算法与检测仿真",
+        "percentage": 50
+      },
+      {
+        "label": "线性代数与误差分析",
+        "percentage": 30
+      },
+      {
+        "label": "硬件并行与低复杂度化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1507.05138",
+        "type": "paper",
+        "tag": "综述论文",
+        "title": "Fifty Years of MIMO Detection: The Road to Large-Scale MIMOs (2015)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Spatial_multiplexing",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Spatial multiplexing"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（矩阵求逆与分解）",
+        "数字通信（最大似然检测）",
+        "无线通信（MIMO 基础）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "中小规模 MIMO 在笔记本即可运行；大规模阵列检测加速可用单卡 GPU",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TSP",
+        "IEEE TCOM",
+        "ICASSP"
+      ]
+    }
+  },
+  "ce-5-1-2": {
+    "nodeId": "ce-5-1-2",
+    "title": "信道秩适配",
+    "englishTitle": "MIMO Rank Adaptation & SVD Multiplexing",
+    "breadcrumb": [
+      "通信工程",
+      "多天线通信",
+      "空间复用"
+    ],
+    "analogy": "四车道大桥如果平时车流顺畅，四条道全开通行最快；一旦大雾或路面破损，强行并排跑四辆车只会连环剐蹭，不如缩成两车道稳稳提速。秩适配正是看清信道矩阵“真正能并行几条好道”后动态调车道。",
+    "workflow": {
+      "input": "估计得到的多天线信道矩阵、接收信噪比以及终端反馈的秩指示（RI）候选集",
+      "action": "对信道矩阵做奇异值分解，比较不同传输层数下的互信息或有效吞吐并选定最优秩与功率分配",
+      "output": "随信道相关性与信噪比变化的最优流数切换门限及频谱效率提升曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "链路自适应仿真",
+        "percentage": 45
+      },
+      {
+        "label": "矩阵分解与容量分析",
+        "percentage": 35
+      },
+      {
+        "label": "反馈开销与量化评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：MIMO",
+        "url": "https://en.wikipedia.org/wiki/MIMO",
+        "tag": "百科词条"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Precoding",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Precoding"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（SVD 奇异值分解）",
+        "无线通信（MIMO 容量）",
+        "信息论基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 MATLAB/Python 即可完成空间相关性扫描与秩适配仿真",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TCOM",
+        "IEEE TVT",
+        "ICC"
+      ]
+    }
+  },
+  "ce-5-2-1": {
+    "nodeId": "ce-5-2-1",
+    "title": "混合预编码",
+    "englishTitle": "Hybrid Precoding for Massive MIMO",
+    "breadcrumb": [
+      "通信工程",
+      "多天线通信",
+      "波束赋形"
+    ],
+    "analogy": "给上百根毫米波天线每根配一套昂贵射频链路，就像给合唱团每人单独雇一名专属调音师，成本和耗电根本扛不住。混合预编码用少量数字链路负责精细混音，再靠廉价移相器网络把声音聚成窄波束。",
+    "workflow": {
+      "input": "大规模天线信道矩阵、射频链数量约束及移相器恒模与离散量化位数",
+      "action": "利用正交匹配追踪或流形优化将全数字预编码分解为模拟移相矩阵与低维数字基带矩阵",
+      "output": "频谱效率与能效对比曲线、波束方向图及移相器量化误差带来的性能损失"
+    },
+    "researchStyle": [
+      {
+        "label": "非凸优化与流形算法",
+        "percentage": 45
+      },
+      {
+        "label": "大规模阵列链路仿真",
+        "percentage": 40
+      },
+      {
+        "label": "射频硬件功耗建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1305.2460",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Spatially Sparse Precoding in Millimeter Wave MIMO Systems (2013)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Beamforming",
+        "url": "https://en.wikipedia.org/wiki/Beamforming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "矩阵分析与线性代数",
+        "最优化方法（凸/非凸优化）",
+        "无线通信（MIMO 波束赋形）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "个人电脑可跑通主流阵列仿真；超大阵列迭代优化建议用多核 CPU 或 GPU",
+      "topVenues": [
+        "IEEE JSAC",
+        "IEEE TWC",
+        "IEEE TSP",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-5-2-2": {
+    "nodeId": "ce-5-2-2",
+    "title": "多用户干扰管理",
+    "englishTitle": "Multi-User MIMO Interference Management",
+    "breadcrumb": [
+      "通信工程",
+      "多天线通信",
+      "波束赋形"
+    ],
+    "analogy": "基站同时给房间里十位听众讲十个不同的秘密，最巧的办法不是嗓门盖过别人，而是利用声波干涉把话音精准送进目标耳朵，同时在其余九人耳边恰好抵消成“静音区”，这就是下行多用户预编码。",
+    "workflow": {
+      "input": "多用户下行信道状态矩阵、总发射功率预算与各用户速率公平性权重",
+      "action": "设计迫零（ZF）、正则化迫零（RZF）或加权最小均方误差（WMMSE）预编码矩阵抑制串扰",
+      "output": "系统加权和速率、用户间干扰泄漏功率及信道误差下的鲁棒性能对比"
+    },
+    "researchStyle": [
+      {
+        "label": "预编码优化理论",
+        "percentage": 45
+      },
+      {
+        "label": "多用户系统级仿真",
+        "percentage": 40
+      },
+      {
+        "label": "随机矩阵渐近分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MIMO Broadcast Channels With Finite-Rate Feedback (2006)",
+        "url": "https://arxiv.org/abs/cs/0603065",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-user MIMO",
+        "url": "https://en.wikipedia.org/wiki/Multi-user_MIMO",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵求导",
+        "凸优化基础（KKT 条件）",
+        "MIMO 无线通信基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "笔记本即可完成常规多用户预编码仿真；多小区联合场景需多核 CPU",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TSP",
+        "IEEE JSAC",
+        "IEEE TCOM"
+      ]
+    }
+  },
+  "ce-6-1-1": {
+    "nodeId": "ce-6-1-1",
+    "title": "波形峰均比抑制",
+    "englishTitle": "OFDM PAPR Reduction",
+    "breadcrumb": [
+      "通信工程",
+      "宽带接入",
+      "多载波"
+    ],
+    "analogy": "上百个独立正弦波凑在一起，偶尔步调完全一致就会叠出冲天巨浪，直接把功率放大器拍到削顶失真。选择映射等算法就像提前微调各支乐队的起拍相位，把尖峰削平，让功放既省电又不失真。",
+    "workflow": {
+      "input": "OFDM 子载波数、调制方式、过采样因子及候选相位旋转序列集",
+      "action": "对比限幅滤波、选择映射（SLM）、部分传输序列（PTS）或音调预留对时域峰值的抑制效果",
+      "output": "互补累计分布函数（CCDF）曲线、带外频谱再生、误码率恶化及边信息开销评估"
+    },
+    "researchStyle": [
+      {
+        "label": "波形信号处理仿真",
+        "percentage": 50
+      },
+      {
+        "label": "组合优化与相位搜索",
+        "percentage": 30
+      },
+      {
+        "label": "非线性功放失真评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Peak to average power ratio (PAPR) reduction in OFDM systems (2002)",
+        "url": "https://openalex.org/W2537295110",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Orthogonal frequency-division multiplexing",
+        "url": "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiplexing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（FFT/IFFT）",
+        "数字通信（OFDM 原理）",
+        "概率统计基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可跑通十万帧级 OFDM 波形统计与 CCDF 曲线绘制",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TBC",
+        "IEEE TVT",
+        "ICC"
+      ]
+    }
+  },
+  "ce-6-1-2": {
+    "nodeId": "ce-6-1-2",
+    "title": "保护间隔设计",
+    "englishTitle": "Cyclic Prefix & Guard Interval Design",
+    "breadcrumb": [
+      "通信工程",
+      "宽带接入",
+      "多载波"
+    ],
+    "analogy": "在有回声的山谷里连续喊口令，前一句尾音会撞上下一句开头。OFDM 巧妙地把每句话的结尾复制粘贴到句首当“缓冲垫”，既挡住上一句的回声串门，又让卷积变成循环卷积，大幅简化接收端均衡。",
+    "workflow": {
+      "input": "信道最大多径时延扩展、子载波间隔、符号周期及多普勒频移参数",
+      "action": "比较不同循环前缀（CP）长度与零填充（ZP）下的 ISI/ICI 干扰功率及时间开销",
+      "output": "误码率与有效频谱效率随保护间隔变化的曲线及典型场景参数推荐"
+    },
+    "researchStyle": [
+      {
+        "label": "多载波物理层仿真",
+        "percentage": 50
+      },
+      {
+        "label": "时频干扰解析推导",
+        "percentage": 30
+      },
+      {
+        "label": "波形加窗与滤波改进",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1910.03057",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Cyclic Prefix Adaptation with Constant Overall Symbol Time for DFT-spread-OFDM and OFDM (2019)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cyclic prefix",
+        "url": "https://en.wikipedia.org/wiki/Cyclic_prefix",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（循环卷积）",
+        "通信原理（OFDM 与多径）",
+        "MATLAB 或 Python 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完成多径信道下 OFDM 保护间隔扫描与频谱效率分析",
+      "topVenues": [
+        "IEEE TCOM",
+        "IEEE TWC",
+        "IEEE CL",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-6-2-1": {
+    "nodeId": "ce-6-2-1",
+    "title": "频域资源分配",
+    "englishTitle": "OFDMA Subcarrier & Power Allocation",
+    "breadcrumb": [
+      "通信工程",
+      "宽带接入",
+      "多址技术"
+    ],
+    "analogy": "小区带宽好比一排地段各异的商铺，有的用户离 A 铺近、有的离 B 铺近。只把好铺全给大客户虽然总流水高，边缘用户会彻底饿死；比例公平调度则兼顾“谁现在最划算”和“谁已经等太久”，让整体又快又匀。",
+    "workflow": {
+      "input": "各用户在每个子载波上的瞬时信道增益、总功率预算及历史平均吞吐量",
+      "action": "建立组合优化模型，求解最大和速率或比例公平（PF）准则下的子载波指派与注水功率分配",
+      "output": "系统总吞吐量、Jain 公平性指数、边缘用户速率及调度算法运行耗时对比"
+    },
+    "researchStyle": [
+      {
+        "label": "凸优化与离散调度建模",
+        "percentage": 45
+      },
+      {
+        "label": "多用户网络级仿真",
+        "percentage": 40
+      },
+      {
+        "label": "低复杂度启发式设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analytical Evaluation of the Performance of Proportional Fair Scheduling in OFDMA‐Based Wireless Systems (2012)",
+        "url": "https://openalex.org/W2123080146",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Orthogonal frequency-division multiple access",
+        "url": "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiple_access",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无线通信（OFDMA 原理）",
+        "最优化方法（拉格朗日对偶）",
+        "数据结构与算法基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通动态时隙调度与拉格朗日对偶求解仿真",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TCOM",
+        "IEEE JSAC",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ce-6-2-2": {
+    "nodeId": "ce-6-2-2",
+    "title": "非正交接入比较",
+    "englishTitle": "NOMA Power Allocation & SIC Analysis",
+    "breadcrumb": [
+      "通信工程",
+      "宽带接入",
+      "多址技术"
+    ],
+    "analogy": "正交接入像一人分一条独立说话车道；功率域 NOMA 让强弱两个用户叠在同一条车道上，基站给远处的弱用户更大嗓门。近处强用户先听清大嗓门并从耳中“减掉”，就能顺势提取出自己那段轻声细语。",
+    "workflow": {
+      "input": "配对用户的信道增益差异、总发射功率约束、最低速率需求及 SIC 残余干扰系数",
+      "action": "优化功率分配系数与用户配对策略，在存在误差传播的条件下对比 NOMA 与 OMA 性能边界",
+      "output": "可达速率区域、中断概率曲线以及不完美 SIC 导致 NOMA 增益翻转的临界条件"
+    },
+    "researchStyle": [
+      {
+        "label": "性能解析与优化推导",
+        "percentage": 45
+      },
+      {
+        "label": "链路与多用户仿真",
+        "percentage": 40
+      },
+      {
+        "label": "用户配对与编码结合",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1706.05347",
+        "type": "paper",
+        "tag": "综述论文",
+        "title": "A Survey on Non-Orthogonal Multiple Access for 5G Networks: Research Challenges and Future Trends (2017)"
+      },
+      {
+        "type": "paper",
+        "title": "Resource allocation and optimization for the non-orthogonal multiple access (2020)",
+        "url": "https://openalex.org/W3041054810",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信息论（多址与广播信道）",
+        "无线通信基础",
+        "凸优化初步"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完成速率区域解析、功率优化与蒙特卡洛中断概率仿真",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE JSAC",
+        "IEEE TCOM",
+        "IEEE TVT"
+      ]
+    }
+  },
+  "ce-7-1-1": {
+    "nodeId": "ce-7-1-1",
+    "title": "小区负荷均衡",
+    "englishTitle": "Cellular Load Balancing & User Association",
+    "breadcrumb": [
+      "通信工程",
+      "移动通信",
+      "蜂窝组网"
+    ],
+    "analogy": "周末商圈的基站像热门奶茶店排起百米长队，旁边稍远的小微基站却门可罗雀。若手机死板地只连信号最强的店，大家反而越等越慢；通过适度偏置把部分边缘用户分流到空闲小站，全网体验才能一起提速。",
+    "workflow": {
+      "input": "宏微异构蜂窝拓扑、非均匀用户业务分布、各基站带宽与接收信号强度矩阵",
+      "action": "优化小区范围扩展（CRE）偏置或求解效用最大化用户关联问题，联合控制跨层干扰",
+      "output": "各基站负载均衡度、边缘 5% 用户吞吐量提升比例及全网速率分布曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "系统级网络仿真",
+        "percentage": 45
+      },
+      {
+        "label": "分布式优化与博弈建模",
+        "percentage": 35
+      },
+      {
+        "label": "随机几何性能分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparative Analysis of User Association and Load Balancing Strategies in Cellular Networks: A MATLAB-Based Simulation Study (2026)",
+        "url": "https://openalex.org/W7221609966",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cellular network",
+        "url": "https://en.wikipedia.org/wiki/Cellular_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "移动通信原理（蜂窝网络）",
+        "最优化方法",
+        "概率论与随机几何基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多小区动态系统级仿真较耗时，建议用多核 CPU 或向量化/C++ 实现",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE JSAC",
+        "IEEE TMC",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ce-7-1-2": {
+    "nodeId": "ce-7-1-2",
+    "title": "移动切换优化",
+    "englishTitle": "Handover Parameter Optimization",
+    "breadcrumb": [
+      "通信工程",
+      "移动通信",
+      "蜂窝组网"
+    ],
+    "analogy": "开车经过两个小区交界处，如果新基站信号刚强一丁点就立刻切换，手机会在几秒内来回跳槽像打乒乓球一样耗电；可要是等得太犹豫，旧信号彻底断掉就会掉话。优化迟滞门限与触发时间正是拿捏这个火候。",
+    "workflow": {
+      "input": "蜂窝部署地图、用户移动轨迹与速度、阴影衰落序列及测量报告周期",
+      "action": "仿真 A3 切换事件，扫频或用强化学习调节迟滞（Hysteresis）与触发时间（TTT）参数",
+      "output": "无线链路失败（RLF）率、乒乓切换率与信令开销的帕累托最优前沿"
+    },
+    "researchStyle": [
+      {
+        "label": "移动性系统级仿真",
+        "percentage": 50
+      },
+      {
+        "label": "参数自适应与学习控制",
+        "percentage": 30
+      },
+      {
+        "label": "切换信令协议分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2207.01706",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Mobility Management in 5G and Beyond: A Novel Smart Handover with Adaptive Time-to-Trigger and Hysteresis Margin (2022)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Handover",
+        "url": "https://en.wikipedia.org/wiki/Handover",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "移动通信原理（4G/5G 切换流程）",
+        "无线传播（阴影衰落）",
+        "Python 或 ns-3 仿真基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规事件级仿真笔记本即可；基于 ns-3/5G-LENA 的全协议仿真需多核 CPU",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE TWC",
+        "IEEE TMC",
+        "VTC"
+      ]
+    }
+  },
+  "ce-7-2-1": {
+    "nodeId": "ce-7-2-1",
+    "title": "低时延业务调度",
+    "englishTitle": "URLLC Low-Latency Scheduling",
+    "breadcrumb": [
+      "通信工程",
+      "移动通信",
+      "无线资源"
+    ],
+    "analogy": "普通高清视频下载像城际货车，晚到半秒无伤大雅；远程手术或工业急停指令则是拉响警报的救护车，哪怕只延误一毫秒都可能出事故。短时隙与抢占调度就像随时清空应急车道，优先护送急件过关。",
+    "workflow": {
+      "input": "突发性低时延业务到达过程、端到端时延与丢包阈值、迷你时隙（mini-slot）资源块",
+      "action": "设计免授权接入、动态打孔抢占或混合 eMBB/URLLC 调度策略，结合排队论评估尾时延",
+      "output": "时延违约概率（如 10⁻⁵ 量级）、队列长度分布及对共存宽带业务的速率影响"
+    },
+    "researchStyle": [
+      {
+        "label": "排队论与随机优化",
+        "percentage": 40
+      },
+      {
+        "label": "动态分组调度仿真",
+        "percentage": 40
+      },
+      {
+        "label": "跨层物理/MAC 协议设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Proactive Resource Scheduling for 5G and Beyond Ultra-Reliable Low Latency Communications (2022)",
+        "url": "https://openalex.org/W4293057663",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：5G NR",
+        "url": "https://en.wikipedia.org/wiki/5G_NR",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "排队论基础",
+        "移动通信（5G NR 帧结构）",
+        "概率论与大偏差基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑可做解析与常规仿真；极低违约概率蒙特卡洛统计需多核 CPU",
+      "topVenues": [
+        "IEEE JSAC",
+        "IEEE TWC",
+        "IEEE TCOM",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ce-7-2-2": {
+    "nodeId": "ce-7-2-2",
+    "title": "海量终端接入",
+    "englishTitle": "Massive Random Access & Preamble Collision",
+    "breadcrumb": [
+      "通信工程",
+      "移动通信",
+      "无线资源"
+    ],
+    "analogy": "上万台智能水表在同一秒抢着向基站举手发言，可用暗号只有几十个，结果几十台同时喊同一个暗号撞成一团。海量随机接入要靠退避控制、接入等级限制或免授权稀疏检测，把喧闹的广场理出秩序。",
+    "workflow": {
+      "input": "终端激活密度、突发同步到达模型、正交/非正交前导池大小与最大重传次数",
+      "action": "建立四步随机接入或无授权接入仿真，优化接入概率控制（ACB）与多用户活跃检测算法",
+      "output": "前导碰撞概率、接入成功率、平均接入时延及系统能效随终端数变化曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "协议建模与系统仿真",
+        "percentage": 45
+      },
+      {
+        "label": "排队与随机过程分析",
+        "percentage": 30
+      },
+      {
+        "label": "稀疏活跃检测算法",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Learning Random Access Schemes for Massive Machine-Type Communication With MARL (2023)",
+        "url": "https://arxiv.org/abs/2302.07837",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Random-access channel",
+        "url": "https://en.wikipedia.org/wiki/Random-access_channel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络/MAC 层随机接入",
+        "概率论与马尔可夫链",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通数万终端的随机接入事件仿真与统计分析",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE IoTJ",
+        "IEEE TCOM",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-8-1-1": {
+    "nodeId": "ce-8-1-1",
+    "title": "色散补偿仿真",
+    "englishTitle": "Chromatic Dispersion Compensation Simulation",
+    "breadcrumb": [
+      "通信工程",
+      "光纤通信",
+      "光传输"
+    ],
+    "analogy": "把一束包含多种颜色的光脉冲送进上百公里光纤，不同颜色像跑得快慢不一的运动员，起跑时肩并肩，到终点却拉成长队撞上后面的脉冲。色散补偿就是让快队员在半路绕个小弯，确保大家重新同时冲线。",
+    "workflow": {
+      "input": "光纤色散系数、传输距离、脉冲波形/波特率及发射光功率等链路参数",
+      "action": "用分步傅里叶法求解非线性薛定谔方程，对比色散补偿光纤（DCF）与频域数字均衡效果",
+      "output": "补偿前后的时域眼图张开度、Q 因子、误码率及残余非线性失真评估"
+    },
+    "researchStyle": [
+      {
+        "label": "光传输数值仿真",
+        "percentage": 55
+      },
+      {
+        "label": "数字信号处理均衡",
+        "percentage": 30
+      },
+      {
+        "label": "波动方程与物理分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Performance Analysis of a Linear Gaussian‐ and tanh‐Apodized FBG and Dispersion Compensating Fiber Design for Chromatic Dispersion Compensation in Long‐haul Optical Communication Networks (2022)",
+        "url": "https://openalex.org/W4294311487",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dispersion (optics)",
+        "url": "https://en.wikipedia.org/wiki/Dispersion_(optics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤通信原理",
+        "信号与系统（傅里叶变换）",
+        "数字信号处理基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "分步傅里叶仿真可在笔记本运行；超长距宽带非线性仿真可用单卡 GPU 加速",
+      "topVenues": [
+        "JLT",
+        "Optics Express",
+        "IEEE PTL",
+        "OFC"
+      ]
+    }
+  },
+  "ce-8-1-2": {
+    "nodeId": "ce-8-1-2",
+    "title": "光链路预算",
+    "englishTitle": "Optical Link Power Budget Analysis",
+    "breadcrumb": [
+      "通信工程",
+      "光纤通信",
+      "光传输"
+    ],
+    "analogy": "规划一趟长途自驾，出发油箱装多少油，一路上高速消耗、爬坡多烧、加上应付堵车的备用油，算清了才敢保证不趴窝。光链路预算逐项核销光纤衰减、熔接损耗与老化余量，确保光到终点依然够接收机看清。",
+    "workflow": {
+      "input": "发射机输出光功率、光纤衰减系数、连接器与分光器数量、色散代价及接收灵敏度",
+      "action": "建立端到端功率预算与光信噪比（OSNR）账本，开展最坏情况与统计蒙特卡洛余量校核",
+      "output": "最大无中继传输距离、各环节损耗占比清单及系统功率余量评估表"
+    },
+    "researchStyle": [
+      {
+        "label": "系统工程建模与核算",
+        "percentage": 50
+      },
+      {
+        "label": "链路参数灵敏度仿真",
+        "percentage": 35
+      },
+      {
+        "label": "器件规格与实测对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fiber-optic communication",
+        "url": "https://en.wikipedia.org/wiki/Fiber-optic_communication",
+        "tag": "百科词条"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Link_budget",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Link budget"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤通信基础",
+        "对数分贝（dB/dBm）换算",
+        "基本概率统计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完成预算核算与统计仿真，无需专用光学实验台",
+      "topVenues": [
+        "JLT",
+        "IEEE/Optica JOCN",
+        "OFC",
+        "ECOC"
+      ]
+    }
+  },
+  "ce-8-2-1": {
+    "nodeId": "ce-8-2-1",
+    "title": "波长分配",
+    "englishTitle": "Routing and Wavelength Assignment in WDM Networks",
+    "breadcrumb": [
+      "通信工程",
+      "光纤通信",
+      "光网络"
+    ],
+    "analogy": "一根光纤通过波分复用变成几十种颜色的“彩色车道”。没有波长转换器时，跨城光路就像一列全程不许换轨的专列，必须在沿途每段光纤上同时抢到同一颜色的空闲车道，否则整趟请求只能被阻塞。",
+    "workflow": {
+      "input": "光网络物理拓扑、每条光纤可用波长数及动态到达/离去的业务连接请求矩阵",
+      "action": "结合 K 最短路与首次命中（First-Fit）、最少使用等策略，对比整数线性规划与启发式 RWA",
+      "output": "不同业务负载（Erlang）下的连接阻塞概率、波长利用率与算法响应时间"
+    },
+    "researchStyle": [
+      {
+        "label": "图论与组合优化",
+        "percentage": 45
+      },
+      {
+        "label": "离散事件网络仿真",
+        "percentage": 40
+      },
+      {
+        "label": "排队论近似分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Minimizing Blocking Probability for the Multicast Routing and Wavelength Assignment Problem in WDM Networks: Exact Solutions and Heuristic Algorithms (2014)",
+        "url": "https://openalex.org/W2018754586",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wavelength-division multiplexing",
+        "url": "https://en.wikipedia.org/wiki/Wavelength-division_multiplexing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与数据结构（最短路）",
+        "光纤通信与 WDM 基础",
+        "线性规划基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通离散事件仿真；大规模网络 ILP 精确求解需多核 CPU",
+      "topVenues": [
+        "IEEE/Optica JOCN",
+        "JLT",
+        "IEEE/ACM ToN",
+        "OFC"
+      ]
+    }
+  },
+  "ce-8-2-2": {
+    "nodeId": "ce-8-2-2",
+    "title": "无源光网调度",
+    "englishTitle": "Dynamic Bandwidth Allocation in PON",
+    "breadcrumb": [
+      "通信工程",
+      "光纤通信",
+      "光网络"
+    ],
+    "analogy": "一栋楼几十户光猫共用一根上行主干光纤，就像多条支路汇入同一座单行桥。如果各家想发就发必然撞车；局端 OLT 像智能交通灯，收集各户实时排队上报，每毫秒动态分配通行绿灯时长，兼顾低时延与高利用率。",
+    "workflow": {
+      "input": "光网络单元（ONU）数量、往返传播时延、多优先级业务流模型与总上行带宽",
+      "action": "实现 IPACT 等轮询动态带宽分配（DBA）算法，对比固定、门控与有限服务等授权策略",
+      "output": "各优先级业务的端到端排队时延、上行信道利用率及多用户带宽公平性指标"
+    },
+    "researchStyle": [
+      {
+        "label": "MAC 协议与离散仿真",
+        "percentage": 50
+      },
+      {
+        "label": "排队论与时延建模",
+        "percentage": 30
+      },
+      {
+        "label": "多业务 QoS 优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A 6G-Driven Multiclass Power-Efficient Dynamic Bandwidth Allocation (MPE-DBA) Scheme for Passive Optical Network (PON) (2026)",
+        "url": "https://openalex.org/W7161733775",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Passive optical network",
+        "url": "https://en.wikipedia.org/wiki/Passive_optical_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（MAC 协议）",
+        "光纤接入网（PON）基础",
+        "排队论初步"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑使用 Python 或 OMNeT++ 即可完成 EPON/GPON 调度仿真",
+      "topVenues": [
+        "IEEE/Optica JOCN",
+        "JLT",
+        "ICC",
+        "OFC"
+      ]
+    }
+  },
+  "ce-9-1-1": {
+    "nodeId": "ce-9-1-1",
+    "title": "高速移动同步",
+    "englishTitle": "LEO Satellite Doppler Compensation & Synchronization",
+    "breadcrumb": [
+      "通信工程",
+      "卫星通信",
+      "星地链路"
+    ],
+    "analogy": "低轨卫星以每秒七公里多掠过头顶，比步枪子弹还快七八倍。地面终端接收它的信号，就像站在路边听超音速飞机呼啸而过，音调不仅偏移巨大而且每秒都在急剧滑落，必须预估星历并快速锁定多普勒频移。",
+    "workflow": {
+      "input": "卫星轨道星历（TLE）、地面终端坐标、载波频段及低信噪比接收导频序列",
+      "action": "结合几何多普勒预补偿与基于 FFT/分数阶傅里叶变换的二维时频捕获算法，跟踪残余频偏率",
+      "output": "多普勒频移与变化率曲线、平均捕获时间、检测概率及虚警率性能对比"
+    },
+    "researchStyle": [
+      {
+        "label": "同步与估计算法仿真",
+        "percentage": 45
+      },
+      {
+        "label": "轨道几何与链路建模",
+        "percentage": 35
+      },
+      {
+        "label": "低复杂度捕获架构",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Initial Synchronization Procedure and Doppler Pre-Compensation for LEO-SATCOM Terminals (2025)",
+        "url": "https://openalex.org/W4415400919",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Communications satellite",
+        "url": "https://en.wikipedia.org/wiki/Communications_satellite",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（FFT 与相关检测）",
+        "数字通信（同步原理）",
+        "卫星轨道力学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用公开 TLE 星历与 MATLAB/Python 仿真；可选 SDR 接收真实气象卫星信号",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE TAES",
+        "IEEE TVT",
+        "IEEE JSAC"
+      ]
+    }
+  },
+  "ce-9-1-2": {
+    "nodeId": "ce-9-1-2",
+    "title": "雨衰影响评估",
+    "englishTitle": "Rain Attenuation Assessment for Satellite Links",
+    "breadcrumb": [
+      "通信工程",
+      "卫星通信",
+      "星地链路"
+    ],
+    "analogy": "Ka/Q 频段的高频电磁波波长只有几毫米，跟雨滴个头差不多。一遇倾盆暴雨，雨滴就像密密麻麻的磨砂玻璃把信号吸收散射掉。评估雨衰就是要按当地几十年降雨统计，决定该留多少备用功率或启用晴天备用站。",
+    "workflow": {
+      "input": "地面站经纬度、仰角、工作频率、极化方式及长期降雨率统计或实测信标数据",
+      "action": "调用 ITU-R P.618 等传播模型计算衰减分布，仿真自适应编码调制（ACM）与站址分集收益",
+      "output": "不同年可用度（如 99.9%）对应的雨衰预测值、链路余量清单及吞吐可用度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "传播模型与统计分析",
+        "percentage": 45
+      },
+      {
+        "label": "抗雨衰策略链路仿真",
+        "percentage": 35
+      },
+      {
+        "label": "气象与实测数据校核",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Survey of Rain Fade Models for Earth–Space Telecommunication Links—Taxonomy, Methods, and Comparative Study (2021)",
+        "url": "https://openalex.org/W3160862485",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rain fade",
+        "url": "https://en.wikipedia.org/wiki/Rain_fade",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁波传播基础",
+        "卫星通信链路预算",
+        "概率统计与极值分布"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 ITU-R 模型与公开气象数据集在个人电脑即可完成全部评估",
+      "topVenues": [
+        "IEEE TAP",
+        "IEEE TAES",
+        "IEEE AWPL",
+        "EuCAP"
+      ]
+    }
+  },
+  "ce-9-2-1": {
+    "nodeId": "ce-9-2-1",
+    "title": "星间路径选择",
+    "englishTitle": "Inter-Satellite Link Routing in LEO Constellations",
+    "breadcrumb": [
+      "通信工程",
+      "卫星通信",
+      "星座网络"
+    ],
+    "analogy": "地面光纤网络像修在陆地上的立交桥，位置几十年不变；低轨星座的星间链路则是上千艘绕地球飞驰的航母用激光彼此接力，过极区时部分激光还会暂时断开。路由算法必须在不停变形的空中网格里实时挑出最快通路。",
+    "workflow": {
+      "input": "Walker 星座轨道参数、星间激光链路（ISL）建链约束、链路负载与全球业务流量矩阵",
+      "action": "构建时间扩展图或快照序列，对比最短传播时延、负载均衡及分布式地理路由算法",
+      "output": "端到端传播与排队时延分布、跨极区路由振荡次数、丢包率及链路负载均衡度"
+    },
+    "researchStyle": [
+      {
+        "label": "时变图路由算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "星座网络离散事件仿真",
+        "percentage": 40
+      },
+      {
+        "label": "轨道几何拓扑建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FLoRaSat 2: Simulating Cross-Linked Direct-to-Satellite IoT LEO Constellations (2025)",
+        "url": "https://openalex.org/W4409061131",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Satellite constellation",
+        "url": "https://en.wikipedia.org/wiki/Satellite_constellation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（路由协议）",
+        "图论与最短路算法",
+        "Python 或 ns-3/Hypatia 仿真基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数百星规模可用笔记本；数千星级分组级仿真需大内存多核工作站",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "IEEE/ACM ToN",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ce-9-2-2": {
+    "nodeId": "ce-9-2-2",
+    "title": "覆盖连续性",
+    "englishTitle": "Constellation Coverage Continuity & Handover",
+    "breadcrumb": [
+      "通信工程",
+      "卫星通信",
+      "星座网络"
+    ],
+    "analogy": "地面用户看一颗低轨卫星过境，就像站在操场等一盏缓缓划过的探照灯，十来分钟就沉到地平线下。星座必须排好接力棒：在上一颗灯刚要熄灭前，下一颗已经稳稳照过来，既不能留下盲区，也别让终端频繁手忙脚乱地切换。",
+    "workflow": {
+      "input": "轨道高度、倾角、轨道面与每面卫星数、最小通信仰角及地面观测网格点",
+      "action": "仿真多周期星下点覆盖与可见时间窗，优化切换准则（最大剩余可见时间、最高仰角或负载均衡）",
+      "output": "分纬度重数覆盖率、平均单星可见时长、每小时切换次数及无缝覆盖率报告"
+    },
+    "researchStyle": [
+      {
+        "label": "几何覆盖与切换仿真",
+        "percentage": 55
+      },
+      {
+        "label": "星座构型参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "球面几何与统计分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Satellite handover techniques for LEO networks (2004)",
+        "url": "https://openalex.org/W2006538144",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Low Earth orbit",
+        "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "解析几何与球面坐标",
+        "卫星通信基础",
+        "Python 或 STK 仿真工具"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完成全球网格多轨道周期覆盖与切换策略扫描",
+      "topVenues": [
+        "IEEE TAES",
+        "IEEE TVT",
+        "IEEE TWC",
+        "ICC"
+      ]
+    }
+  },
+  "ce-10-1-1": {
+    "nodeId": "ce-10-1-1",
+    "title": "语音抖动缓冲",
+    "englishTitle": "Adaptive Jitter Buffer for VoIP",
+    "breadcrumb": [
+      "通信工程",
+      "多媒体通信",
+      "实时传输"
+    ],
+    "analogy": "网上传语音包像寄一连串明信片，哪怕每 20 毫秒寄一张，路上堵车也会让它们忽快忽慢甚至扎堆到达。抖动缓冲在播放前建一个小蓄水池：池子太浅会断断续续丢字，太深又让通话双方觉得对方反应慢半拍。",
+    "workflow": {
+      "input": "真实或仿真的网络分组到达延迟迹（含突增尖峰与丢包）及语音帧时长",
+      "action": "设计自适应抖动缓冲（AJB）算法，动态调整静音期或时域伸缩（WSOLA）播放时延",
+      "output": "端到端播放时延、迟到丢包率及 PESQ/POLQA/E-Model 语音质量评分对比"
+    },
+    "researchStyle": [
+      {
+        "label": "实时控制与信号处理",
+        "percentage": 45
+      },
+      {
+        "label": "网络迹回放与仿真",
+        "percentage": 35
+      },
+      {
+        "label": "语音质量评测与建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IP Packet Delay Variation Metric for IP Performance Metrics (IPPM) (2002)",
+        "url": "https://openalex.org/W1817407785",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Jitter",
+        "url": "https://en.wikipedia.org/wiki/Jitter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（RTP/UDP 传输）",
+        "数字信号处理基础",
+        "C/C++ 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可基于 WebRTC NetEq 等开源代码与公开延迟迹开展实验",
+      "topVenues": [
+        "IEEE TMM",
+        "MMSys",
+        "ICASSP",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ce-10-1-2": {
+    "nodeId": "ce-10-1-2",
+    "title": "视频弱网恢复",
+    "englishTitle": "Video Error Resilience over Lossy Networks",
+    "breadcrumb": [
+      "通信工程",
+      "多媒体通信",
+      "实时传输"
+    ],
+    "analogy": "在地铁隧道里打视频电话，丢掉一个关键帧后面几秒画面都会花屏或卡死。前向纠错（FEC）像在包裹里预先塞几张“万能拼图备份”，丢包时不用苦等重传就能当场补齐；但塞太多备份又会挤占本就紧张的网速。",
+    "workflow": {
+      "input": "实时视频码流（含 I/P 帧依赖关系）、突发丢包网络迹及端到端时延预算",
+      "action": "联合调配不等差错保护 FEC 冗余率、选择性重传（NACK）与码率控制策略，减少画面冻结",
+      "output": "帧渲染冻结率、端到端卡顿时长、画质（VMAF/PSNR）及冗余带宽开销对比"
+    },
+    "researchStyle": [
+      {
+        "label": "传输协议与弱网仿真",
+        "percentage": 45
+      },
+      {
+        "label": "编解码与纠错联合优化",
+        "percentage": 35
+      },
+      {
+        "label": "端到端系统原型评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A new multi-path Forward Error Correction (FEC) control scheme with path interleaving for video streaming (2015)",
+        "url": "https://openalex.org/W2122673879",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Error correction code",
+        "url": "https://en.wikipedia.org/wiki/Error_correction_code",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（拥塞控制）",
+        "视频编码基础（GOP 与帧间预测）",
+        "纠删码（如 RS 码）初步"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "笔记本可用 Linux tc/netem 与 Mahimahi 模拟弱网；实时编码测试建议多核 CPU",
+      "topVenues": [
+        "ACM MM",
+        "SIGCOMM",
+        "NSDI",
+        "IEEE TMM"
+      ]
+    }
+  },
+  "ce-10-2-1": {
+    "nodeId": "ce-10-2-1",
+    "title": "清晰度切换策略",
+    "englishTitle": "Adaptive Bitrate (ABR) Streaming & QoE",
+    "breadcrumb": [
+      "通信工程",
+      "多媒体通信",
+      "体验建模"
+    ],
+    "analogy": "刷在线视频时，播放器像一位小心翼翼的舵手，每隔几秒就要猜下一段网速够不够看 4K：贪心选太高会转圈卡顿，胆小一直看 480P 又糊得难受，频繁在高清和标清之间蹦迪更晃眼睛，ABR 就是要把综合观感拉到最高。",
+    "workflow": {
+      "input": "多码率视频切片清单、历史吞吐量与缓冲区水位观测序列、4G/5G/Wi-Fi 带宽迹",
+      "action": "对比基于吞吐量、基于缓冲区（BBA）、模型预测控制（MPC）与强化学习 ABR 决策策略",
+      "output": "平均码率、卡顿率、画质切换抖动及综合体验质量（QoE）CDF 分布曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "决策控制与强化学习",
+        "percentage": 45
+      },
+      {
+        "label": "带宽迹驱动系统仿真",
+        "percentage": 40
+      },
+      {
+        "label": "用户主观体验建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Adaptive Bitrate with User-level QoE Preference for Video Streaming (2022)",
+        "url": "https://openalex.org/W4283205854",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quality of experience",
+        "url": "https://en.wikipedia.org/wiki/Quality_of_experience",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（HTTP/DASH）",
+        "概率统计与优化基础",
+        "Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传统与 MPC 策略笔记本即可；训练强化学习 ABR 智能体有单卡 GPU 更快",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "ACM MM",
+        "MMSys"
+      ]
+    }
+  },
+  "ce-10-2-2": {
+    "nodeId": "ce-10-2-2",
+    "title": "交互延迟分解",
+    "englishTitle": "End-to-End Interactive Latency Breakdown",
+    "breadcrumb": [
+      "通信工程",
+      "多媒体通信",
+      "体验建模"
+    ],
+    "analogy": "云游戏里按下跳跃键，角色半秒后才起跳，用户只知道“很卡”，却不知道时间花在哪。交互延迟分解像给流水线每一站架上高速秒表——采集、编码、排队、无线空口、解码、屏幕刷新——揪出真正拖后腿的瓶颈。",
+    "workflow": {
+      "input": "实时音视频/云游戏链路各节点时间戳日志，或高速相机拍摄的端到端“玻璃到玻璃”画面",
+      "action": "完成跨端时钟对齐，逐段拆解并统计均值、P95/P99 长尾延迟及各模块间的相关性",
+      "output": "分阶段延迟瀑布图、尾延迟归因占比报告及针对性压缩方案的收益评估"
+    },
+    "researchStyle": [
+      {
+        "label": "系统测量与实验工程",
+        "percentage": 50
+      },
+      {
+        "label": "统计诊断与尾延迟分析",
+        "percentage": 35
+      },
+      {
+        "label": "端到端流水线调优",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "WebRTC Audio Codec and Processing Requirements (2016)",
+        "url": "https://openalex.org/W2406280060",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：WebRTC",
+        "url": "https://en.wikipedia.org/wiki/WebRTC",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与操作系统基础",
+        "多媒体编解码与渲染流程",
+        "Python 数据分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两台主机配合抓包与日志即可起步；精确玻璃到玻璃测量需 LED/光电二极管",
+      "topVenues": [
+        "NSDI",
+        "IMC",
+        "MobiCom",
+        "MMSys"
+      ]
+    }
+  },
+  "ce-11-1-1": {
+    "nodeId": "ce-11-1-1",
+    "title": "功放非线性补偿",
+    "englishTitle": "Power Amplifier Digital Predistortion (DPD)",
+    "breadcrumb": [
+      "通信工程",
+      "通信硬件",
+      "射频链路"
+    ],
+    "analogy": "射频功放为了省电往往工作在接近嗓子喊破音的边缘，声音越大越容易失真串台。数字预失真就像先在录音棚里把音频故意往“相反方向”扭曲一点，等它再经过那个歪曲的功放时，负负得正，恰好变回清澈保真的大嗓门。",
+    "workflow": {
+      "input": "功放实测或仿真的输入输出宽带复基带波形（含记忆效应与非线性失真）",
+      "action": "构建记忆多项式（MP）、GMP 或轻量神经网络预失真模型，用间接学习架构辨识系数",
+      "output": "补偿前后的 AM/AM 曲线、邻道泄漏比（ACLR）改善分贝数及误差矢量幅度（EVM）"
+    },
+    "researchStyle": [
+      {
+        "label": "行为建模与算法辨识",
+        "percentage": 45
+      },
+      {
+        "label": "射频/基带波形评测",
+        "percentage": 35
+      },
+      {
+        "label": "实时定点与硬件实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Digital Predistortion for Concurrent Dual-Band Power Amplifier Linearization Based on Periodically Nonuniform Sampling Theory (2021)",
+        "url": "https://openalex.org/W3208744157",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Predistortion",
+        "url": "https://en.wikipedia.org/wiki/Predistortion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理",
+        "通信电路（射频功放基础）",
+        "线性代数（最小二乘回归）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开 RFWebLab/OpenDPD 实测数据集在电脑研究；自测需信号源与频谱仪",
+      "topVenues": [
+        "IEEE TMTT",
+        "IEEE TCOM",
+        "IMS",
+        "IEEE MWTL"
+      ]
+    }
+  },
+  "ce-11-1-2": {
+    "nodeId": "ce-11-1-2",
+    "title": "正交失衡校准",
+    "englishTitle": "I/Q Imbalance Calibration",
+    "breadcrumb": [
+      "通信工程",
+      "通信硬件",
+      "射频链路"
+    ],
+    "analogy": "零中频收发机用 I 和 Q 两条本振路当直角坐标系的横纵轴。如果模拟器件工艺有微小误差，两轴不再严格垂直或刻度不等长，星座图就会歪成平行四边形，还会把负频率的“镜像鬼影”折进来污染有用信号。",
+    "workflow": {
+      "input": "含频率无关/频率相关幅相失衡的复基带采样信号（导频单音或宽带盲信号）",
+      "action": "估计增益与相位失配参数，或利用圆对称统计量与自适应滤波器设计数字镜像抑制补偿器",
+      "output": "镜像抑制比（IRR）提升曲线、校准前后频谱与星座图及 EVM 改善量"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与自适应滤波",
+        "percentage": 45
+      },
+      {
+        "label": "收发机链路建模仿真",
+        "percentage": 35
+      },
+      {
+        "label": "实测 SDR/射频板验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A digital IQ imbalance self-calibration in FDD transceiver (2017)",
+        "url": "https://openalex.org/W2621624436",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：In-phase and quadrature components",
+        "url": "https://en.wikipedia.org/wiki/In-phase_and_quadrature_components",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（复信号与正交调制）",
+        "数字信号处理",
+        "自适应滤波基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需电脑；搭配入门级软件无线电（如 USRP/PlutoSDR）即可采到真实失衡",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE TCOM",
+        "IEEE TCAS-I",
+        "IEEE TMTT"
+      ]
+    }
+  },
+  "ce-11-2-1": {
+    "nodeId": "ce-11-2-1",
+    "title": "基带实时处理",
+    "englishTitle": "Real-Time SDR Baseband Processing",
+    "breadcrumb": [
+      "通信工程",
+      "通信硬件",
+      "软件无线电"
+    ],
+    "analogy": "离线仿真像把菜拍好照慢慢修图；软件无线电实时基带处理则是站在飞速运转的寿司传送带旁现场摆盘，只要某个滤波或 FFT 模块慢了一微秒，后续采样数据就会瞬间溢流丢帧，必须在吞吐与缓冲延迟间精确抠出余量。",
+    "workflow": {
+      "input": "SDR 射频前端连续采样的 I/Q 数据流、协议帧格式与端到端处理延迟上限",
+      "action": "在 GNU Radio 或 C++/SIMD 框架中搭建同步、均衡与译码流水线，剖析 CPU 占用与缓冲欠载",
+      "output": "最大无丢帧实时采样率、端到端缓冲延迟分布及实测空中传输（OTA）误码率"
+    },
+    "researchStyle": [
+      {
+        "label": "实时系统与工程实现",
+        "percentage": 55
+      },
+      {
+        "label": "基带算法调试与优化",
+        "percentage": 30
+      },
+      {
+        "label": "性能剖析与硬件接口",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Real-Time Modulation Recognition System Based on Software-Defined Radio and Multi-Skip Residual Neural Network (2020)",
+        "url": "https://openalex.org/W3111702039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：GNU Radio",
+        "url": "https://en.wikipedia.org/wiki/GNU_Radio",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理",
+        "C/C++ 与 Linux 基础",
+        "通信原理（收发机链路）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用 GNU Radio 仿真起步，完整实时实测需 SDR 硬件（如 PlutoSDR/USRP）",
+      "topVenues": [
+        "MobiCom",
+        "MobiSys",
+        "IEEE JSAC",
+        "GLOBECOM"
+      ]
+    }
+  },
+  "ce-11-2-2": {
+    "nodeId": "ce-11-2-2",
+    "title": "多速率变换",
+    "englishTitle": "Multirate Signal Processing & Polyphase Filtering",
+    "breadcrumb": [
+      "通信工程",
+      "通信硬件",
+      "软件无线电"
+    ],
+    "analogy": "直接先滤波再每十个点扔掉九个，就像把整桌十人份菜都精雕细琢完，再倒掉九盘只留一盘。多相滤波利用贵族恒等式把“先挑人再做菜”的顺序调换过来，输出波形分毫不差，乘法器和芯片功耗却直降十倍。",
+    "workflow": {
+      "input": "输入/输出采样率比例、通带纹波与阻带衰减指标及定点字长约束",
+      "action": "设计多级 CIC、半带滤波器与多相抽取/内插结构，通过多相信道化同时切分多个窄带信号",
+      "output": "幅频响应与混叠抑制验证、每秒乘法次数（MIPS）及量化信噪比（SQNR）对比"
+    },
+    "researchStyle": [
+      {
+        "label": "滤波器结构与数学推导",
+        "percentage": 40
+      },
+      {
+        "label": "定点仿真与复杂度评估",
+        "percentage": 40
+      },
+      {
+        "label": "FPGA/DSP 硬件映射",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Low-Complexity Implementation of a Polyphase Filter Bank (1998)",
+        "url": "https://openalex.org/W2063282713",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Filter bank",
+        "url": "https://en.wikipedia.org/wiki/Filter_bank",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（Z 变换与 FIR 设计）",
+        "MATLAB 或 Python 编程",
+        "数字逻辑基础（可选）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "算法设计与定点仿真在个人电脑即可完成；FPGA 综合验证为加分项",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE TCAS-I",
+        "IEEE TCAS-II",
+        "ICASSP"
+      ]
+    }
+  },
+  "ce-12-1-1": {
+    "nodeId": "ce-12-1-1",
+    "title": "信道反馈压缩",
+    "englishTitle": "AI-Based CSI Feedback Compression",
+    "breadcrumb": [
+      "通信工程",
+      "智能与绿色通信",
+      "学习式通信"
+    ],
+    "analogy": "在 FDD 大规模 MIMO 里，手机得把庞大的信道矩阵汇报给基站才能精准打波束，原样发回去会把上行链路彻底堵死。自编码器像一套量身定制的“极简速记密码”，手机端只发几十比特摘要，基站端再高保真还原出整张矩阵。",
+    "workflow": {
+      "input": "大规模 MIMO 角度-时延域信道矩阵数据集（如 COST 2100）及目标反馈比特预算",
+      "action": "设计轻量级编码器与解码器网络（含比特量化），对比不同压缩比下的重建精度与推理开销",
+      "output": "NMSE 与余弦相似度随压缩比变化曲线、手机端参数量/FLOPs 及下行速率增益"
+    },
+    "researchStyle": [
+      {
+        "label": "深度学习模型设计与训练",
+        "percentage": 50
+      },
+      {
+        "label": "无线信道数据集评测",
+        "percentage": 30
+      },
+      {
+        "label": "量化与轻量化压缩",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1712.08919",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Deep Learning for Massive MIMO CSI Feedback (2017)"
+      },
+      {
+        "url": "https://arxiv.org/abs/2206.14383",
+        "type": "paper",
+        "tag": "综述论文",
+        "title": "Overview of Deep Learning-based CSI Feedback in Massive MIMO Systems (2022)"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "深度学习基础（自编码器）",
+        "MIMO 信道矩阵概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要单张消费级 GPU 训练网络，公开 COST 2100 / DeepMIMO 数据集即可复用",
+      "topVenues": [
+        "IEEE WCL",
+        "IEEE TWC",
+        "IEEE TCOM",
+        "IEEE JSAC"
+      ]
+    }
+  },
+  "ce-12-1-2": {
+    "nodeId": "ce-12-1-2",
+    "title": "神经接收机泛化",
+    "englishTitle": "Generalization of Neural Wireless Receivers",
+    "breadcrumb": [
+      "通信工程",
+      "智能与绿色通信",
+      "学习式通信"
+    ],
+    "analogy": "神经接收机把信道估计、均衡和解调捏成一个端到端网络，在考前刷过的固定房间里能考满分；可一旦换到车速更快、信噪比更低的新街道，就容易手足无措。研究泛化就是让它在没见过的真实无线环境里依然稳如泰山。",
+    "workflow": {
+      "input": "多场景无线信道仿真器（如 3GPP CDL/TDL）、跨信噪比/车速/调制测试集与接收基带网格",
+      "action": "训练端到端神经接收机，引入物理先验、元学习或在线微调机制并测试分布外（OOD）退化",
+      "output": "域内与跨域 BLER 曲线对比、相对传统 LMMSE 接收机的增益边界及在线适配开销"
+    },
+    "researchStyle": [
+      {
+        "label": "深度学习与迁移学习",
+        "percentage": 45
+      },
+      {
+        "label": "标准化链路级仿真",
+        "percentage": 35
+      },
+      {
+        "label": "物理先验与可解释性",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2005.01494",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "DeepRx: Fully Convolutional Deep Learning Receiver (2020)"
+      },
+      {
+        "type": "paper",
+        "title": "A Deep Learning Receiver for Non-Linear Transmitter (2023)",
+        "url": "https://zenodo.org/record/7644634",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "PyTorch 或 TensorFlow（如 Sionna）",
+        "OFDM 与 MIMO 接收机原理",
+        "机器学习泛化概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "推荐使用单张以上中高端 GPU 搭配 NVIDIA Sionna 进行可微链路仿真训练",
+      "topVenues": [
+        "IEEE JSAC",
+        "IEEE TWC",
+        "IEEE TCOM",
+        "ICC"
+      ]
+    }
+  },
+  "ce-12-2-1": {
+    "nodeId": "ce-12-2-1",
+    "title": "基站休眠调度",
+    "englishTitle": "Base Station Sleep Control & Energy Saving",
+    "breadcrumb": [
+      "通信工程",
+      "智能与绿色通信",
+      "能效优化"
+    ],
+    "analogy": "凌晨三点的写字楼几乎空无一人，如果所有 5G 基站依然全功率空转，电费全烧在了“照亮空气”上。基站休眠调度根据话务潮汐把空闲小站转入浅度或深度睡眠，由邻站兜底覆盖，但也要算准唤醒延迟，别让突然醒来的用户掉线。",
+    "workflow": {
+      "input": "时空蜂窝话务负载序列、基站静态/动态功耗模型、切换能耗与覆盖速率约束",
+      "action": "结合短期负载预测与混合整数优化/深度强化学习，决策各时隙基站开关与用户重关联",
+      "output": "全网日均节电比例、休眠切换频次、覆盖中断率及用户平均速率/时延变化"
+    },
+    "researchStyle": [
+      {
+        "label": "序列预测与优化调度",
+        "percentage": 45
+      },
+      {
+        "label": "蜂窝网络能耗仿真",
+        "percentage": 35
+      },
+      {
+        "label": "功耗建模与数据挖掘",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Energy efficient and delay aware ternary-state transceivers for aerial base stations (2018)",
+        "url": "https://openalex.org/W2898157213",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Base station",
+        "url": "https://en.wikipedia.org/wiki/Base_station",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "移动通信网络基础",
+        "最优化方法或强化学习初步",
+        "Python 编程与时间序列基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "优化仿真可用电脑完成，强化学习或公开电信话务数据集训练配单卡 GPU 更佳",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE JSAC",
+        "IEEE TGCN",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "ce-12-2-2": {
+    "nodeId": "ce-12-2-2",
+    "title": "传输功率分配",
+    "englishTitle": "Energy-Efficient Transmission Power Allocation",
+    "breadcrumb": [
+      "通信工程",
+      "智能与绿色通信",
+      "能效优化"
+    ],
+    "analogy": "一脚油门踩到底虽然车速最快，但百公里油耗会飙上天；为了省油只踩 10 码，怠速空调电耗又白白吃掉时间。每比特能效优化把发射功率与电路固定功耗放在同一张账本上，找出“每度电传最多比特”的黄金巡航功率。",
+    "workflow": {
+      "input": "多信道/多用户增益、电路静态功耗、功放效率、最大发射功率与最低速率约束",
+      "action": "建立分式规划能效模型（bit/J），用 Dinkelbach 变换或逐次凸逼近求解最优功率向量",
+      "output": "能量效率-频谱效率（EE-SE）权衡曲线、最优功率分配方案及算法收敛迭代次数"
+    },
+    "researchStyle": [
+      {
+        "label": "分式规划与凸优化推导",
+        "percentage": 55
+      },
+      {
+        "label": "链路与多用户数值仿真",
+        "percentage": 35
+      },
+      {
+        "label": "硬件电路功耗建模",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1610.04950",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "New Algorithms for Maximizing Cellular Wireless Network Energy Efficiency (2016)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Water-filling_algorithm",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Water-filling algorithm"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "凸优化基础（KKT 与对偶）",
+        "通信原理（香农公式与注水定理）",
+        "MATLAB/Python（如 CVX）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通 Dinkelbach 迭代与 EE-SE 权衡曲线仿真",
+      "topVenues": [
+        "IEEE TWC",
+        "IEEE JSAC",
+        "IEEE TCOM",
+        "IEEE TGCN"
+      ]
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "fin-1-1-1": {
+    "nodeId": "fin-1-1-1",
+    "title": "资本结构与并购重组",
+    "englishTitle": "Capital Structure, M&A, and Corporate Governance",
+    "breadcrumb": [
+      "金融学",
+      "公司金融与资本市场",
+      "投融资与公司治理"
+    ],
+    "analogy": "一家公司扩张该借银行的债还是发新股？花高价买下另一家公司后，账上挂的巨额“商誉”会不会突然爆雷减值？大股东把股票质押出去换钱，会不会顺手掏空公司？公司金融像给上市公司做“治理与财务体检”，检验注册制、董事会和机构投资者能否管住老板的手。",
+    "workflow": {
+      "input": "CSMAR/Wind/Compustat 上市公司财务报表、IPO 招股书、并购重组公告、股权质押及高管治理面板数据",
+      "action": "利用注册制改革等外生政策冲击开展事件研究法（CAR）与双重差分回归，检验融资决策、并购绩效与代理成本机制",
+      "output": "评估 IPO 定价效率、商誉减值预警或股权质押风险的实证金融论文，为监管层与投资者提供治理证据"
+    },
+    "researchStyle": [
+      {
+        "label": "大样本面板计量实证",
+        "percentage": 55
+      },
+      {
+        "label": "制度背景与假设推演",
+        "percentage": 25
+      },
+      {
+        "label": "金融数据库清洗匹配",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IPO policy and IPO underpricing: Evidence from the registration-based IPO reform in China (2021)",
+        "url": "https://openalex.org/W4200591922",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Initial public offering",
+        "url": "https://en.wikipedia.org/wiki/Initial_public_offering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "公司金融与财务报表分析",
+        "计量经济学（DID/事件研究法）",
+        "Stata / Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及高校金融数据库权限（如 CSMAR、Wind、CNRDS、WRDS）",
+      "topVenues": [
+        "Journal of Finance",
+        "Journal of Financial Economics",
+        "Review of Financial Studies",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-1-1-2": {
+    "nodeId": "fin-1-1-2",
+    "title": "创新融资与风险投资",
+    "englishTitle": "Innovation Financing, Venture Capital, and Credit Markets",
+    "breadcrumb": [
+      "金融学",
+      "公司金融与资本市场",
+      "投融资与公司治理"
+    ],
+    "analogy": "一家做芯片或新药的初创团队既没有厂房可抵押、前五年还全是亏损，传统银行根本不敢放贷。风险投资（VC/PE）和债券市场扮演了“伯乐与分险器”——这个方向追踪 VC 如何挑中硬科技黑马并陪跑成长，也研究一旦某家房企或民企债券违约，恐慌怎样像多米诺骨牌传染给同行业。",
+    "workflow": {
+      "input": "私募通/清科/IT桔子或 VentureXpert 投融资事件、企业发明专利引用数据、信用债发行与违约传染网络数据",
+      "action": "匹配创投机构网络、对赌条款与专利质量指标，运用生存分析、固定效应与网络计量检验融资赋能与信用利差传染",
+      "output": "揭示 VC/PE 孵化硬科技机制、政府引导基金挤入/挤出效应或债券违约跨企业溢出路径的实证研究"
+    },
+    "researchStyle": [
+      {
+        "label": "投融资与专利数据实证",
+        "percentage": 50
+      },
+      {
+        "label": "信用定价与网络分析",
+        "percentage": 30
+      },
+      {
+        "label": "契约设计与机制讨论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "New tools and practices for financing novelty: a research agenda (2019)",
+        "url": "https://openalex.org/W2977810339",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Venture capital",
+        "url": "https://en.wikipedia.org/wiki/Venture_capital",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "公司金融与投资学",
+        "固定收益证券与计量经济学",
+        "Stata / Python 数据匹配"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及创投（清科/PitchBook）、专利与债券市场数据库权限",
+      "topVenues": [
+        "Journal of Financial Economics",
+        "Journal of Finance",
+        "Review of Financial Studies",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-2-1-1": {
+    "nodeId": "fin-2-1-1",
+    "title": "多因子与机器学习定价",
+    "englishTitle": "Multifactor Models and Machine Learning Asset Pricing",
+    "breadcrumb": [
+      "金融学",
+      "资产定价与量化投资",
+      "实证资产定价与因子模型"
+    ],
+    "analogy": "过去学术界一共发表了四百多个号称能预测股价涨跌的“神秘因子”（戏称因子动物园），但大部分只是事后过度拟合的巧合。研究者像严格的裁判，用机器学习、Fama-MacBeth 回归和样本外回测淘汰虚假规律，真正解释哪些股票高收益源自承担了额外风险、哪些源自市场定价错误。",
+    "workflow": {
+      "input": "A 股或美股 CRSP 日度/分钟级高频量价行情、上市公司基本面财务因子库及期权隐含波动率曲面数据",
+      "action": "构建投资组合排序检验、多重检验校正与神经网络/树模型预测，在严格扣除交易成本与滑点后做滚动样本外回测",
+      "output": "通过经济机制与统计双重检验的新定价因子、非线性机器学习资产定价框架或高夏普比率量化策略实证"
+    },
+    "researchStyle": [
+      {
+        "label": "实证定价检验与回测",
+        "percentage": 50
+      },
+      {
+        "label": "机器学习与因子工程",
+        "percentage": 30
+      },
+      {
+        "label": "经济机制与风险解释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Empirical Asset Pricing via Machine Learning (2020)",
+        "url": "https://openalex.org/W4205539948",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fama–French three-factor model",
+        "url": "https://en.wikipedia.org/wiki/Fama%E2%80%93French_three-factor_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "资产定价与投资学",
+        "数理统计、计量与机器学习",
+        "Python（pandas/PyTorch）或 MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "月度/日度因子检验笔记本可跑；全市场高频量价深度学习因子挖掘需大内存与 GPU 服务器",
+      "topVenues": [
+        "Journal of Finance",
+        "Journal of Financial Economics",
+        "Review of Financial Studies",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-2-2-1": {
+    "nodeId": "fin-2-2-1",
+    "title": "金融工程",
+    "englishTitle": "Financial Engineering and Quantitative Derivatives",
+    "breadcrumb": [
+      "金融学",
+      "资产定价与量化投资",
+      "衍生品与投资组合优化"
+    ],
+    "analogy": "航空公司怕油价暴涨、跨国企业怕汇率暴跌，金融工程就像给他们量身定制“金融保险”（期权、雪球、互换等衍生品）。从著名的 Black-Scholes 公式到今天的随机波动率与深度强化学习，研究者负责算出每份复杂合约的公平价格，并教交易员怎么实时动态对冲风险不爆仓。",
+    "workflow": {
+      "input": "衍生品合约条款、标的资产历史价格与隐含波动率数据、限价订单簿（LOB）微观结构及随机过程模型",
+      "action": "运用随机微积分推导定价偏微分方程，通过有限差分、蒙特卡洛模拟或深度强化学习求解最优对冲与做市策略",
+      "output": "更快更准的奇异期权定价与校准算法、低交易成本动态对冲方案或稳健的极端市场投资组合优化模型"
+    },
+    "researchStyle": [
+      {
+        "label": "随机微积分与数学建模",
+        "percentage": 45
+      },
+      {
+        "label": "数值算法与强化学习",
+        "percentage": 35
+      },
+      {
+        "label": "市场校准与仿真回测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Deep Reinforcement Learning for Robust Goal-Based Wealth Management (2023)",
+        "url": "https://arxiv.org/abs/2307.13501",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Financial engineering",
+        "url": "https://en.wikipedia.org/wiki/Financial_engineering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "衍生品定价与金融工程",
+        "随机微积分、概率论与数值分析",
+        "C++ / Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规偏微分方程与蒙特卡洛笔记本即可；深度对冲与高频订单簿强化学习需单卡 GPU",
+      "topVenues": [
+        "Mathematical Finance",
+        "Quantitative Finance",
+        "SIAM Journal on Financial Mathematics",
+        "Journal of Finance"
+      ]
+    }
+  },
+  "fin-3-1-1": {
+    "nodeId": "fin-3-1-1",
+    "title": "金融稳定与监管",
+    "englishTitle": "Financial Stability and Systemic Risk Regulation",
+    "breadcrumb": [
+      "金融学",
+      "商业银行、宏观金融与风险管理",
+      "系统性金融风险"
+    ],
+    "analogy": "一家大银行或房企倒下，为什么会瞬间把远隔千里的几十家金融机构一起拖下水（“大而不能倒”）？因为它们通过同业拆借、影子银行和共同持仓紧紧绑在同一条绳上。金融稳定研究画出这张风险传染网，给银行做极端“压力测试”，帮央行把金融危机扼杀在摇篮里。",
+    "workflow": {
+      "input": "商业银行资产负债表、同业拆借与共同持仓网络、影子银行与房地产市场数据及宏观审慎（MPA）监管政策",
+      "action": "测算 ΔCoVaR/MES 等系统性风险指标与跨市场风险溢出网络（DY 模型），开展反事实流动性压力测试与监管因果评估",
+      "output": "识别系统重要性机构与脆弱传染节点的预警指数、压力测试框架及宏观审慎监管政策有效性证据"
+    },
+    "researchStyle": [
+      {
+        "label": "风险度量与溢出网络建模",
+        "percentage": 45
+      },
+      {
+        "label": "宏观金融计量实证",
+        "percentage": 35
+      },
+      {
+        "label": "银行与监管制度剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Quantifying Impact, Uncovering Trends: A Comprehensive Bibliometric Analysis of Shadow Banking and Financial Contagion Dynamics (2024)",
+        "url": "https://openalex.org/W4392460218",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Systemic risk",
+        "url": "https://en.wikipedia.org/wiki/Systemic_risk",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "商业银行经营管理与货币金融学",
+        "时间序列与面板计量经济学",
+        "R / MATLAB / Python / Stata"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及银行年报、BankFocus/Wind 与宏观金融市场数据库",
+      "topVenues": [
+        "Journal of Financial Intermediation",
+        "Journal of Banking & Finance",
+        "Journal of Financial Stability",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-3-2-1": {
+    "nodeId": "fin-3-2-1",
+    "title": "非理性决策与普惠金融",
+    "englishTitle": "Behavioral Finance and Household Finance",
+    "breadcrumb": [
+      "金融学",
+      "商业银行、宏观金融与风险管理",
+      "行为金融与家庭金融"
+    ],
+    "analogy": "教科书假设人是绝对冷静的“理性计算器”，现实中散户却总爱“赚一点就跑、亏惨了死扛”（处置效应）、看着股吧热帖盲目追高；普通中国家庭则把七成财富押在房子上、不敢碰养老基金。这个方向研究人性的心理偏差如何搅动市场，以及金融素养如何帮家庭把钱管得更安稳。",
+    "workflow": {
+      "input": "中国家庭金融调查（CHFS）、券商脱敏散户交易流水、股吧/雪球投资者评论文本或实验室金融决策实验数据",
+      "action": "提取社交媒体情绪指数与交易行为偏差指标，运用面板计量、文本分析与随机对照实验检验其对股价崩盘和家庭配置的影响",
+      "output": "揭示处置效应/过度自信与市场异象的关联、房产挤出效应实证，以及提升居民养老与普惠金融参与的干预方案"
+    },
+    "researchStyle": [
+      {
+        "label": "微观调查/交易数据实证",
+        "percentage": 50
+      },
+      {
+        "label": "文本情绪/行为指标构建",
+        "percentage": 30
+      },
+      {
+        "label": "心理机制与实验设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Financial literacy and the demand for financial advice (2014)",
+        "url": "https://openalex.org/W3121847051",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：行为金融学",
+        "url": "https://zh.wikipedia.org/wiki/%E8%A1%8C%E4%B8%BA%E9%87%91%E8%9E%8D%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "行为金融学与投资学",
+        "微观计量经济学与心理学基础",
+        "Stata / Python 文本分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 CHFS/CFPS 公开家庭调查或公开金融社交文本数据",
+      "topVenues": [
+        "Journal of Finance",
+        "Review of Financial Studies",
+        "Review of Finance",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-4-1-1": {
+    "nodeId": "fin-4-1-1",
+    "title": "智能风控与数字货币",
+    "englishTitle": "FinTech, Intelligent Risk Control, and Digital Currency",
+    "breadcrumb": [
+      "金融学",
+      "金融科技与绿色金融",
+      "金融科技"
+    ],
+    "analogy": "小微企业没抵押怎么秒批贷款？团伙骗贷藏在错综复杂的关联账户里怎么揪出来？数字人民币普及后，老百姓会不会把钱从银行活期搬空？金融科技站在算法与金融的交叉口，用图神经网络抓欺诈、用大模型读懂几万份财报研报，也评估数字货币对货币体系的深远冲击。",
+    "workflow": {
+      "input": "脱敏信贷与供应链交易关系图、海量研报/财报/业绩说明会文本、央行数字货币（CBDC）试点与链上加密交易数据",
+      "action": "训练图神经网络（GNN）与大语言模型提取欺诈/情感特征，或构建理论与准实验计量模型评估 FinTech 与 CBDC 的金融影响",
+      "output": "高精度反欺诈与信用评分模型、大模型金融文本情绪指标，或数字货币影响商业银行存款的政策实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "AI/图模型与金融实证",
+        "percentage": 45
+      },
+      {
+        "label": "政策与市场机制分析",
+        "percentage": 35
+      },
+      {
+        "label": "另类/文本数据处理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Temporal Heterogeneous Graph Contrastive Learning for Fraud Detection in Credit Card Transactions (2025)",
+        "url": "https://openalex.org/W4413277247",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Central bank digital currency",
+        "url": "https://en.wikipedia.org/wiki/Central_bank_digital_currency",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "金融学与风险管理基础",
+        "Python 与机器学习/NLP 入门",
+        "计量经济学基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "实证分析与传统风控笔记本即可；若微调金融大模型或训练大规模 GNN 需单卡 GPU",
+      "topVenues": [
+        "Review of Financial Studies",
+        "Management Science",
+        "Journal of Financial and Quantitative Analysis",
+        "金融研究"
+      ]
+    }
+  },
+  "fin-4-2-1": {
+    "nodeId": "fin-4-2-1",
+    "title": "可持续金融",
+    "englishTitle": "Sustainable Finance and ESG Investing",
+    "breadcrumb": [
+      "金融学",
+      "金融科技与绿色金融",
+      "绿色金融与 ESG 投资"
+    ],
+    "analogy": "买股票和债券不再只看今年赚了多少钱，还得看企业排了多少碳、有没有善待员工、治理透不透明（ESG）。但同一家公司在不同评级机构眼里可能一个是“三好生”一个是“差生”，甚至有企业靠“漂绿”骗低息绿色贷款。可持续金融专门测算：做好事、降碳排，资本市场到底愿不愿意给溢价？",
+    "workflow": {
+      "input": "多家机构 ESG 评分、绿色债券发行与二级市场利差、企业碳排放与 ESG 报告文本及银行绿色信贷数据",
+      "action": "运用面板回归、匹配法检验绿色债券发行溢价（Greenium）、ESG 评级分歧的定价效应，并用 NLP 识别企业“漂绿”行为",
+      "output": "揭示气候转型风险如何影响股票收益与银行不良率、ESG 评级统一化改进建议及绿色金融政策实证评估"
+    },
+    "researchStyle": [
+      {
+        "label": "ESG 与绿债实证计量",
+        "percentage": 50
+      },
+      {
+        "label": "可持续发展文本与评级分析",
+        "percentage": 30
+      },
+      {
+        "label": "绿色金融政策制度研究",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Greenium and Its Determinants at Various Phases of Life Cycle of European Green Bond Market (2024)",
+        "url": "https://openalex.org/W4403075541",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Green bond",
+        "url": "https://en.wikipedia.org/wiki/Green_bond",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "资产定价与公司金融",
+        "计量经济学与 Stata/Python",
+        "ESG 披露框架与双碳政策常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及含 ESG 评分、绿债和企业碳数据的金融数据库（Wind/CSMAR/Bloomberg）",
+      "topVenues": [
+        "Journal of Financial Economics",
+        "Review of Finance",
+        "Journal of Corporate Finance",
+        "金融研究"
+      ]
+    }
+  }
+}

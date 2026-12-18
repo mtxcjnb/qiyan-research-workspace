@@ -1,0 +1,474 @@
+{
+  "econ-1-1-1": {
+    "nodeId": "econ-1-1-1",
+    "title": "货币政策与经济周期",
+    "englishTitle": "Monetary Policy and Business Cycles",
+    "breadcrumb": [
+      "经济学",
+      "宏观经济学与财政货币",
+      "宏观调控与经济增长"
+    ],
+    "analogy": "中央银行就像一艘巨轮的掌舵手，利率和存款准备金率是油门与刹车。经济过热通胀时踩刹车怕引发失业，经济低迷时踩油门又怕钱空转进楼市。宏观经济学家在电脑里搭建“虚拟国家”（DSGE 模型），提前模拟降息、量化宽松与人口老龄化怎么传导到每个家庭。",
+    "workflow": {
+      "input": "GDP、通胀、利率、信贷与人口结构等宏观季度时间序列，以及央行政策公告与微观家庭/企业调查数据",
+      "action": "在 MATLAB/Dynare 中构建并校准动态随机一般均衡（DSGE）模型，或用结构向量自回归（SVAR）识别货币政策脉冲响应",
+      "output": "揭示非常规货币政策传导机制、通胀预期锚定或长期经济增长潜力的理论与量化实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "动态宏观模型与数值模拟",
+        "percentage": 45
+      },
+      {
+        "label": "时间序列计量识别",
+        "percentage": 35
+      },
+      {
+        "label": "宏观政策与文献机制",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Evaluating the Unconventional Monetary Policy of the Bank of Japan: A DSGE Approach (2021)",
+        "url": "https://openalex.org/W3172003805",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dynamic stochastic general equilibrium",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_stochastic_general_equilibrium",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中高级宏观经济学",
+        "动态优化与时间序列计量",
+        "MATLAB / Dynare / Stata 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规 DSGE 与 SVAR 普通电脑即可；异质性主体（HANK）模型模拟需多核工作站",
+      "topVenues": [
+        "American Economic Review",
+        "Journal of Monetary Economics",
+        "Econometrica",
+        "经济研究"
+      ]
+    }
+  },
+  "econ-1-2-1": {
+    "nodeId": "econ-1-2-1",
+    "title": "财政体制与社会保障",
+    "englishTitle": "Public Finance, Taxation, and Social Security",
+    "breadcrumb": [
+      "经济学",
+      "宏观经济学与财政货币",
+      "公共财政与税收"
+    ],
+    "analogy": "国家每年怎么收税、怎么把钱分给中央和地方、地方政府借了多少债、以及我们几十年后养老金够不够发，全装在公共财政这本“国家大账本”里。研究者评估减税降费、养老全国统筹和延迟退休到底惠及了谁、会不会带来意料之外的扭曲。",
+    "workflow": {
+      "input": "全国税收调查（税务微观库）、地方政府预决算与城投债数据、社保参保与家庭收入追踪调查（CFPS/CHARLS）",
+      "action": "利用税制改革或社保政策试点作为准自然实验，采用双重差分与精算模拟测算财政乘数、收入再分配与债务风险",
+      "output": "地方债化解机制、税制公平与效率权衡或延迟退休福利效应的因果实证论文与政策评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "准自然实验与因果计量",
+        "percentage": 45
+      },
+      {
+        "label": "财政制度与精算模拟",
+        "percentage": 35
+      },
+      {
+        "label": "微观财税数据清洗",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Assessing Local Government Debt Risks in China: A Case Study of Local Government Financial Vehicles (2015)",
+        "url": "https://openalex.org/W1932102353",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Public finance",
+        "url": "https://en.wikipedia.org/wiki/Public_finance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "财政学与公共经济学",
+        "中级微观经济学与计量经济学",
+        "Stata / R / Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及高校采购的财税、城投债与家庭追踪调查数据库权限",
+      "topVenues": [
+        "Journal of Public Economics",
+        "American Economic Journal: Economic Policy",
+        "经济研究",
+        "管理世界"
+      ]
+    }
+  },
+  "econ-2-1-1": {
+    "nodeId": "econ-2-1-1",
+    "title": "机制设计与平台经济",
+    "englishTitle": "Mechanism Design and Platform Economics",
+    "breadcrumb": [
+      "经济学",
+      "微观经济学与产业组织",
+      "博弈论与市场设计"
+    ],
+    "analogy": "高考平行志愿怎么填才能让考生说真话不吃亏？5G 频谱和碳配额怎么拍卖能分给效率最高的人？外卖平台为什么给消费者发红包却向商家收佣金？机制设计被称为“逆向博弈论”——先定好想要的社会结果，再倒推出让每个自利参与者乖乖配合的游戏规则。",
+    "workflow": {
+      "input": "信息不对称市场结构、双边平台商业模式或真实拍卖/匹配交易日志与参与者效用函数假设",
+      "action": "运用博弈论、激励相容约束与最优传输推导理论均衡，或用结构估计与实验室经济学实验检验不同规则下的福利",
+      "output": "防串通、激励相容的拍卖/匹配机制定理、平台双边定价均衡刻画或市场反垄断规制政策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "博弈论建模与数学证明",
+        "percentage": 55
+      },
+      {
+        "label": "结构计量/实验验证",
+        "percentage": 25
+      },
+      {
+        "label": "平台规则与机制剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Armstrong meets Rochet–Tirole: On the equivalence of different pricing structures in two-sided markets (2019)",
+        "url": "https://openalex.org/W2913414775",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mechanism design",
+        "url": "https://en.wikipedia.org/wiki/Mechanism_design",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中高级微观经济学与博弈论",
+        "实分析/优化与概率论基础",
+        "Stata / Python（结构估计方向）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论方向零算力需求；结构计量与在线拍卖数据实验用普通多核电脑即可",
+      "topVenues": [
+        "Econometrica",
+        "American Economic Review",
+        "RAND Journal of Economics",
+        "经济学（季刊）"
+      ]
+    }
+  },
+  "econ-2-2-1": {
+    "nodeId": "econ-2-2-1",
+    "title": "人力资本与就业",
+    "englishTitle": "Labor, Education, and Health Economics",
+    "breadcrumb": [
+      "经济学",
+      "微观经济学与产业组织",
+      "劳动经济学与教育健康经济"
+    ],
+    "analogy": "多读一年书到底能让你未来多赚多少钱？大模型普及后，哪些岗位会被替代、哪些人的工资反而涨了？医院改成按病种打包付费（DRG）后，医生会更省钱还是会挑轻症病人？劳动与健康经济学用严谨数据追问关乎每个人“饭碗、文凭与看病”的核心问题。",
+    "workflow": {
+      "input": "劳动力调查、在线招聘岗位文本（如智联/BOSS）、教育追踪队列或医保结算/住院病案首页微观数据",
+      "action": "设计工具变量、断点回归或交错双重差分识别政策与技术冲击，结合 NLP 测算岗位 AI 暴露度并做异质性机制检验",
+      "output": "揭示 AI 就业效应、教育回报率或医保支付改革影响的高可信度因果实证论文与民生政策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "因果识别与计量实证",
+        "percentage": 50
+      },
+      {
+        "label": "微观数据清洗与匹配",
+        "percentage": 30
+      },
+      {
+        "label": "制度背景与机制剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Artificial Intelligence, Automation, and Work (2019)",
+        "url": "https://openalex.org/W3123176014",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Labour economics",
+        "url": "https://en.wikipedia.org/wiki/Labour_economics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "劳动经济学与微观计量",
+        "因果推断（DID/IV/RDD）",
+        "Stata / R / Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及公开家庭追踪库（CFPS/CGSS/CHIP）或合作脱敏招聘/医保数据",
+      "topVenues": [
+        "Quarterly Journal of Economics",
+        "Journal of Labor Economics",
+        "Journal of Health Economics",
+        "经济研究"
+      ]
+    }
+  },
+  "econ-3-1-1": {
+    "nodeId": "econ-3-1-1",
+    "title": "空间经济与城乡融合",
+    "englishTitle": "Spatial Economics and Urban-Rural Integration",
+    "breadcrumb": [
+      "经济学",
+      "发展经济学、区域与环境经济",
+      "区域协调与乡村振兴"
+    ],
+    "analogy": "为什么人、钱和好公司总爱往北上广深挤，哪怕房价高得吓人？修通一条高铁后，小城市是被大城市“虹吸”走人才，还是跟着分到产业红利？空间经济学把卫星夜间灯光、路网 GIS 和人口迁徙装进模型，算清城市群集聚与乡村振兴之间的平衡之道。",
+    "workflow": {
+      "input": "地级市/县域统计年鉴、卫星夜间灯光遥感影像、高铁与高速路网矢量（GIS）、手机信令迁徙与普惠金融指数",
+      "action": "构建定量空间一般均衡（QSE）模型或利用“最小成本路径”构造交通工具变量，结合空间计量分析区域溢出效应",
+      "output": "评估交通/数字基建辐射范围、城市群福利收益或数字普惠金融促进共同富裕的实证论文与空间热力图"
+    },
+    "researchStyle": [
+      {
+        "label": "GIS/遥感与面板计量",
+        "percentage": 45
+      },
+      {
+        "label": "定量空间模型与反事实",
+        "percentage": 35
+      },
+      {
+        "label": "区域政策与机制验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impact of the introduction of high-speed rail on the income gap between urban and rural residents (2023)",
+        "url": "https://openalex.org/W4389042952",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Economies of agglomeration",
+        "url": "https://en.wikipedia.org/wiki/Economies_of_agglomeration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "城市/区域经济学与发展经济学",
+        "计量经济学与空间计量",
+        "Stata / R / Python 与 ArcGIS/QGIS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、公开卫星遥感/地理矢量数据及区域统计面板数据库",
+      "topVenues": [
+        "Journal of Urban Economics",
+        "Journal of Development Economics",
+        "经济研究",
+        "管理世界"
+      ]
+    }
+  },
+  "econ-3-2-1": {
+    "nodeId": "econ-3-2-1",
+    "title": "绿色转型经济学",
+    "englishTitle": "Economics of Green Transition and Climate Change",
+    "breadcrumb": [
+      "经济学",
+      "发展经济学、区域与环境经济",
+      "资源环境与双碳经济"
+    ],
+    "analogy": "工厂排烟污染空气却不用自己掏钱治病，这就是经济学里的“负外部性”。强制环保会不会拖垮企业，还是反而逼出绿色技术创新（波特假说）？这个方向评估全国碳交易市场怎么给每吨二氧化碳合理定价，并把高温热浪、雾霾造成的经济与健康账算得明明白白。",
+    "workflow": {
+      "input": "企业污染排放与绿色专利数据、碳排放权交易市场（ETS）行情、气象站/卫星 PM2.5 与温度网格及环保督察名单",
+      "action": "利用碳市场试点、环保税改革或逆温层/风向等自然工具变量做因果识别，结合综合评估模型（IAM）测算气候损失",
+      "output": "检验碳定价减排效率、环保规制创新效应或气候变化社会碳成本（SCC）的实证论文与双碳政策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "准实验因果识别实证",
+        "percentage": 45
+      },
+      {
+        "label": "多源环境-企业数据匹配",
+        "percentage": 35
+      },
+      {
+        "label": "气候经济与福利评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Carbon emission scenarios of China's power sector: Impact of controlling measures and carbon pricing mechanism (2018)",
+        "url": "https://openalex.org/W2790206904",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Emissions trading",
+        "url": "https://en.wikipedia.org/wiki/Emissions_trading",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "资源与环境经济学",
+        "微观计量与因果推断",
+        "Stata / R / Python（含网格气象数据处理）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、公开气象/环保监测数据及企业专利/排污数据库权限",
+      "topVenues": [
+        "JEEM",
+        "JAERE",
+        "Energy Economics",
+        "经济研究"
+      ]
+    }
+  },
+  "econ-4-1-1": {
+    "nodeId": "econ-4-1-1",
+    "title": "实证方法前沿",
+    "englishTitle": "Frontiers in Microeconometrics and Causal Inference",
+    "breadcrumb": [
+      "经济学",
+      "计量经济学与数字经济",
+      "微观计量与因果识别"
+    ],
+    "analogy": "近年来经济学界爆发了一场“可信度革命”：学者发现过去用了几十年的传统多期双重差分，在不同时间接受政策的地区混在一起算时甚至可能得出正负相反的错结论！实证方法前沿专门负责“检修和升级因果推断工具箱”，并把机器学习安全地嫁接到因果识别上。",
+    "workflow": {
+      "input": "既有实证计量估计量的潜在偏误场景、交错政策面板、断点回归或高维异质性处理效应问题",
+      "action": "推导新型无偏/双重稳健估计量的渐近分布与有效边界，通过蒙特卡洛模拟对比性能，并复现经典实证论文展示差异",
+      "output": "更稳健的 Staggered DID、RDD 或因果森林（Causal Forest）计量理论论文与开源 R/Stata 工具包"
+    },
+    "researchStyle": [
+      {
+        "label": "计量理论与渐近证明",
+        "percentage": 50
+      },
+      {
+        "label": "蒙特卡洛仿真对比",
+        "percentage": 30
+      },
+      {
+        "label": "开源工具包与复现应用",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Difference-in-Differences with Multiple Time Periods (2021)",
+        "url": "https://arxiv.org/abs/1803.09015",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Difference in differences",
+        "url": "https://en.wikipedia.org/wiki/Difference_in_differences",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等计量经济学与数理统计",
+        "线性代数与概率极限理论",
+        "R / Python / Stata 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论推导与蒙特卡洛模拟在普通多核电脑即可；大规模因果机器学习模拟可借用 CPU 节点",
+      "topVenues": [
+        "Econometrica",
+        "Review of Economic Studies",
+        "Journal of Econometrics",
+        "Review of Economics and Statistics"
+      ]
+    }
+  },
+  "econ-4-2-1": {
+    "nodeId": "econ-4-2-1",
+    "title": "数据要素市场化",
+    "englishTitle": "Digital Economy and Data Factor Markets",
+    "breadcrumb": [
+      "经济学",
+      "计量经济学与数字经济",
+      "数字经济与数据要素"
+    ],
+    "analogy": "一桶石油你烧了我就没得烧，但一份数据可以零成本复制给一千家公司同时用，而且越多数据拼在一起越值钱。这种独特属性让传统的土地和商品定价公式全部失灵。研究者正在探索如何给数据资产合理定价、打通流通交易，并测算企业数字化转型到底提升了多少全要素生产率。",
+    "workflow": {
+      "input": "上市公司年报与招标数字化文本、数据交易所挂牌记录、公共数据开放平台上线时间及企业全要素生产率（TFP）面板",
+      "action": "构建包含数据非竞争性与隐私外部性的理论模型，或以公共数据开放、大数据试验区为准实验检验企业创新与效率变化",
+      "output": "数据资产定价与收益分配理论机制、企业数字化转型测度指标及公共数据开放经济效应的实证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "政策实证与文本指标构建",
+        "percentage": 45
+      },
+      {
+        "label": "信息经济学/理论建模",
+        "percentage": 35
+      },
+      {
+        "label": "交易制度与案例剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nonrivalry and the Economics of Data (2020)",
+        "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20191330",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data economy",
+        "url": "https://en.wikipedia.org/wiki/Data_economy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微观经济学与产业组织",
+        "计量经济学与面板数据方法",
+        "Python 文本挖掘与 Stata 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、上市公司数据库（CSMAR/Wind）及公共数据开放目录",
+      "topVenues": [
+        "American Economic Review",
+        "经济研究",
+        "管理世界",
+        "中国工业经济"
+      ]
+    }
+  }
+}

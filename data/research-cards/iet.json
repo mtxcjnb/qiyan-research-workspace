@@ -1,0 +1,415 @@
+{
+  "iet-1-1-1": {
+    "nodeId": "iet-1-1-1",
+    "title": "关税与非关税壁垒",
+    "englishTitle": "Tariffs and Non-Tariff Trade Barriers",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "国际贸易理论与政策",
+      "贸易壁垒与贸易摩擦"
+    ],
+    "analogy": "一国突然对进口商品加征高额关税，账单究竟是出口厂家自认倒霉降价扛了，还是转头涨价让本国老百姓掏了腰包？如今除了明面上的关税，欧盟碳边境调节机制（CBAM）等环保与技术标准也成了隐形“高墙”。研究者精确测算这些壁垒的真实成本与供应链绕道路径。",
+    "workflow": {
+      "input": "HS6/8 位双边海关进出口价量数据、加征关税清单、WTO 技术性贸易壁垒（TBT/SPS）通报及产品碳排放系数",
+      "action": "运用双重差分测算关税完全/不完全转嫁率与贸易转移效应，或借助多国多部门量化贸易模型（CP/GTAP）模拟反事实福利",
+      "output": "量化贸易摩擦 福利损失、欧盟碳关税冲击行业清单及企业合规应对非关税壁垒的实证论文与政策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "海关细分数据因果计量",
+        "percentage": 50
+      },
+      {
+        "label": "量化贸易模型/CGE 模拟",
+        "percentage": 30
+      },
+      {
+        "label": "贸易规则与政策解读",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EU in search of a Carbon Border Adjustment Mechanism (2023)",
+        "url": "https://openalex.org/W4375948269",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：EU Carbon Border Adjustment Mechanism",
+        "url": "https://en.wikipedia.org/wiki/EU_Carbon_Border_Adjustment_Mechanism",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际贸易学与贸易政策",
+        "微观计量经济学（DID/IV）",
+        "Stata / R / Python（处理海量海关数据）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 UN Comtrade、WITS、CEPII BACI 等公开全球贸易数据库",
+      "topVenues": [
+        "Journal of International Economics",
+        "American Economic Review",
+        "经济研究",
+        "世界经济"
+      ]
+    }
+  },
+  "iet-1-2-1": {
+    "nodeId": "iet-1-2-1",
+    "title": "微观贸易实证",
+    "englishTitle": "Empirical Trade and Firm Heterogeneity",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "国际贸易理论与政策",
+      "企业异质性与出口行为"
+    ],
+    "analogy": "国家之间并不直接买东西，真正一箱箱把货装上远洋货轮的是千千万万家性格迥异的企业。现代新新贸易理论打开了“国家”黑箱，钻进每笔报关单里追问：为什么同样做服装，有的企业只能打价格战、有的却能卖高价精品？人民币升值时它们是忍痛降价还是淘汰低端款式？",
+    "workflow": {
+      "input": "中国海关贸易数据库与工业企业/上市公司匹配面板、企业-产品-目的国三维交易记录及双边汇率数据",
+      "action": "运用 KSW 等方法从价格与数量需求函数中反推出口产品质量与企业加成率（Markup），检验汇率与贸易自由化的微观响应",
+      "output": "揭示中国出口企业质量升级、产品组合动态调整与市场定价权演变的微观计量实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "企业-产品面板计量实证",
+        "percentage": 55
+      },
+      {
+        "label": "质量/加成率结构测度",
+        "percentage": 25
+      },
+      {
+        "label": "海量报关数据匹配清洗",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Manufacturing servitization and export quality upgrading: evidence from China’s multi-product exporters (2025)",
+        "url": "https://openalex.org/W4416415671",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：New trade theory",
+        "url": "https://en.wikipedia.org/wiki/New_trade_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际贸易理论（Melitz 模型）",
+        "中级计量经济学与面板回归",
+        "Stata / Python 大表合并与清洗"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通大内存电脑（16GB+ 处理千万级海关记录更顺畅）及高校匹配数据库权限",
+      "topVenues": [
+        "Journal of International Economics",
+        "Review of World Economics",
+        "世界经济",
+        "国际贸易问题"
+      ]
+    }
+  },
+  "iet-2-1-1": {
+    "nodeId": "iet-2-1-1",
+    "title": "产业链韧性与安全",
+    "englishTitle": "Global Value Chains and Supply Chain Resilience",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "全球价值链与跨国投资",
+      "全球价值链（GVC）分工"
+    ],
+    "analogy": "你手里的一部智能手机虽然标着“中国组装”，但芯片、屏幕、镜头和软件可能来自十几个国家。如果只看海关总出口额，就会误以为中国赚走了全部售价。这个方向用全球投入产出表拆解每一美元的真实“增加值”，并测算在脱钩断链与地缘冲突下，哪些产业链最抗摔、哪些环节被“卡脖子”。",
+    "workflow": {
+      "input": "跨国投入产出表（WIOD、OECD TiVA、ADB-MRIO）、全球上市公司供应链关系库（FactSet Revere）及关税/地缘事件",
+      "action": "运用 KWW/WWZ 总贸易核算法计算各国行业 GVC 参与度与上下游位置，结合网络分析检验断链冲击与本土创新替代效应",
+      "output": "各国产业全球价值链位置图谱、产业链韧性与“卡脖子”风险测度指标，以及近岸/友岸外包趋势实证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "投入产出核算与矩阵建模",
+        "percentage": 40
+      },
+      {
+        "label": "面板计量与冲击实证",
+        "percentage": 40
+      },
+      {
+        "label": "供应链网络与产业分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Friendshoring: How Geopolitical Tensions Are Reshaping Global Supply Chains (2026)",
+        "url": "https://openalex.org/W7125512848",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Global value chain",
+        "url": "https://en.wikipedia.org/wiki/Global_value_chain",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际贸易与投入产出分析",
+        "线性代数与计量经济学",
+        "R / Python / MATLAB / Stata"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及公开跨国投入产出表（OECD TiVA/ADB-MRIO/WIOD）",
+      "topVenues": [
+        "Journal of International Economics",
+        "World Economy",
+        "经济研究",
+        "中国工业经济"
+      ]
+    }
+  },
+  "iet-2-2-1": {
+    "nodeId": "iet-2-2-1",
+    "title": "企业出海战略",
+    "englishTitle": "Outward Foreign Direct Investment and Global Strategy",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "全球价值链与跨国投资",
+      "对外直接投资"
+    ],
+    "analogy": "中国新能源车企和家电巨头不再只是把货卖到海外，而是直接去东南亚、欧洲建厂，或者收购德国百年老牌工厂。出海就像一场高风险的远航：什么时候该自己建厂、什么时候该并购？去“一带一路”国家怎么防政治与汇率风险？收购回来又能不能真正吸收到对方的核心技术？",
+    "workflow": {
+      "input": "中国企业境外投资名录、Zephyr/SDC 跨国并购数据库、fDi Markets 绿地投资及东道国制度/地缘风险（ICRG/WGI）",
+      "action": "运用选择模型、倾向得分匹配双重差分（PSM-DID）检验跨国并购的逆向技术溢出、进入模式选择与生存绩效",
+      "output": "中国企业出海选址与风险评估体系、跨国并购逆向技术溢出实证证据及国际化战略政策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "企业跨国投资计量实证",
+        "percentage": 50
+      },
+      {
+        "label": "制度距离与风险评估",
+        "percentage": 30
+      },
+      {
+        "label": "典型出海案例深度剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impacts of the Belt and Road Initiative on regional outward FDI from China based on evidence from 2000 to 2015 (2023)",
+        "url": "https://openalex.org/W4319075107",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Foreign direct investment",
+        "url": "https://en.wikipedia.org/wiki/Foreign_direct_investment",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际投资学与跨国公司管理",
+        "计量经济学（PSM-DID/Logit）",
+        "Stata / Python 数据匹配"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及境外投资名录、跨国并购（Zephyr/CSMAR）与世界银行治理数据库",
+      "topVenues": [
+        "Journal of International Business Studies",
+        "Journal of World Business",
+        "世界经济",
+        "管理世界"
+      ]
+    }
+  },
+  "iet-3-1-1": {
+    "nodeId": "iet-3-1-1",
+    "title": "跨境数字生态",
+    "englishTitle": "Digital Trade and Cross-Border E-Commerce",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "数字贸易与跨境电商",
+      "数字服务贸易与规则"
+    ],
+    "analogy": "过去做外贸需要参加广交会、签大柜子订单；今天义乌小商家通过跨境电商和海外仓，直接把一件几美元的小商品卖到纽约消费者手里，连云计算、网游和短视频也成了顺着海底光缆出口的“数字服务”。研究者测算这套新生态怎样帮中小企业降本出海，以及各国数据本地化壁垒增加了多少成本。",
+    "workflow": {
+      "input": "跨境电商综合试验区批次名单、UNCTAD/WTO 数字可交付服务贸易数据、OECD 数字服务贸易限制指数（DSTRI）",
+      "action": "运用多期双重差分评估综试区政策红利，借助结构引力模型（PPML）量化跨境数据流动限制对数字贸易的抑制效应",
+      "output": "跨境电商助力中小企业出口转型实证、数字贸易壁垒成本测算及品牌独立站/海外仓运营优化策略"
+    },
+    "researchStyle": [
+      {
+        "label": "政策评估与引力模型实证",
+        "percentage": 50
+      },
+      {
+        "label": "数字贸易规则比较",
+        "percentage": 25
+      },
+      {
+        "label": "平台/出海运营案例分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impact of cross-border data flows on goods and services flows in international trade (2023)",
+        "url": "https://openalex.org/W4386781227",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：中国跨境电子商务综合试验区",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E8%B7%A8%E5%A2%83%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E7%BB%BC%E5%90%88%E8%AF%95%E9%AA%8C%E5%8C%BA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际贸易实务与数字贸易",
+        "引力模型与计量经济学",
+        "Stata / R / Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 OECD DSTRI、WTO/UNCTAD 公开数字贸易统计与企业面板数据",
+      "topVenues": [
+        "World Economy",
+        "Journal of International Business Policy",
+        "国际贸易问题",
+        "财贸经济"
+      ]
+    }
+  },
+  "iet-4-1-1": {
+    "nodeId": "iet-4-1-1",
+    "title": "人民币国际化",
+    "englishTitle": "RMB Internationalization and International Finance",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "国际金融与区域经济一体化",
+      "国际货币与汇率"
+    ],
+    "analogy": "在国际市场上，美元长期像“全球通用门票”，无论谁买石油、借外债都得先换成美元；一旦美联储加息，新兴市场资金立刻外流、汇率剧烈震荡。这个方向研究人民币如何一步步成长为被各国愿意用来结算贸易、当外汇储备的国际货币，以及如何稳妥推进资本账户开放与防风险。",
+    "workflow": {
+      "input": "IMF 官方外汇储备货币构成（COFER）、SWIFT 全球支付份额、双边本币互换协议（BSA）、汇率与跨境资本流动面板",
+      "action": "运用动态面板、引力模型与全球向量自回归（GVAR）检验货币互换、CIPS 与贸易网络对人民币结算和汇率锚效应的推动",
+      "output": "揭示主导货币惯性、人民币国际化关键驱动力及美联储货币政策跨国溢出防范机制的实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "跨国宏金融计量实证",
+        "percentage": 50
+      },
+      {
+        "label": "国际货币体系理论分析",
+        "percentage": 30
+      },
+      {
+        "label": "高频汇率与溢出建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bilateral swap agreement and renminbi settlement in cross-border trade (2020)",
+        "url": "https://openalex.org/W2980209607",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：人民幣國際化",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BA%BA%E6%B0%91%E5%B9%A3%E5%9C%8B%E9%9A%9B%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际金融学与开放宏观经济学",
+        "时间序列与面板计量经济学",
+        "Stata / MATLAB / R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 IMF、BIS、世界银行、人民银行公开跨国金融统计数据",
+      "topVenues": [
+        "Journal of International Money and Finance",
+        "Journal of International Economics",
+        "世界经济",
+        "金融研究"
+      ]
+    }
+  },
+  "iet-4-2-1": {
+    "nodeId": "iet-4-2-1",
+    "title": "区域经贸规则",
+    "englishTitle": "Regional Trade Agreements and Economic Integration",
+    "breadcrumb": [
+      "国际经济与贸易",
+      "国际金融与区域经济一体化",
+      "自由贸易协定"
+    ],
+    "analogy": "既然全球 160 多个国家在 WTO 很难达成一致，各国就纷纷拉起“区域朋友圈”（如 RCEP、CPTPP）。但签了自贸协定不只是降关税这么简单，还附带极其复杂的“原产地规则”和国企、环保、劳工等高标准条款。研究者测算这些协定到底能释放多少红利，以及中国对接高标准规则需要改哪些国内制度。",
+    "workflow": {
+      "input": "RCEP/CPTPP 协定文本与关税减让表、世界银行深度贸易协定数据库（DTA）及成员国双边贸易/FDI 面板",
+      "action": "对协定条款做文本深度量化，结合结构引力模型（PPML）与 GTAP 一般均衡模拟，对比不同原产地累积规则的福利效应",
+      "output": "RCEP 原产地规则利用率与行业红利评估、CPTPP 对标差距分析及制度型开放政策建议报告"
+    },
+    "researchStyle": [
+      {
+        "label": "引力模型与 CGE 模拟",
+        "percentage": 45
+      },
+      {
+        "label": "协定文本深度与规则对标",
+        "percentage": 35
+      },
+      {
+        "label": "制度型开放政策分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The impact and knowledge of free trade agreements on China’s traditional industries’ restructuring (2025)",
+        "url": "https://openalex.org/W4413353444",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：区域全面经济伙伴关系协定",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8C%BA%E5%9F%9F%E5%85%A8%E9%9D%A2%E7%BB%8F%E6%B5%8E%E4%BC%99%E4%BC%B4%E5%85%B3%E7%B3%BB%E5%8D%8F%E5%AE%9A",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际贸易政策与区域经济一体化",
+        "计量经济学（结构引力模型）",
+        "Stata / Python 或 RunGTAP"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及世界银行 DTA 数据库、WTO RTA-IS 与协定公开减让表",
+      "topVenues": [
+        "Journal of International Economics",
+        "World Economy",
+        "世界经济",
+        "国际经贸探索"
+      ]
+    }
+  }
+}

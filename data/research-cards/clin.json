@@ -1,0 +1,533 @@
+{
+  "clin-1-1-1": {
+    "nodeId": "clin-1-1-1",
+    "title": "心血管精准诊疗",
+    "englishTitle": "Precision Diagnosis and Treatment in Cardiology",
+    "breadcrumb": [
+      "临床医学",
+      "内科学与肿瘤学",
+      "心脑血管与代谢疾病"
+    ],
+    "analogy": "血管壁上的斑块像老化水管里结出的水垢，有的稳如磐石，有的表面极薄、随时可能破裂堵死心脏。心血管精准诊疗结合腔内影像、血液标志物与风险模型，在心梗发作前揪出“高危脆弱斑块”，并量身定制介入或用药方案。",
+    "workflow": {
+      "input": "冠心病/心衰/房颤患者的临床队列数据、冠脉 CTA/OCT 影像、心电图及外周血生物标志物",
+      "action": "通过前瞻性随访与多因素回归/机器学习构建风险分层模型，或依托动物模型验证动脉粥样硬化易损新靶点",
+      "output": "可预测斑块破裂、心衰再住院或消融复发率的临床评分工具，以及个体化抗栓与介入诊疗证据"
+    },
+    "researchStyle": [
+      {
+        "label": "临床队列与统计建模",
+        "percentage": 45
+      },
+      {
+        "label": "心血管影像与标志物",
+        "percentage": 30
+      },
+      {
+        "label": "基础分子机制验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Role of new imaging modalities in pursuit of the vulnerable plaque and the vulnerable patient (2017)",
+        "url": "https://openalex.org/W2765250082",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Atherosclerosis",
+        "url": "https://en.wikipedia.org/wiki/Atherosclerosis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内科学（循环系统）与生理学",
+        "临床流行病学与医学统计学",
+        "R / SPSS 数据分析基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "回顾性/公共队列分析普通电脑即可；前瞻性多中心研究与腔内影像依托附属医院心内科平台",
+      "topVenues": [
+        "Circulation",
+        "European Heart Journal",
+        "JACC",
+        "NEJM"
+      ]
+    }
+  },
+  "clin-1-1-2": {
+    "nodeId": "clin-1-1-2",
+    "title": "内分泌与代谢紊乱",
+    "englishTitle": "Endocrine and Metabolic Disorders",
+    "breadcrumb": [
+      "临床医学",
+      "内科学与肿瘤学",
+      "心脑血管与代谢疾病"
+    ],
+    "analogy": "人体代谢像一家精密运转的能源工厂，胰岛素负责把血糖送进车间当燃料。一旦长期能量过剩、细胞对指令“装聋作哑”，多余糖脂就会在肝脏和血管里堆积，进而引发糖尿病、脂肪肝及眼肾神经连锁并发症。",
+    "workflow": {
+      "input": "糖尿病、肥胖或脂肪肝（MASLD）患者代谢指标、连续血糖监测（CGM）数据及多组学/菌群样本",
+      "action": "开展生活方式或新型肠促胰素药物临床试验，结合代谢组学与高脂饮食小鼠模型剖析胰岛素抵抗与并发症机制",
+      "output": "糖尿病肾病/视网膜病变早期预警模型、代谢重编程治疗新靶点或循证减重控糖管理路径"
+    },
+    "researchStyle": [
+      {
+        "label": "临床队列与干预试验",
+        "percentage": 45
+      },
+      {
+        "label": "代谢组与菌群分析",
+        "percentage": 30
+      },
+      {
+        "label": "动物模型与细胞机制",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Metabolic dysfunction-associated steatotic liver disease: heterogeneous pathomechanisms and effectiveness of metabolism-based treatment (2024)",
+        "url": "https://openalex.org/W4405356785",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Type 2 diabetes",
+        "url": "https://en.wikipedia.org/wiki/Type_2_diabetes",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内分泌学与生物化学",
+        "医学统计学与流行病学",
+        "R / Python 队列与组学基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "公开生物样本库（如 NHANES/UK Biobank）挖掘普通电脑即可；湿实验依托内分泌代谢实验室",
+      "topVenues": [
+        "The Lancet Diabetes & Endocrinology",
+        "Diabetes Care",
+        "Cell Metabolism",
+        "Hepatology"
+      ]
+    }
+  },
+  "clin-1-2-1": {
+    "nodeId": "clin-1-2-1",
+    "title": "肿瘤精准治疗与耐药",
+    "englishTitle": "Precision Oncology and Drug Resistance",
+    "breadcrumb": [
+      "临床医学",
+      "内科学与肿瘤学",
+      "临床肿瘤学"
+    ],
+    "analogy": "同一个部位长的肿瘤，内部基因突变可能千差万别，甚至像狡猾的细菌一样在吃药后迅速进化出耐药新分支。精准肿瘤学先做基因检测“按图索骥”选靶向或免疫药，再靠抽血捕捉微量 ctDNA，像雷达一样盯住复发苗头。",
+    "workflow": {
+      "input": "肿瘤组织基因测序、动态外周血 ctDNA/液体活检样本、病理切片及免疫/靶向治疗随访记录",
+      "action": "筛选预测 PD-1 疗效的生物标志物与微小残留病灶（MRD）阈值，并结合类器官或耐药细胞株揭示逃逸通路",
+      "output": "指导个体化用药与联合治疗的分子分型标准、复发超前预警方案及克服耐药的新联合策略"
+    },
+    "researchStyle": [
+      {
+        "label": "转化医学与队列随访",
+        "percentage": 40
+      },
+      {
+        "label": "多组学与生物信息",
+        "percentage": 35
+      },
+      {
+        "label": "耐药机制湿实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Immune Checkpoint Inhibitors for Solid Tumors in the Adjuvant Setting: Current Progress, Future Directions, and Role in Transplant Oncology (2023)",
+        "url": "https://openalex.org/W4321789282",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Liquid biopsy",
+        "url": "https://en.wikipedia.org/wiki/Liquid_biopsy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "临床肿瘤学与病理学",
+        "分子生物学与免疫学基础",
+        "生存分析与 R 语言"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖医院生物样本库、高通量测序/数字 PCR 平台及转化医学实验室",
+      "topVenues": [
+        "Journal of Clinical Oncology",
+        "The Lancet Oncology",
+        "Cancer Discovery",
+        "Cancer Cell"
+      ]
+    }
+  },
+  "clin-2-1-1": {
+    "nodeId": "clin-2-1-1",
+    "title": "微创与机器人手术",
+    "englishTitle": "Minimally Invasive and Robotic Surgery",
+    "breadcrumb": [
+      "临床医学",
+      "外科学与微创介入",
+      "智能外科与器官移植"
+    ],
+    "analogy": "传统开腹手术像掀开整块屋顶修水管，创伤大、恢复慢；腔镜与手术机器人只需在体表打几个钥匙孔，伸进自带 3D 放大镜和防手抖的灵巧机械臂，再配合打上荧光染料的肿瘤边界，像拆弹专家一样精准切除病灶。",
+    "workflow": {
+      "input": "术前三维重建影像、机器人/腹腔镜手术视频、荧光导航数据及围术期并发症与康复指标",
+      "action": "设计随机对照或倾向得分匹配队列，对比微创术式与加速康复外科（ERAS）路径的出血量、切缘阴性率与生存率",
+      "output": "标准化微创手术操作规范、术中解剖/荧光导航辅助方案及缩短住院天的围术期管理共识"
+    },
+    "researchStyle": [
+      {
+        "label": "临床手术对照研究",
+        "percentage": 50
+      },
+      {
+        "label": "围术期管理与随访",
+        "percentage": 30
+      },
+      {
+        "label": "术中导航/视频智能分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Can robotic-assisted surgery support enhanced recovery programs? (2023)",
+        "url": "https://openalex.org/W4380319217",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Robotic surgery",
+        "url": "https://en.wikipedia.org/wiki/Robotic_surgery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "外科学总论与局部解剖学",
+        "临床研究设计与统计学",
+        "基础医学影像三维重建概念"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依托大型教学医院外科手术室、达芬奇等机器人系统及荧光腹腔镜临床平台",
+      "topVenues": [
+        "Annals of Surgery",
+        "JAMA Surgery",
+        "British Journal of Surgery",
+        "International Journal of Surgery"
+      ]
+    }
+  },
+  "clin-2-1-2": {
+    "nodeId": "clin-2-1-2",
+    "title": "骨科与运动医学",
+    "englishTitle": "Orthopedics and Sports Medicine",
+    "breadcrumb": [
+      "临床医学",
+      "外科学与微创介入",
+      "智能外科与器官移植"
+    ],
+    "analogy": "骨骼和关节像建筑的承重梁与减震轴承，一旦因肿瘤切除缺了一大块，或软骨磨损到骨头碰骨头，通用零件往往装不贴合。研究者根据患者 CT 用 3D 打印量身造出多孔金属假体，再靠脊柱内镜和生物支架帮助骨与软骨长牢。",
+    "workflow": {
+      "input": "患者骨关节/脊柱 CT 与 MRI 影像、生物力学步态数据、假体材料或软骨退变组织样本",
+      "action": "开展假体有限元受力分析与 3D 打印制备，评估微创脊柱内镜或关节镜修复的长期功能评分，并在动物模型验证促骨整合效果",
+      "output": "个性化骨科植入假体、更微创的脊柱/韧带修复术式，或延缓骨关节炎软骨退变的生物材料方案"
+    },
+    "researchStyle": [
+      {
+        "label": "临床疗效与影像随访",
+        "percentage": 40
+      },
+      {
+        "label": "生物材料与动物实验",
+        "percentage": 35
+      },
+      {
+        "label": "3D 打印与有限元力学",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Emerging Strategies in Cartilage Repair and Joint Preservation (2024)",
+        "url": "https://openalex.org/W4405834087",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Articular cartilage repair",
+        "url": "https://en.wikipedia.org/wiki/Articular_cartilage_repair",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "外科学（骨科）与运动解剖",
+        "基础生物材料与力学常识",
+        "医学统计与有限元（Mimics/ANSYS）入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖医院骨科临床队列、微 CT/力学测试仪，以及医工交叉 3D 打印与动物实验平台",
+      "topVenues": [
+        "JBJS",
+        "American Journal of Sports Medicine",
+        "Annals of the Rheumatic Diseases",
+        "Biomaterials"
+      ]
+    }
+  },
+  "clin-3-1-1": {
+    "nodeId": "clin-3-1-1",
+    "title": "神经退行与脑血管病",
+    "englishTitle": "Neurodegenerative and Cerebrovascular Diseases",
+    "breadcrumb": [
+      "临床医学",
+      "神经精神与妇儿医学",
+      "神经病学与精神医学"
+    ],
+    "analogy": "脑卒中像城市主干道突发塌方，每耽误一分钟就有近两百万个神经元缺氧死亡；阿尔茨海默病则像电路几十年里悄悄积灰生锈。这个方向一边争分夺秒优化血管取栓时间窗，一边试图用一管血在失忆前十几年就发出预警。",
+    "workflow": {
+      "input": "认知/卒中/抑郁症患者队列、血浆 p-tau/Aβ 标志物、脑部 MRI/fMRI/PET 影像及取栓手术记录",
+      "action": "利用多中心临床试验检验新溶栓取栓方案，结合脑影像连接组与超敏免疫检测分析早期生物标志物和抑郁分型",
+      "output": "阿尔茨海默病早筛血浆模型、拓展卒中救治时间窗的循证指南或精神疾病客观影像分型框架"
+    },
+    "researchStyle": [
+      {
+        "label": "多中心临床队列研究",
+        "percentage": 45
+      },
+      {
+        "label": "多模态脑影像分析",
+        "percentage": 35
+      },
+      {
+        "label": "体液标志物检测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Tau biomarkers in Alzheimer's disease: towards implementation in clinical practice and trials (2022)",
+        "url": "https://openalex.org/W4281564421",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Alzheimer's disease",
+        "url": "https://en.wikipedia.org/wiki/Alzheimer's_disease",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "神经病学/精神病学与神经解剖",
+        "医学统计学与流行病学",
+        "脑影像处理（SPM/FSL/FreeSurfer）入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖医院 3.0T MRI/PET、Simoa 超敏检测仪及卒中/认知队列随访平台；ADNI 等公开库易上手",
+      "topVenues": [
+        "The Lancet Neurology",
+        "JAMA Neurology",
+        "Brain",
+        "Alzheimer's & Dementia"
+      ]
+    }
+  },
+  "clin-3-2-1": {
+    "nodeId": "clin-3-2-1",
+    "title": "生殖健康与儿童发育",
+    "englishTitle": "Reproductive Health and Child Development",
+    "breadcrumb": [
+      "临床医学",
+      "神经精神与妇儿医学",
+      "围产医学与儿科学"
+    ],
+    "analogy": "从一颗受精卵着床到早产儿平稳呼吸、再到孩子健康长大，是生命最脆弱也最关键的起点。研究者用时差显微成像与基因诊断帮辅助生殖挑出最有活力的胚胎，并在新生儿出生早期揪出隐藏的罕见遗传病与发育风险。",
+    "workflow": {
+      "input": "辅助生殖胚胎时差图像、母婴围产出生队列、早产儿临床监护数据及儿童罕见病全外显子组（WES）序列",
+      "action": "开展生殖遗传变异致病性解读、早产儿并发症危险因素追踪，以及母婴长期随访队列的多因素因果分析",
+      "output": "无创胚胎优选评估模型、儿童罕见病精准分子诊断流程及早产儿支气管肺发育不良等防控策略"
+    },
+    "researchStyle": [
+      {
+        "label": "母婴出生队列随访",
+        "percentage": 45
+      },
+      {
+        "label": "临床遗传与基因解读",
+        "percentage": 35
+      },
+      {
+        "label": "围产干预与机制研究",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Exome sequencing identifies gene variants and networks associated with extreme respiratory outcomes following preterm birth (2018)",
+        "url": "https://openalex.org/W2896645574",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Exome sequencing",
+        "url": "https://en.wikipedia.org/wiki/Exome_sequencing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "妇产科学与儿科学",
+        "医学遗传学与胚胎学基础",
+        "医学统计学与临床研究伦理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖生殖医学中心、新生儿重症监护室（NICU）队列及临床基因测序与遗传咨询平台",
+      "topVenues": [
+        "The Lancet Child & Adolescent Health",
+        "Human Reproduction Update",
+        "JAMA Pediatrics",
+        "AJOG"
+      ]
+    }
+  },
+  "clin-4-1-1": {
+    "nodeId": "clin-4-1-1",
+    "title": "多模态医学影像分析",
+    "englishTitle": "Multimodal Medical Image Analysis",
+    "breadcrumb": [
+      "临床医学",
+      "医学影像、急危重症与循证医学",
+      "影像组学与 AI 辅助诊断"
+    ],
+    "analogy": "人类放射科医生肉眼能分辨几百级灰度，但 CT、MRI 和超高清数字病理切片里还藏着数千种细微纹理与空间规律。多模态医学影像 AI 像一位不知疲倦的“超级第二阅片人”，把片子、病理和化验单融在一起，提前判断良恶性与分期。",
+    "workflow": {
+      "input": "脱敏后的多中心 CT/MRI 影像、全切片数字病理（WSI）图像、医生勾画的病灶 ROI 及随访结局",
+      "action": "提取影像组学纹理特征或训练深度学习分割/分类与多模态融合模型，并在独立外部医院队列上检验泛化性",
+      "output": "术前肿瘤分期、淋巴结转移或疗效预测的 AI 辅助诊断模型，以及可解释热力图与开源代码"
+    },
+    "researchStyle": [
+      {
+        "label": "深度学习与影像组学建模",
+        "percentage": 45
+      },
+      {
+        "label": "多中心数据标注与质控",
+        "percentage": 35
+      },
+      {
+        "label": "临床效用与可解释验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Artificial intelligence for brain cancer management: multimodal digital workflows for diagnosis, treatment planning, and longitudinal monitoring (2026)",
+        "url": "https://openalex.org/W7203441053",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Radiomics",
+        "url": "https://en.wikipedia.org/wiki/Radiomics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "医学影像学基础",
+        "Python 与 PyTorch 深度学习",
+        "影像标注与医学统计（ROC/DCA）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纯干实验，需通过伦理审批的影像数据及至少单张 24GB 显存 GPU 训练 3D/WSI 模型",
+      "topVenues": [
+        "Radiology",
+        "Nature Medicine",
+        "IEEE Transactions on Medical Imaging",
+        "Medical Image Analysis"
+      ]
+    }
+  },
+  "clin-4-2-1": {
+    "nodeId": "clin-4-2-1",
+    "title": "重症监护与循证研究",
+    "englishTitle": "Critical Care and Evidence-Based Medicine",
+    "breadcrumb": [
+      "临床医学",
+      "医学影像、急危重症与循证医学",
+      "急危重症与临床流行病学"
+    ],
+    "analogy": "ICU 里每台监护仪都在每秒刷新生命体征，脓毒症等危重症随时可能急转直下。重症与循证医学一方面从海量实时监护数据里提炼“提前几小时拉响警报”的预警评分，另一方面把全球数百项临床试验严谨汇总，为全行业写下最靠谱的诊疗指南。",
+    "workflow": {
+      "input": "ICU 公开数据库（如 MIMIC/eICU）、大型专病队列、多中心临床试验及全球已发表医学文献",
+      "action": "严格按 PRISMA/GRADE 标准开展系统评价与网状 Meta 分析，或基于时间序列监护数据构建脓毒症预警模型",
+      "output": "高质量临床实践指南与循证推荐、危重症早期预警评分系统或大样本病因/预后关联结论"
+    },
+    "researchStyle": [
+      {
+        "label": "流行病学与统计分析",
+        "percentage": 50
+      },
+      {
+        "label": "文献检索与证据分级",
+        "percentage": 30
+      },
+      {
+        "label": "数据库清洗与临床建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Machine Learning–Based Early Warning Systems for Clinical Deterioration: Systematic Scoping Review (2021)",
+        "url": "https://openalex.org/W3118010610",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Evidence-based medicine",
+        "url": "https://en.wikipedia.org/wiki/Evidence-based_medicine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "临床流行病学与循证医学",
+        "医学统计学（Meta/生存分析）",
+        "SQL 与 R/Python/Stata 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "公开重症数据库与循证系统评价在普通电脑即可完成，极适合医学生科研入门",
+      "topVenues": [
+        "BMJ",
+        "Intensive Care Medicine",
+        "AJRCCM",
+        "Critical Care"
+      ]
+    }
+  }
+}

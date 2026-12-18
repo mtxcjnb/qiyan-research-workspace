@@ -97,7 +97,8 @@ test('40-major 4-level discipline atlas validates split files, fuzzy search, and
   const atlas = { categories: meta.categories, majors };
 
   const cardKeys = Object.keys(RESEARCH_CARDS);
-  assert.ok(cardKeys.length >= 3);
+  assert.equal(cardKeys.length, 1193);
+  assert.equal(cardKeys.length, leafIds.size);
   assert.ok(hasResearchCard('cs-1-1-1'));
   const kernelCard = getResearchCard('cs-1-1-1');
   assert.equal(kernelCard.title, '算子开发与内核优化');
@@ -109,8 +110,11 @@ test('40-major 4-level discipline atlas validates split files, fuzzy search, and
     const card = RESEARCH_CARDS[id];
     const sum = card.researchStyle.reduce((acc, item) => acc + item.percentage, 0);
     assert.equal(sum, 100, `researchStyle percentages for ${id} must sum to 100`);
+    assert.ok(Array.isArray(card.media) && card.media.length >= 2, `Card ${id} must have at least 2 media entries`);
     for (const m of card.media) {
-      assert.equal(m.url, '', `Unverified media URL in ${id} must remain empty`);
+      assert.match(m.url, /^https?:\/\//, `Media URL in ${id} must be a valid http(s) URL (got ${JSON.stringify(m.url)})`);
+      const parsed = new URL(m.url);
+      assert.ok(parsed.protocol === 'https:' || parsed.protocol === 'http:', `Media URL in ${id} must use http(s)`);
     }
   }
 

@@ -1,0 +1,2834 @@
+{
+  "civil-1-1-1": {
+    "nodeId": "civil-1-1-1",
+    "title": "框架侧移估算",
+    "englishTitle": "Frame Lateral Drift & Matrix Displacement Analysis",
+    "breadcrumb": [
+      "土木工程",
+      "工程力学",
+      "结构分析"
+    ],
+    "analogy": "刮大风或地震来袭时，几十层的办公楼不会像石头块一样纹丝不动，而是会像一叠靠柱子连着的木书架轻轻左右摇摆。如果上下两层错开太多，玻璃幕墙会挤爆、隔墙会开裂。框架侧移估算把每根梁柱的刚度拼成一张大矩阵，精准算出整栋楼和每一层的晃动幅度。",
+    "workflow": {
+      "input": "平面/空间框架的跨度层高、梁柱截面惯性矩与弹性模量、水平风/地震荷载及支座边界条件",
+      "action": "编写矩阵位移法直接刚度程序（组装局部与整体刚度矩阵），并与近似 D 值法/反弯点法结果交叉比对",
+      "output": "各楼层水平位移、最大层间位移角分布、杆端弯矩剪力图及薄弱层加固刚度建议"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵位移法编程实现",
+        "percentage": 55
+      },
+      {
+        "label": "简化手算法与有限元对比",
+        "percentage": 25
+      },
+      {
+        "label": "刚度分布参数敏感性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A historical outline of matrix structural analysis: a play in three acts (2001)",
+        "url": "https://openalex.org/W2165011357",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Direct stiffness method",
+        "url": "https://en.wikipedia.org/wiki/Direct_stiffness_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构力学（矩阵位移法）",
+        "线性代数（稀疏矩阵求解）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本自编 Python 求解器或调用开源 OpenSeesPy 即可完成快速建模与校核",
+      "topVenues": [
+        "Engineering Structures",
+        "Journal of Structural Engineering (ASCE)",
+        "Computers & Structures",
+        "Structural Design of Tall and Special Buildings"
+      ]
+    }
+  },
+  "civil-1-1-2": {
+    "nodeId": "civil-1-1-2",
+    "title": "大挠度响应",
+    "englishTitle": "Large Deflection & Geometric Nonlinearity (P-Delta)",
+    "breadcrumb": [
+      "土木工程",
+      "工程力学",
+      "结构分析"
+    ],
+    "analogy": "拿手指轻轻往侧面推一根头顶重物的细塑料尺，尺子刚一弯出一点弧度，头顶重物的重力就会顺着弯出来的力臂把它往更歪的方向拽——歪得越厉害拽得越狠（P-Delta 二阶效应）。大挠度响应放弃“变形极小”的偷懒假设，实时在变形后的新姿态上重新算平衡，防止细长结构突然失稳垮塌。",
+    "workflow": {
+      "input": "细长压杆、悬索或柔索框架的几何参数、材料刚度、竖向重力荷载与水平侧向推力",
+      "action": "在共旋坐标或更新拉格朗日框架下引入几何刚度矩阵，采用牛顿-拉夫逊法与弧长法追踪荷载-位移全曲线",
+      "output": "一阶线性与二阶非线性弯矩/挠度对比、失稳临界屈曲荷载及越过极值点后的后屈曲平衡路径"
+    },
+    "researchStyle": [
+      {
+        "label": "几何非线性数值求解",
+        "percentage": 60
+      },
+      {
+        "label": "失稳路径与弧长法追踪",
+        "percentage": 25
+      },
+      {
+        "label": "解析椭圆积分基准校核",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A DISCRETIZATION OF TAPERED BEAMS UP TO THE SECOND-ORDER NONLINEARITY (2007)",
+        "url": "https://openalex.org/W2180672851",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：P-delta effect",
+        "url": "https://en.wikipedia.org/wiki/P-delta_effect",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构力学与材料力学",
+        "非线性方程迭代（牛顿法）",
+        "Python / MATLAB / OpenSees"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯计算力学与有限元验证，普通电脑即可秒级追踪各类细长杆件的大变形路径",
+      "topVenues": [
+        "Computers & Structures",
+        "International Journal of Non-Linear Mechanics",
+        "Engineering Structures",
+        "Journal of Engineering Mechanics (ASCE)"
+      ]
+    }
+  },
+  "civil-1-2-1": {
+    "nodeId": "civil-1-2-1",
+    "title": "节点应力分析",
+    "englishTitle": "Structural Connection FEA & Mesh Sensitivity",
+    "breadcrumb": [
+      "土木工程",
+      "工程力学",
+      "计算力学"
+    ],
+    "analogy": "桥梁和钢框架很少在笔直的杆件中间折断，90% 的裂纹都从梁柱交接的螺栓孔和焊缝拐角处偷偷裂开，因为那里像尖锐河湾一样挤满了极高的应力集中。节点应力分析把拐角切成密密麻麻的小单元（有限元网格），同时警惕“网格越密、尖角应力虚高到无穷大”的数值陷阱。",
+    "workflow": {
+      "input": "梁柱节点或焊接接头三维 CAD 几何、螺栓预紧力、焊缝尺寸、弹塑性本构及荷载边界",
+      "action": "划分多套粗细梯度六面体网格，对比一次/二次单元与接触设置，执行热点应力外推避开奇异点",
+      "output": "网格收敛曲线、von Mises 应力与等效塑性应变云图及最先起裂的疲劳/屈服危险区域"
+    },
+    "researchStyle": [
+      {
+        "label": "精细化实体有限元仿真",
+        "percentage": 55
+      },
+      {
+        "label": "网格收敛与奇异性诊断",
+        "percentage": 25
+      },
+      {
+        "label": "节点试验荷载-位移校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Control of Welding Residual Stress in Large Storage Tank by Finite Element Method (2022)",
+        "url": "https://openalex.org/W4295850033",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Finite element method in structural mechanics",
+        "url": "https://en.wikipedia.org/wiki/Finite_element_method_in_structural_mechanics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "弹性力学与有限元基础",
+        "Abaqus / ANSYS 软件操作",
+        "钢结构/混凝土节点常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规局部节点非线性实体仿真可在普通 16GB–32GB 内存的多核电脑或工作站完成",
+      "topVenues": [
+        "Engineering Structures",
+        "Journal of Constructional Steel Research",
+        "Finite Elements in Analysis and Design",
+        "Thin-Walled Structures"
+      ]
+    }
+  },
+  "civil-1-2-2": {
+    "nodeId": "civil-1-2-2",
+    "title": "结构参数反演",
+    "englishTitle": "Finite Element Model Updating & Parameter Inversion",
+    "breadcrumb": [
+      "土木工程",
+      "工程力学",
+      "计算力学"
+    ],
+    "analogy": "按设计图纸算出的大桥固有频率是 1.2 赫兹，可现场实测只有 1.05 赫兹——说明实际混凝土强度、支座刚度或某处暗伤和图纸不一样。结构参数反演就像“倒着做算术题”：微调电脑模型里的物理参数让它贴合实测数据，同时加上正则化锁链，防止因为测点有噪声而算出违背常识的荒唐刚度。",
+    "workflow": {
+      "input": "初始名义有限元模型、现场实测的低阶模态频率/振型/静力挠度及测量噪声水平估计",
+      "action": "构建频率与振型残差目标函数，引入 Tikhonov 或稀疏正则化项，通过灵敏度法或贝叶斯 MCMC 求解",
+      "output": "修正后的真实刚度/支座/损伤参数分布、参数后验不确定度区间及更新后模型预测误差"
+    },
+    "researchStyle": [
+      {
+        "label": "反问题优化与正则化",
+        "percentage": 55
+      },
+      {
+        "label": "灵敏度矩阵与代理模型",
+        "percentage": 25
+      },
+      {
+        "label": "实测模态/静载数据校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Updating Finite Element Model of a Wind Turbine Blade Section Using Experimental Modal Analysis Results (2014)",
+        "url": "https://openalex.org/W1987955012",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Finite element updating",
+        "url": "https://en.wikipedia.org/wiki/Finite_element_updating",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学与有限元",
+        "最优化方法与正则化",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 IASC-ASCE 公开结构基准或仿真加噪算例，在普通电脑即可完成全部反演研究",
+      "topVenues": [
+        "Mechanical Systems and Signal Processing",
+        "Computer-Aided Civil and Infrastructure Engineering",
+        "Engineering Structures",
+        "Structural Health Monitoring"
+      ]
+    }
+  },
+  "civil-2-1-1": {
+    "nodeId": "civil-2-1-1",
+    "title": "梁裂缝宽度估计",
+    "englishTitle": "Reinforced Concrete Beam Crack Width Estimation",
+    "breadcrumb": [
+      "土木工程",
+      "混凝土结构",
+      "构件性能"
+    ],
+    "analogy": "钢筋混凝土梁带点细微裂缝干活其实是正常的，但裂缝张得太宽，雨水和氯离子就会钻进去啃锈里面的钢筋。钢筋直径越细、配筋越密、保护层越薄，就像用更多小针脚缝布，能把一条吓人的大口子分散成许多看不见的细缝。裂缝宽度估计正是靠粘结滑移理论算清这些缝会张多大。",
+    "workflow": {
+      "input": "梁截面尺寸、混凝土抗拉强度、保护层厚度、纵筋直径与配筋率及受弯试验实测裂缝数据库",
+      "action": "对比中/欧/美三大规范（GB 50010, EC2, ACI 224）与理论粘结-滑移微分方程在多组试验下的预测偏差",
+      "output": "平均/最大裂缝间距与宽度预测值、各规范离散度统计及不同暴露环境下的最优配筋直径建议"
+    },
+    "researchStyle": [
+      {
+        "label": "规范对比与试验数据统计",
+        "percentage": 50
+      },
+      {
+        "label": "粘结-滑移机理建模",
+        "percentage": 30
+      },
+      {
+        "label": "四点弯曲梁试验观测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Behavior of concrete beams reinforced with fiberglass composite rebar under load (2020)",
+        "url": "https://openalex.org/W3086874727",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reinforced concrete",
+        "url": "https://en.wikipedia.org/wiki/Reinforced_concrete",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "混凝土结构设计原理",
+        "材料力学与粘结滑移概念",
+        "Python / MATLAB 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托文献整理的数百根钢筋混凝土梁公开试验数据库即可开展统计与机理对比研究",
+      "topVenues": [
+        "Engineering Structures",
+        "ACI Structural Journal",
+        "Journal of Structural Engineering (ASCE)",
+        "Construction and Building Materials"
+      ]
+    }
+  },
+  "civil-2-1-2": {
+    "nodeId": "civil-2-1-2",
+    "title": "柱受压变形",
+    "englishTitle": "Confined Concrete Column Compressive Behavior",
+    "breadcrumb": [
+      "土木工程",
+      "混凝土结构",
+      "构件性能"
+    ],
+    "analogy": "一块光秃秃的混凝土压到极限会“啪”地脆裂爆碎；但如果在外面紧箍一圈螺旋钢筋或套上碳纤维布（FRP），混凝土想往外鼓肚皮时被箍筋死死勒住，就像一袋扎紧的沙子，不仅能扛住大得多的压力，还能在压弯很大后依然不倒。柱受压变形研究正是量化这股“紧箍咒”的约束威力。",
+    "workflow": {
+      "input": "柱截面形状（圆/方）、混凝土无约束强度、箍筋间距/体积配箍率/屈服强度及轴压试验曲线",
+      "action": "实现 Mander 或 Saatcioglu 约束本构模型，在 OpenSees 纤维截面中模拟柱轴压及压弯全过程滞回响应",
+      "output": "约束混凝土完整应力-应变曲线、峰值强度与极限压应变提升倍数及截面有效约束区比例"
+    },
+    "researchStyle": [
+      {
+        "label": "本构模型与纤维截面仿真",
+        "percentage": 50
+      },
+      {
+        "label": "公开试验数据库回归校验",
+        "percentage": 30
+      },
+      {
+        "label": "轴压/拟静力加载试验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Stress–Strain Relationship of C-Shaped Steel Tube-Confined Concrete Under Axial Compression (2026)",
+        "url": "https://openalex.org/W7160066293",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reinforced concrete column",
+        "url": "https://en.wikipedia.org/wiki/Reinforced_concrete_column",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "混凝土结构基本原理",
+        "材料力学与本构关系",
+        "OpenSees / Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 PEER 等公开钢筋混凝土柱试验数据库及开源 OpenSees，在电脑即可完成深入研究",
+      "topVenues": [
+        "Journal of Structural Engineering (ASCE)",
+        "Engineering Structures",
+        "ACI Structural Journal",
+        "Journal of Composites for Construction"
+      ]
+    }
+  },
+  "civil-2-2-1": {
+    "nodeId": "civil-2-2-1",
+    "title": "长期挠度预测",
+    "englishTitle": "Long-Term Creep & Shrinkage Deflection of PC Beams",
+    "breadcrumb": [
+      "土木工程",
+      "混凝土结构",
+      "预应力结构"
+    ],
+    "analogy": "一座大跨度预应力混凝土桥刚通车时笔直平顺，可十年后桥跨中点却可能悄悄下沉十几厘米。这是因为混凝土像一块极硬的太妃糖：既会随着内部水分慢慢蒸发自己缩水（收缩），又会在恒定自重压迫下日复一日缓慢下弯（徐变）。长期挠度预测让工程师提前算出三十年后的下沉量，在建桥时先把桥面微微往上拱起。",
+    "workflow": {
+      "input": "混凝土配合比、加载龄期、环境相对湿度、构件理论厚度及持续自重与预应力分布",
+      "action": "调用 B4 / fib Model Code 2010 / ACI 209 徐变收缩模型，采用按龄期调整的有效模量法（AEMM）或时间步积分求解",
+      "output": "数十年尺度的跨中挠度-时间演化曲线、不同模型预测离散带及施工预拱度设置值"
+    },
+    "researchStyle": [
+      {
+        "label": "时变徐变收缩数值积分",
+        "percentage": 55
+      },
+      {
+        "label": "国际预测模型对比校验",
+        "percentage": 30
+      },
+      {
+        "label": "实桥长期挠度观测回归",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Concrete Creep Analysis Method Based on a Long‐Term Test of Prestressed Concrete Beam (2020)",
+        "url": "https://openalex.org/W3008309745",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Experimental and Theoretical Study on Anchorage Loss of Prestressed CFRP-Reinforced Concrete Beams (2024)",
+        "url": "https://openalex.org/W4400773333",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "预应力混凝土结构基础",
+        "混凝土材料学（徐变收缩）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 NU（西北大学）公开混凝土徐变收缩数据库与经典实桥观测案例即可在电脑研究",
+      "topVenues": [
+        "Journal of Structural Engineering (ASCE)",
+        "Engineering Structures",
+        "Materials and Structures",
+        "Cement and Concrete Research"
+      ]
+    }
+  },
+  "civil-2-2-2": {
+    "nodeId": "civil-2-2-2",
+    "title": "预应力损失估计",
+    "englishTitle": "Prestress Loss Estimation & Time-Dependent Relaxation",
+    "breadcrumb": [
+      "土木工程",
+      "混凝土结构",
+      "预应力结构"
+    ],
+    "analogy": "用一根绷紧的橡皮筋勒住一排木块防止它们散架，但刚松手锚具会回缩一点，过几个月橡皮筋自己也会慢慢“松劲乏力”（钢束松弛），木块自身还跟着缩水。预应力损失估计把张拉瞬间的摩擦、锚固回缩和未来几十年的松弛、徐变逐笔扣清，确保到老钢束手里还攥着足够的有效拉力。",
+    "workflow": {
+      "input": "预应力筋线形与摩擦系数、张拉控制应力、锚具变形量、混凝土龄期及钢绞线松弛等级",
+      "action": "分步计算瞬时损失（摩阻、锚缩、弹性压缩）与耦合长期损失（徐变、收缩、钢束松弛）并对比分项与规范法",
+      "output": "各阶段预应力损失占比清单、剩余有效预应力沿梁长分布图及长期预应力退化不确定度"
+    },
+    "researchStyle": [
+      {
+        "label": "时变耦合损失建模",
+        "percentage": 55
+      },
+      {
+        "label": "规范方法对比与灵敏度",
+        "percentage": 30
+      },
+      {
+        "label": "实测钢束拉力数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Two-Way Time-Dependent Prestress Losses of Prestressed Concrete Containment with Bonded Prestressing Strands (2023)",
+        "url": "https://openalex.org/W4387334225",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：預力混凝土",
+        "url": "https://zh.wikipedia.org/wiki/%E9%A0%90%E5%8A%9B%E6%B7%B7%E5%87%9D%E5%9C%9F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "预应力混凝土结构原理",
+        "材料力学与数值积分",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯时变力学建模与规范比对，普通电脑即可完成全部计算与参数分析",
+      "topVenues": [
+        "PCI Journal",
+        "Engineering Structures",
+        "Journal of Bridge Engineering (ASCE)",
+        "Structures"
+      ]
+    }
+  },
+  "civil-3-1-1": {
+    "nodeId": "civil-3-1-1",
+    "title": "薄壁局部屈曲",
+    "englishTitle": "Local Buckling of Thin-Walled Steel Sections",
+    "breadcrumb": [
+      "土木工程",
+      "钢与组合结构",
+      "钢构件"
+    ],
+    "analogy": "用力踩一个空易拉罐，铝皮本身还没被压碎，罐壁就先“咔嚓”鼓出一圈波浪褶皱塌了下去——而且要是罐壁提前有个指甲盖大的小瘪坑（初始缺陷），它能扛的力会直接腰斩。薄壁局部屈曲研究钢构件的宽厚比极限和初始几何缺陷，避免高强轻钢还没发挥强度就先起皱失效。",
+    "workflow": {
+      "input": "冷弯薄壁或焊接工字钢截面宽厚比、钢材屈服强度、残余应力分布及实测初始几何缺陷幅值",
+      "action": "执行有限条（CUFSM）或壳单元有限元特征值屈曲分析，提取屈曲模态施加缺陷后运行非线性 GMNIA 求解",
+      "output": "弹性临界屈曲应力、屈曲半波特征曲线、后屈曲极限承载力及初始缺陷敏感性折减系数"
+    },
+    "researchStyle": [
+      {
+        "label": "屈曲与非线性壳元仿真",
+        "percentage": 55
+      },
+      {
+        "label": "有效宽度/直接强度法对比",
+        "percentage": 30
+      },
+      {
+        "label": "初始缺陷参数随机分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Bearing capacity of compressed continuous and perforated thin-walled steel members of C-shaped cold-formed profiles (2013)",
+        "url": "https://openalex.org/W2194281055",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Analysis of the Resistance of Thin-Walled Cold-Formed Compressed Steel Members with Closed Cross-sections. Part 2 (2014)",
+        "url": "https://openalex.org/W2916788446",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "钢结构稳定理论基础",
+        "弹性板壳力学常识",
+        "Abaqus / 开源 CUFSM / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "开源有限条软件 CUFSM 可秒级算特征值屈曲；Abaqus 壳单元非线性分析普通电脑即可胜任",
+      "topVenues": [
+        "Thin-Walled Structures",
+        "Journal of Constructional Steel Research",
+        "Engineering Structures",
+        "Journal of Structural Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-3-1-2": {
+    "nodeId": "civil-3-1-2",
+    "title": "钢梁整体稳定",
+    "englishTitle": "Lateral-Torsional Buckling of Steel Beams",
+    "breadcrumb": [
+      "土木工程",
+      "钢与组合结构",
+      "钢构件"
+    ],
+    "analogy": "把一把薄钢直尺立着当小桥架在两摞书上，手指从正上方往下按，直尺不会老老实实只往下弯，按到一定力道它会突然一边往侧面甩出、一边整根拧成麻花（弯扭屈曲）。钢梁整体稳定专门算清无支撑跨度多长会拧麻花，以及每隔多远加一道侧向拉条就能把它牢牢扶正。",
+    "workflow": {
+      "input": "工字形钢梁截面尺寸、受压翼缘侧向无支撑长度、荷载作用点高度（上/下翼缘）及弯矩梯度",
+      "action": "推导并求解弯扭屈曲微分方程提取临界弯矩 Mcr，并用三维有限元（GMNIA）计入残余应力对比规范稳定系数",
+      "output": "不同弯矩梯度与荷载位置下的整体稳定系数 φb 曲线、临界侧向支撑间距及支撑所需刚度门槛"
+    },
+    "researchStyle": [
+      {
+        "label": "稳定理论与有限元模拟",
+        "percentage": 55
+      },
+      {
+        "label": "规范柱/梁子曲线对比",
+        "percentage": 30
+      },
+      {
+        "label": "侧向支撑刚度参数分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：LATERAL-TORSIONAL BUCKLING ANALYSIS OF ASYMMETRIC THIN-WALLED BEAMS (2026)",
+        "url": "https://openalex.org/W7214332921",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Buckling",
+        "url": "https://en.wikipedia.org/wiki/Buckling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "钢结构设计原理（稳定）",
+        "材料力学（弯曲与约束扭转）",
+        "ANSYS / Abaqus / Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "解析计算与三维壳单元单梁弯扭屈曲仿真均可在普通多核电脑快速完成",
+      "topVenues": [
+        "Journal of Constructional Steel Research",
+        "Engineering Structures",
+        "Thin-Walled Structures",
+        "Journal of Structural Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-3-2-1": {
+    "nodeId": "civil-3-2-1",
+    "title": "节点转动刚度",
+    "englishTitle": "Semi-Rigid Steel Joint Rotational Stiffness",
+    "breadcrumb": [
+      "土木工程",
+      "钢与组合结构",
+      "节点与组合梁"
+    ],
+    "analogy": "教科书常把梁柱接头简化成两种极端：要么像焊死铁块纹丝不动（刚接），要么像门合页完全松垮（铰接）。但现实中绝大多数螺栓端板连接都介于两者之间——受力会微微张开转个小角度（半刚性）。节点转动刚度把端板、螺栓和柱翼缘拆成一组串联弹簧，算出真实的弯矩-转角关系，让整栋楼的内力分配不再失真。",
+    "workflow": {
+      "input": "外伸端板或顶底角钢节点几何尺寸、端板厚度、高强螺栓排布与预紧力及钢材材性",
+      "action": "依据欧洲规范组件法（Component Method）组装等效弹簧刚度，结合 Abaqus 接触模型提取 M-θ 全曲线",
+      "output": "节点初始转动刚度、极限抗弯承载力、弯矩-转角分类区间（刚/半刚/铰）及耗能延性评估"
+    },
+    "researchStyle": [
+      {
+        "label": "组件法弹簧模型推导",
+        "percentage": 45
+      },
+      {
+        "label": "带螺栓接触的精细有限元",
+        "percentage": 40
+      },
+      {
+        "label": "节点试验 M-θ 曲线校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Analysis of the Behaviour of Semi Rigid Steel End Plate Connections (2018)",
+        "url": "https://openalex.org/W2789939557",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Structural steel",
+        "url": "https://en.wikipedia.org/wiki/Structural_steel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "钢结构连接设计",
+        "结构力学",
+        "Abaqus / ANSYS 接触建模与 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "组件法编程仅需电脑；带螺栓预紧与滑移的精细有限元仿真需 16GB+ 内存多核电脑",
+      "topVenues": [
+        "Journal of Constructional Steel Research",
+        "Engineering Structures",
+        "Journal of Structural Engineering (ASCE)",
+        "Steel and Composite Structures"
+      ]
+    }
+  },
+  "civil-3-2-2": {
+    "nodeId": "civil-3-2-2",
+    "title": "组合梁界面滑移",
+    "englishTitle": "Steel-Concrete Composite Beam Interface Slip",
+    "breadcrumb": [
+      "土木工程",
+      "钢与组合结构",
+      "节点与组合梁"
+    ],
+    "analogy": "把两块薄木板松松叠在一起架桥，一踩就各弯各的、两端互相错开；如果用一排钉子把它们钉死，瞬间变成一块硬得多的厚木板。钢-混凝土组合梁靠焊在钢梁上的栓钉拉住混凝土板，因为栓钉自身有弹性变形，交界面总会有一点点“错动滑移”，直接决定梁到底会多弯下去多少。",
+    "workflow": {
+      "input": "混凝土翼板与钢梁截面参数、栓钉推出试验（Push-out）荷载-滑移曲线及剪力连接度 η",
+      "action": "基于 Newmark 弹性部分剪力连接理论求解微分方程，并用有限元非线性弹簧模拟不同连接度下的挠度",
+      "output": "沿梁跨界面相对滑移分布、截面应变阶跃图、考虑滑移后的折减抗弯刚度与附加挠度比例"
+    },
+    "researchStyle": [
+      {
+        "label": "部分交互理论解析建模",
+        "percentage": 50
+      },
+      {
+        "label": "有限元连接件弹簧仿真",
+        "percentage": 35
+      },
+      {
+        "label": "推出与简支梁试验校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Derivation of the exact stiffness matrix for a two-layer Timoshenko beam element with partial interaction (2010)",
+        "url": "https://openalex.org/W2162237818",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Composite construction",
+        "url": "https://en.wikipedia.org/wiki/Composite_construction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学与组合结构基础",
+        "常微分方程求解",
+        "Python / MATLAB / OpenSees"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "Newmark 解析解与 OpenSees 双梁-弹簧非线性仿真均可在普通电脑轻松运行",
+      "topVenues": [
+        "Engineering Structures",
+        "Journal of Constructional Steel Research",
+        "Journal of Structural Engineering (ASCE)",
+        "Steel and Composite Structures"
+      ]
+    }
+  },
+  "civil-4-1-1": {
+    "nodeId": "civil-4-1-1",
+    "title": "软土固结沉降",
+    "englishTitle": "Soft Clay Consolidation & Settlement Analysis",
+    "breadcrumb": [
+      "土木工程",
+      "岩土工程",
+      "土体行为"
+    ],
+    "analogy": "用力按一块吸满水的湿海绵，起初手指感到的是海绵里水压顶回来的力，海绵并不会马上变薄；只有等水顺着微孔一点点挤干，海绵骨架才会慢慢压实。在沿海软粘土上盖楼修路也一样，软土固结沉降算清地下水要几年才能排完，以及加插排水板能把沉降提前多少年压稳。",
+    "workflow": {
+      "input": "饱和软土层厚、渗透系数、压缩系数、固结系数 Cv、地表堆载历程及排水边界（单/双面）",
+      "action": "求解太沙基一维及巴伦径向竖井固结方程（或有限差分非线性大应变模型），耦合现场沉降观测曲线反演 Cv",
+      "output": "超静孔隙水压力时空消散云图、固结度与累计沉降-时间曲线及工后残余沉降预警"
+    },
+    "researchStyle": [
+      {
+        "label": "渗流-固结偏微分求解",
+        "percentage": 55
+      },
+      {
+        "label": "现场监测曲线拟合反演",
+        "percentage": 30
+      },
+      {
+        "label": "室内一维固结仪试验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：1923–2023: One Century since Formulation of the Effective Stress Principle, the Consolidation Theory and Fluid–Porous-Solid Interaction Models (2022)",
+        "url": "https://openalex.org/W4308517599",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Soil consolidation",
+        "url": "https://en.wikipedia.org/wiki/Soil_consolidation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土力学（有效应力与固结）",
+        "偏微分方程有限差分",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "解析与有限差分固结计算仅需普通电脑；配合公开路堤/机场软基沉降案例即可验证",
+      "topVenues": [
+        "Géotechnique",
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)",
+        "Computers and Geotechnics",
+        "Canadian Geotechnical Journal"
+      ]
+    }
+  },
+  "civil-4-1-2": {
+    "nodeId": "civil-4-1-2",
+    "title": "砂土剪胀特性",
+    "englishTitle": "Sand Dilatancy & Critical State Soil Mechanics",
+    "breadcrumb": [
+      "土木工程",
+      "岩土工程",
+      "土体行为"
+    ],
+    "analogy": "光脚踩在海边紧实的湿沙上，脚印周围的沙子竟会瞬间变干发白！因为挤得严丝合缝的密砂颗粒想互相错动（剪切），必须先互相爬到对方头顶，反而把整体体积撑大、把水吸进缝里（剪胀）；而松砂一搓则会塌陷压密。砂土剪胀特性决定地震时松砂会不会瞬间液化成流沙。",
+    "workflow": {
+      "input": "不同相对密度与围压下的砂土三轴排水/不排水剪切试验数据（偏应力、轴应变、体应变/孔压）",
+      "action": "引入临界状态线（CSL）与状态参数 ψ，标定 Rowe 剪胀方程或 SANISAND 塑性本构模拟多条应力路径",
+      "output": "松砂/密砂的应力-应变与体变曲线、相变点与峰值摩擦角关系及不排水静态液化敏感性评估"
+    },
+    "researchStyle": [
+      {
+        "label": "临界状态本构建模与积分",
+        "percentage": 55
+      },
+      {
+        "label": "三轴试验数据库参数标定",
+        "percentage": 30
+      },
+      {
+        "label": "离散元颗粒尺度的机理分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：LVII. On the dilatancy of media composed of rigid particles in contact. With experimental illustrations (1885)",
+        "url": "https://zenodo.org/records/1431173",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dilatancy (granular material)",
+        "url": "https://en.wikipedia.org/wiki/Dilatancy_(granular_material)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土力学（抗剪强度与三轴）",
+        "弹塑性力学基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 Toyoura 砂等经典公开三轴试验数据集与单元测试程序即可在普通电脑深入研究",
+      "topVenues": [
+        "Géotechnique",
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)",
+        "International Journal for Numerical and Analytical Methods in Geomechanics",
+        "Computers and Geotechnics"
+      ]
+    }
+  },
+  "civil-4-2-1": {
+    "nodeId": "civil-4-2-1",
+    "title": "群桩沉降分析",
+    "englishTitle": "Pile Group Settlement & Pile-Soil Interaction",
+    "breadcrumb": [
+      "土木工程",
+      "岩土工程",
+      "地基基础"
+    ],
+    "analogy": "往松软的蛋糕里插一根牙签能轻松顶住一块糖，但如果把十根牙签紧挨着插成一束，它们能顶的重量却远不到十倍，沉降反倒大得多。因为每根桩压下去都会把周围一圈泥土往下带，邻桩的“下沉漏斗”叠加在一起互相拖累。群桩沉降分析就是算清桩距、桩长和承台如何分担荷载，避免大楼中心下凹成锅底。",
+    "workflow": {
+      "input": "分层土体弹性模量与泊松比、单桩桩径桩长、群桩排列与桩距比（s/d）及上部总荷载",
+      "action": "采用 Poulos 相互作用因子叠加法、Mindlin 弹性解或三维桩-土接触有限元对比群桩与单桩沉降比",
+      "output": "群桩总沉降与差异沉降分布、各角桩/边桩/中心桩荷载分担比（马鞍形）及变刚度调平优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "桩土相互作用数值建模",
+        "percentage": 55
+      },
+      {
+        "label": "桩距与变刚度参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "现场静载试桩案例校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Simplified method for estimating settlement of disconnected piled raft foundations based on a finite element approach using interaction factors (2025)",
+        "url": "https://openalex.org/W4409908705",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Piling",
+        "url": "https://en.wikipedia.org/wiki/Piling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "基础工程（桩基础）",
+        "弹性力学基础",
+        "Python / MATLAB 或 PLAXIS / Abaqus"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "Mindlin 弹性叠加法在普通电脑秒级求解；三维实体群桩-土有限元需多核工作站",
+      "topVenues": [
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)",
+        "Computers and Geotechnics",
+        "Canadian Geotechnical Journal",
+        "Géotechnique"
+      ]
+    }
+  },
+  "civil-4-2-2": {
+    "nodeId": "civil-4-2-2",
+    "title": "基坑变形预测",
+    "englishTitle": "Deep Excavation Deformation Prediction & Monitoring",
+    "breadcrumb": [
+      "土木工程",
+      "岩土工程",
+      "地基基础"
+    ],
+    "analogy": "在高楼林立的市中心往下挖二十米深的地铁基坑，就像在拥挤的书架中间抽走几本书，四周的泥土和老楼会拼命往坑里挤，把挡土墙挤成一个向外鼓的“大肚子”。基坑变形预测结合施工开挖步序、土层软硬和现场测斜仪每天传回来的数据，提前预判墙体会鼓到多远，及时架撑拦住险情。",
+    "workflow": {
+      "input": "基坑开挖深度与分步工况、土层小应变刚度参数、支护桩墙刚度、支撑位置及历史测斜仪时序",
+      "action": "运行硬化土小应变（HSS）有限元步进开挖仿真，或结合 LSTM/卡尔曼滤波用实时监测数据滚动修正预测",
+      "output": "不同开挖步下的围护墙侧移“鼓肚”剖面、坑外地表沉降槽及超警戒值提前预警窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "岩土有限元/时序数据融合",
+        "percentage": 50
+      },
+      {
+        "label": "现场监测反演与动态更新",
+        "percentage": 30
+      },
+      {
+        "label": "经验包络数据库统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Field tests on performance of diaphragm wall for an ultra-deep excavation in Shanghai soft ground (2024)",
+        "url": "https://openalex.org/W7128550313",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：地下连续墙",
+        "url": "https://zh.wikipedia.org/wiki/%E5%9C%B0%E4%B8%8B%E8%BF%9E%E7%BB%AD%E5%A2%99",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土力学与基坑支护基础",
+        "有限元（PLAXIS）或机器学习",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托公开全球深基坑实测变形数据库或二维 PLAXIS/Python 时序模型即可在电脑完成",
+      "topVenues": [
+        "Computers and Geotechnics",
+        "Tunnelling and Underground Space Technology",
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)",
+        "Automation in Construction"
+      ]
+    }
+  },
+  "civil-5-1-1": {
+    "nodeId": "civil-5-1-1",
+    "title": "连续梁温度响应",
+    "englishTitle": "Thermal Response & Gradient Effects in Continuous Bridges",
+    "breadcrumb": [
+      "土木工程",
+      "桥梁工程",
+      "桥梁结构"
+    ],
+    "analogy": "大夏天烈日暴晒沥青桥面，箱梁顶板滚烫到 60 度，底板藏在阴影里只有 30 度；上热下冷让整座桥像一片受热的薯片想要向上拱起。因为连续梁被多个桥墩紧紧按住，想弯弯不动，反而在腹板和支座里憋出堪比重型卡车车队的巨大温度内力。",
+    "workflow": {
+      "input": "箱梁截面尺寸、混凝土热膨胀系数、昼夜太阳辐射/气温记录及桥面伸缩缝支座位移时序",
+      "action": "建立二维热传导-结构热力耦合有限元模型，对比规范竖向温度梯度与实测非线性梯度下的次内力",
+      "output": "截面自应力与次弯矩分布、梁端伸缩缝昼夜位移-温度滞回环及支座卡阻异常诊断阈值"
+    },
+    "researchStyle": [
+      {
+        "label": "热-力耦合有限元仿真",
+        "percentage": 45
+      },
+      {
+        "label": "实桥监测温差数据回归",
+        "percentage": 35
+      },
+      {
+        "label": "规范梯度模型对比校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Investigation on the Through-Thickness Temperature Gradient and Thermal Stress of Concrete Box Girders (2023)",
+        "url": "https://openalex.org/W4388795881",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Box girder bridge",
+        "url": "https://en.wikipedia.org/wiki/Box_girder_bridge",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "桥梁工程与结构力学",
+        "传热学基础（日照辐射）",
+        "ANSYS / Midas Civil / Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "热力耦合分析及实桥公开伸缩缝/温度监测数据统计均可在普通电脑完成",
+      "topVenues": [
+        "Journal of Bridge Engineering (ASCE)",
+        "Engineering Structures",
+        "Structure and Infrastructure Engineering",
+        "Structural Health Monitoring"
+      ]
+    }
+  },
+  "civil-5-1-2": {
+    "nodeId": "civil-5-1-2",
+    "title": "斜拉桥索力估计",
+    "englishTitle": "Stay Cable Tension Estimation via Vibration Frequency",
+    "breadcrumb": [
+      "土木工程",
+      "桥梁工程",
+      "桥梁结构"
+    ],
+    "analogy": "弹吉他时琴弦拧得越紧，发出的音调越高；斜拉桥几百米长的钢索就是放大版的巨型琴弦，只要在索上贴一颗加速度计听它的微风振动频率，就能反算出几百吨的拉力。不过真钢索又粗又重，既会像晾衣绳一样微微下垂（垂度），又不像纯丝线那样毫无抗弯硬度，必须把这两项纠偏才能测准。",
+    "workflow": {
+      "input": "斜拉索长度、单位长度质量、抗弯刚度 EI、倾角及现场拾取的多阶环境振动加速度频谱",
+      "action": "识别多阶固有频率峰值，对比简单弦理论、计入垂度（Irvine 参数）与抗弯刚度的 Zui/方志修正公式或有限元反演",
+      "output": "单根斜拉索精确拉力估计值、垂度与刚度误差修正量及全桥索力均匀度/松弛告警报表"
+    },
+    "researchStyle": [
+      {
+        "label": "振动频谱识别与公式反演",
+        "percentage": 55
+      },
+      {
+        "label": "垂度/刚度/阻尼器修正",
+        "percentage": 30
+      },
+      {
+        "label": "实桥拉索测试数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "经典论文",
+        "title": "论文：Estimation of cable tension force using the frequency-based system identification method (2007)",
+        "url": "https://openalex.org/W2053198125"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Cable-stayed bridge",
+        "url": "https://en.wikipedia.org/wiki/Cable-stayed_bridge"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学（弦/梁振动）",
+        "信号处理（FFT 峰值识别）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托公开斜拉桥拉索振动数据集或手机/微型加速度计测试，在普通电脑即可完成反演",
+      "topVenues": [
+        "Journal of Bridge Engineering (ASCE)",
+        "Mechanical Systems and Signal Processing",
+        "Engineering Structures",
+        "Journal of Sound and Vibration"
+      ]
+    }
+  },
+  "civil-5-2-1": {
+    "nodeId": "civil-5-2-1",
+    "title": "车桥耦合振动",
+    "englishTitle": "Vehicle-Bridge Interaction (VBI) & Dynamic Impact",
+    "breadcrumb": [
+      "土木工程",
+      "桥梁工程",
+      "车辆与桥梁"
+    ],
+    "analogy": "重卡车飞速驶过桥梁时，并不是一块安静滑动的铁疙瘩：车轮压过桥面坑洼时，车身在弹簧悬架上上下颠簸，把桥面砸出波浪；桥面一晃又反过来把卡车弹得更欢。车桥耦合振动把车和桥写进同一套随时间移动的动力学方程，算出高速行车到底比停车静止多出多少冲击放大（冲击系数）。",
+    "workflow": {
+      "input": "桥梁有限元质量/刚度矩阵、ISO 8608 路面不平度等级谱、车辆质量/悬架刚度阻尼及行车速度",
+      "action": "组装时变车桥耦合运动方程，采用 Newmark-β 或分离迭代法求解不同车速与路面粗糙度下的动力响应",
+      "output": "跨中动挠度/加速度时程、动力放大/冲击系数（IM）曲线及高铁/公路共振临界车速区间"
+    },
+    "researchStyle": [
+      {
+        "label": "耦合动力学方程数值积分",
+        "percentage": 60
+      },
+      {
+        "label": "车速与路谱参数扫掠",
+        "percentage": 25
+      },
+      {
+        "label": "间接桥梁测频（iSHM）探索",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Coupled Dynamics of Vehicle‐Bridge Interaction System Using High Efficiency Method (2021)",
+        "url": "https://openalex.org/W3193047476",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Optimization of Multiple Tuned Mass Dampers for Road Bridges Taking into Account Bridge‐Vehicle Interaction, Random Pavement Roughness, and Uncertainties (2021)",
+        "url": "https://openalex.org/W3155762688",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学（Newmark-β）",
+        "有限元基础",
+        "MATLAB / Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯多体-结构耦合数值仿真，普通电脑即可编写并运行 1/4 车或整车-简支/连续梁耦合程序",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Engineering Structures",
+        "Journal of Bridge Engineering (ASCE)",
+        "Mechanical Systems and Signal Processing"
+      ]
+    }
+  },
+  "civil-5-2-2": {
+    "nodeId": "civil-5-2-2",
+    "title": "桥面疲劳评估",
+    "englishTitle": "Bridge Deck Fatigue Life & Traffic Load Spectra",
+    "breadcrumb": [
+      "土木工程",
+      "桥梁工程",
+      "车辆与桥梁"
+    ],
+    "analogy": "反复徒手弯折一根回形针，每次力气远不到掰断它的程度，可来回折几十次它还是“啪”地断了。正交异性钢桥面板的焊缝每天被成千上万辆货车车轮反复碾压，也会悄悄萌生疲劳裂纹。桥面疲劳评估用雨流计数法清点车流留下的大小应力循环，结合累积损伤法则推算焊缝还能撑多少年。",
+    "workflow": {
+      "input": "动态称重系统（WIM）实测交通轴重谱、焊缝细节应力影响面及实测/仿真长期应力时程",
+      "action": "执行雨流计数法提取应力幅直方图，依据 S-N 曲线与 Miner 线性累积损伤准则估算疲劳损伤度",
+      "output": "不同车道焊缝细节的等效应力幅、剩余疲劳寿命预测（年）及超载车辆管控降损量化收益"
+    },
+    "researchStyle": [
+      {
+        "label": "雨流计数与疲劳损伤计算",
+        "percentage": 50
+      },
+      {
+        "label": "WIM 交通荷载谱统计建模",
+        "percentage": 30
+      },
+      {
+        "label": "焊接细节局部有限元影响面",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Experimental Investigation on Fatigue Improvement of Orthotropic Steel Bridge Deck Using Steel Fiber Reinforced Concrete (2023)",
+        "url": "https://openalex.org/W4385189225",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Orthotropic deck",
+        "url": "https://en.wikipedia.org/wiki/Orthotropic_deck",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "钢结构与疲劳断裂基础",
+        "概率统计（混合分布）",
+        "Python（fatpack / rainflow 库）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托公开公路 WIM 交通流或实桥应变监测数据集即可在普通电脑完成全流程寿命评估",
+      "topVenues": [
+        "Engineering Structures",
+        "International Journal of Fatigue",
+        "Journal of Bridge Engineering (ASCE)",
+        "Structure and Infrastructure Engineering"
+      ]
+    }
+  },
+  "civil-6-1-1": {
+    "nodeId": "civil-6-1-1",
+    "title": "衬砌受力分析",
+    "englishTitle": "Tunnel Lining Mechanics & Ground-Structure Interaction",
+    "breadcrumb": [
+      "土木工程",
+      "隧道与地下工程",
+      "隧道结构"
+    ],
+    "analogy": "把一枚鸡蛋埋进沙堆里，如果四周沙子紧紧托住它，它能扛住极大重量；要是只拿重物压在蛋顶而两侧悬空，蛋壳立刻扁裂。地铁和山岭隧道的混凝土衬砌同理：它既是承受岩石土压的壳，又靠变形去借周围土体的被动反力（地层-结构交互），这门研究算清衬砌各处究竟受压还是受拉。",
+    "workflow": {
+      "input": "隧道埋深与断面形状、围岩分级/弹性抗力系数、水土压力分布及混凝土衬砌厚度配筋",
+      "action": "对比经典荷载-结构法（弹性地基梁-只受压弹簧）与二维地层-结构连续介质接触有限元模型",
+      "output": "衬砌全环轴力、弯矩、剪力极坐标包络图、最大安全系数位置及围岩侧压力系数敏感性曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "地层-结构有限元仿真",
+        "percentage": 55
+      },
+      {
+        "label": "荷载-结构与规范方法对比",
+        "percentage": 30
+      },
+      {
+        "label": "埋深与侧压系数参数分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Observed Ground Pressure Acting on the Lining of a Large‐Diameter Shield Tunnel in Sandy Stratum under High Water Pressure (2020)",
+        "url": "https://openalex.org/W3010558869",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tunnel",
+        "url": "https://en.wikipedia.org/wiki/Tunnel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "隧道工程与土力学",
+        "结构力学与有限元基础",
+        "Abaqus / FLAC3D / PLAXIS / Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维隧道横断面弹塑性仿真与梁-弹簧模型在普通多核电脑即可快速运行",
+      "topVenues": [
+        "Tunnelling and Underground Space Technology",
+        "Computers and Geotechnics",
+        "Rock Mechanics and Rock Engineering",
+        "Underground Space"
+      ]
+    }
+  },
+  "civil-6-1-2": {
+    "nodeId": "civil-6-1-2",
+    "title": "管片接缝变形",
+    "englishTitle": "Shield Tunnel Segment Joint Deformation & Ovalization",
+    "breadcrumb": [
+      "土木工程",
+      "隧道与地下工程",
+      "隧道结构"
+    ],
+    "analogy": "盾构地铁隧道并不是一根整体浇筑的圆管，而是像拼巨型圆桶积木一样，用几块弧形混凝土管片靠螺栓一圈圈拧起来的。一旦上方堆土或旁边挖基坑，圆环被压成扁椭圆（收敛变形），最脆弱的地方往往是管片之间的接缝——张开几毫米就会挤破止水胶条漏泥沙、压碎混凝土边缘。",
+    "workflow": {
+      "input": "管片外径/厚度/分块方式、纵缝螺栓规格、非线性接头弯矩-转角曲线及地表堆载/卸载工况",
+      "action": "搭建梁-非线性转动弹簧衬砌环模型，对比通缝与错缝拼装下的整环刚度折减与接缝张开量",
+      "output": "不同堆载下的隧道水平椭圆度（ΔD/D）、各接缝张开宽度/转角曲线及防水失效临界收敛值"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性接头弹簧环建模",
+        "percentage": 55
+      },
+      {
+        "label": "精细实体接缝局部仿真",
+        "percentage": 30
+      },
+      {
+        "label": "足尺整环试验数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Study on Mechanical Characteristics of Segmental Joints of a Large-Diameter Shield Tunnel under Ultrahigh Water Pressure (2021)",
+        "url": "https://openalex.org/W4200068080",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tunnel boring machine",
+        "url": "https://en.wikipedia.org/wiki/Tunnel_boring_machine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "盾构隧道结构基础",
+        "结构力学与非线性弹簧",
+        "Abaqus / ANSYS / OpenSees"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "梁-弹簧整环模型普通电脑秒级求解；单环精细接触三维实体仿真需多核电脑",
+      "topVenues": [
+        "Tunnelling and Underground Space Technology",
+        "Engineering Structures",
+        "Computers and Geotechnics",
+        "Underground Space"
+      ]
+    }
+  },
+  "civil-6-2-1": {
+    "nodeId": "civil-6-2-1",
+    "title": "地表沉降槽拟合",
+    "englishTitle": "Tunnelling-Induced Ground Settlement Trough (Peck)",
+    "breadcrumb": [
+      "土木工程",
+      "隧道与地下工程",
+      "地层响应"
+    ],
+    "analogy": "在沙滩地下水平钻出一根隧道，隧道正上方的地面会顺势陷下一条两边对称、酷似倒扣正态分布钟形曲线的浅浅凹槽（Peck 沉降槽）。凹槽有多深取决于挖土时多掏掉的“地层损失”，有多宽则取决于土质软硬和埋深。沉降槽拟合用少量监测点倒推出这两个核心参数，为全线掘进调压保驾护航。",
+    "workflow": {
+      "input": "盾构推进横向多测点水准仪沉降实测数据、隧道半径、轴线埋深及土舱压力/注浆量记录",
+      "action": "采用线性化回归与非线性最小二乘拟合 Peck 高斯公式及修正随机介质理论，提取地层损失率与槽宽系数",
+      "output": "双线/单线叠加沉降槽预测曲线、地层损失率 Vl 与反弯点宽度 i 分布及置信区间评估"
+    },
+    "researchStyle": [
+      {
+        "label": "经验/解析公式回归拟合",
+        "percentage": 50
+      },
+      {
+        "label": "多工程案例参数统计",
+        "percentage": 30
+      },
+      {
+        "label": "双线叠加与掘进参数关联",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Ground movement induced by triple stacked tunneling with different construction sequences (2022)",
+        "url": "https://openalex.org/W4223925555",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Subsidence",
+        "url": "https://en.wikipedia.org/wiki/Subsidence",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土力学与隧道工程基础",
+        "非线性回归与概率统计",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托文献汇编的全球数百条盾构隧道实测地表沉降断面即可在普通电脑开展研究",
+      "topVenues": [
+        "Tunnelling and Underground Space Technology",
+        "Canadian Geotechnical Journal",
+        "Géotechnique",
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-6-2-2": {
+    "nodeId": "civil-6-2-2",
+    "title": "邻近建筑变形",
+    "englishTitle": "Adjacent Building Deformation & Tilt Assessment",
+    "breadcrumb": [
+      "土木工程",
+      "隧道与地下工程",
+      "地层响应"
+    ],
+    "analogy": "如果一栋老砖楼整体平平整整往下沉 5 厘米，门窗照样能开关；但如果左半边沉了 5 厘米、右半边只沉 1 厘米，整面墙就会像被拧斜的扑克牌一样裂开斜口子。邻近建筑变形把“建筑自身刚度能扛住多少”放进隧道沉降槽里评估，分级预警老房是仅仅掉墙皮还是面临结构危险。",
+    "workflow": {
+      "input": "建筑长高比、基础形式、墙体等效刚度、与隧道/基坑的相对偏距及自由场地沉降/水平位移槽",
+      "action": "运用 Burland-Wroth 临界拉应变法与 Potts-Addenbrooke 相对刚度修正法，计算挠曲比与最大拉应变",
+      "output": "建筑倾斜率、差异沉降、0–5 级损伤风险等级划分及隔断桩/跟踪注浆保护阈值建议"
+    },
+    "researchStyle": [
+      {
+        "label": "两阶段土-结构交互建模",
+        "percentage": 50
+      },
+      {
+        "label": "相对刚度修正与损伤分级",
+        "percentage": 30
+      },
+      {
+        "label": "实测倾斜监测案例对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Ground Settlement-Induced Building Damage Assessment With Modified Lanczos Algorithm and Extreme Learning Machine (2022)",
+        "url": "https://openalex.org/W4214574755",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Settlement (structural)",
+        "url": "https://en.wikipedia.org/wiki/Settlement_(structural)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "基础工程与结构力学",
+        "隧道地层沉降基础",
+        "Python / MATLAB 或有限元"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "两阶段简化解析法（自由场+弹性梁/等效板）仅需普通电脑，适合批量城区风险筛查",
+      "topVenues": [
+        "Tunnelling and Underground Space Technology",
+        "Géotechnique",
+        "Engineering Structures",
+        "Journal of Geotechnical and Geoenvironmental Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-7-1-1": {
+    "nodeId": "civil-7-1-1",
+    "title": "路基水热迁移",
+    "englishTitle": "Subgrade Hydro-Thermal Migration & Freeze-Thaw",
+    "breadcrumb": [
+      "土木工程",
+      "道路工程",
+      "路基路面"
+    ],
+    "analogy": "东北和青藏高原的公路冬天常常鼓成波浪（冻胀），开春又瞬间烂成泥潭（翻浆）。因为土壤一结冰就像一块强力抽水海绵，顺着温差把地下深处的液态水一路吸上来冻成厚冰层；春天冰融化却被下面冻土挡住排不出去。路基水热迁移同时追踪温度、水分和冰的流动，帮高寒公路挡住这场年度折腾。",
+    "workflow": {
+      "input": "路基土水分特征曲线、未冻水含量-温度关系、导热/渗透系数及全年地表冻融气温序列",
+      "action": "在 COMSOL 中耦合含相变潜热的傅里叶导热方程与 Richards 非饱和渗流方程进行多年冻融仿真",
+      "output": "不同深度处的温度、含水率与含冰量时空演化云图、最大冻深及隔水/保温板抑胀效果对比"
+    },
+    "researchStyle": [
+      {
+        "label": "水-热-冰多场耦合仿真",
+        "percentage": 55
+      },
+      {
+        "label": "土水参数与冻融敏感性",
+        "percentage": 25
+      },
+      {
+        "label": "寒区路基监测数据校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Vapour-Driven Moisture Flux in Frozen Road Subgrades (2026)",
+        "url": "https://openalex.org/W7161135179",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ice lens",
+        "url": "https://en.wikipedia.org/wiki/Ice_lens",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土力学（非饱和土渗流）",
+        "传热学（相变导热）",
+        "COMSOL / Python 偏微分求解"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维土柱与二维路基断面水热耦合仿真可在普通多核电脑完成",
+      "topVenues": [
+        "Cold Regions Science and Technology",
+        "Transportation Geotechnics",
+        "International Journal of Pavement Engineering",
+        "Computers and Geotechnics"
+      ]
+    }
+  },
+  "civil-7-1-2": {
+    "nodeId": "civil-7-1-2",
+    "title": "路面层间响应",
+    "englishTitle": "Multilayer Elastic Pavement Response & Interlayer Bonding",
+    "breadcrumb": [
+      "土木工程",
+      "道路工程",
+      "路基路面"
+    ],
+    "analogy": "高速公路不是一块单薄的沥青皮，而是面层、基层、底基层和土基一层压一层的“千层酥”，好把卡车轮下集中的重压一层层摊平。但如果沥青层和下面基层之间的粘层油没粘牢、一刹车就打滑错动，底部的拉应变会瞬间暴涨两三倍，路面很快碎成网裂。路面层间响应正是靠多层弹性理论算出这份应力重新分配。",
+    "workflow": {
+      "input": "各结构层厚度、弹性模量、泊松比、层间粘结滑移系数及标准双轮单轴接地压强",
+      "action": "基于 Burmister 多层弹性体系（Hankel 积分）或三维有限元，扫描从完全连续到完全光滑的层间状态",
+      "output": "弯沉盆曲线、沥青层底最大拉应变、土基顶面压应变分布及层间脱空导致的疲劳寿命折减倍数"
+    },
+    "researchStyle": [
+      {
+        "label": "多层弹性理论与有限元",
+        "percentage": 55
+      },
+      {
+        "label": "层间粘结参数敏感性分析",
+        "percentage": 30
+      },
+      {
+        "label": "FWD 落锤弯沉盆对比",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Influence of asphalt visco-elastic properties on flexible pavement performance (2016)",
+        "url": "https://openalex.org/W2587504371",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Road surface",
+        "url": "https://en.wikipedia.org/wiki/Road_surface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "路基路面工程",
+        "弹性力学基础",
+        "Python / MATLAB（或开源 PyMastic/KENPAVE）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "多层弹性体系数值计算（KENPAVE/PyMastic）仅需普通电脑即可毫秒级求解",
+      "topVenues": [
+        "International Journal of Pavement Engineering",
+        "Road Materials and Pavement Design",
+        "Construction and Building Materials",
+        "Journal of Transportation Engineering, Part B"
+      ]
+    }
+  },
+  "civil-7-2-1": {
+    "nodeId": "civil-7-2-1",
+    "title": "车辙发展预测",
+    "englishTitle": "Asphalt Pavement Rutting Progression Modeling",
+    "breadcrumb": [
+      "土木工程",
+      "道路工程",
+      "路用性能"
+    ],
+    "analogy": "盛夏高温下，沥青路面变得像微微晒软的巧克力糖；重型货车反复压在同一条轮迹带上，把软化的沥青混合料一点点压实并向两边挤出两条深沟（车辙），下雨天积水极易让小轿车打滑漂移。车辙预测把气温分布、混合料粘弹塑性和数百万次累积轴次串起来，预判公路几年后会需要铣刨重铺。",
+    "workflow": {
+      "input": "沥青混合料动模量/重复荷载永久变形参数、路面温度场分 Bin 统计及年累积当量轴次（ESAL）",
+      "action": "校准 MEPDG 力学-经验车辙模型或 Bailey-Norton 蠕变有限元，对比改性沥青与降温措施的抗辙效果",
+      "output": "不同服役年限下的车辙深度演化曲线、各结构层永久变形占比及夏季高温极端工况修正系数"
+    },
+    "researchStyle": [
+      {
+        "label": "力学-经验与蠕变建模",
+        "percentage": 50
+      },
+      {
+        "label": "LTPP 实测路网数据校准",
+        "percentage": 35
+      },
+      {
+        "label": "温度与超载敏感性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Prediction model for rutting of asphalt concrete pavement considering temperature influence (2025)",
+        "url": "https://openalex.org/W4410836073",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rut (roads)",
+        "url": "https://en.wikipedia.org/wiki/Rut_(roads)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "道路建筑材料与路面设计",
+        "粘弹性力学基础",
+        "Python / MATLAB 非线性回归"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托美国 FHWA 长期路面性能（LTPP）免费公开数据库即可在普通电脑完成建模与验证",
+      "topVenues": [
+        "Construction and Building Materials",
+        "International Journal of Pavement Engineering",
+        "Road Materials and Pavement Design",
+        "Transportation Research Record"
+      ]
+    }
+  },
+  "civil-7-2-2": {
+    "nodeId": "civil-7-2-2",
+    "title": "路面平整度评价",
+    "englishTitle": "Pavement Roughness Evaluation & IRI Filtering",
+    "breadcrumb": [
+      "土木工程",
+      "道路工程",
+      "路用性能"
+    ],
+    "analogy": "开在路上颠不颠，光凭司机主观吐槽没法写进验收合同。国际平整度指数（IRI）发明了一辆全世界通用的虚拟“黄金小车”（1/4 车弹簧-阻尼模型），让它以 80 公里时速在激光测出的路面纵断面起伏曲线上跑完一公里，把悬架弹簧上下压缩拉伸的总毫米数加起来，变成一把全球统一的颠簸尺子。",
+    "workflow": {
+      "input": "激光断面仪采集的高密度路面纵向高程剖面序列，或普通车载智能手机三轴加速度与 GPS 速度",
+      "action": "运行 1/4 黄金车状态空间滤波器计算标准 IRI（m/km），并探索用移动平均/小波频谱剥离车速影响",
+      "output": "逐百米路段 IRI 评价分布、导致颠簸的主导空间波长频谱及低成本众包传感估测误差对比"
+    },
+    "researchStyle": [
+      {
+        "label": "状态空间滤波与信号处理",
+        "percentage": 50
+      },
+      {
+        "label": "纵断面与众包数据评测",
+        "percentage": 30
+      },
+      {
+        "label": "养护衰减曲线统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：International Roughness Index specifications around the world (2016)",
+        "url": "https://openalex.org/W2464789202",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：International roughness index",
+        "url": "https://en.wikipedia.org/wiki/International_roughness_index",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（滤波与状态空间）",
+        "车辆振动基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 ProVAL/LTPP 公开纵断面数据，甚至用自己手机放车里录加速度即可开展对比实验",
+      "topVenues": [
+        "Journal of Transportation Engineering, Part B",
+        "International Journal of Pavement Engineering",
+        "Automation in Construction",
+        "Transportation Research Part C"
+      ]
+    }
+  },
+  "civil-8-1-1": {
+    "nodeId": "civil-8-1-1",
+    "title": "层间变形需求",
+    "englishTitle": "Seismic Inter-Story Drift & Response Spectrum Analysis",
+    "breadcrumb": [
+      "土木工程",
+      "防灾减灾",
+      "结构抗震"
+    ],
+    "analogy": "一栋高楼像一根有多种晃动舞姿的弹簧杆：一阶像顺风整体弯腰，二阶像扭成 S 形。地震波来袭时，不同舞姿不会在同一毫秒同时晃到最远端，直接把它们的最大值硬相加会过于保守。层间变形需求先查设计反应谱算出每种舞姿的幅度，再用平方和开方（SRSS/CQC）合理拼出整栋楼哪一层最容易歪超标。",
+    "workflow": {
+      "input": "多自由度结构质量/刚度/阻尼矩阵、规范设计加速度反应谱及真实强震记录（PEER NGA-West2）",
+      "action": "求解特征值提取前 N 阶振型参与质量，实施振型分解反应谱法（SRSS/CQC）并与弹塑性时程分析对比",
+      "output": "各楼层最大层间位移角包络图、高阶振型贡献占比及软弱层突变位置识别报告"
+    },
+    "researchStyle": [
+      {
+        "label": "结构抗震动力学编程",
+        "percentage": 55
+      },
+      {
+        "label": "反应谱与时程分析对比",
+        "percentage": 30
+      },
+      {
+        "label": "高阶振型与选波统计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Modal combination rules in response spectrum analysis: Early history (2020)",
+        "url": "https://openalex.org/W3087610512",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Response spectrum",
+        "url": "https://en.wikipedia.org/wiki/Response_spectrum",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学（多自由度与反应谱）",
+        "工程结构抗震设计",
+        "Python / MATLAB / OpenSees"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 PEER 免费公开强震记录库与开源 OpenSeesPy，在普通电脑即可完成全套抗震计算",
+      "topVenues": [
+        "Earthquake Engineering & Structural Dynamics",
+        "Earthquake Spectra",
+        "Engineering Structures",
+        "Bulletin of Earthquake Engineering"
+      ]
+    }
+  },
+  "civil-8-1-2": {
+    "nodeId": "civil-8-1-2",
+    "title": "隔震效果评价",
+    "englishTitle": "Base Isolation Performance & Equivalent Damping",
+    "breadcrumb": [
+      "土木工程",
+      "防灾减灾",
+      "结构抗震"
+    ],
+    "analogy": "传统抗震是把大楼死死绑在地面上“硬扛”地震；基础隔震则在大楼脚底垫一层由钢板、橡胶和铅芯叠成的柔软“减震气垫”。地震剧烈横晃时，大地在气垫下面狂抖，大楼整体却慢悠悠、轻轻地平移，同时铅芯反复弯曲把地震能量变成热量吃掉，让医院里手术灯和精密仪器稳如泰山。",
+    "workflow": {
+      "input": "上部结构模型、铅芯橡胶支座（LRB）双线性滞回参数、近断层脉冲型与远场地震动记录集",
+      "action": "在 OpenSees 中对比固定基础与隔震结构，并用等效线性化（有效刚度/等效阻尼）校验非线性时程结果",
+      "output": "楼面加速度与层间剪力折减率、隔震层最大水平位移需求及近断层大脉冲下的限位风险评估"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性隔震时程仿真",
+        "percentage": 55
+      },
+      {
+        "label": "等效阻尼简化法对比",
+        "percentage": 25
+      },
+      {
+        "label": "多条地震波统计与脆性",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Hybrid Vibration Control of Hospital Buildings against Earthquake Excitations Using Unbonded Fiber-Reinforced Elastomeric Isolator and Tuned Mass Damper (2023)",
+        "url": "https://openalex.org/W4383535675",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Seismic base isolation",
+        "url": "https://en.wikipedia.org/wiki/Seismic_base_isolation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学与滞回阻尼",
+        "抗震设计基础",
+        "OpenSeesPy / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯非线性动力时程仿真，普通电脑配合 PEER 公开强震动记录即可完成大样本对比",
+      "topVenues": [
+        "Earthquake Engineering & Structural Dynamics",
+        "Soil Dynamics and Earthquake Engineering",
+        "Engineering Structures",
+        "Earthquake Spectra"
+      ]
+    }
+  },
+  "civil-8-2-1": {
+    "nodeId": "civil-8-2-1",
+    "title": "高层风振舒适度",
+    "englishTitle": "Tall Building Wind-Induced Vibration & Comfort",
+    "breadcrumb": [
+      "土木工程",
+      "防灾减灾",
+      "风工程"
+    ],
+    "analogy": "五六百米的摩天大楼哪怕离吹倒还差十万八千里，只要台风天顶楼像摇篮一样来回晃动，人的内耳就会头晕恶心、吊灯乱晃、水杯起波纹。更棘手的是，横风向绕过大楼两侧交替脱落的漩涡（涡激共振）常比正面吹来的风晃得更猛。高层风振舒适度量化顶层峰值加速度，并核算加装调谐质量阻尼器（TMD）大铁球能稳住多少。",
+    "workflow": {
+      "input": "高层建筑自振频率与阻尼比、基本风压与场地粗糙度、Davenport 脉动风谱或风洞同步测压数据",
+      "action": "执行频域随机振动分析（阵风荷载因子法）或时域风振响应模拟，对比有无 TMD/TLCD 时的减振率",
+      "output": "1 年/10 年重现期顶层顺风与横风向峰值加速度、ISO 10137 舒适度达标判定及 TMD 最优调谐参数"
+    },
+    "researchStyle": [
+      {
+        "label": "随机振动与频域风振计算",
+        "percentage": 55
+      },
+      {
+        "label": "风洞公开数据库分析",
+        "percentage": 25
+      },
+      {
+        "label": "TMD 减振参数优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：High-rise timber buildings against wind-induced vibration: A comprehensive study on design criteria, design codes and design cases (2025)",
+        "url": "https://openalex.org/W4416931074",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wind engineering",
+        "url": "https://en.wikipedia.org/wiki/Wind_engineering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学与随机振动基础",
+        "信号处理（功率谱密度）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托东京工艺大学（TPU）免费公开高层建筑气动风洞测压数据库即可在电脑开展研究",
+      "topVenues": [
+        "Journal of Wind Engineering and Industrial Aerodynamics",
+        "Wind and Structures",
+        "Engineering Structures",
+        "Journal of Structural Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-8-2-2": {
+    "nodeId": "civil-8-2-2",
+    "title": "屋面风压分布",
+    "englishTitle": "Roof Wind Pressure Distribution & Aerodynamic Shape",
+    "breadcrumb": [
+      "土木工程",
+      "防灾减灾",
+      "风工程"
+    ],
+    "analogy": "台风掀翻体育场或厂房大屋顶，往往不是从正面把顶“推倒”，而是像机翼产生升力一样，高速气流掠过屋檐时在屋面角部卷起锥形漩涡，产生巨大的向上吸力，把屋面板像撕创可贴一样从边角揭起。屋面风压分布绘制整片屋顶各处的平均与极值风压系数，锁定最危险的“吸力红区”并靠女儿墙打散漩涡。",
+    "workflow": {
+      "input": "建筑高宽比/屋面坡度/女儿墙高度及 TPU/NIST 公开低矮建筑风洞多测点同步压力时程",
+      "action": "计算各测点平均、脉动与非高斯极值风压系数（Cp），对比全风向角包络并做气动外形 CFD 辅助验证",
+      "output": "屋面平均与峰值负压等值线云图、角部高吸力区范围及女儿墙/切角抑涡减压效果评估"
+    },
+    "researchStyle": [
+      {
+        "label": "风洞测压统计与极值估计",
+        "percentage": 55
+      },
+      {
+        "label": "非高斯峰态与风向包络",
+        "percentage": 25
+      },
+      {
+        "label": "CFD 绕流涡系可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Wind tunnel study on the influence of different parapets on the roof pressure distribution of low-rise buildings (2003)",
+        "url": "https://openalex.org/W1994112813"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Pressure coefficient",
+        "url": "https://en.wikipedia.org/wiki/Pressure_coefficient"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学与建筑风工程常识",
+        "概率统计（极值分布/偏度峰度）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 NIST 与 TPU 免费公开风洞测压数据库即可在普通电脑完成全风向风压分布分析",
+      "topVenues": [
+        "Journal of Wind Engineering and Industrial Aerodynamics",
+        "Building and Environment",
+        "Engineering Structures",
+        "Journal of Fluids and Structures"
+      ]
+    }
+  },
+  "civil-9-1-1": {
+    "nodeId": "civil-9-1-1",
+    "title": "低碳混凝土性能",
+    "englishTitle": "Low-Carbon Concrete & Supplementary Cementitious Materials",
+    "breadcrumb": [
+      "土木工程",
+      "土木工程材料",
+      "胶凝材料"
+    ],
+    "analogy": "全球约 8% 的二氧化碳来自烧制水泥熟料。为了给建筑“减脂”，工程师用发电厂废灰（粉煤灰）、钢厂矿渣粉或煅烧黏土（LC3）顶替掉三到五成水泥。不过这些替补队员反应慢热，头几天硬化偏慢，需要耐心等到 28 天甚至半年后才发力；这一方向专门在“降碳最多”和“早期强度够用”间调出最佳配方。",
+    "workflow": {
+      "input": "水泥、粉煤灰、矿渣、水、减水剂配合比、养护龄期与实测抗压强度数据库（如 UCI Concrete）",
+      "action": "建立水化龄期强度增长动力学模型与多目标配比优化（强度 vs 隐含碳排），结合试块抗压测试验证",
+      "output": "不同矿物掺合料替代率下的 3/7/28/90 天强度曲线、碳排放-强度帕累托前沿及推荐配比区间"
+    },
+    "researchStyle": [
+      {
+        "label": "配比数据建模与多目标优化",
+        "percentage": 50
+      },
+      {
+        "label": "水泥胶砂/混凝土试块试验",
+        "percentage": 30
+      },
+      {
+        "label": "隐含碳核算与水化机理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Green cement: Concrete solutions (2013)",
+        "url": "https://openalex.org/W2103558991",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Environmental impact of concrete",
+        "url": "https://en.wikipedia.org/wiki/Environmental_impact_of_concrete",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土木工程材料（水泥水化）",
+        "数理统计与回归/机器学习",
+        "Python / Excel"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托 UCI 等公开混凝土强度数据库即可在电脑开展配比优化；实测需压力试验机与养护室",
+      "topVenues": [
+        "Cement and Concrete Research",
+        "Cement and Concrete Composites",
+        "Construction and Building Materials",
+        "Journal of Cleaner Production"
+      ]
+    }
+  },
+  "civil-9-1-2": {
+    "nodeId": "civil-9-1-2",
+    "title": "再生骨料影响",
+    "englishTitle": "Recycled Aggregate Concrete & ITZ Behavior",
+    "breadcrumb": [
+      "土木工程",
+      "土木工程材料",
+      "胶凝材料"
+    ],
+    "analogy": "把拆迁废混凝土块敲碎当新石子用（再生骨料），既环保又省天然山石；但这些旧石子表面总沾着一层像旧海绵一样疏松多孔的老水泥砂浆。它一方面会把新拌混凝土的水偷偷吸干，另一方面在新旧交界处留下“双层薄弱接缝”（界面过渡区 ITZ）。再生骨料研究通过预吸水或表面强化，把旧石子养回接近新石子的体格。",
+    "workflow": {
+      "input": "再生粗骨料取代率、附着老砂浆含量、吸水率、附加用水量及预处理工艺（碳化/裹浆）数据",
+      "action": "统计分析取代率与抗压/弹模/收缩的定量衰减规律，构建含双界面过渡区的三相细观力学或回归模型",
+      "output": "不同取代率下的力学性能折减预测公式、最优附加水量计算方法及碳化强化增益评估"
+    },
+    "researchStyle": [
+      {
+        "label": "试验数据库统计与回归",
+        "percentage": 50
+      },
+      {
+        "label": "细观三相力学有限元仿真",
+        "percentage": 25
+      },
+      {
+        "label": "骨料吸水与试块力学试验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Effect of recycled coarse aggregate on the new interfacial transition zone concrete (2018)",
+        "url": "https://openalex.org/W2895069179",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Concrete recycling",
+        "url": "https://en.wikipedia.org/wiki/Concrete_recycling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "土木工程材料",
+        "统计回归与数据分析",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托文献整理的大规模再生混凝土公开数据集即可在电脑建模；实测需建材实验室",
+      "topVenues": [
+        "Construction and Building Materials",
+        "Journal of Cleaner Production",
+        "Resources, Conservation and Recycling",
+        "Cement and Concrete Composites"
+      ]
+    }
+  },
+  "civil-9-2-1": {
+    "nodeId": "civil-9-2-1",
+    "title": "氯离子扩散建模",
+    "englishTitle": "Chloride Ion Diffusion & Service Life Modeling",
+    "breadcrumb": [
+      "土木工程",
+      "土木工程材料",
+      "耐久性"
+    ],
+    "analogy": "跨海大桥和冬天撒融雪盐的高架桥，最怕盐分里的氯离子像滴进清水的墨汁一样，日复一日慢慢渗穿混凝土保护层。一旦氯离子冲到钢筋表面并攒够浓度，就会掀掉钢筋的碱性保护膜让它生锈膨胀、撑爆混凝土。氯离子扩散建模用菲克第二定律和时变扩散系数，推算大桥钢筋要过几十年才会开始起锈。",
+    "workflow": {
+      "input": "表面氯离子浓度、初始表观扩散系数、龄期衰减系数、保护层厚度及临界锈蚀浓度分布",
+      "action": "求解菲克第二定律误差函数解（及计入对流与结合效应的数值解），叠加蒙特卡洛抽样计算初锈失效概率",
+      "output": "不同服役年限的氯离子深度剖面、100 年设计寿命所需最小保护层厚度及初锈可靠度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "扩散方程求解与参数拟合",
+        "percentage": 50
+      },
+      {
+        "label": "概率可靠度与寿命预测",
+        "percentage": 35
+      },
+      {
+        "label": "自然暴露取芯剖面校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Chloride ion penetration behaviour in concrete containing an expansive additive and a calcium-aluminate-based additive (2022)",
+        "url": "https://openalex.org/W4224059746",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Concrete degradation",
+        "url": "https://en.wikipedia.org/wiki/Concrete_degradation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "混凝土耐久性基础",
+        "传质（菲克定律）与概率统计",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 Life-365 模型与公开海洋暴露站长期氯离子剖面数据即可在普通电脑完成研究",
+      "topVenues": [
+        "Cement and Concrete Research",
+        "Construction and Building Materials",
+        "Materials and Structures",
+        "Corrosion Science"
+      ]
+    }
+  },
+  "civil-9-2-2": {
+    "nodeId": "civil-9-2-2",
+    "title": "碳化深度预测",
+    "englishTitle": "Concrete Carbonation Depth & Durability Prediction",
+    "breadcrumb": [
+      "土木工程",
+      "土木工程材料",
+      "耐久性"
+    ],
+    "analogy": "新混凝土内部是强碱性，像一层盔甲保护钢筋不生锈；但空气里的二氧化碳会钻进孔隙把碱中和掉（碳化）。有趣的是，太干（缺水）二氧化碳无法反应，太湿（孔隙全堵满水）气体又钻不进去，唯有 50%–70% 的“不干不湿”最容易碳化。碳化深度预测算出这层中和锋面往里推进的速度，守护钢筋盔甲。",
+    "workflow": {
+      "input": "水胶比、矿物掺合料比例、环境 CO2 浓度、相对湿度、暴露时间（t）及实测酚酞碳化深度数据",
+      "action": "对比经典平方根公式（x = k√t）、fib Model Code 概率模型与考虑气候变化 CO2 升温的机器学习模型",
+      "output": "不同湿度与暴露条件下的碳化深度演化曲线、碳化锋面到达钢筋表面的时间分布及气候情景增量"
+    },
+    "researchStyle": [
+      {
+        "label": "反应-扩散与经验模型拟合",
+        "percentage": 50
+      },
+      {
+        "label": "气候变化情景与可靠度",
+        "percentage": 30
+      },
+      {
+        "label": "加速碳化与自然暴露校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Machine Learning Models for Carbonation Depth Prediction in Reinforced Concrete Structures: A Comparative Study (2025)",
+        "url": "https://openalex.org/W4411184472",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Carbonation",
+        "url": "https://en.wikipedia.org/wiki/Carbonation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "混凝土材料化学基础",
+        "概率统计与回归分析",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托文献汇编的数千组自然暴露与加速碳化公开数据即可在普通电脑完成建模与校验",
+      "topVenues": [
+        "Cement and Concrete Research",
+        "Construction and Building Materials",
+        "Cement and Concrete Composites",
+        "Structure and Infrastructure Engineering"
+      ]
+    }
+  },
+  "civil-10-1-1": {
+    "nodeId": "civil-10-1-1",
+    "title": "大体积混凝土温差",
+    "englishTitle": "Mass Concrete Hydration Heat & Thermal Cracking",
+    "breadcrumb": [
+      "土木工程",
+      "施工技术",
+      "建造过程"
+    ],
+    "analogy": "一次性浇筑几米厚的大坝或摩天楼承台，水泥和水反应会放出惊人热量——芯部因为太厚散不出去能憋到 70 度，表面吹着风却凉得快，里涨外缩就像往厚玻璃杯里倒开水，表皮瞬间被拉裂！大体积混凝土温差研究在电脑里算清温度场，靠埋冷却水管、分层浇筑和盖保温棉被把内外温差死死锁在 25 度以内。",
+    "workflow": {
+      "input": "水泥绝热温升曲线、入模温度、环境气温、养护覆盖层传热系数及冷却水管间距与水温流速",
+      "action": "在有限元中求解含时变水化热内热源的瞬态三维导热方程，并耦合龄期弹性模量计算早期热拉应力",
+      "output": "浇筑后 0–28 天芯表温度与温差时程曲线、抗裂安全系数云图及冷却水管最优间距/通水流量方案"
+    },
+    "researchStyle": [
+      {
+        "label": "瞬态水化热-应力有限元",
+        "percentage": 55
+      },
+      {
+        "label": "温控措施参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "工地预埋温度计数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Actual Temperature Evolution of Thick Raft Concrete Foundations and Cracking Risk Analysis (2019)",
+        "url": "https://openalex.org/W2912380920",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mass concrete",
+        "url": "https://en.wikipedia.org/wiki/Mass_concrete",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（非稳态导热）",
+        "混凝土材料与施工技术",
+        "ANSYS / COMSOL / Midas FEA"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "三维对称块体瞬态水化热-应力仿真可在普通多核电脑完成",
+      "topVenues": [
+        "Construction and Building Materials",
+        "Engineering Structures",
+        "Automation in Construction",
+        "Journal of Materials in Civil Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-10-1-2": {
+    "nodeId": "civil-10-1-2",
+    "title": "高层竖向变形",
+    "englishTitle": "Differential Column Shortening in High-Rise Buildings",
+    "breadcrumb": [
+      "土木工程",
+      "施工技术",
+      "建造过程"
+    ],
+    "analogy": "盖一栋三百米超高层时，外圈细长的混凝土柱子和中间粗壮的核心筒压得一样高吗？由于受力大小、含钢率和徐变收缩不同，外柱会比核心筒多压扁好几厘米——如果盖的时候不提前找平，顶层楼板就会歪成滑梯、电梯井卡顿、水平大梁被硬生生掰出额外弯矩。高层竖向变形按盖一层算一层，提前给出每一层的“补高预调值”。",
+    "workflow": {
+      "input": "各楼层逐层施工时间表、柱与核心筒截面配筋率、逐层自重荷载及混凝土徐变收缩时变曲线",
+      "action": "运行逐层激活单元的施工阶段分析（PCA 法或有限元），区分安装前/安装后弹性压缩、收缩与徐变",
+      "output": "不同楼层柱-墙累计及差异竖向缩短曲线、分段预调高（Compensation）施工表及附加弯矩评估"
+    },
+    "researchStyle": [
+      {
+        "label": "施工阶段时变模拟编程",
+        "percentage": 55
+      },
+      {
+        "label": "差异缩短预调策略优化",
+        "percentage": 25
+      },
+      {
+        "label": "实测水准标高数据校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Differential axial shortening and its effects in high rise buildings with composite concrete filled tube columns (2017)",
+        "url": "https://openalex.org/W2607246674",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Skyscraper design and construction",
+        "url": "https://en.wikipedia.org/wiki/Skyscraper_design_and_construction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高层建筑结构与混凝土徐变",
+        "结构力学（施工模拟）",
+        "Python / MATLAB 或 ETABS/Midas"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "逐层缩短一维叠加程序或三维框架-核心筒模型均可在普通电脑快速完成",
+      "topVenues": [
+        "Engineering Structures",
+        "Structural Design of Tall and Special Buildings",
+        "Journal of Structural Engineering (ASCE)",
+        "Automation in Construction"
+      ]
+    }
+  },
+  "civil-10-2-1": {
+    "nodeId": "civil-10-2-1",
+    "title": "构件装配偏差",
+    "englishTitle": "Prefabricated Component Tolerance & Point Cloud QA",
+    "breadcrumb": [
+      "土木工程",
+      "施工技术",
+      "装配建造"
+    ],
+    "analogy": "像搭乐高积木一样在工地拼装工厂预制的混凝土墙板和楼板，如果每一块模具只歪了 2 毫米，拼到第十层累计误差就会让钢筋插不进灌浆套筒、整面幕墙对不上缝。构件装配偏差结合三维激光扫描点云和设计 BIM 模型做“虚拟试拼”，在吊车起吊前就把超差积木挑出来并算清公差链累积。",
+    "workflow": {
+      "input": "工厂预制构件的激光扫描点云、设计 BIM 三维数模及各环节制造/运输/吊装公差分布",
+      "action": "执行 RANSAC+ICP 点云与 BIM 精密配准提取几何与预留孔偏差，并用蒙特卡洛仿真分析多层公差链累积",
+      "output": "构件表面偏差色谱热力图、虚拟试拼干涉报告及关键控制尺寸的公差分配优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "点云配准与几何偏差提取",
+        "percentage": 50
+      },
+      {
+        "label": "公差链统计与虚拟试拼",
+        "percentage": 35
+      },
+      {
+        "label": "激光扫描实测验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Millimeter-level position control in modular construction using laser scanning and tolerance chain (2025)",
+        "url": "https://openalex.org/W4411437039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Precast concrete",
+        "url": "https://en.wikipedia.org/wiki/Precast_concrete",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "三维点云处理（Open3D）",
+        "装配式建筑与 BIM 基础",
+        "Python 与概率统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法开发可用 Open3D 与合成/公开点云在电脑完成；实测需课题组激光扫描仪或深度相机",
+      "topVenues": [
+        "Automation in Construction",
+        "Journal of Computing in Civil Engineering (ASCE)",
+        "Computer-Aided Civil and Infrastructure Engineering",
+        "Journal of Construction Engineering and Management"
+      ]
+    }
+  },
+  "civil-10-2-2": {
+    "nodeId": "civil-10-2-2",
+    "title": "预制构件供应",
+    "englishTitle": "Precast Component Supply Chain & Yard Scheduling",
+    "breadcrumb": [
+      "土木工程",
+      "施工技术",
+      "装配建造"
+    ],
+    "analogy": "装配式工地市中心场地狭小，根本堆不下几百块几吨重的预制墙板；送晚了塔吊和工人干等窝工，送早了卡车堵在马路上没地方卸货，工厂模具还要按蒸汽养护周期周转。预制构件供应像精密的工业“外卖调度”，把工厂排产、卡车运输、堆场翻倒和工地吊装节拍严丝合缝咬合在一起（JIT）。",
+    "workflow": {
+      "input": "构件清单与模具/养护工时、运输车队与路况时间分布、工地堆场容量上限及吊装顺序约束",
+      "action": "建立流水车间排产与带时间窗的混合整数规划（MILP）或离散事件仿真模型，并引入遗传算法寻优",
+      "output": "最小化提前/延误惩罚与翻堆次数的周/日生产运输时刻表及突发堵车下的鲁棒缓冲库存"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹排产与启发式优化",
+        "percentage": 55
+      },
+      {
+        "label": "离散事件仿真（不确定性）",
+        "percentage": 30
+      },
+      {
+        "label": "实际项目案例调度对比",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Intelligent Algorithms for Prefabricated Concrete Component Production Scheduling: A Bibliometric Review of Trends, Collaboration Networks, and Emerging Frontiers (2026)",
+        "url": "https://openalex.org/W7154006945",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Grouping-Driven Production Scheduling Optimization for Precast Concrete Components (2026)",
+        "url": "https://openalex.org/W7225624363",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（调度与 MILP）",
+        "装配式施工组织基础",
+        "Python（SimPy / Gurobi / DEAP）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯调度优化与离散事件仿真，普通电脑配合开源 SimPy 与求解器即可完成",
+      "topVenues": [
+        "Automation in Construction",
+        "Journal of Construction Engineering and Management (ASCE)",
+        "Journal of Cleaner Production",
+        "Computers & Industrial Engineering"
+      ]
+    }
+  },
+  "civil-11-1-1": {
+    "nodeId": "civil-11-1-1",
+    "title": "工期不确定性",
+    "englishTitle": "Construction Schedule Risk & Monte Carlo CPM",
+    "breadcrumb": [
+      "土木工程",
+      "工程管理",
+      "进度成本"
+    ],
+    "analogy": "做工程计划时把每道工序写死为“精确 10 天”，就像算通勤时间假设一路全绿灯——现实里一场暴雨、晚到一车钢筋就会让原本不紧张的支路突然变成拖后腿的“新关键路径”。工期不确定性给每道工序填上“乐观-最可能-悲观”三点分布，用蒙特卡洛把整个工地提前重演一万遍，算出按期竣工的真实胜率。",
+    "workflow": {
+      "input": "工程活动网络图（AON/紧前关系）、各工序三点工期分布及天气/资源共享相关性矩阵",
+      "action": "执行 PERT 与一万次蒙特卡洛关键路径（CPM）模拟，计算各工序的关键性指数（CI）与敏感性排序",
+      "output": "总工期累积概率（S 曲线）、P80/P90 保证工期、隐藏关键风险工序清单及工期缓冲设置"
+    },
+    "researchStyle": [
+      {
+        "label": "蒙特卡洛网络仿真",
+        "percentage": 55
+      },
+      {
+        "label": "风险相关性与敏感性分析",
+        "percentage": 30
+      },
+      {
+        "label": "真实工程进度台账校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Critical-path planning and scheduling (1959)",
+        "url": "https://openalex.org/W2035871154",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Critical path method",
+        "url": "https://en.wikipedia.org/wiki/Critical_path_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程项目管理（CPM/PERT）",
+        "概率论与随机模拟",
+        "Python（NetworkX / NumPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与 Python，依托 PSPLIB 等公开项目调度基准网络即可开展大规模仿真",
+      "topVenues": [
+        "Journal of Construction Engineering and Management (ASCE)",
+        "International Journal of Project Management",
+        "Automation in Construction",
+        "Journal of Management in Engineering"
+      ]
+    }
+  },
+  "civil-11-1-2": {
+    "nodeId": "civil-11-1-2",
+    "title": "造价偏差分析",
+    "englishTitle": "Construction Cost Overrun & Price Index Analysis",
+    "breadcrumb": [
+      "土木工程",
+      "工程管理",
+      "进度成本"
+    ],
+    "analogy": "动辄十亿的地铁或桥梁最后结算常超支两三成，到底是钢材水泥突然暴涨、图纸边画边改，还是当初招标清单漏算了工程量？造价偏差分析把挣值管理（EVM）与建材价格指数拆解结合起来，逐笔分清“市场涨价的不可抗力”和“管理失控的真超支”，并提前预警项目最终的资金缺口。",
+    "workflow": {
+      "input": "工程量清单（BOQ）、历史招投标与竣工结算差额、宏观建材价格指数（钢材/水泥/人工）及月度挣值记录",
+      "action": "运用因素替代法分解量差与价差，构建多元回归或参考类预测（RCF）与时序模型预测完工估算（EAC）",
+      "output": "造价偏差驱动因素贡献瀑布图、建材价格指数预警区间及带概率分布的不可预见费（预备费）比例"
+    },
+    "researchStyle": [
+      {
+        "label": "计量统计与偏差分解",
+        "percentage": 55
+      },
+      {
+        "label": "宏观指数与造价预测模型",
+        "percentage": 30
+      },
+      {
+        "label": "历史招投标案例实证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Underestimating Costs in Public Works Projects: Error or Lie? (2002)",
+        "url": "https://openalex.org/W3102663523",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cost overrun",
+        "url": "https://en.wikipedia.org/wiki/Cost_overrun",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程估价与造价管理",
+        "数理统计与回归分析",
+        "Python / Excel / R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托政府公开招投标数据与 ENR/各省造价信息网建材价格指数即可在普通电脑完成研究",
+      "topVenues": [
+        "Journal of Construction Engineering and Management (ASCE)",
+        "Journal of Management in Engineering",
+        "Construction Management and Economics",
+        "International Journal of Project Management"
+      ]
+    }
+  },
+  "civil-11-2-1": {
+    "nodeId": "civil-11-2-1",
+    "title": "管线冲突核查",
+    "englishTitle": "BIM MEP Clash Detection & Resolution",
+    "breadcrumb": [
+      "土木工程",
+      "工程管理",
+      "数字建造"
+    ],
+    "analogy": "医院或大型商场的吊顶里挤着空调风管、消防水管、电缆桥架和结构大梁，过去各专业画各自的二维平面图，到了现场工人常发现风管一头撞穿了混凝土梁。BIM 管线冲突核查把所有专业模型合进同一个三维数字空间自动“查撞车”，同时用规则和图算法过滤掉几千条无意义的假警报，自动给出哪根管该向下绕行。",
+    "workflow": {
+      "input": "建筑、结构、暖通、给排水与电气多专业 BIM 模型（IFC/RVT）及施工净高与避让规范",
+      "action": "执行空间包围盒与几何碰撞检测提取硬/软碰撞，用图聚类或机器学习剔除重复伪碰撞并规划自动避让",
+      "output": "去重分级后的真实碰撞清单、自动管综排布优化方案及减少现场返工的量化成本估算"
+    },
+    "researchStyle": [
+      {
+        "label": "BIM/IFC 解析与碰撞算法",
+        "percentage": 50
+      },
+      {
+        "label": "图聚类/语义过滤与路径规划",
+        "percentage": 35
+      },
+      {
+        "label": "典型复杂机房模型验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Clash Detection or Clash Avoidance? An Investigation into Coordination Problems in 3D BIM (2017)",
+        "url": "https://openalex.org/W2749583469",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Building information modeling",
+        "url": "https://en.wikipedia.org/wiki/Building_information_modeling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "BIM 基础与 IFC 数据标准",
+        "计算几何与图论基础",
+        "Python（IfcOpenShell）或 Revit/Navisworks"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托 buildingSMART 等开源标准 IFC 建筑模型即可在普通中配电脑（带独显更佳）开展研究",
+      "topVenues": [
+        "Automation in Construction",
+        "Advanced Engineering Informatics",
+        "Journal of Computing in Civil Engineering (ASCE)",
+        "Journal of Building Engineering"
+      ]
+    }
+  },
+  "civil-11-2-2": {
+    "nodeId": "civil-11-2-2",
+    "title": "现场进度识别",
+    "englishTitle": "Automated Construction Progress Monitoring (4D BIM)",
+    "breadcrumb": [
+      "土木工程",
+      "工程管理",
+      "数字建造"
+    ],
+    "analogy": "工地每天变化万千，过去靠监理拿图纸和表格一层层巡检打勾，既慢又容易虚报滞后。现在让无人机或安全帽相机定期拍一圈照片，通过摄影测量拼出工地真实的三维点云，再和带有时间轴的 4D BIM 计划模型叠在一起“大家来找茬”——哪根柱子该浇完却还是空的，系统一眼就能标红。",
+    "workflow": {
+      "input": "定期采集的工地多视角无人机照片/点云、计划进度表及带时间属性的 4D BIM 三维模型",
+      "action": "运行 SfM/MVS 三维重建并与 4D BIM 坐标配准，计算各构件点云覆盖率并处理遮挡与临时脚手架干扰",
+      "output": "自动生成的构件级完工状态色谱图（红滞后/绿按期）、量化进度百分比与挣值偏差仪表盘"
+    },
+    "researchStyle": [
+      {
+        "label": "三维重建与点云-BIM 配准",
+        "percentage": 50
+      },
+      {
+        "label": "遮挡判定与语义分割",
+        "percentage": 35
+      },
+      {
+        "label": "工地时序图像案例验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：PERCENTAGE OF COMPLETION OF IN-SITU CAST CONCRETE WALLS USING POINT CLOUD DATA AND BIM (2019)",
+        "url": "https://openalex.org/W2973972267",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：摄影测量法",
+        "url": "https://zh.wikipedia.org/wiki/%E6%91%84%E5%BD%B1%E6%B5%8B%E9%87%8F%E6%B3%95",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉与三维点云基础",
+        "BIM（4D）与工程进度常识",
+        "Python（Open3D / COLMAP / PyTorch）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法开发可用公开工地摄影测量/BIM 配准数据集；COLMAP 稠密重建与分割建议配备单张 GPU",
+      "topVenues": [
+        "Automation in Construction",
+        "Journal of Computing in Civil Engineering (ASCE)",
+        "Computer-Aided Civil and Infrastructure Engineering",
+        "Advanced Engineering Informatics"
+      ]
+    }
+  },
+  "civil-12-1-1": {
+    "nodeId": "civil-12-1-1",
+    "title": "模态频率漂移",
+    "englishTitle": "Environmental Normalization & Modal Frequency Drift",
+    "breadcrumb": [
+      "土木工程",
+      "监测与运维",
+      "状态识别"
+    ],
+    "analogy": "想靠大桥固有频率下降来抓“结构暗伤”，却常闹出乌龙——寒冬降温或沥青结冰会让桥变硬、频率飙升 5% 到 10%，而一根主梁开裂引发的频率下降可能还不到 1%，完全被天气波动淹没。环境归一化就像给体检报告扣掉“刚跑完步的心率升高”，把日温差和季节影响剥干净后，再看频率有没有真正往下掉。",
+    "workflow": {
+      "input": "大桥长期运营模态分析（OMA）提取的各阶固有频率序列，以及同步气温、湿度、风速与车流数据",
+      "action": "训练多元线性/非线性回归、PCA（无需测温）或自编码器建立正常环境基线，提取残差并构建马氏距离控制图",
+      "output": "剥离季节与日温差后的平稳频率残差序列、真实结构损伤报警阈值及虚警率/漏报率评测"
+    },
+    "researchStyle": [
+      {
+        "label": "运营模态与统计归一化",
+        "percentage": 55
+      },
+      {
+        "label": "异常检测与控制图预警",
+        "percentage": 30
+      },
+      {
+        "label": "长时实桥健康监测验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Normalization of Environmental Effects in Modal Parameter Tracking (2024)",
+        "url": "https://openalex.org/W4399899687",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Structural health monitoring",
+        "url": "https://en.wikipedia.org/wiki/Structural_health_monitoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "结构动力学与信号处理",
+        "数理统计/PCA/机器学习",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 Z24 大桥、KW51 铁路桥、Dowling Hall 等经典免费公开实桥监测数据集即可直接研究",
+      "topVenues": [
+        "Structural Health Monitoring",
+        "Mechanical Systems and Signal Processing",
+        "Engineering Structures",
+        "Journal of Structural Engineering (ASCE)"
+      ]
+    }
+  },
+  "civil-12-1-2": {
+    "nodeId": "civil-12-1-2",
+    "title": "表面裂缝量测",
+    "englishTitle": "Vision-Based Surface Crack Segmentation & Sizing",
+    "breadcrumb": [
+      "土木工程",
+      "监测与运维",
+      "状态识别"
+    ],
+    "analogy": "在桥墩和隧道壁上找头发丝般的细微裂缝，人工搭脚手架拿刻度放大镜看既危险又费眼；用无人机拍照片再用 AI 圈出来，却容易把水渍、阴影和伸缩缝错认成裂缝，更难把“照片里 3 个像素”准确换算成“现实里 0.25 毫米”。表面裂缝量测同时攻克抗干扰像素分割、骨架法向测宽和激光/双目尺度标定三道关。",
+    "workflow": {
+      "input": "混凝土表面/路面/隧道壁裂缝图像数据集（如 Crack500/DeepCrack）及已知拍摄距离或激光参考标尺",
+      "action": "训练 U-Net/SegFormer 等像素级分割网络，抽取裂缝中轴骨架计算法向像素宽度并乘以物理尺度系数",
+      "output": "抗阴影/污渍的裂缝二值掩膜、长度与最大/平均毫米级宽度报告及 mIoU/测宽误差评测"
+    },
+    "researchStyle": [
+      {
+        "label": "深度学习图像分割",
+        "percentage": 50
+      },
+      {
+        "label": "形态学骨架量化与标定",
+        "percentage": 30
+      },
+      {
+        "label": "现场/无人机拍摄验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Improvement of Concrete Crack Segmentation Performance Using Stacking Ensemble Learning (2023)",
+        "url": "https://openalex.org/W4320496585",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：AFQSeg: An Adaptive Feature Quantization Network for Instance-Level Surface Crack Segmentation (2025)",
+        "url": "https://openalex.org/W4410243375",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch",
+        "计算机视觉与图像处理",
+        "相机尺度标定基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依托 Crack500、SDNET、DeepCrack 等公开数据集，单张消费级 GPU 即可训练与评测",
+      "topVenues": [
+        "Computer-Aided Civil and Infrastructure Engineering",
+        "Automation in Construction",
+        "Structural Health Monitoring",
+        "Mechanical Systems and Signal Processing"
+      ]
+    }
+  },
+  "civil-12-2-1": {
+    "nodeId": "civil-12-2-1",
+    "title": "设施劣化预测",
+    "englishTitle": "Infrastructure Deterioration & Markov Chain Modeling",
+    "breadcrumb": [
+      "土木工程",
+      "监测与运维",
+      "维护决策"
+    ],
+    "analogy": "全国几十万座桥梁定期体检都会被打上 1 到 5 级（或 9 到 0 分）的健康等级。一座今天评 4 分的桥，明年有多大概率保持 4 分、有多大概率掉到 3 分？设施劣化预测把成千上万份历史巡检报告浓缩成一张“马尔可夫状态转移概率矩阵”，帮交通部门看清未来十年路网里会有多少座桥集中步入“亚健康”。",
+    "workflow": {
+      "input": "公开长期桥梁/路面定期检测等级数据库（如美国 NBI），含桥龄、材料、交通量与气候分区标签",
+      "action": "采用最大似然估计、有序 Probit 回归或泊松过程标定马尔可夫转移概率矩阵，并检验半马尔可夫停留时间效应",
+      "output": "不同材料与环境下的状态等级演化曲线、中位劣化年限及未来 10–30 年不良桥梁比例预测"
+    },
+    "researchStyle": [
+      {
+        "label": "马尔可夫链与统计估计",
+        "percentage": 55
+      },
+      {
+        "label": "海量公开巡检数据清洗",
+        "percentage": 30
+      },
+      {
+        "label": "气候/交通协变量分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Deterioration models for prediction of remaining useful life of timber and concrete bridges: A review (2020)",
+        "url": "https://openalex.org/W3013156544",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Markov chain",
+        "url": "https://en.wikipedia.org/wiki/Markov_chain",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与随机过程（马尔可夫链）",
+        "数理统计（极大似然估计）",
+        "Python / R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托美国 FHWA 免费公开的 NBI（National Bridge Inventory）数十年数据即可在电脑研究",
+      "topVenues": [
+        "Journal of Infrastructure Systems (ASCE)",
+        "Structure and Infrastructure Engineering",
+        "Reliability Engineering & System Safety",
+        "Automation in Construction"
+      ]
+    }
+  },
+  "civil-12-2-2": {
+    "nodeId": "civil-12-2-2",
+    "title": "维修方案比选",
+    "englishTitle": "Life-Cycle Cost & Maintenance Decision Optimization",
+    "breadcrumb": [
+      "土木工程",
+      "监测与运维",
+      "维护决策"
+    ],
+    "analogy": "给老桥或旧路做养护，就像给车做保养：是趁刚有点小毛病就花小钱涂防锈漆（预防性养护），还是拖到锈穿了再花大钱封路大修（纠偏性维修）？而且封路堵车给全城司机耽误的时间也要算进“用户成本”。维修方案比选把未来五十年的直接费用、堵车成本和结构安全可靠指标折算到今天，挑出最划算的终身养护剧本。",
+    "workflow": {
+      "input": "设施劣化模型、候选维修动作成本与状态恢复效果、折现率、封路交通延误成本及最小可靠指标 β 约束",
+      "action": "构建马尔可夫决策过程（MDP）或动态规划/强化学习模型，最小化全生命周期期望总成本（LCCA）",
+      "output": "最优状态触发维修策略表、直接/用户/风险成本折现对比图及年度预算受限下的路网排序方案"
+    },
+    "researchStyle": [
+      {
+        "label": "MDP / 动态规划优化决策",
+        "percentage": 55
+      },
+      {
+        "label": "全生命周期成本与折现核算",
+        "percentage": 25
+      },
+      {
+        "label": "结构可靠度与敏感性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Optimization of bridge maintenance strategies based on structural health monitoring information (2010)",
+        "url": "https://openalex.org/W2067509454",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Life-cycle cost analysis",
+        "url": "https://en.wikipedia.org/wiki/Life-cycle_cost_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程经济学（折现与 LCCA）",
+        "随机过程与结构可靠度",
+        "Python（动态规划/优化）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯全生命周期优化与可靠度仿真，普通电脑即可完成单桥与路网级维修决策求解",
+      "topVenues": [
+        "Structure and Infrastructure Engineering",
+        "Journal of Infrastructure Systems (ASCE)",
+        "Reliability Engineering & System Safety",
+        "Structural Safety"
+      ]
+    }
+  }
+}

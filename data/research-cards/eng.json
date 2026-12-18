@@ -1,0 +1,415 @@
+{
+  "eng-1-1-1": {
+    "nodeId": "eng-1-1-1",
+    "title": "语义、语用与话语分析",
+    "englishTitle": "Semantics, Pragmatics, and Discourse Analysis",
+    "breadcrumb": [
+      "英语",
+      "英语语言学与应用语言学",
+      "理论语言学与认知语言学"
+    ],
+    "analogy": "同一件事，一家报纸写“抗议者走上街头”，另一家写“暴徒堵塞交通”；一句“这里有点冷”，弦外之音其实是“请关窗户”。这个方向专门拆解字面背后的隐藏立场、隐喻框架与潜台词，甚至把配图、表情和手势一起放进显微镜里分析。",
+    "workflow": {
+      "input": "中外新闻报道、政治演讲、广告海报、社交媒体帖子或影视片段等真实语言与多模态语料",
+      "action": "运用批评话语分析（CDA）、概念隐喻理论或系统功能语言学进行人工编码，辅以语料库软件（AntConc）统计高频词与搭配",
+      "output": "揭示媒体意识形态建构、隐喻认知机制或图文多模态协同叙事规律的实证与理论论文"
+    },
+    "researchStyle": [
+      {
+        "label": "话语编码与定性剖析",
+        "percentage": 45
+      },
+      {
+        "label": "语料库定量检索辅助",
+        "percentage": 30
+      },
+      {
+        "label": "语言学理论框架应用",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analysis of Gender Narratives in Social Media Commentary: A Van Dijk Socio-Cognitive Study of Facebook and Instagram (2025)",
+        "url": "https://openalex.org/W7223563656",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Critical discourse analysis",
+        "url": "https://en.wikipedia.org/wiki/Critical_discourse_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "普通语言学导论",
+        "语用学与系统功能/认知语言学",
+        "AntConc / UAM CorpusTool 等语料库软件"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、英文新闻/学术语料库及轻量级语料标注与检索软件",
+      "topVenues": [
+        "Discourse & Society",
+        "Journal of Pragmatics",
+        "Cognitive Linguistics",
+        "外语教学与研究"
+      ]
+    }
+  },
+  "eng-1-2-1": {
+    "nodeId": "eng-1-2-1",
+    "title": "智慧外语教学",
+    "englishTitle": "Technology-Enhanced Language Learning (TELL)",
+    "breadcrumb": [
+      "英语",
+      "英语语言学与应用语言学",
+      "二语习得与外语教育"
+    ],
+    "analogy": "让大模型帮学生改英语作文，到底是帮他们学会了更地道的表达，还是反而让他们产生依赖、丧失了独立思考？智慧外语教学走进真实课堂，用前后测成绩、学习愉悦/焦虑量表和作文语料，科学检验 AI 时代怎么学外语最有效。",
+    "workflow": {
+      "input": "外语课堂实验组与对照组学生作文、学习者动机/情绪量表、大模型交互对话日志及访谈文本",
+      "action": "设计准实验教学干预或追踪研究，利用 SPSS/R/Mplus 做方差分析与结构方程，对比写作复杂度、准确度与流利度变化",
+      "output": "可落地的 AI 辅助外语教学反馈模式、学习者情绪调控策略及二语习得规律实证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "课堂准实验与干预",
+        "percentage": 40
+      },
+      {
+        "label": "量表与作文定量统计",
+        "percentage": 40
+      },
+      {
+        "label": "学习者访谈质性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Relationship Between Chinese English Major Students' Learning Anxiety and Enjoyment in an English Language Classroom: A Positive Psychology Perspective (2021)",
+        "url": "https://openalex.org/W3186441349",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Second-language acquisition",
+        "url": "https://en.wikipedia.org/wiki/Second-language_acquisition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "二语习得与外语教学法",
+        "应用语言学量化与质性研究方法",
+        "SPSS / R / NVivo 统计分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成统计与语料分析；实证数据依托中小学或高校英语课堂协作采集",
+      "topVenues": [
+        "Computer Assisted Language Learning",
+        "System",
+        "TESOL Quarterly",
+        "Modern Language Journal"
+      ]
+    }
+  },
+  "eng-2-1-1": {
+    "nodeId": "eng-2-1-1",
+    "title": "多元文化与生态批评",
+    "englishTitle": "Multiculturalism and Ecocriticism in English Literature",
+    "breadcrumb": [
+      "英语",
+      "英美文学与跨文化研究",
+      "现当代英美与后殖民文学"
+    ],
+    "analogy": "文学不再只围绕“白人男性主角的内心独白”打转。多元文化与生态批评把镜头转向漂泊异乡的移民（离散文学）、被遗忘的自然山川、甚至科幻小说里的仿生人与后人类，追问故事如何回应身份焦虑、历史创伤与生态危机。",
+    "workflow": {
+      "input": "现当代英美、后殖民或亚裔/非裔离散英文原版小说、诗歌与科幻文本，以及生态哲学/创伤理论文献",
+      "action": "在精读英文原著的基础上，结合后殖民理论、后人类主义或生态批评视角拆解意象、空间与叙事结构，回应国际学界争论",
+      "output": "视角敏锐的英文/中文文学批评论文、作家专题研究或生态/多元文化文学史专著"
+    },
+    "researchStyle": [
+      {
+        "label": "英文原著细读与阐释",
+        "percentage": 50
+      },
+      {
+        "label": "前沿批评理论运用",
+        "percentage": 35
+      },
+      {
+        "label": "历史文化语境考证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Postcolonial identity in contemporary English literature (2025)",
+        "url": "https://openalex.org/W7223186875",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ecocriticism",
+        "url": "https://en.wikipedia.org/wiki/Ecocriticism",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "英美文学史与原著阅读素养",
+        "当代西方文论（后殖民/生态/女性主义）",
+        "学术英语或中文批评写作"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、英文原版书与 JSTOR/Project MUSE/MLA 等人文数据库权限",
+      "topVenues": [
+        "PMLA",
+        "Modern Fiction Studies",
+        "ISLE",
+        "外国文学评论"
+      ]
+    }
+  },
+  "eng-2-2-1": {
+    "nodeId": "eng-2-2-1",
+    "title": "跨文化能力与沟通",
+    "englishTitle": "Intercultural Competence and Communication",
+    "breadcrumb": [
+      "英语",
+      "英美文学与跨文化研究",
+      "跨文化交际"
+    ],
+    "analogy": "开跨国视频会议时，中国同事说“这个问题我们再研究研究”可能是委婉拒绝，德国同事却听成了“明天给我方案”。跨文化交际研究不仅剖析这种职场误会，还追踪海外社交平台上刻板印象怎么形成，以及怎样培养真正的共情与去偏能力。",
+    "workflow": {
+      "input": "跨国企业员工/留学生深度访谈、海外社交媒体互动评论文本，以及跨文化敏感度与适应力量表数据",
+      "action": "采用混合研究方法，通过话语分析、问卷统计建模或情景实验，识别文化冲突诱因并评估跨文化培训的去偏效果",
+      "output": "本土化跨文化能力评测框架、跨国团队沟通冲突化解策略或社交媒体去偏传播建议"
+    },
+    "researchStyle": [
+      {
+        "label": "访谈与质性民族志",
+        "percentage": 40
+      },
+      {
+        "label": "问卷与实验统计分析",
+        "percentage": 35
+      },
+      {
+        "label": "交际理论与案例建构",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Preparing students for the global workforce: Chinese and non-Chinese working professionals on key employability skills (2020)",
+        "url": "https://openalex.org/W3008960595",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Intercultural communication",
+        "url": "https://en.wikipedia.org/wiki/Intercultural_communication",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "跨文化交际学导论",
+        "社会科学研究方法（问卷/访谈）",
+        "SPSS / NVivo 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与调研联络渠道，适合开展跨境校园或职场田野与线上社群观察",
+      "topVenues": [
+        "International Journal of Intercultural Relations",
+        "Language and Intercultural Communication",
+        "Journal of International and Intercultural Communication",
+        "外语界"
+      ]
+    }
+  },
+  "eng-3-1-1": {
+    "nodeId": "eng-3-1-1",
+    "title": "典籍外译与文化传播",
+    "englishTitle": "Translation of Classics and Cultural Communication",
+    "breadcrumb": [
+      "英语",
+      "翻译学与语言服务",
+      "翻译理论与实务研究"
+    ],
+    "analogy": "把《道德经》里的“道”或国产电影里的方言幽默译成英文，硬翻会让老外一头雾水，过度改写又丢了中国味儿。典籍与视听翻译研究就像在“忠实原味”和“读者爱看”的钢丝上找平衡点，并用真实海外受众反馈检验到底哪种译法打动人心。",
+    "workflow": {
+      "input": "中国经典典籍或当代影视/科技/政策文本的多个英文译本、译者前言手稿、字幕文件及海外观众评分评论",
+      "action": "构建双语平行语料库对比不同译者的归化/异化策略，结合社会翻译学与受众问卷/眼动实验评估传播接受度",
+      "output": "双语平行语料库资源、译者风格与文化负载词翻译策略评估报告，以及典籍对外传播优化建议"
+    },
+    "researchStyle": [
+      {
+        "label": "双语文本与策略对比",
+        "percentage": 45
+      },
+      {
+        "label": "受众接受与副文本分析",
+        "percentage": 35
+      },
+      {
+        "label": "译史档案与理论探讨",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Domestication and foreignization in interlingual subtitling: A systematic review of contemporary research (2022)",
+        "url": "https://openalex.org/W4293100612",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Translation studies",
+        "url": "https://en.wikipedia.org/wiki/Translation_studies",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "翻译理论与实践",
+        "扎实的中英文双语与古文素养",
+        "双语平行语料对齐工具（ParaConc/Tmxmall）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑与文献/译本数据库即可；若做视听字幕接受眼动实验可借用学院语音实验室",
+      "topVenues": [
+        "Target",
+        "The Translator",
+        "Perspectives",
+        "中国翻译"
+      ]
+    }
+  },
+  "eng-3-2-1": {
+    "nodeId": "eng-3-2-1",
+    "title": "人机协同翻译",
+    "englishTitle": "Human-AI Collaborative Translation and MTPE",
+    "breadcrumb": [
+      "英语",
+      "翻译学与语言服务",
+      "机器翻译与译后编辑"
+    ],
+    "analogy": "大模型翻译秒出初稿后，专业译员的角色正从“逐字搬砖”转向“总编审校”。人机协同翻译用眼动仪和键盘记录仪观察译员修改机翻时的眼神停顿与脑力消耗，搞清楚机器最爱在哪些地方“一本正经胡说八道”，以及人机怎么分工又快又准。",
+    "workflow": {
+      "input": "神经机器翻译与大语言模型多版本译文、专业译员/学生译后编辑（MTPE）击键日志、眼动轨迹与 MQM 质量标注",
+      "action": "设计人机翻译对照实验，统计编辑时间、暂停时长与错误类型分布，对比自动评估指标（如 COMET）与人工评分的一致性",
+      "output": "大模型翻译错误分类图谱、降低译员认知负荷的译后编辑工作流与提示词规范，以及质量评估实验报告"
+    },
+    "researchStyle": [
+      {
+        "label": "实证对照与眼动/过程实验",
+        "percentage": 40
+      },
+      {
+        "label": "译文质量评估与统计",
+        "percentage": 35
+      },
+      {
+        "label": "人机工具与语料工程",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hindsight Quality Prediction Experiments in Multi-Candidate Human-Post-Edited Machine Translation (2026)",
+        "url": "https://arxiv.org/abs/2603.04083",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Postediting",
+        "url": "https://en.wikipedia.org/wiki/Postediting",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "翻译技术与机器翻译基础",
+        "实验设计与统计学（SPSS/R）",
+        "基础 Python / CAT 工具与提示词工程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "译文评估与击键记录普通电脑即可；认知过程眼动实验需学院配备的桌面眼动仪",
+      "topVenues": [
+        "Translation, Cognition & Behavior",
+        "Machine Translation",
+        "Across Languages and Cultures",
+        "上海翻译"
+      ]
+    }
+  },
+  "eng-4-1-1": {
+    "nodeId": "eng-4-1-1",
+    "title": "国别政治与社会观察",
+    "englishTitle": "Area Studies and International Communication",
+    "breadcrumb": [
+      "英语",
+      "国别区域与国际传播",
+      "英语国家社会与文化"
+    ],
+    "analogy": "懂英语不只是会背单词，更是拿到了直接推开英美及全球南方社会大门的钥匙。这个方向跳出二手中文快讯，直接啃下外国国会辩论、智库白皮书、教育科技法案和主流报刊，看清别国政策背后的社会撕裂与国际话语权博弈。",
+    "workflow": {
+      "input": "英语国家政府政策文件、智库报告、议会记录、主流媒体涉华/全球议题报道及民调数据",
+      "action": "开展一手外文文献精读、政策过程追踪与媒体框架定量/定性分析，结合国际关系与区域国别理论做跨国比较",
+      "output": "深度区域国别研究论文、主流媒体报道框架演变报告及服务外交与教育/科技决策的智库咨政建言"
+    },
+    "researchStyle": [
+      {
+        "label": "一手外文文献与政策分析",
+        "percentage": 45
+      },
+      {
+        "label": "媒体框架与比较研究",
+        "percentage": 35
+      },
+      {
+        "label": "理论对话与资政写作",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Representing the other: a critical discourse analysis of British media coverage of China’s role in climate change (2025)",
+        "url": "https://openalex.org/W4412603964",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Framing (social sciences)",
+        "url": "https://en.wikipedia.org/wiki/Framing_(social_sciences)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "英语国家社会与文化",
+        "国际政治/区域国别学基础",
+        "外文一手资料检索与学术写作"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及外文新闻/智库/政府公开档案数据库（如 LexisNexis、ProQuest）",
+      "topVenues": [
+        "世界经济与政治",
+        "外交评论",
+        "美国研究",
+        "International Affairs"
+      ]
+    }
+  }
+}

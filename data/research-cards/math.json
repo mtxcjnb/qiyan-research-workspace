@@ -1,0 +1,887 @@
+{
+  "math-1-1-1": {
+    "nodeId": "math-1-1-1",
+    "title": "代数几何与算术几何",
+    "englishTitle": "Algebraic and Arithmetic Geometry",
+    "breadcrumb": [
+      "数学与应用数学",
+      "基础数学",
+      "代数与数论"
+    ],
+    "analogy": "解高次方程原本像在漆黑的迷宫里逐个试钥匙，代数几何把方程变成可视化的曲面与高维空间，再借助“模空间”给所有形状编目；算术几何则进一步追问：这些曲面上恰好有多少个坐标全是有理数的点。",
+    "workflow": {
+      "input": "多项式方程组、椭圆曲线或模空间等几何对象，以及前沿猜想与既有引理",
+      "action": "运用概形、上同调与朗兰兹纲领等抽象工具构造函子映射，在草稿纸上反复尝试反例与严格证明",
+      "output": "证明丢番图方程解的性质、建立几何与数论对应关系的严谨定理与长篇论文"
+    },
+    "researchStyle": [
+      {
+        "label": "抽象理论建构",
+        "percentage": 55
+      },
+      {
+        "label": "严格定理证明",
+        "percentage": 35
+      },
+      {
+        "label": "特例计算与猜想",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Chow rings of moduli spaces of elliptic surfaces over P¹ (2023)",
+        "url": "https://arxiv.org/abs/2110.04928",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Algebraic geometry",
+        "url": "https://en.wikipedia.org/wiki/Algebraic_geometry",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "抽象代数与交换代数",
+        "基础点集与代数拓扑",
+        "复分析与黎曼面入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、LaTeX 与 SageMath 等轻量代数软件，核心是纸笔与文献库",
+      "topVenues": [
+        "Annals of Mathematics",
+        "Inventiones Mathematicae",
+        "JAMS",
+        "Duke Mathematical Journal"
+      ]
+    }
+  },
+  "math-1-1-2": {
+    "nodeId": "math-1-1-2",
+    "title": "解析数论与代数数论",
+    "englishTitle": "Analytic and Algebraic Number Theory",
+    "breadcrumb": [
+      "数学与应用数学",
+      "基础数学",
+      "代数与数论"
+    ],
+    "analogy": "素数表面上像夜空里随机撒落的星星，解析数论用复变函数和筛法给它们拍“光谱”，从黎曼 Zeta 函数的零点里听出素数分布的节拍；代数数论则把整数扩充到更广的数域，用对称性破解整除秘密。",
+    "workflow": {
+      "input": "素数分布、丢番图逼近或自守形式相关的未解猜想与经典估计界",
+      "action": "借助圆法、筛法、L-函数解析延拓或局部域类域论做精细不等式估计与伽罗瓦表示分析",
+      "output": "更紧的素数间隙上界、L-函数非零区域改进或新的互反律与数域结构定理"
+    },
+    "researchStyle": [
+      {
+        "label": "精细解析估计",
+        "percentage": 50
+      },
+      {
+        "label": "代数结构推演",
+        "percentage": 40
+      },
+      {
+        "label": "数值验证与制表",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Riemann zeta function (2019)",
+        "url": "https://openalex.org/W4254738426",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Analytic number theory",
+        "url": "https://en.wikipedia.org/wiki/Analytic_number_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "初等数论与抽象代数",
+        "复变函数与傅里叶分析",
+        "伽罗瓦理论基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可阅读文献与运行 PARI/GP 验证小规模数论算例",
+      "topVenues": [
+        "Annals of Mathematics",
+        "Inventiones Mathematicae",
+        "Acta Arithmetica",
+        "Compositio Mathematica"
+      ]
+    }
+  },
+  "math-1-2-1": {
+    "nodeId": "math-1-2-1",
+    "title": "微分几何与几何分析",
+    "englishTitle": "Differential Geometry and Geometric Analysis",
+    "breadcrumb": [
+      "数学与应用数学",
+      "基础数学",
+      "几何与拓扑"
+    ],
+    "analogy": "把一块凹凸不平的橡皮泥放进恒温箱里慢慢烫平，让曲率像热量一样均匀散开，这就是“里奇流”的直觉。微分几何与几何分析正是用偏微分方程去熨平、演化并分类各种弯曲的高维空间。",
+    "workflow": {
+      "input": "带有黎曼度量或复结构的弯曲流形、极小曲面问题以及曲率演化方程",
+      "action": "构造单调量与先验估计，结合最大值原理分析流形演化过程中的奇点形成与收敛形态",
+      "output": "凯勒-爱因斯坦度量存在性证明、流形拓扑分类定理或极小曲面正则性结果"
+    },
+    "researchStyle": [
+      {
+        "label": "几何直觉与构造",
+        "percentage": 45
+      },
+      {
+        "label": "PDE 先验估计",
+        "percentage": 45
+      },
+      {
+        "label": "特例与奇点分析",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ricci Flow on Surfaces with Conical Singularities (2010)",
+        "url": "https://arxiv.org/abs/0901.2387",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ricci flow",
+        "url": "https://en.wikipedia.org/wiki/Ricci_flow",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微分流形与黎曼几何",
+        "实分析与偏微分方程基础",
+        "多元微积分与线性代数"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯理论推导为主，普通电脑配合纸笔和数学文献库即可开展研究",
+      "topVenues": [
+        "Journal of Differential Geometry",
+        "Annals of Mathematics",
+        "Acta Mathematica",
+        "GAFA"
+      ]
+    }
+  },
+  "math-1-2-2": {
+    "nodeId": "math-1-2-2",
+    "title": "代数拓扑与低维拓扑",
+    "englishTitle": "Algebraic and Low-Dimensional Topology",
+    "breadcrumb": [
+      "数学与应用数学",
+      "基础数学",
+      "几何与拓扑"
+    ],
+    "analogy": "在拓扑学家眼里，只要不撕破、不粘连，甜甜圈和马克杯就是同一个东西。这个方向一方面发明“同伦群”“纽结不变量”当指纹去区分复杂空间与打结的绳圈，另一方面用持续同调帮高维数据找出隐藏的“洞”。",
+    "workflow": {
+      "input": "三维/四维流形、纽结投影图，或需要提取形状特征的高维点云数据集",
+      "action": "计算同调群、谱序列与纽结多项式，或在多尺度滤流下提取持续同调条形码并进行代数论证",
+      "output": "新的拓扑不变量与空间等价判据，或面向生物/材料数据的拓扑数据分析（TDA）方法"
+    },
+    "researchStyle": [
+      {
+        "label": "代数不变量推导",
+        "percentage": 55
+      },
+      {
+        "label": "低维几何构造",
+        "percentage": 30
+      },
+      {
+        "label": "拓扑算法实现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Persistent Topological Laplacians—A Survey (2025)",
+        "url": "https://arxiv.org/abs/2312.07563",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Algebraic topology",
+        "url": "https://en.wikipedia.org/wiki/Algebraic_topology",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "点集拓扑与基本群",
+        "抽象代数（群、环、模）",
+        "基础编程（若侧重 TDA）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯拓扑只需纸笔；做持续同调数据分析用普通多核电脑运行 Python 即可",
+      "topVenues": [
+        "Geometry & Topology",
+        "Algebraic & Geometric Topology",
+        "Annals of Mathematics",
+        "Journal of Topology"
+      ]
+    }
+  },
+  "math-1-3-1": {
+    "nodeId": "math-1-3-1",
+    "title": "调和分析与泛函分析",
+    "englishTitle": "Harmonic Analysis and Functional Analysis",
+    "breadcrumb": [
+      "数学与应用数学",
+      "基础数学",
+      "数学分析"
+    ],
+    "analogy": "好比把一首交响乐拆成不同音高的纯音，再把无穷多个函数装进一个超级向量空间里研究它们的“长度”与“夹角”。调和分析与泛函分析专门打磨这些分解工具，判断算子会不会把信号突然放大到失控。",
+    "workflow": {
+      "input": "奇异积分算子、傅里叶限制性猜想或无穷维巴拿赫/希尔伯特空间上的算子代数",
+      "action": "采用波包分解、插值定理、极大函数控制与几何测度论技巧，刻画算子的有界性与谱结构",
+      "output": "更精确的 Lp 有界性估计、算子代数分类定理，并为偏微分方程与信号处理提供基础工具"
+    },
+    "researchStyle": [
+      {
+        "label": "不等式与硬分析",
+        "percentage": 55
+      },
+      {
+        "label": "抽象空间与算子理论",
+        "percentage": 35
+      },
+      {
+        "label": "组合几何技巧",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "14. Singular Integrals and Fourier Integral Operators (1995)",
+        "url": "https://openalex.org/W2479208355",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Harmonic analysis",
+        "url": "https://en.wikipedia.org/wiki/Harmonic_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "实变函数与测度论",
+        "泛函分析基础",
+        "傅里叶分析与复分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全依赖理论推导与文献研读，普通个人电脑即可满足全部需求",
+      "topVenues": [
+        "Analysis & PDE",
+        "Annals of Mathematics",
+        "Journal of Functional Analysis",
+        "Transactions of the AMS"
+      ]
+    }
+  },
+  "math-2-1-1": {
+    "nodeId": "math-2-1-1",
+    "title": "非线性偏微分方程",
+    "englishTitle": "Nonlinear Partial Differential Equations",
+    "breadcrumb": [
+      "数学与应用数学",
+      "应用数学与微分方程",
+      "偏微分方程与动力系统"
+    ],
+    "analogy": "水流漩涡、超音速激波和海面孤立浪都写在非线性偏微分方程里。它们像脾气火爆的天气系统：小涟漪有时会和平消散，有时会突然卷起能量无穷大的“龙卷风”，研究者的任务就是弄清它会不会在有限时间内崩坏。",
+    "workflow": {
+      "input": "源自流体力学、等离子体或相变物理的非线性 PDE（如 Navier-Stokes 方程）及初边值条件",
+      "action": "在索伯列夫空间中建立能量估计、色散估计或弱解紧性论证，分析解的存在性、唯一性与爆破机制",
+      "output": "整体适定性定理、激波或自由边界的正则性刻画，以及解的长时间渐近行为结论"
+    },
+    "researchStyle": [
+      {
+        "label": "先验估计与证明",
+        "percentage": 60
+      },
+      {
+        "label": "物理建模与直觉",
+        "percentage": 25
+      },
+      {
+        "label": "辅助数值探索",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Critical regularity issues for the compressible Navier–Stokes system in bounded domains (2022)",
+        "url": "https://arxiv.org/abs/2201.03823",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Navier–Stokes equations",
+        "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_equations",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "偏微分方程与数学物理方程",
+        "实分析与泛函分析",
+        "索伯列夫空间与调和分析入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以纸笔推演为主；如需数值探测奇点，普通工作站即可",
+      "topVenues": [
+        "Communications on Pure and Applied Mathematics",
+        "Archive for Rational Mechanics and Analysis",
+        "SIAM Journal on Mathematical Analysis",
+        "Annals of PDE"
+      ]
+    }
+  },
+  "math-2-1-2": {
+    "nodeId": "math-2-1-2",
+    "title": "动力系统与遍历论",
+    "englishTitle": "Dynamical Systems and Ergodic Theory",
+    "breadcrumb": [
+      "数学与应用数学",
+      "应用数学与微分方程",
+      "偏微分方程与动力系统"
+    ],
+    "analogy": "往咖啡里滴一滴牛奶再轻轻搅匀，每颗奶滴的轨迹都敏感得无法长期预测，但整杯咖啡最终会均匀混合。动力系统追问“单个系统长期往哪走、何时突然失稳”，遍历论则用概率视角抓住混沌背后的统计秩序。",
+    "workflow": {
+      "input": "离散迭代映射、哈密顿常微分方程组或耦合复杂网络动力学模型",
+      "action": "运用分岔理论、KAM 摄动展开、李雅普诺夫指数与不变测度分析，结合相图仿真追踪轨道演化",
+      "output": "周期轨道稳定性与准周期保持定理、混沌同步判据，以及系统长期统计平均的遍历结论"
+    },
+    "researchStyle": [
+      {
+        "label": "理论分析与证明",
+        "percentage": 55
+      },
+      {
+        "label": "数值模拟与相图",
+        "percentage": 25
+      },
+      {
+        "label": "测度与概率工具",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bifurcation Theory of Dynamical Chaos (2018)",
+        "url": "https://openalex.org/W2795347888",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dynamical systems theory",
+        "url": "https://en.wikipedia.org/wiki/Dynamical_systems_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "常微分方程与线性代数",
+        "实分析与测度论基础",
+        "Python 或 MATLAB 仿真基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论证明零算力门槛，相图与分岔数值实验在普通电脑上几分钟内可完成",
+      "topVenues": [
+        "Ergodic Theory and Dynamical Systems",
+        "Nonlinearity",
+        "SIAM Journal on Applied Dynamical Systems",
+        "Communications in Mathematical Physics"
+      ]
+    }
+  },
+  "math-2-2-1": {
+    "nodeId": "math-2-2-1",
+    "title": "连续与非凸优化",
+    "englishTitle": "Continuous and Nonconvex Optimization",
+    "breadcrumb": [
+      "数学与应用数学",
+      "应用数学与微分方程",
+      "运筹学与最优化"
+    ],
+    "analogy": "训练 AI 或调配电网，就像蒙着眼睛在雾气弥漫的连绵山谷里找最低点。连续与非凸优化负责发明更聪明的“下山步伐”，让你既不会在半山腰的小坑和鞍点里原地打转，又能用最少的步数走到谷底。",
+    "workflow": {
+      "input": "带约束的非凸目标函数、黎曼流形优化问题或双方博弈的极大极小（Minimax）模型",
+      "action": "设计一阶加速、随机梯度方差缩减或分布式更新算法，证明其迭代复杂度并编写代码对比收敛曲线",
+      "output": "收敛更快、通信更省的通用优化算法，以及严格的全局/平稳点收敛速率定理"
+    },
+    "researchStyle": [
+      {
+        "label": "收敛性数学证明",
+        "percentage": 50
+      },
+      {
+        "label": "算法设计与创新",
+        "percentage": 30
+      },
+      {
+        "label": "数值基准实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Stochastic First- and Zeroth-Order Methods for Nonconvex Stochastic Programming (2013)",
+        "url": "https://arxiv.org/abs/1309.5549",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mathematical optimization",
+        "url": "https://en.wikipedia.org/wiki/Mathematical_optimization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "凸优化基础与微积分",
+        "数值线性代数",
+        "Python / MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "标准算例用笔记本即可；若在深度学习模型上验证优化器需单张消费级 GPU",
+      "topVenues": [
+        "Mathematical Programming",
+        "SIAM Journal on Optimization",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "math-2-2-2": {
+    "nodeId": "math-2-2-2",
+    "title": "组合优化与图论",
+    "englishTitle": "Combinatorial Optimization and Graph Theory",
+    "breadcrumb": [
+      "数学与应用数学",
+      "应用数学与微分方程",
+      "运筹学与最优化"
+    ],
+    "analogy": "快递员怎么串起全城几百个驿站最省油？芯片上数亿个晶体管怎么连线不交叉？这些问题在有限但天文数字般的离散方案里挑最优解。组合优化与图论教你用松弛技巧和结构定理，把“不可能穷举”变成可解。",
+    "workflow": {
+      "input": "网络流、调度、选址或图着色等离散决策问题及计算复杂度边界",
+      "action": "建立整数规划或半定规划松弛模型，设计近似算法、次模最大化策略，或证明极值图论结构结论",
+      "output": "带近似比保证的多项式时间算法、更紧的线性规划多面体刻画或图论存在性定理"
+    },
+    "researchStyle": [
+      {
+        "label": "组合结构与证明",
+        "percentage": 55
+      },
+      {
+        "label": "算法与复杂度分析",
+        "percentage": 30
+      },
+      {
+        "label": "求解器实验验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust Monotone Submodular Function Maximization (2016)",
+        "url": "https://openalex.org/W2962907715",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Combinatorial optimization",
+        "url": "https://en.wikipedia.org/wiki/Combinatorial_optimization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与图论",
+        "线性规划与算法设计",
+        "C++ 或 Python（配合 Gurobi/SCIP）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论证明与中等规模整数规划实验在普通多核电脑上即可完成",
+      "topVenues": [
+        "Combinatorica",
+        "Journal of Combinatorial Theory Series B",
+        "STOC",
+        "FOCS"
+      ]
+    }
+  },
+  "math-3-1-1": {
+    "nodeId": "math-3-1-1",
+    "title": "高精度数值离散方法",
+    "englishTitle": "High-Order Numerical Discretization Methods",
+    "breadcrumb": [
+      "数学与应用数学",
+      "计算数学与科学计算",
+      "数值代数与数值 PDE"
+    ],
+    "analogy": "计算机看不懂连续的飞机机翼和气流方程，只能用乐高积木拼出近似模型。高精度数值离散方法就是造出更精密的“曲面乐高”，并在气流剧烈变化处自动换用超小积木，用更少的网格算出极逼真的物理结果。",
+    "workflow": {
+      "input": "复杂几何区域上的流体、电磁或弹性力学连续偏微分方程",
+      "action": "设计有限元（FEM）、间断伽辽金（DG）或谱方法离散格式，证明稳定性与误差阶，并编码测试自适应网格",
+      "output": "保物理守恒律、收敛阶高且能处理复杂边界与激波的数值求解格式与开源代码"
+    },
+    "researchStyle": [
+      {
+        "label": "数值分析与误差证明",
+        "percentage": 45
+      },
+      {
+        "label": "科学计算编程实现",
+        "percentage": 40
+      },
+      {
+        "label": "物理算例基准验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Discontinuous Galerkin Method for Time-Dependent Problems: Survey and Recent Developments (2013)",
+        "url": "https://openalex.org/W21598786",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Finite element method",
+        "url": "https://en.wikipedia.org/wiki/Finite_element_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数值分析与计算方法",
+        "偏微分方程与泛函分析基础",
+        "C++ / Python / Julia（如 FEniCS、deal.II）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维二维算例笔记本可跑；三维高精度仿真通常需要多核工作站或小型集群",
+      "topVenues": [
+        "SIAM Journal on Numerical Analysis",
+        "Mathematics of Computation",
+        "Journal of Computational Physics",
+        "Numerische Mathematik"
+      ]
+    }
+  },
+  "math-3-1-2": {
+    "nodeId": "math-3-1-2",
+    "title": "大规模科学计算算法",
+    "englishTitle": "Large-Scale Scientific Computing Algorithms",
+    "breadcrumb": [
+      "数学与应用数学",
+      "计算数学与科学计算",
+      "数值代数与数值 PDE"
+    ],
+    "analogy": "当天气预报或芯片仿真的方程组膨胀到几十亿个未知数时，中学学的高斯消元法要算上几万年。这个方向像给方程组做“多层级压缩与并行拆解”，用多重网格和随机低秩近似，把几天算完的任务压到几秒钟。",
+    "workflow": {
+      "input": "源自大型物理仿真或高维数据模型的超大规模稀疏矩阵与高阶张量方程",
+      "action": "构造高效预处理子、多重网格求解器或随机数值线性代数算法，并在 MPI/GPU 平台上优化并行扩展性",
+      "output": "计算量近线性增长、内存占用大幅降低的高性能科学计算求解器库与复杂度分析"
+    },
+    "researchStyle": [
+      {
+        "label": "数值代数与算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "高性能并行工程",
+        "percentage": 35
+      },
+      {
+        "label": "收敛性与稳定性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fast randomized numerical rank estimation for numerically low-rank matrices (2024)",
+        "url": "https://arxiv.org/abs/2105.07388",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Numerical linear algebra",
+        "url": "https://en.wikipedia.org/wiki/Numerical_linear_algebra",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数值线性代数",
+        "C/C++ 或 Fortran 与 MPI/OpenMP",
+        "偏微分方程数值解基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法原型可在工作站测试；大规模强弱可扩展性实验需使用 GPU 服务器或超算节点",
+      "topVenues": [
+        "SIAM Journal on Scientific Computing",
+        "SIAM Journal on Matrix Analysis and Applications",
+        "SC",
+        "ACM TOMS"
+      ]
+    }
+  },
+  "math-3-2-1": {
+    "nodeId": "math-3-2-1",
+    "title": "数学物理反问题",
+    "englishTitle": "Inverse Problems in Mathematical Physics",
+    "breadcrumb": [
+      "数学与应用数学",
+      "计算数学与科学计算",
+      "反问题与成像数学"
+    ],
+    "analogy": "正问题是“敲一面鼓听它发出什么声音”，反问题则是“只听鼓声反推出这面鼓长什么样”。由于声音里混着噪声，微小误差就会让反推结果面目全非，医生看 CT、地球物理探石油都靠正则化数学把清晰图像“救”回来。",
+    "workflow": {
+      "input": "带噪声且不完整的间接观测数据（如稀疏角 CT 投影、MRI 欠采样 k 空间或地震波）",
+      "action": "证明反问题唯一性与稳定性，设计 Tikhonov/TV 正则化或结合先验的迭代重建算法抑制噪声放大",
+      "output": "抗噪性强、边缘锐利的重建算法与误差界证明，应用于医学成像与无损检测"
+    },
+    "researchStyle": [
+      {
+        "label": "正则化与迭代算法",
+        "percentage": 45
+      },
+      {
+        "label": "适定性理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "仿真与实测成像实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Total variation regularization in measurement and image space for PET reconstruction (2014)",
+        "url": "https://arxiv.org/abs/1403.1272",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Inverse problem",
+        "url": "https://en.wikipedia.org/wiki/Inverse_problem",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "泛函分析与偏微分方程",
+        "数值优化与信号处理",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统迭代重建在普通电脑上可运行；结合深度展开网络的大尺寸 3D 重建需单卡 GPU",
+      "topVenues": [
+        "Inverse Problems",
+        "SIAM Journal on Imaging Sciences",
+        "IEEE Transactions on Medical Imaging",
+        "Inverse Problems and Imaging"
+      ]
+    }
+  },
+  "math-4-1-1": {
+    "nodeId": "math-4-1-1",
+    "title": "随机分析与随机微分方程",
+    "englishTitle": "Stochastic Analysis and Stochastic Differential Equations",
+    "breadcrumb": [
+      "数学与应用数学",
+      "概率论与数学交叉前沿",
+      "概率论与随机过程"
+    ],
+    "analogy": "水里花粉的无规则抖动和股票价格的瞬时跳动，轨迹处处带尖刺、根本没法用传统微积分求导。随机分析专门为这种“充满噪声的轨迹”重写了微积分法则，还能算出极端小概率黑天鹅事件发生的精确速率。",
+    "workflow": {
+      "input": "受布朗运动、Lévy 跳跃或时空白噪声驱动的随机微分方程（SDE/SPDE）与马尔可夫过程",
+      "action": "运用伊藤微积分、鞅论、粗糙路径或正则结构理论，研究解的适定性、大偏差原理与长时间分布收敛",
+      "output": "随机方程存在唯一性定理、稀有事件概率指数估计，支撑金融定价、湍流与扩散生成模型"
+    },
+    "researchStyle": [
+      {
+        "label": "概率论与鞅论证明",
+        "percentage": 65
+      },
+      {
+        "label": "PDE 与分析技巧",
+        "percentage": 25
+      },
+      {
+        "label": "蒙特卡洛辅助仿真",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Regularity structures and renormalisation of FitzHugh–Nagumo SPDEs in three space dimensions (2016)",
+        "url": "https://arxiv.org/abs/1504.02953",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stochastic differential equation",
+        "url": "https://en.wikipedia.org/wiki/Stochastic_differential_equation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等概率论（基于测度论）",
+        "随机过程与实分析",
+        "常/偏微分方程基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "高度偏重严格数学证明，普通电脑与纸笔即可；少量轨道模拟无需高端算力",
+      "topVenues": [
+        "Annals of Probability",
+        "Probability Theory and Related Fields",
+        "Stochastic Processes and their Applications",
+        "Annals of Applied Probability"
+      ]
+    }
+  },
+  "math-4-2-1": {
+    "nodeId": "math-4-2-1",
+    "title": "深度学习数学理论",
+    "englishTitle": "Mathematical Theory of Deep Learning",
+    "breadcrumb": [
+      "数学与应用数学",
+      "概率论与数学交叉前沿",
+      "AI 与信息数学"
+    ],
+    "analogy": "现代大模型像一架已经能平稳飞行的神奇飞机，但工程师还不完全懂它为什么不掉下来。深度学习数学理论试图打开黑箱，用逼近论、最优传输和随机矩阵解释：为什么参数远超数据量反而泛化得更好？",
+    "workflow": {
+      "input": "深度神经网络、Transformer 或扩散生成模型中的经验现象（如双下降、涌现、缩放律）",
+      "action": "构建可解析的简化理论模型，利用神经正切核、平均场理论或最优传输推导收敛与泛化界，并用小实验验证预测",
+      "output": "揭示表示能力、优化动态与泛化机理的数学定理，以及更稳健的初始化或采样改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "理论建模与证明",
+        "percentage": 60
+      },
+      {
+        "label": "现象提炼与简化",
+        "percentage": 25
+      },
+      {
+        "label": "可控验证性实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimal transport map estimation in general function spaces (2025)",
+        "url": "https://arxiv.org/abs/2212.03722",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Neural tangent kernel",
+        "url": "https://en.wikipedia.org/wiki/Neural_tangent_kernel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等概率论与统计学习理论",
+        "线性代数与凸/非凸优化",
+        "PyTorch 基础与深度学习概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "以理论推导为主，合成数据与中小网络验证实验通常单张消费级 GPU 即可完成",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "COLT",
+        "JMLR"
+      ]
+    }
+  },
+  "math-4-2-2": {
+    "nodeId": "math-4-2-2",
+    "title": "密码学数学基础",
+    "englishTitle": "Mathematical Foundations of Cryptography",
+    "breadcrumb": [
+      "数学与应用数学",
+      "概率论与数学交叉前沿",
+      "AI 与信息数学"
+    ],
+    "analogy": "如果把互联网通信比作在透明玻璃屋里传纸条，密码学数学就是设计一把“顺手一锁只需一秒、暴力撬开要耗尽宇宙寿命”的锁。量子计算机来临后，研究者转向高维格点迷宫，打造连量子计算也解不开的抗量子锁。",
+    "workflow": {
+      "input": "安全通信、隐私计算或抗量子安全需求，以及格困难问题（LWE/SVP）与代数结构",
+      "action": "构造格密码、全同态加密或纠错码方案，通过严谨的规约证明将“攻破方案”等价于“解开已知数学难题”",
+      "output": "具备可证明安全性的加密/签名原语、参数复杂度分析与更低开销的隐私计算构造"
+    },
+    "researchStyle": [
+      {
+        "label": "安全性规约证明",
+        "percentage": 50
+      },
+      {
+        "label": "代数与格结构构造",
+        "percentage": 35
+      },
+      {
+        "label": "原型实现与攻防测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Lattice-Based Post-Quantum Cryptography for Homomorphic Encryption (2025)",
+        "url": "https://arxiv.org/abs/2501.03249",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lattice-based cryptography",
+        "url": "https://en.wikipedia.org/wiki/Lattice-based_cryptography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "抽象代数与初等数论",
+        "概率论与线性代数",
+        "计算复杂度与密码学导论"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "方案设计与证明在普通电脑即可；若做大规模格约化攻击测试需要多核服务器",
+      "topVenues": [
+        "CRYPTO",
+        "EUROCRYPT",
+        "Journal of Cryptology",
+        "IEEE Transactions on Information Theory"
+      ]
+    }
+  }
+}

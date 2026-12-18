@@ -1,0 +1,2834 @@
+{
+  "eea-1-1-1": {
+    "nodeId": "eea-1-1-1",
+    "title": "谐振网络分析",
+    "englishTitle": "Resonant Network Impedance & Q-Factor Analysis",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电路与电磁场",
+      "电路理论"
+    ],
+    "analogy": "推秋千踩准固有节拍，轻轻一推就能荡得很高；RLC 谐振网络里的电感和电容就像来回递接能量的秋千。在谐振频率点，无线充电和 LLC 电源能高效传输能量，可若发生在电网里，高 Q 值谐振却会把微弱谐波放大成烧毁设备的过电压。",
+    "workflow": {
+      "input": "串并联或高阶 LLC/CLLLC 谐振网络拓扑、元件电感/电容/寄生电阻及负载范围",
+      "action": "推导频域输入阻抗与电压增益函数，采用基波近似（FHA）或时域仿真扫描零电压开关（ZVS）区",
+      "output": "阻抗幅相频谱图、品质因数 Q 敏感度曲线、谐振峰偏移及软开关安全工作边界"
+    },
+    "researchStyle": [
+      {
+        "label": "频域解析与电路建模",
+        "percentage": 45
+      },
+      {
+        "label": "SPICE/Simulink 仿真",
+        "percentage": 40
+      },
+      {
+        "label": "阻抗分析仪实测对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The History of Electrical Resonance (1941)",
+        "url": "https://openalex.org/W2075208701",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：RLC circuit",
+        "url": "https://en.wikipedia.org/wiki/RLC_circuit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路原理（相量法与谐振）",
+        "信号与系统（频率响应）",
+        "LTspice 或 MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "频域推导与电路仿真在个人电脑即可完成；硬件验证可用阻抗分析仪或示波器",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TCAS-I",
+        "IEEE TIE",
+        "APEC"
+      ]
+    }
+  },
+  "eea-1-1-2": {
+    "nodeId": "eea-1-1-2",
+    "title": "非线性暂态",
+    "englishTitle": "Nonlinear Circuit Transient Analysis",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电路与电磁场",
+      "电路理论"
+    ],
+    "analogy": "普通线性电路像平稳行驶在直道上的火车，给两倍推力跑两倍快；含饱和铁芯或晶闸管的非线性电路则像摆锤，合闸瞬间稍微换个初始相位，电流可能平稳衰减，也可能突然跃迁出铁磁谐振的剧烈震荡甚至混沌。",
+    "workflow": {
+      "input": "非线性元件伏安/磁链特性曲线（如饱和电感、二极管）、电路拓扑与开关合闸初相角",
+      "action": "列写刚性常微分/微分代数状态方程，选用隐式梯形法或 Gear/BDF 数值积分并结合牛顿迭代求解",
+      "output": "瞬态电流/电压波形、相平面轨迹、分岔图以及不同积分步长下的数值稳定性对比"
+    },
+    "researchStyle": [
+      {
+        "label": "数值积分与仿真算法",
+        "percentage": 50
+      },
+      {
+        "label": "非线性动力学建模",
+        "percentage": 35
+      },
+      {
+        "label": "步长误差与刚性评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Parameter Estimation of a Single-Phase Diode-Bridge Rectifier Under Steady-State, Load Variation, and Startup Transient Using Terminal Measurements (2026)",
+        "url": "https://openalex.org/W7221326946",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transient response",
+        "url": "https://en.wikipedia.org/wiki/Transient_response",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路原理（动态电路）",
+        "常微分方程数值解",
+        "MATLAB 或 Python（SciPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通状态方程求解与大规模初相角分岔扫描",
+      "topVenues": [
+        "IEEE TCAS-I",
+        "IEEE TPWRD",
+        "IEEE TMAG",
+        "IPST"
+      ]
+    }
+  },
+  "eea-1-2-1": {
+    "nodeId": "eea-1-2-1",
+    "title": "铁芯磁场分布",
+    "englishTitle": "Magnetic Core Field & Saturation FEM Analysis",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电路与电磁场",
+      "电磁计算"
+    ],
+    "analogy": "硅钢片铁芯像一条专为磁感线修的高速公路，平时磁通乖乖挤在路面上跑。可一旦电流太大导致“磁饱和”，路面瞬间塞满，多余磁感线就会像拥堵车辆一样抄近道漫出空气隙，不仅让电感骤降，还会把电流波形拉成尖锐的畸变毛刺。",
+    "workflow": {
+      "input": "铁芯几何 CAD、硅钢片非线性 B-H 磁化曲线、励磁绕组安匝数与气隙长度",
+      "action": "构建二维/三维静磁或涡流有限元模型，通过牛顿-拉夫逊迭代求解磁矢势与局部饱和区",
+      "output": "磁通密度云图与磁力线分布、电感-电流饱和曲线、漏磁通占比及铁芯局部热点"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元电磁仿真",
+        "percentage": 60
+      },
+      {
+        "label": "磁路解析与网格校验",
+        "percentage": 25
+      },
+      {
+        "label": "损耗拟合与材料建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Enhanced magnetic field concentration using windmill-like ferromagnets (2024)",
+        "url": "https://openalex.org/W4391973338",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Saturation (magnetic)",
+        "url": "https://en.wikipedia.org/wiki/Saturation_(magnetic)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程电磁场（麦克斯韦方程与磁路）",
+        "有限元法基础概念",
+        "ANSYS Maxwell / FEMM / COMSOL"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维铁芯仿真用免费 FEMM 在笔记本即可秒出；三维非线性瞬态需多核大内存电脑",
+      "topVenues": [
+        "IEEE TMAG",
+        "IEEE TIE",
+        "IEEE TEC",
+        "CEFC"
+      ]
+    }
+  },
+  "eea-1-2-2": {
+    "nodeId": "eea-1-2-2",
+    "title": "导体交流损耗",
+    "englishTitle": "AC Winding Losses: Skin & Proximity Effects",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电路与电磁场",
+      "电磁计算"
+    ],
+    "analogy": "通直流电时，电子像散步的人群均匀占满整根铜线的横截面；频率飙高后，集肤效应把电子全挤到铜线薄薄的表皮，邻近效应又让相邻导线的磁场互相推搡，电流被塞进狭窄边角，明明很粗的铜线发热量却翻了好几倍。",
+    "workflow": {
+      "input": "绕组导体截面/利兹线股数、层数、绝缘间距、高频电流波形频谱及工作温度",
+      "action": "对比 Dowell 解析公式与精细剖分涡流有限元仿真，评估交错绕制与利兹线对交流电阻的抑制",
+      "output": "交直流电阻比（F_R = R_ac/R_dc）频谱曲线、电流密度云图及绕组损耗分层占比"
+    },
+    "researchStyle": [
+      {
+        "label": "高频涡流仿真与建模",
+        "percentage": 55
+      },
+      {
+        "label": "解析损耗公式推导",
+        "percentage": 30
+      },
+      {
+        "label": "绕组排布结构优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Study on Cu/Ni Nano Superlattice Conductors for Reduced RF Loss (2016)",
+        "url": "https://openalex.org/W2320322234",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Skin effect",
+        "url": "https://en.wikipedia.org/wiki/Skin_effect",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场（涡流与趋肤深度）",
+        "电力电子磁性元件基础",
+        "FEMM 或 ANSYS Maxwell"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维多层绕组截面仿真在普通笔记本即可；多股利兹线精细网格需较大内存",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TMAG",
+        "IEEE TIE",
+        "COMPEL"
+      ]
+    }
+  },
+  "eea-2-1-1": {
+    "nodeId": "eea-2-1-1",
+    "title": "永磁电机转矩脉动",
+    "englishTitle": "PMSM Torque Ripple & Cogging Torque Reduction",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电机原理",
+      "电机设计"
+    ],
+    "analogy": "用手慢拧一台没通电的永磁电机转轴，能感觉到“一顿一顿”像拨动棘轮的吸附力，这就是齿槽转矩。若通电后气隙磁场谐波叠加，电机就像在搓衣板上开车一样抖动。巧妙搭配极数槽数、斜槽斜极或削薄磁钢边缘，才能让转动丝滑如绸。",
+    "workflow": {
+      "input": "永磁同步电机极槽配合、定转子几何尺寸、永磁体剩磁与三相正弦/含谐波电流波形",
+      "action": "运行瞬态电磁有限元扫描磁极弧系数、斜槽分段与磁障形状，提取空载齿槽与负载转矩谐波",
+      "output": "转矩随转子角度波形、脉动百分比（峰峰值/均值）、主谐波阶次及平均转矩折损评估"
+    },
+    "researchStyle": [
+      {
+        "label": "瞬态有限元与多目标优化",
+        "percentage": 55
+      },
+      {
+        "label": "气隙磁密谐波解析",
+        "percentage": 30
+      },
+      {
+        "label": "控制侧谐波电流注入",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Self-Learning Solution for Torque Ripple Reduction for Nonsinusoidal Permanent-Magnet Motor Drives Based on Artificial Neural Networks (2013)",
+        "url": "https://openalex.org/W1985323824",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cogging torque",
+        "url": "https://en.wikipedia.org/wiki/Cogging_torque",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电机学（永磁同步电机）",
+        "电磁场基础",
+        "ANSYS Maxwell / Motor-CAD"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维电机参数化扫描普通电脑可跑，大规模多目标遗传优化建议多核工作站",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TEC",
+        "IEEE TIA",
+        "ECCE"
+      ]
+    }
+  },
+  "eea-2-1-2": {
+    "nodeId": "eea-2-1-2",
+    "title": "感应电机效率",
+    "englishTitle": "Induction Motor Efficiency & Loss Segregation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电机原理",
+      "电机设计"
+    ],
+    "analogy": "感应电机就像一台把电能换成机械旋转的加工厂，但中间有五个“漏水口”：定子铜耗、转子铜耗、铁芯损耗、风摩机械耗和杂散耗。随着转速滑差和负载变化，每个漏水口大小各不相同，损耗分离正是逐一揪出大头并绘制全工况效率地图。",
+    "workflow": {
+      "input": "电机 T 型等效电路参数、不同转速与转矩下的端电压/电流/输入功率及空载堵转试验数据",
+      "action": "结合 Steinmetz 铁耗模型与 IEEE 112 Method B 损耗分离流程，分析轻载降磁或滑差优化收益",
+      "output": "全转速-转矩平面效率等高线图（Efficiency Map）、五大损耗占比柱状图与最佳效率线"
+    },
+    "researchStyle": [
+      {
+        "label": "等效电路与损耗建模",
+        "percentage": 45
+      },
+      {
+        "label": "全工况扫描仿真",
+        "percentage": 35
+      },
+      {
+        "label": "对拖台架数据校核",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1312.6094",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Energy Efficient Control of an Induction Machine under Load Torque Step Change (2013)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Induction motor",
+        "url": "https://en.wikipedia.org/wiki/Induction_motor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电机学（异步/感应电机）",
+        "电路与功率分析",
+        "MATLAB/Python 数据处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于标准参数与公开试验数据的效率地图仿真在笔记本即可完成",
+      "topVenues": [
+        "IEEE TIA",
+        "IEEE TEC",
+        "IEEE TIE",
+        "ICEM"
+      ]
+    }
+  },
+  "eea-2-2-1": {
+    "nodeId": "eea-2-2-1",
+    "title": "电机温升预测",
+    "englishTitle": "Electric Machine Thermal Network & Temperature Prediction",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电机原理",
+      "多物理场"
+    ],
+    "analogy": "给电机建热网络模型，就像把看不见的热量流动画成一张熟悉的电路图：铜耗铁耗当成电流源，绝缘纸和机壳当成电阻，铜线铁芯热容当成电容，各处“电压”就是节点温度。只要算准散热瓶颈，就能在绕组绝缘被烤焦前提前预警或改进水冷道。",
+    "workflow": {
+      "input": "电磁仿真输出的各部件损耗分布、材料热导率/比热容、冷却风速/水流量及驾驶循环工况",
+      "action": "搭建集总参数热网络（LPTN）并与电磁损耗双向耦合（计及铜阻温升），用 CFD 局部校核",
+      "output": "端部绕组/永磁体热点瞬态温升曲线、稳态温度场分布及连续/峰值功率热安全边界"
+    },
+    "researchStyle": [
+      {
+        "label": "热网络与多物理场耦合",
+        "percentage": 55
+      },
+      {
+        "label": "传热系数辨识与校核",
+        "percentage": 30
+      },
+      {
+        "label": "温升试验数据对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2103.16323",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Thermal Neural Networks: Lumped-Parameter Thermal Modeling With State-Space Machine Learning (2021)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electric motor",
+        "url": "https://en.wikipedia.org/wiki/Electric_motor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础（导热与对流）",
+        "电路分析（热-电类比）",
+        "Motor-CAD/COMSOL 或 Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "LPTN 热网络秒级运行；三维共轭传热 CFD 校核需大内存多核工作站",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TEC",
+        "IEEE TIA",
+        "IEEE TTE"
+      ]
+    }
+  },
+  "eea-2-2-2": {
+    "nodeId": "eea-2-2-2",
+    "title": "电磁振动分析",
+    "englishTitle": "Electromagnetic Vibration & NVH Analysis of Motors",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电机原理",
+      "多物理场"
+    ],
+    "analogy": "电动汽车加速时有时会听见刺耳的“啸叫”，那是电机气隙里的径向电磁力像无数把小锤子，按特定空间形状和频率敲击定子铁芯。平时定子很结实，可一旦敲击的阶次和频率恰好撞上定子壳体的固有振动模态，整个电机就会像大钟一样被敲响。",
+    "workflow": {
+      "input": "电机三维结构几何与材料弹性模量、瞬态电磁气隙磁密时空分布及全转速扫描范围",
+      "action": "用麦克斯韦应力张量提取径向力二维傅里叶时空阶次，映射至结构有限元求解模态与谐响应",
+      "output": "定子固有模态振型与频率表、径向力二维 FFT 谱、瀑布图（Waterfall）及声压级峰值定位"
+    },
+    "researchStyle": [
+      {
+        "label": "磁-固-声多物理场仿真",
+        "percentage": 60
+      },
+      {
+        "label": "时空谐波与模态分析",
+        "percentage": 25
+      },
+      {
+        "label": "敲击模态/半消声室验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Tangential Electromagnetic Force Array on the Vibration and Noise of Electric Axle for New Energy Vehicle (2023)",
+        "url": "https://openalex.org/W4386702926",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Brushless DC electric motor",
+        "url": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电机学",
+        "机械振动基础（固有频率与模态）",
+        "二维 FFT 与 ANSYS Workbench"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "三维磁-固耦合谐响应与声学仿真计算量较大，建议 32GB+ 内存多核工作站",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TEC",
+        "IEEE TTE",
+        "IEEE TVT"
+      ]
+    }
+  },
+  "eea-3-1-1": {
+    "nodeId": "eea-3-1-1",
+    "title": "直流变换动态",
+    "englishTitle": "DC-DC Converter Small-Signal Modeling & Dynamics",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力电子",
+      "变换器建模"
+    ],
+    "analogy": "Buck/Boost 电源里的开关管每秒疯狂通断几十万次，电路结构不停切换，没法直接用常规控制理论设计 PID。状态空间平均法就像给高速旋转的风扇拍了一张微秒级慢门照片，抹掉高频开关纹波，显露出平滑的低频平均趋势，再围绕工作点做线性化。",
+    "workflow": {
+      "input": "DC-DC 变换器拓扑（Buck/Boost/Buck-Boost）、电感电容寄生参数、工作模式与稳态占空比",
+      "action": "对开关周期做状态空间平均并施加小信号扰动，推导控制-输出传递函数与伯德图，校验闭环稳定",
+      "output": "传递函数零极点分布（含右半平面零点）、相位裕度/幅值裕度及负载阶跃动态响应波形"
+    },
+    "researchStyle": [
+      {
+        "label": "状态空间与控制推导",
+        "percentage": 45
+      },
+      {
+        "label": "开关级电路仿真验证",
+        "percentage": 40
+      },
+      {
+        "label": "环路扫频与实测对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Foldings and grazings of tori in current controlled interleaved boost converters (2013)",
+        "url": "https://openalex.org/W2099785249",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：DC-to-DC converter",
+        "url": "https://en.wikipedia.org/wiki/DC-to-DC_converter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子技术（基本 DC-DC 拓扑）",
+        "自动控制原理（伯德图与传递函数）",
+        "PLECS / Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "平均模型推导与 PLECS/Simulink 开关级扫频在普通笔记本即可快速完成",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TIE",
+        "IEEE JESTPE",
+        "APEC"
+      ]
+    }
+  },
+  "eea-3-1-2": {
+    "nodeId": "eea-3-1-2",
+    "title": "逆变输出质量",
+    "englishTitle": "Inverter PWM Modulation & Harmonic Distortion (THD)",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力电子",
+      "变换器建模"
+    ],
+    "analogy": "逆变器手里只有直流电源这把“非黑即白”的方波剪刀，却要剪出圆润光滑的正弦交流电。PWM 脉宽调制靠迅速切出宽窄不一的脉冲方片，再用 LC 滤波器把高频锯齿磨平。不同调制法（SPWM/SVPWM/多电平）决定了直流利用率有多高、残余谐波毛刺有多小。",
+    "workflow": {
+      "input": "直流母线电压、调制度、开关频率、死区时间、调制策略及 LCL 滤波器参数",
+      "action": "搭建两电平/多电平逆变器仿真，执行 FFT 谐波分析并量化死区效应与不同调制法的共模电压",
+      "output": "输出电压/电流总谐波畸变率（THD）、特征谐波频谱分布、直流电压利用率及滤波体积权衡"
+    },
+    "researchStyle": [
+      {
+        "label": "调制策略与电路仿真",
+        "percentage": 55
+      },
+      {
+        "label": "傅里叶谐波与损耗分析",
+        "percentage": 30
+      },
+      {
+        "label": "DSP/FPGA 脉冲实现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2310.03362",
+        "type": "paper",
+        "tag": "综述论文",
+        "title": "Inverter Pulse Width Modulation Control Techniques for Electric Motor Drive Systems (2023)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pulse-width modulation",
+        "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子技术（逆变与 PWM）",
+        "信号与系统（傅里叶级数）",
+        "Simulink 或 PLECS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完整逆变器调制与谐波仿真在个人电脑即可完成；硬件实验可用开发板与示波器",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TIE",
+        "IEEE JESTPE",
+        "ECCE"
+      ]
+    }
+  },
+  "eea-3-2-1": {
+    "nodeId": "eea-3-2-1",
+    "title": "开关损耗估计",
+    "englishTitle": "Power Semiconductor Switching Loss Estimation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力电子",
+      "功率器件"
+    ],
+    "analogy": "理想开关全开时电阻为零不发热，全关时电流为零也不发热；真实的 SiC MOSFET 或 IGBT 在几十纳秒的开关过渡瞬间，电压还没降完电流已经冲上去了，两者的交叠面积就是一笔扎扎实实的“过路费”热量，PCB 走线的微小寄生电感还会让过路费雪上加霜。",
+    "workflow": {
+      "input": "器件手册开关特性、非线性结电容曲线、栅极驱动电阻、回路寄生电感与双脉冲测试波形",
+      "action": "建立分段解析模型或 SPICE 物理模型，提取开通/关断能量（Eon/Eoff）并分离寄生振荡损耗",
+      "output": "不同电压/电流/结温/频率下的开关损耗曲面、振铃过冲峰值及驱动电阻折中选型曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "瞬态电路与解析建模",
+        "percentage": 45
+      },
+      {
+        "label": "寄生参数仿真与拟合",
+        "percentage": 30
+      },
+      {
+        "label": "双脉冲测试数据校核",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Influence of driving and parasitic parameters on the switching behaviors of the SiC MOSFET (2023)",
+        "url": "https://openalex.org/W4316669730",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Insulated-gate bipolar transistor",
+        "url": "https://en.wikipedia.org/wiki/Insulated-gate_bipolar_transistor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子器件（IGBT/MOSFET）",
+        "高频电路寄生参数基础",
+        "LTspice / PLECS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "解析与 SPICE 仿真仅需电脑；自主双脉冲测试需高压直流源、高速示波器与差分探头",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE JESTPE",
+        "IEEE TIE",
+        "ISPSD"
+      ]
+    }
+  },
+  "eea-3-2-2": {
+    "nodeId": "eea-3-2-2",
+    "title": "器件热循环",
+    "englishTitle": "Power Device Thermal Cycling & Lifetime Prediction",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力电子",
+      "功率器件"
+    ],
+    "analogy": "反复来回弯折一根铁丝，哪怕每次没折断，次数多了也会疲劳脆裂。电动汽车急加速和刹车时，功率芯片结温在几秒内剧烈起伏，硅芯片、焊料层和铜基板热胀冷缩步调不一，焊层和键合线就像被反复拉扯的铁丝，最终疲劳脱落导致模块失效。",
+    "workflow": {
+      "input": "真实任务剖面（风速/车速/辐照度）、器件瞬态热阻抗（Foster/Cauer 网络）与损耗查表",
+      "action": "计算全年结温波动序列，用雨流计数法提取循环幅值与均值，代入寿命模型与 Miner 线性累积损伤",
+      "output": "结温热循环统计直方图、年度累积疲劳损伤度、B10 预计寿命及主动热控制延寿效果"
+    },
+    "researchStyle": [
+      {
+        "label": "电-热-寿命联合仿真",
+        "percentage": 50
+      },
+      {
+        "label": "可靠性统计与雨流计数",
+        "percentage": 35
+      },
+      {
+        "label": "主动热控制策略设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Influence of the clamping force on the power cycling lifetime reliability of press pack IGBT sub‐module (2019)",
+        "url": "https://openalex.org/W2914561625",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Junction temperature",
+        "url": "https://en.wikipedia.org/wiki/Junction_temperature",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子热建模基础",
+        "概率统计（威布尔分布）",
+        "MATLAB/Python 与 PLECS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开任务剖面与器件手册热阻抗的寿命评估在笔记本即可完整开展",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TIE",
+        "IEEE JESTPE",
+        "Microelectronics Reliability"
+      ]
+    }
+  },
+  "eea-4-1-1": {
+    "nodeId": "eea-4-1-1",
+    "title": "矢量控制解耦",
+    "englishTitle": "Field-Oriented Control (FOC) & Decoupling",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力传动",
+      "调速控制"
+    ],
+    "analogy": "在地面上看旋转的交流电机，三相电流像三条互相纠缠的正弦蛇，调大小会顺带改变磁场。矢量控制通过 Clark/Park 坐标变换，仿佛跳上转子跟着它一起转——从你的视角看，交变电流瞬间静止成两条互不干扰的直流直线，一根专管磁场，一根专管转矩。",
+    "workflow": {
+      "input": "同步/异步电机 d-q 轴电感与电阻参数、母线电压、编码器位置及转速/转矩阶跃指令",
+      "action": "搭建双闭环 FOC 架构，设计前馈解耦项或复矢量电流环抵消交叉耦合电动势，测试参数失配",
+      "output": "d/q 轴电流解耦阶跃响应、交叉耦合超调抑制率、转速跟踪误差及环路带宽曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "控制系统仿真与整定",
+        "percentage": 50
+      },
+      {
+        "label": "坐标变换与稳定性分析",
+        "percentage": 30
+      },
+      {
+        "label": "嵌入式实时控制实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Novel Field-Oriented Control Algorithm for Permanent Magnet Synchronous Motors in 60° Coordinate Systems (2023)",
+        "url": "https://openalex.org/W4321372194",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Field-oriented control",
+        "url": "https://en.wikipedia.org/wiki/Field-oriented_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电机学与坐标变换",
+        "自动控制原理（PI 与解耦）",
+        "Simulink / C 语言基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "Simulink 仿真零门槛；百元至千元级 STM32/TI FOC 套件即可完成实物闭环实验",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TPEL",
+        "IEEE TIA",
+        "IEEE TEC"
+      ]
+    }
+  },
+  "eea-4-1-2": {
+    "nodeId": "eea-4-1-2",
+    "title": "低速转矩跟踪",
+    "englishTitle": "Low-Speed Torque Tracking & Direct Torque Control",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力传动",
+      "调速控制"
+    ],
+    "analogy": "电梯平层或机器人慢速抬举时，直接转矩控制（DTC）像拳击手般反应极快，盯住磁链和转矩滞环误差直接挑最合适的电压矢量出拳。但在极低速下，电压本身微弱得像耳语，定子电阻哪怕因发热飘了一点点，磁链积分也会跑偏，带来明显转矩抖动。",
+    "workflow": {
+      "input": "电机低速运行工况、定子电阻温漂误差、三相电流与直流母线电压采样及开关频率限制",
+      "action": "对比传统滞环 DTC、SVM-DTC 与有限集模型预测转矩控制（MPTC），改进低通/闭环磁链观测器",
+      "output": "低速段转矩跟踪均方根误差、磁链轨迹圆度、转矩脉动幅值及平均开关频率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "先进驱动控制仿真",
+        "percentage": 50
+      },
+      {
+        "label": "磁链观测与鲁棒分析",
+        "percentage": 30
+      },
+      {
+        "label": "实验台架低速对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modern improvement techniques of direct torque control for induction motor drives - a review (2019)",
+        "url": "https://openalex.org/W2947464826",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Direct torque control",
+        "url": "https://en.wikipedia.org/wiki/Direct_torque_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力拖动自动控制系统",
+        "现代控制理论基础",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在普通电脑即可完成；实物验证依赖电机控制实验台与转矩传感器",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TPEL",
+        "IEEE TIA",
+        "IEMDC"
+      ]
+    }
+  },
+  "eea-4-2-1": {
+    "nodeId": "eea-4-2-1",
+    "title": "无位置传感估速",
+    "englishTitle": "Sensorless Motor Speed & Position Estimation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力传动",
+      "状态观测"
+    ],
+    "analogy": "拆掉昂贵又怕震动的机械编码器后，控制器就像蒙上眼睛猜电风扇转到了哪一格。中高速时靠监听线圈里感应出的“反电动势”就能精准推算转速；到了零速附近声音消失，还得主动注入一丝高频探测信号，靠电机凸极性反射的“回声”来摸清位置。",
+    "workflow": {
+      "input": "三相相电流、重构/采样相电压（含逆变器死区非线性）及电机标称电气参数",
+      "action": "设计滑模观测器（SMO）、扩展卡尔曼滤波（EKF）或锁相环（PLL），并测试零低速高频注入切换",
+      "output": "估算电角度与真实角度误差曲线、转速收敛动态、加减载抗扰度及最低稳定运行转速"
+    },
+    "researchStyle": [
+      {
+        "label": "状态观测器设计与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "非线性稳定性分析",
+        "percentage": 30
+      },
+      {
+        "label": "DSP 实时算法验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust Sensorless PMSM Control with Improved Back-EMF Observer and Adaptive Parameter Estimation (2025)",
+        "url": "https://openalex.org/W4408691283",
+        "tag": "代表论文"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/State_observer",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：State observer"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论（观测器与 EKF）",
+        "电机矢量控制基础",
+        "Simulink / C 语言"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在笔记本即可跑通；实物闭环对比需电机对拖套件与参考编码器",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TPEL",
+        "IEEE TIA",
+        "IEEE TTE"
+      ]
+    }
+  },
+  "eea-4-2-2": {
+    "nodeId": "eea-4-2-2",
+    "title": "电机参数辨识",
+    "englishTitle": "Online Electric Machine Parameter Identification",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力传动",
+      "状态观测"
+    ],
+    "analogy": "电机铭牌上的电阻、电感和磁链只是室温下的“出厂体检照”。满载跑半小时后，铜线发烫电阻涨三成，电流变大铁芯饱和电感缩水，永磁体也会轻微退磁。在线参数辨识像边跑边测心率的运动手表，实时更新数学模型，让控制器永不过时。",
+    "workflow": {
+      "input": "电机运行时的电压、电流与转速实时采样序列（含可选 d 轴短时激励信号）",
+      "action": "构建递推最小二乘（RLS，带遗忘因子）、EKF 或模型参考自适应（MRAS）算法处理欠秩问题",
+      "output": "电阻/电感/磁链在线收敛曲线、参数突变追踪延迟、稳态估计偏差及与控制环耦合稳定性"
+    },
+    "researchStyle": [
+      {
+        "label": "系统辨识与滤波算法",
+        "percentage": 50
+      },
+      {
+        "label": "欠秩与可观测性分析",
+        "percentage": 30
+      },
+      {
+        "label": "温升/饱和工况验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Online Multi-Parameter Identification for PMSM Parameter Monitoring Based on a ZOH Model and Dual-Sampling Strategy (2026)",
+        "url": "https://openalex.org/W7128169644",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Recursive least squares filter",
+        "url": "https://en.wikipedia.org/wiki/Recursive_least_squares_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（最小二乘）",
+        "电机数学模型",
+        "信号与系统辨识基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "算法仿真与公开运行数据辨识在个人电脑即可完成",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TPEL",
+        "IEEE TEC",
+        "IEEE TIA"
+      ]
+    }
+  },
+  "eea-5-1-1": {
+    "nodeId": "eea-5-1-1",
+    "title": "潮流收敛分析",
+    "englishTitle": "Power Flow Convergence & Newton-Raphson Analysis",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力系统分析",
+      "稳态分析"
+    ],
+    "analogy": "解大规模电网潮流方程像在大雾笼罩的山谷里找唯一海拔为零的井口。牛顿-拉夫逊法靠脚下坡度大步跳跃，离井口近时几步就能精准落位；但当电网逼近重载电压崩溃极限或初值选歪时，坡度突变会让你一步跨飞、甚至在半山腰来回发散。",
+    "workflow": {
+      "input": "IEEE 标准节点系统拓扑与阻抗矩阵、负荷增长系数、无功越限及不同电压初值扰动",
+      "action": "对比牛顿法、快速解耦法、最优乘子与连续潮流（CPF）在重载与高 R/X 配网下的收敛域",
+      "output": "迭代次数与最大功率失配收敛曲线、收敛域热图（分形边界）及极限鼻形曲线（PV 曲线）"
+    },
+    "researchStyle": [
+      {
+        "label": "数值计算与迭代算法",
+        "percentage": 50
+      },
+      {
+        "label": "非线性方程与雅可比分析",
+        "percentage": 35
+      },
+      {
+        "label": "标准算例批量评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Convex relaxation of optimal power flow: A tutorial (2013)",
+        "url": "https://openalex.org/W1986465013",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power-flow study",
+        "url": "https://en.wikipedia.org/wiki/Power-flow_study",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统稳态分析",
+        "数值分析（牛顿法与稀疏矩阵）",
+        "MATLAB/MATPOWER 或 pandapower"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 MATPOWER/pandapower 的数千节点标准算例在笔记本即可高效运行",
+      "topVenues": [
+        "IEEE TPWRS",
+        "EPSR",
+        "IJEPES",
+        "IEEE PES GM"
+      ]
+    }
+  },
+  "eea-5-1-2": {
+    "nodeId": "eea-5-1-2",
+    "title": "网损分布估算",
+    "englishTitle": "Power Grid Loss Distribution & Allocation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力系统分析",
+      "稳态分析"
+    ],
+    "analogy": "电从远方电厂送到家里，沿途总有一部分变成输电线发热溜走。难的是线损与电流平方成正比，甲乙两家共用一条线路时不能简单按用电量平分账单——就像两人共乘顺风车，谁走得更远、谁在拥堵时段上车，网损灵敏度与分摊法要给出公平明细。",
+    "workflow": {
+      "input": "输配电网络参数、各节点有功/无功注入量、支路潮流解及变压器空负载损耗特性",
+      "action": "利用雅可比损耗灵敏度（ITL）、B 系数法、Z 矩阵或潮流追踪法估算并分摊全网损耗",
+      "output": "各支路/区域网损占比热图、边际网损因子（MLF）及不同分摊方法的交叉补贴对比"
+    },
+    "researchStyle": [
+      {
+        "label": "电网潮流与灵敏度建模",
+        "percentage": 45
+      },
+      {
+        "label": "算例仿真与对比评测",
+        "percentage": 40
+      },
+      {
+        "label": "矩阵代数与公平性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2007.04289",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "A Quadratic Convex Approximation of Optimal Power Flow in Distribution System with Application in Loss Allocation (2020)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electric power transmission",
+        "url": "https://en.wikipedia.org/wiki/Electric_power_transmission",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统稳态分析（潮流计算）",
+        "线性代数",
+        "Python（pandapower）或 MATPOWER"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可跑通公开 IEEE 输配网算例的网损估算与分摊对比",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TPWRD",
+        "IET GTD",
+        "EPSR"
+      ]
+    }
+  },
+  "eea-5-2-1": {
+    "nodeId": "eea-5-2-1",
+    "title": "低频振荡识别",
+    "englishTitle": "Power System Low-Frequency Oscillation Identification",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力系统分析",
+      "动态稳定"
+    ],
+    "analogy": "两大区域电网通过长距离弱联络线相连，就像两颗沉重铁球之间绑了一根细橡皮筋。轻微扰动后，两地发电机转子可能以 0.1–2 Hz 的慢节奏你追我赶地摇摆。阻尼比为正时摆动很快停歇，若逼近零甚至为负，就会越荡越烈直到解列停电。",
+    "workflow": {
+      "input": "多机系统小干扰状态矩阵（或广域 PMU 实测/仿真的联络线功率与频率类噪声/振铃序列）",
+      "action": "基于模型求特征值与参与因子，或用 Prony/矩阵束/随机子空间（SSI）从量测数据辨识模态",
+      "output": "主导振荡频率、阻尼比、机群同调振型图及强相关发电机的参与因子排序"
+    },
+    "researchStyle": [
+      {
+        "label": "模态辨识与信号处理",
+        "percentage": 45
+      },
+      {
+        "label": "特征值与小干扰建模",
+        "percentage": 35
+      },
+      {
+        "label": "PMU 数据与抗噪评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Online Evaluation Method for Low Frequency Oscillation Stability in a Power System Based on Improved XGboost (2018)",
+        "url": "https://openalex.org/W2900807307",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power system simulation",
+        "url": "https://en.wikipedia.org/wiki/Power_system_simulation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统暂态/动态分析",
+        "线性代数（特征值与状态空间）",
+        "数字信号处理基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "Kundur 两区域/新英格兰 39 节点算例与 PMU 数据分析在笔记本即可完成",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSG",
+        "IEEE TSTE",
+        "PSCC"
+      ]
+    }
+  },
+  "eea-5-2-2": {
+    "nodeId": "eea-5-2-2",
+    "title": "频率响应建模",
+    "englishTitle": "System Frequency Response (SFR) Modeling",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电力系统分析",
+      "动态稳定"
+    ],
+    "analogy": "同步发电机巨大的金属转子像飞速旋转的沉重飞轮，平时稳稳托住电网 50 Hz 频率。一旦大电厂突然跳闸，飞轮惯量先扛住最初的急跌，调速器再赶紧开大其余机组气门拉回平衡。随着无飞轮的新能源比例升高，系统变“轻”了，跌得更快更深。",
+    "workflow": {
+      "input": "系统等效转动惯量、新能源渗透率、发电机调速器/再热时间常数及最大单机切机功率",
+      "action": "建立单机聚合系统频率响应（SFR）及多机分区模型，推导 RoCoF、频率最低点（Nadir）解析式",
+      "output": "扰动后频率动态轨迹、最大变化率与最低点误差对比及所需最小惯量/快速调频容量"
+    },
+    "researchStyle": [
+      {
+        "label": "简化动态建模与解析",
+        "percentage": 45
+      },
+      {
+        "label": "多机时域仿真校核",
+        "percentage": 35
+      },
+      {
+        "label": "惯量与调频参数灵敏度",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving primary frequency response in photovoltaic systems using hybrid inertia and intelligent control techniques (2024)",
+        "url": "https://openalex.org/W4403012154",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Utility frequency",
+        "url": "https://en.wikipedia.org/wiki/Utility_frequency",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统动态分析（摇摆方程）",
+        "自动控制原理（拉普拉斯变换）",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "SFR 模型推导与中大规模系统频率仿真在普通笔记本即可快速运行",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "IEEE TSG",
+        "EPSR"
+      ]
+    }
+  },
+  "eea-6-1-1": {
+    "nodeId": "eea-6-1-1",
+    "title": "机组组合优化",
+    "englishTitle": "Unit Commitment (UC) Optimization",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电网运行",
+      "经济调度"
+    ],
+    "analogy": "安排全网几十台火电、水电机组明天 24 小时谁开机、谁停机、各发多少电，就像调度一支庞大的连锁餐厅后厨：大炉灶烧起来最省煤，但点火一次费钱又费时，关火后还得冷却几小时才能重启，既要精准迎合午晚高峰点单，又不能让总成本超标。",
+    "workflow": {
+      "input": "24/96 时段净负荷预测曲线、机组启停/煤耗成本、最小启停时长、爬坡率与电网潮流约束",
+      "action": "构建混合整数线性规划（SCUC/MILP）模型，比较紧致松弛公式、分解法或求解器加速策略",
+      "output": "各机组逐时段启停甘特图与出力计划、总发电运行成本、弃风弃光率及求解耗时/对偶间隙"
+    },
+    "researchStyle": [
+      {
+        "label": "混合整数优化与建模",
+        "percentage": 55
+      },
+      {
+        "label": "标准算例与求解评测",
+        "percentage": 30
+      },
+      {
+        "label": "不确定性/学习加速",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Large-scale Unit Commitment under uncertainty (2015)",
+        "url": "https://openalex.org/W2082322377",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Unit commitment problem in electrical power production",
+        "url": "https://en.wikipedia.org/wiki/Unit_commitment_problem_in_electrical_power_production",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（线性与混合整数规划）",
+        "电力系统经济调度基础",
+        "Python（Pyomo/Gurobi）或 Julia"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "中小算例笔记本即可（可用免费 HiGHS 或学术版 Gurobi）；大型多场景需多核 CPU",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "IEEE OAJPE",
+        "PSCC"
+      ]
+    }
+  },
+  "eea-6-1-2": {
+    "nodeId": "eea-6-1-2",
+    "title": "备用容量配置",
+    "englishTitle": "Spinning Reserve Sizing under Uncertainty",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电网运行",
+      "经济调度"
+    ],
+    "analogy": "出门去天气多变的城市，伞带太少淋成落汤鸡，背十把雨伞又累得走不动。电网备用容量就是留给“风突然停了、云突然遮住光伏、或某台机组突然跳闸”的应急雨伞。如何按预测误差的胖尾概率分布留出不多不少的旋转备用，直接关乎安全与电费。",
+    "workflow": {
+      "input": "历史负荷与风光预测误差序列、机组强迫停运率、失负荷代价（VOLL）与备用报价",
+      "action": "生成并缩减典型误差场景，构建随机规划、机会约束或分布鲁棒优化（DRO）联合出清模型",
+      "output": "分时段最优上下调备用需求曲线、期望缺供电量（EENS）及安全-经济帕累托权衡前沿"
+    },
+    "researchStyle": [
+      {
+        "label": "随机/鲁棒优化建模",
+        "percentage": 50
+      },
+      {
+        "label": "误差统计与场景生成",
+        "percentage": 30
+      },
+      {
+        "label": "样本外可靠性回测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Multi-Source Coordinated Spinning Reserve Capacity Optimization Considering Wind and Photovoltaic Power Uncertainty (2021)",
+        "url": "https://openalex.org/W3170052217",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Operating reserve",
+        "url": "https://en.wikipedia.org/wiki/Operating_reserve",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与分位数",
+        "运筹学（随机规划/鲁棒优化）",
+        "Python 编程与优化求解器"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑配合优化求解器即可完成；大规模多场景样本外回测受益于多核 CPU",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "Applied Energy",
+        "EPSR"
+      ]
+    }
+  },
+  "eea-6-2-1": {
+    "nodeId": "eea-6-2-1",
+    "title": "节点电价分析",
+    "englishTitle": "Locational Marginal Pricing (LMP) Analysis",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电网运行",
+      "电力市场"
+    ],
+    "analogy": "同一斤电，在电站门口只要三毛，送到跨江输电线已经堵满的繁华市区却要八毛，就像高峰期进城的高速收费。节点边际电价通过最优潮流的拉格朗日乘子，把一度电的价格拆成“发电成本、沿途网损、线路拥堵费”三笔透明账，引导新电厂和储能去缺电的地方落户。",
+    "workflow": {
+      "input": "输电网拓扑与支路热稳限额、各发电商分段报价曲线、节点负荷与直流/交流最优潮流算例",
+      "action": "求解 SCED/OPF 优化问题并提取功率平衡与越限约束对偶乘子，分解 LMP 三分量",
+      "output": "各节点电价热图、能量/阻塞/网损分量明细、阻塞盈余及极端负电价成因诊断"
+    },
+    "researchStyle": [
+      {
+        "label": "最优潮流与对偶理论",
+        "percentage": 50
+      },
+      {
+        "label": "电力市场算例仿真",
+        "percentage": 35
+      },
+      {
+        "label": "博弈与机制经济分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hybrid OCWCA-based DC optimal power flow for congestion management and locational marginal pricing under renewable uncertainty (2026)",
+        "url": "https://openalex.org/W7243230738",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electricity market",
+        "url": "https://en.wikipedia.org/wiki/Electricity_market",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "凸优化（拉格朗日乘子与 KKT）",
+        "电力系统最优潮流（OPF）",
+        "电力市场基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 MATPOWER、pandapower 或公开 PJM/CAISO 市场数据在笔记本即可完成",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TEMPR",
+        "Energy Economics",
+        "Applied Energy"
+      ]
+    }
+  },
+  "eea-6-2-2": {
+    "nodeId": "eea-6-2-2",
+    "title": "需求响应潜力",
+    "englishTitle": "Demand Response Potential & Load Shifting",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电网运行",
+      "电力市场"
+    ],
+    "analogy": "以前电网为了扛住夏天傍晚那两小时的用电尖峰，得花天价修一座全年几乎闲置的电厂。需求响应换了个思路：用分时电价或补贴商量用户把洗碗机、电动车充电和空调预冷稍微挪到凌晨低谷，“削峰填谷”的效果等同于造了一座零排放的虚拟电厂。",
+    "workflow": {
+      "input": "分行业/家庭智能电表负荷曲线、分时/实时电价信号、建筑热惯性参数与用户舒适度约束",
+      "action": "建立自/交叉价格弹性矩阵或基于物理的温控负荷聚合模型，仿真激励下的削峰与反弹效应",
+      "output": "分时段可调节容量上下界、峰谷差降幅、负荷反弹峰值及用户账单节省评估"
+    },
+    "researchStyle": [
+      {
+        "label": "负荷建模与数据挖掘",
+        "percentage": 45
+      },
+      {
+        "label": "价格机制与优化仿真",
+        "percentage": 35
+      },
+      {
+        "label": "行为弹性与反弹评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Real-Time Demand Response Through Aggregate Electric Water Heaters for Load Shifting and Balancing Wind Generation (2014)",
+        "url": "https://openalex.org/W2003323602",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Demand response",
+        "url": "https://en.wikipedia.org/wiki/Demand_response",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与回归分析",
+        "微观经济学（价格弹性）",
+        "Python 数据分析与优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用公开智能电表数据集（如 London/Pecan Street）在个人电脑完成全流程研究",
+      "topVenues": [
+        "IEEE TSG",
+        "Applied Energy",
+        "IEEE TPWRS",
+        "Energy and Buildings"
+      ]
+    }
+  },
+  "eea-7-1-1": {
+    "nodeId": "eea-7-1-1",
+    "title": "线路保护仿真",
+    "englishTitle": "Transmission Line Distance Protection Simulation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "继电保护与自动化",
+      "保护原理"
+    ],
+    "analogy": "输电线路的距离保护像一位随时拿着尺子测故障远近的哨兵：用安装处电压除以电流得到测量阻抗，阻抗越小说明短路点离得越近。一旦阻抗轨迹钻进预设的圆弧或多边形“警戒区”，几毫秒内就果断拉闸，既要防止漏切故障，也不能被大负荷或高阻接地骗到误跳。",
+    "workflow": {
+      "input": "双端输电系统电磁暂态模型、故障类型/位置/过渡电阻与系统振荡工况下的电压电流录波",
+      "action": "实现全周/半周傅里叶滤波与阻抗计算，在 R-X 复平面绘制测量阻抗轨迹并测试三段式动作逻辑",
+      "output": "R-X 平面阻抗轨迹图、保护动作时间、过渡电阻耐受能力及新能源馈入下的拒动/误动边界"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁暂态与保护仿真",
+        "percentage": 55
+      },
+      {
+        "label": "相量滤波与阻抗计算",
+        "percentage": 30
+      },
+      {
+        "label": "新能源故障特性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impact of Fault Resistance on Distance Relaying of Ahoada-Yenagoa Transmission Line Using Neplan (2024)",
+        "url": "https://openalex.org/W4393043975",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Protective relay",
+        "url": "https://en.wikipedia.org/wiki/Protective_relay",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统继电保护原理",
+        "对称分量法（故障分析）",
+        "PSCAD / Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "PSCAD/Simulink 批量故障扫描在普通电脑即可完成，大规模精细变流器模型需多核 CPU",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TSG",
+        "EPSR",
+        "DPSP"
+      ]
+    }
+  },
+  "eea-7-1-2": {
+    "nodeId": "eea-7-1-2",
+    "title": "变压器暂态分类",
+    "englishTitle": "Transformer Inrush vs. Internal Fault Classification",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "继电保护与自动化",
+      "保护原理"
+    ],
+    "analogy": "大型变压器空载合闸瞬间，铁芯饱和会涌进高达额定值好几倍的“励磁涌流”，长得活像严重的内部短路。保护装置必须火眼金睛地分辨：一个是虚惊一场的“猛踩油门”（富含二次谐波与间断角），一个是真要起火的“绕组爆裂”，绝对不能放过真故障也不能动辄误切。",
+    "workflow": {
+      "input": "不同合闸初相角、剩磁、CT 饱和与匝间短路工况下仿真或录波的差动电流波形",
+      "action": "对比二次谐波制动、间断角判据、波形对称性、小波变换及轻量分类器对涌流与故障的识别率",
+      "output": "分类准确率/混淆矩阵、识别所需数据窗长度（ms）及强 CT 饱和/新能源场景下的鲁棒性"
+    },
+    "researchStyle": [
+      {
+        "label": "波形特征与分类算法",
+        "percentage": 50
+      },
+      {
+        "label": "电磁暂态故障库构建",
+        "percentage": 35
+      },
+      {
+        "label": "铁芯磁滞与饱和分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Research on Differential Protection Strategy of Transformer Under Extreme Geomagnetically Induced Current (2026)",
+        "url": "https://openalex.org/W7202339489",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Inrush current",
+        "url": "https://en.wikipedia.org/wiki/Inrush_current",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统继电保护",
+        "数字信号处理（FFT/小波）",
+        "PSCAD/Simulink 与 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规波形库与传统/轻量机器学习在笔记本即可；深度神经网络训练配单卡 GPU 更快",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IET GTD",
+        "IEEE TIM",
+        "IJEPES"
+      ]
+    }
+  },
+  "eea-7-2-1": {
+    "nodeId": "eea-7-2-1",
+    "title": "网络状态估计",
+    "englishTitle": "Power System State Estimation (WLS)",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "继电保护与自动化",
+      "调度自动化"
+    ],
+    "analogy": "调度中心收到全网成千上万个表计读数，有的带毛刺噪声、有的干脆坏掉报假数。状态估计像一位根据多人证词还原案发现场的侦探：利用基尔霍夫定律和多余的冗余表计，给精准表计更高话语权，滤掉毛刺并揪出撒谎的“不良数据”，拼出全网最可信的实时电压快照。",
+    "workflow": {
+      "input": "电网拓扑与支路参数、含高斯噪声与粗差/虚假注入的 SCADA 与 PMU 混合量测集合",
+      "action": "实现加权最小二乘（WLS）与抗差估计算法，配合卡方检验与最大归一化残差（LNR）剔除坏数据",
+      "output": "各节点电压幅值/相角估计误差、量测冗余度可观测性报告及坏数据检测率/误报率"
+    },
+    "researchStyle": [
+      {
+        "label": "估计理论与数值迭代",
+        "percentage": 50
+      },
+      {
+        "label": "坏数据检测与抗差仿真",
+        "percentage": 35
+      },
+      {
+        "label": "拓扑可观测性图论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2501.03400",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Power System Steady-State Estimation Revisited (2025)"
+      },
+      {
+        "url": "https://arxiv.org/abs/2212.06309",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Two-level Robust State Estimation for Multi-Area Power Systems Under Bounded Uncertainties (2022)"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统稳态分析",
+        "概率统计与加权最小二乘",
+        "线性代数（雅可比矩阵）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "IEEE 14/30/118 节点算例与坏数据注入仿真在普通笔记本即可快速跑通",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSG",
+        "IEEE TPWRD",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "eea-7-2-2": {
+    "nodeId": "eea-7-2-2",
+    "title": "同步相量精度",
+    "englishTitle": "Synchrophasor (PMU) Estimation Accuracy & TVE",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "继电保护与自动化",
+      "调度自动化"
+    ],
+    "analogy": "相隔千里的两个变电站各自戴着北斗/GPS 授时的精准原子表，每秒同频拍下几十张电网电压“慢动作快照”。当电网频率平稳在 50 Hz 时很容易量准；可一旦发生故障、频率飞快滑落或混入谐波，DFT 频谱泄漏就会让快照拍糊，总矢量误差（TVE）随即飙升。",
+    "workflow": {
+      "input": "遵循 IEEE/IEC 60255-118-1 标准的稳态频偏、谐波、幅相调制、频率斜坡与阶跃测试波形",
+      "action": "对比加窗插值 DFT（IpDFT）、泰勒-傅里叶变换（TFT）与卡尔曼滤波算法，量化误差与响应延迟",
+      "output": "总矢量误差（TVE）、频率误差（FE）、频率变化率误差（RFE）及阶跃响应时间对照表"
+    },
+    "researchStyle": [
+      {
+        "label": "相量估计算法仿真",
+        "percentage": 55
+      },
+      {
+        "label": "频谱泄漏与信号分析",
+        "percentage": 30
+      },
+      {
+        "label": "实时计算耗时评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Synchronized phasor measurements-a historical overview (2003)",
+        "url": "https://openalex.org/W2538812311",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Phasor measurement unit",
+        "url": "https://en.wikipedia.org/wiki/Phasor_measurement_unit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（DFT 与加窗）",
+        "电路相量概念",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "严格按标准合成全部测试波形与误差评测在个人电脑即可完成",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TPWRD",
+        "IEEE TSG",
+        "IEEE TPWRS"
+      ]
+    }
+  },
+  "eea-8-1-1": {
+    "nodeId": "eea-8-1-1",
+    "title": "介质老化表征",
+    "englishTitle": "Dielectric Aging & Frequency-Domain Spectroscopy",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "高电压与绝缘",
+      "绝缘材料"
+    ],
+    "analogy": "高压电缆和变压器的绝缘纸就像包在人体神经外面的髓鞘，常年经受高温、强电场和潮气会慢慢变脆漏电。频域介电谱（FDS）像给绝缘层做无损“超声波体检”：用极低频到高频的微弱交流电逐一敲探，从介电常数和损耗角正切曲线的抬升中读出受潮与老化年龄。",
+    "workflow": {
+      "input": "不同老化时长/含水率绝缘样本的宽频（mHz–kHz）复介电常数与 tanδ 实测谱线",
+      "action": "采用 Havriliak-Negami 或扩展德拜等效电路拟合极化弛豫峰，解耦温度、水分与热老化贡献",
+      "output": "复介电谱拟合曲线、等效电路参数、活化能及定量含水率/聚合度（DP）预测误差"
+    },
+    "researchStyle": [
+      {
+        "label": "介电谱拟合与等效建模",
+        "percentage": 45
+      },
+      {
+        "label": "加速老化与测试实验",
+        "percentage": 35
+      },
+      {
+        "label": "机器学习状态反演",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dielectric spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Dielectric_spectroscopy",
+        "tag": "百科词条"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Dielectric_loss",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Dielectric loss"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高电压技术（电介质极化与损耗）",
+        "电路复阻抗分析",
+        "非线性曲线拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用文献/公开 FDS 数据集在电脑做模型拟合；自主测量需宽频介电谱仪与老化烘箱",
+      "topVenues": [
+        "IEEE TDEI",
+        "IEEE TPWRD",
+        "High Voltage",
+        "ISEI"
+      ]
+    }
+  },
+  "eea-8-1-2": {
+    "nodeId": "eea-8-1-2",
+    "title": "复合绝缘界面",
+    "englishTitle": "Space Charge & Field Distortion at Composite Interfaces",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "高电压与绝缘",
+      "绝缘材料"
+    ],
+    "analogy": "高压直流电缆接头里把两种不同绝缘材料紧贴在一起，就像两段流量不同的水管接在同一个接头上。两边电导率和温度梯度不匹配时，游离电荷就会在交界处排起长队越积越多，活生生把原本均匀的电场扭曲成局部高压尖峰，成为击穿最爱挑中的薄弱软肋。",
+    "workflow": {
+      "input": "双层绝缘材料电导率（随温度/场强变化）、介电常数、界面势垒与温差边界条件",
+      "action": "建立麦克斯韦-瓦格纳模型或双极性载流子输运（BCT）方程仿真，对比 PEA 空间电荷实测曲线",
+      "output": "界面空间电荷密度时空演化图、直流电场畸变率峰值及极性反转瞬态最大场强"
+    },
+    "researchStyle": [
+      {
+        "label": "载流子输运数值仿真",
+        "percentage": 55
+      },
+      {
+        "label": "电介质界面物理分析",
+        "percentage": 25
+      },
+      {
+        "label": "PEA 实测数据对照",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Feature article - Polymeric HVDC cable design and space charge accumulation. Part 2: insulation interfaces (2008)",
+        "url": "https://openalex.org/W2077826821",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Space charge",
+        "url": "https://en.wikipedia.org/wiki/Space_charge",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高电压绝缘与电介质物理",
+        "偏微分方程基础",
+        "COMSOL 多物理场仿真"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维/二维双极性载流子仿真在电脑即可；自主测空间电荷需电声脉冲法（PEA）装置",
+      "topVenues": [
+        "IEEE TDEI",
+        "High Voltage",
+        "Journal of Physics D",
+        "IEEE TPWRD"
+      ]
+    }
+  },
+  "eea-8-2-1": {
+    "nodeId": "eea-8-2-1",
+    "title": "放电图谱分类",
+    "englishTitle": "Partial Discharge (PRPD) Pattern Recognition",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "高电压与绝缘",
+      "设备状态"
+    ],
+    "analogy": "高压开关柜内部在彻底爆炸击穿前，往往会先在微小气泡、金属毛刺或悬浮螺钉处发出极其微弱的“噼啪”局部放电。把每次放电发生的工频相位和强度点在二维坐标上，不同缺陷会画出截然不同的“指纹图案”（如兔耳状、尖针状），算法就能提前辨认病灶类型。",
+    "workflow": {
+      "input": "公开或实测的相位分辨局部放电（PRPD）图谱与特高频/脉冲电流时域波形（含强噪声）",
+      "action": "实施周期性窄带干扰抑制，提取统计/纹理特征或训练轻量化 CNN/Transformer 识别多源混合缺陷",
+      "output": "各缺陷类型混淆矩阵、F1 分数、低信噪比退化曲线及小样本/跨设备迁移识别精度"
+    },
+    "researchStyle": [
+      {
+        "label": "模式识别与深度学习",
+        "percentage": 50
+      },
+      {
+        "label": "放电信号去噪与特征提取",
+        "percentage": 30
+      },
+      {
+        "label": "缺陷物理与图谱解释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase-Resolved Partial Discharge (PRPD) Pattern Recognition Using Image Processing Template Matching (2024)",
+        "url": "https://openalex.org/W4399300235",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Partial discharge",
+        "url": "https://en.wikipedia.org/wiki/Partial_discharge",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高电压技术（局部放电基础）",
+        "数字图像处理与信号去噪",
+        "Python 与 PyTorch/scikit-learn"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于公开 PRPD 数据集（如 Kaggle/实验室公开库）配单卡 GPU 即可开展研究",
+      "topVenues": [
+        "IEEE TDEI",
+        "IEEE TPWRD",
+        "IEEE TIM",
+        "High Voltage"
+      ]
+    }
+  },
+  "eea-8-2-2": {
+    "nodeId": "eea-8-2-2",
+    "title": "变压器状态评估",
+    "englishTitle": "Transformer Dissolved Gas Analysis (DGA) & Health Assessment",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "高电压与绝缘",
+      "设备状态"
+    ],
+    "analogy": "大型油浸式变压器像一位密封在钢铁外壳里的病人，没法随便开胸检查。但内部过热或电弧放电会把绝缘油和纸烤出不同配比的微量气体——过热多产乙烯、放电多产乙炔。抽取一针管油做溶解气体分析（DGA），就像给变压器“抽血化验”，足不出户就能查出潜伏内伤。",
+    "workflow": {
+      "input": "公开或在线监测的油中溶解气体浓度序列（H₂、CH₄、C₂H₆、C₂H₄、C₂H₂ 等）及产气速率",
+      "action": "对比 IEC 三比值法、杜瓦尔三角/五边形与不平衡样本机器学习分类，并结合产气趋势评估健康指数",
+      "output": "故障类型诊断准确率、杜瓦尔分布图、健康状态评分（HI）趋势曲线及早期预警提前量"
+    },
+    "researchStyle": [
+      {
+        "label": "诊断算法与不平衡学习",
+        "percentage": 50
+      },
+      {
+        "label": "趋势预测与健康指标建模",
+        "percentage": 30
+      },
+      {
+        "label": "传统国际标准规则对照",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Fuzzy Logic Model for Power Transformer Faults’ Severity Determination Based on Gas Level, Gas Rate, and Dissolved Gas Analysis Interpretation (2020)",
+        "url": "https://openalex.org/W3008149860",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dissolved gas analysis",
+        "url": "https://en.wikipedia.org/wiki/Dissolved_gas_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力设备绝缘与状态监测",
+        "机器学习与时间序列基础",
+        "Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开 IEC TC10 等 DGA 数据集在普通笔记本即可完成全部实验",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TDEI",
+        "IEEE TIM",
+        "High Voltage"
+      ]
+    }
+  },
+  "eea-9-1-1": {
+    "nodeId": "eea-9-1-1",
+    "title": "线路载流量预测",
+    "englishTitle": "Dynamic Thermal Rating (DTR) of Transmission Lines",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "输配电技术",
+      "输电系统"
+    ],
+    "analogy": "传统输电线限额像给所有季节定死一套“40℃ 无风暴晒”的保守限速，哪怕呼呼刮大风、下着小雨也不敢多送一度电。动态增容（DTR）结合沿线实时风速、风向、气温和日照算清导线散热账，刮风天顺势释放 10%–30% 的隐藏送电潜力，省去高昂的新建铁塔投资。",
+    "workflow": {
+      "input": "导线截面积与表面发射率、沿线数值天气预报（NWP）风速/气温/辐照度及允许最高弧垂温度",
+      "action": "求解 IEEE 738 / CIGRE 暂态热平衡方程，结合概率气象预测生成不同置信度下的载流量区间",
+      "output": "未来数小时动态载流量（DTR）预测带、相比静态额定值增容比例及导线过热越限风险率"
+    },
+    "researchStyle": [
+      {
+        "label": "热平衡与概率预测建模",
+        "percentage": 45
+      },
+      {
+        "label": "气象数据清洗与算例仿真",
+        "percentage": 35
+      },
+      {
+        "label": "风电消纳与拥堵缓解评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Numerical Assessment of Thermal Effects in Bundled Overhead Conductors for Dynamic Line Rating (2025)",
+        "url": "https://openalex.org/W4414355373",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ampacity",
+        "url": "https://en.wikipedia.org/wiki/Ampacity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础（对流与辐射散热）",
+        "概率统计与时间序列",
+        "Python 数据处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开气象数据集与 IEEE 738 标准公式在普通笔记本即可完整仿真",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TPWRS",
+        "IET GTD",
+        "EPSR"
+      ]
+    }
+  },
+  "eea-9-1-2": {
+    "nodeId": "eea-9-1-2",
+    "title": "直流输电建模",
+    "englishTitle": "HVDC Transmission & Converter Station Modeling",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "输配电技术",
+      "输电系统"
+    ],
+    "analogy": "把西部大沙漠的绿电送到几千公里外的东部，直流输电没有交流的容抗充电电流与功角失稳烦恼，就像一条专运电能的超长直达高铁。两端的换流站则是精密的“换乘枢纽”，把交流变直流、再变回交流，并能像阀门一样毫秒级精确控制潮流方向和大小。",
+    "workflow": {
+      "input": "LCC-HVDC 或 MMC-HVDC 拓扑参数、直流电缆长度、子模块电容、交流短路比及功率指令",
+      "action": "搭建平均化模型或电磁暂态详细模型，设计外环定有功/直流电压与内环电流/环流抑制控制",
+      "output": "功率反转动态响应、直流母线电压波动、桥臂环流波形及交流故障下的换相失败/穿越特性"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁暂态与控制仿真",
+        "percentage": 55
+      },
+      {
+        "label": "换流器等效建模推导",
+        "percentage": 30
+      },
+      {
+        "label": "故障穿越与谐波评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modelling and control of modular multilevel converters dedicated to HVDC Grids (2017)",
+        "url": "https://openalex.org/W4392291545",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：High-voltage direct current",
+        "url": "https://en.wikipedia.org/wiki/High-voltage_direct_current",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子（整流/逆变与 MMC）",
+        "电力系统分析",
+        "PSCAD 或 MATLAB/Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "平均值模型在笔记本秒级运行；多端 MMC 详细开关模型电磁暂态仿真需多核 CPU",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TPEL",
+        "IEEE TPWRS",
+        "CSEE JPES"
+      ]
+    }
+  },
+  "eea-9-2-1": {
+    "nodeId": "eea-9-2-1",
+    "title": "配网重构降损",
+    "englishTitle": "Distribution Network Reconfiguration for Loss Reduction",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "输配电技术",
+      "主动配电网"
+    ],
+    "analogy": "城市配电网设计成带备用联络开关的网格，但为了方便继电保护，平时必须断开部分开关维持成一棵没有闭环的“树”。配网重构就像在不剪断任何一户电源、也不形成环路的前提下，挑选最合理的几个开关一开一合，把重负荷挪到更粗更近的馈线上，立竿见影降低网损。",
+    "workflow": {
+      "input": "配电网拓扑（如 IEEE 33/69 节点）、分段与联络开关列表、时变负荷与分布式光伏出力",
+      "action": "建立计及辐射状生成树约束的二阶锥混合整数规划（MISOCP）或启发式开关交换优化模型",
+      "output": "最优开关开合组合、重构前后有功网损降幅、最低节点电压抬升值及开关操作次数成本"
+    },
+    "researchStyle": [
+      {
+        "label": "图论与组合优化建模",
+        "percentage": 50
+      },
+      {
+        "label": "配网潮流与算例仿真",
+        "percentage": 35
+      },
+      {
+        "label": "动态开关寿命与成本权衡",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Pareto Optimal Reconfiguration of Power Distribution Systems Using a Genetic Algorithm Based on NSGA-II (2013)",
+        "url": "https://openalex.org/W2155353402",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electric power distribution",
+        "url": "https://en.wikipedia.org/wiki/Electric_power_distribution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论基础（生成树）",
+        "配电网潮流与凸优化（SOCP）",
+        "Python（pandapower/Pyomo）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "IEEE 33/69/119 节点标准算例在普通笔记本即可快速求解与对比",
+      "topVenues": [
+        "IEEE TPWRS",
+        "IEEE TSG",
+        "IEEE TPWRD",
+        "IJEPES"
+      ]
+    }
+  },
+  "eea-9-2-2": {
+    "nodeId": "eea-9-2-2",
+    "title": "电压越限治理",
+    "englishTitle": "Active Distribution Network Voltage Regulation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "输配电技术",
+      "主动配电网"
+    ],
+    "analogy": "过去配电网像一条只往下坡流的单向水渠，越靠近村尾水压（电压）越低。如今家家户户屋顶装满光伏，大晴天中午倒灌回电网的电太多，反而把村尾电压顶得超过安全上限。通过光伏逆变器吸收无功、变压器分接头调压与储能削峰，就能把整条线路的电压稳在合格走廊里。",
+    "workflow": {
+      "input": "高比例光伏配网模型、逐分钟辐照度与负荷曲线、逆变器容量裕度及 OLTC/电容器组参数",
+      "action": "对比本地 Volt-Var 下垂控制与集中式最优无功潮流（ORPF），协调慢速机械调压与快速逆变器",
+      "output": "全网节点电压越限时长与幅值、有功弃光量、无功补偿网损及分布式控制收敛稳定性"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式控制与优化建模",
+        "percentage": 45
+      },
+      {
+        "label": "多时间尺度配网仿真",
+        "percentage": 40
+      },
+      {
+        "label": "光伏承载力灵敏度分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Local voltage control strategy of active distribution network with PV reactive power optimization (2017)",
+        "url": "https://openalex.org/W2787545513",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Active Power Curtailment and Reactive Power Control in PV-Rich Low-Voltage Distribution Network (2024)",
+        "url": "https://openalex.org/W4401417122",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力系统稳态分析（DistFlow）",
+        "最优化方法",
+        "pandapower/OpenDSS 或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 OpenDSS 或 pandapower 跑通全年/典型日高分辨率电压仿真仅需普通电脑",
+      "topVenues": [
+        "IEEE TSG",
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "Applied Energy"
+      ]
+    }
+  },
+  "eea-10-1-1": {
+    "nodeId": "eea-10-1-1",
+    "title": "光伏功率跟踪",
+    "englishTitle": "Photovoltaic Maximum Power Point Tracking (MPPT)",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "新能源并网",
+      "风光发电"
+    ],
+    "analogy": "光伏板的功率-电压曲线像一座随云朵飘过和温度变化不停左右移动的小山丘，最大功率点就是山顶。扰动观察法（P&O）像蒙眼登山者，往前试探一小步看海拔变高还是变低；遇到树荫局部遮挡时山丘还会冒出好几个假山头，就得靠全局搜索算法才不会困在矮峰上。",
+    "workflow": {
+      "input": "光伏阵列单二极管/局部阴影模型、EN 50530 动态辐照度斜坡曲线及 DC-DC 变换器参数",
+      "action": "对比定/变步长扰动观察、电导增量与粒子群/混合全局 MPPT 在骤变与多峰阴影下的跟踪轨迹",
+      "output": "静态与动态追踪效率（%）、稳态功率振荡幅值、收敛时间及阴影切换时的全局捕获率"
+    },
+    "researchStyle": [
+      {
+        "label": "控制与寻优算法仿真",
+        "percentage": 55
+      },
+      {
+        "label": "光伏电学特性建模",
+        "percentage": 25
+      },
+      {
+        "label": "电路级效率与损耗评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "State of the art artificial intelligence-based MPPT techniques for mitigating partial shading effects on PV systems – A review (2016)",
+        "url": "https://openalex.org/W2472782068",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Maximum power point tracking",
+        "url": "https://en.wikipedia.org/wiki/Maximum_power_point_tracking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子（Boost 变换器）",
+        "自动控制与基础优化",
+        "MATLAB/Simulink 或 PLECS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可按 EN 50530 标准完成全部静态、动态与局部阴影 MPPT 仿真",
+      "topVenues": [
+        "IEEE TSTE",
+        "IEEE TPEL",
+        "IEEE TIE",
+        "IEEE JPV"
+      ]
+    }
+  },
+  "eea-10-1-2": {
+    "nodeId": "eea-10-1-2",
+    "title": "风电出力预测",
+    "englishTitle": "Wind Power Forecasting & Uncertainty Quantification",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "新能源并网",
+      "风光发电"
+    ],
+    "analogy": "风力发电看天吃饭，而且风功率与风速的三次方成正比——风速稍微估差 10%，发电量预测就能偏出三成多。现代风电预测不再只给一个孤零零的“明天发 50 兆瓦”数字，而是结合数值天气预报与风机功率曲线，同时给出包含置信区间的概率预测，帮电网提前打好提前量。",
+    "workflow": {
+      "input": "风电场 SCADA 历史风速/风向/功率序列、多站点气象 NWP 预报及风机限电清洗标签",
+      "action": "剔除限电与异常离群点，对比统计模型、梯度提升树、时序深度网络及分位数/共形概率预测",
+      "output": "超短期/短期点预测 NRMSE/MAE、概率区间覆盖率（PICP）、CRPS 评分及极端爬坡事件捕获率"
+    },
+    "researchStyle": [
+      {
+        "label": "时序机器学习与概率预测",
+        "percentage": 50
+      },
+      {
+        "label": "SCADA 数据清洗与特征工程",
+        "percentage": 30
+      },
+      {
+        "label": "功率曲线物理约束融合",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The State-Of-The-Art in Short-Term Prediction of Wind Power: A Literature Overview, 2nd edition (2011)",
+        "url": "https://openalex.org/W2593375484",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wind power forecasting",
+        "url": "https://en.wikipedia.org/wiki/Wind_power_forecasting",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与时间序列分析",
+        "机器学习/深度学习基础",
+        "Python（PyTorch/LightGBM）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开 GEFCom/SDWPF/NREL 风电数据集，传统模型 CPU 即可，深度模型建议单卡 GPU",
+      "topVenues": [
+        "IEEE TSTE",
+        "IEEE TPWRS",
+        "Applied Energy",
+        "Renewable Energy"
+      ]
+    }
+  },
+  "eea-10-2-1": {
+    "nodeId": "eea-10-2-1",
+    "title": "弱网稳定性",
+    "englishTitle": "Inverter-Based Resource Stability in Weak Grids",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "新能源并网",
+      "并网控制"
+    ],
+    "analogy": "把新能源逆变器并入强壮的主干大电网，就像往宽阔的游泳池里跳水，水面纹丝不动，锁相环（PLL）轻松盯紧电网相位。可若通过几百公里长线路并入“弱网”，就像在一只窄小澡盆里扑腾，逆变器自己注入的电流会剧烈晃动端电压，把锁相环晃晕，引发宽频带持续振荡。",
+    "workflow": {
+      "input": "跟网型（GFL）逆变器电流环/PLL 参数、LCL 滤波器及不同短路比（SCR）的等效电网阻抗",
+      "action": "推导 d-q 域或序阻抗解析模型（并用扫频验证），应用广义奈奎斯特判据（GNC）识别负阻尼频段",
+      "output": "变流器-电网阻抗伯德图、奈奎斯特稳定性边界（临界 SCR）及次/超同步振荡抑制对比"
+    },
+    "researchStyle": [
+      {
+        "label": "阻抗建模与频域稳定性",
+        "percentage": 45
+      },
+      {
+        "label": "电磁暂态扫频与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "锁相环与阻尼重塑设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving Small-Signal Stability of Grid-Connected Inverter Under Weak Grid by Decoupling Phase-Lock Loop and Grid Impedance (2021)",
+        "url": "https://openalex.org/W3196266562",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "DQ Impedance Reshaping of Three-Phase Power-Controlled Grid-Connected Inverter for Low-Frequency Stability Improvement Under Weak Grid Condition (2020)",
+        "url": "https://openalex.org/W3083879181",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理（奈奎斯特判据）",
+        "电力电子并网逆变器与 PLL",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "解析阻抗建模笔记本即可；宽频带逐点谐波注入扫频仿真受益于多核 CPU",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "IEEE TIE"
+      ]
+    }
+  },
+  "eea-10-2-2": {
+    "nodeId": "eea-10-2-2",
+    "title": "构网型控制",
+    "englishTitle": "Grid-Forming (GFM) Inverter Control",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "新能源并网",
+      "并网控制"
+    ],
+    "analogy": "跟网型逆变器像伴奏乐手，必须盯着大电网指挥的节拍演奏；传统同步机组退光后全场会失去基准。构网型逆变器靠下垂控制与虚拟同步机算法在软件里模拟飞轮惯量与电压源特性，主动站上指挥台撑起电网频率。",
+    "workflow": {
+      "input": "逆变器主电路与最大过流限值、虚拟惯量 J 与阻尼 D 参数、孤岛/弱网切换及短路故障场景",
+      "action": "对比下垂控制、VSG 与虚拟振荡器控制（VOC），重点测试严重故障下的虚拟阻抗限流与暂态同步",
+      "output": "频率/电压支撑响应曲线、功角摇摆轨迹、故障电流限幅效果及与同步机/GFL 混联稳定性"
+    },
+    "researchStyle": [
+      {
+        "label": "控制策略设计与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "大/小干扰稳定性分析",
+        "percentage": 35
+      },
+      {
+        "label": "硬件在环（HIL）验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Contribution of Voltage Support Function to Virtual Inertia Control Performance of Inverter-Based Resource in Frequency Stability (2021)",
+        "url": "https://openalex.org/W3182606714",
+        "tag": "代表论文"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Synchronverter",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Synchronverter"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电力电子并网控制",
+        "电力系统同步机摇摆方程",
+        "Simulink / PLECS"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单机及多机 GFM 仿真在个人电脑即可完成；实时半实物测试需课题组 RTDS/OPAL-RT",
+      "topVenues": [
+        "IEEE TPEL",
+        "IEEE TPWRS",
+        "IEEE TSTE",
+        "IEEE JESTPE"
+      ]
+    }
+  },
+  "eea-11-1-1": {
+    "nodeId": "eea-11-1-1",
+    "title": "荷电状态估计",
+    "englishTitle": "Battery State of Charge (SOC) Estimation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "储能与微电网",
+      "电池管理"
+    ],
+    "analogy": "锂电池不像透明油箱能一眼看清还剩多少油。单靠累加充放电电流（安时积分）容易把微小传感器偏差越攒越大；单靠量电压又会因加速极化和磷酸铁锂平坦的电压平台看走眼。扩展卡尔曼滤波（EKF）把等效电路模型预测与实时电压测量动态融合，时刻纠正偏航。",
+    "workflow": {
+      "input": "公开电池动态工况数据（如 DST/FUDS/US06 的电流、端电压、温度）及 OCV-SOC 标定曲线",
+      "action": "辨识二阶 RC 等效电路参数，对比安时积分、EKF、UKF 与融合温度/老化补偿的估计器",
+      "output": "SOC 估计误差（RMSE/MAE/最大误差）、错误初值下的收敛速度及嵌入式单步计算耗时"
+    },
+    "researchStyle": [
+      {
+        "label": "滤波估计算法仿真",
+        "percentage": 50
+      },
+      {
+        "label": "等效电路辨识与数据处理",
+        "percentage": 30
+      },
+      {
+        "label": "低温/老化鲁棒性评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Li-Ion Battery State of Charge Estimation for Electric Vehicles: An Electrochemical Model-Based EKF Validated Using Real Data (2026)",
+        "url": "https://openalex.org/W7168918997",
+        "tag": "代表论文"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/State_of_charge",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：State of charge"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路基础（RC 网络）",
+        "现代控制/状态估计（卡尔曼滤波）",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开马里兰/NASA/CALCE/Oxford 电池数据集在笔记本即可完成全部研究",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TTE",
+        "Journal of Power Sources",
+        "Applied Energy"
+      ]
+    }
+  },
+  "eea-11-1-2": {
+    "nodeId": "eea-11-1-2",
+    "title": "容量衰减预测",
+    "englishTitle": "Battery SOH & Remaining Useful Life Prediction",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "储能与微电网",
+      "电池管理"
+    ],
+    "analogy": "手机和电动车电池用久了会悄悄“缩水”，而且前期掉得很慢、一旦越过某个“拐点（Knee Point）”便会断崖式衰退。容量衰减预测就像从前一百次充电曲线的细微鼓包（增量容量 IC 峰漂移与温升）里读出衰老基因，在电池还很年轻时提前预警它的剩余寿命。",
+    "workflow": {
+      "input": "多倍率/多温度全寿命循环老化公开数据集（充电电压/电流/温度曲线与真实容量轨迹）",
+      "action": "提取 IC/DV 峰值、ΔQ(V) 方差等健康特征，结合经验退化模型、GPR 或物理引导神经网络预测 RUL",
+      "output": "健康状态（SOH）与剩余寿命（RUL）预测误差、不确定性置信区间及早期拐点预警精度"
+    },
+    "researchStyle": [
+      {
+        "label": "健康特征工程与建模",
+        "percentage": 45
+      },
+      {
+        "label": "数据驱动/物理融合预测",
+        "percentage": 40
+      },
+      {
+        "label": "电化学老化机理对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Research on the state of health estimation of lithium-ion batteries for energy storage based on XGB-AKF method (2023)",
+        "url": "https://openalex.org/W4313988005",
+        "tag": "代表论文"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/State_of_health",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：State of health"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与机器学习",
+        "电池电化学老化常识",
+        "Python（PyTorch/scikit-learn）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "MIT-Stanford/NASA/TJU 等公开电池寿命数据集在普通笔记本即可高效训练",
+      "topVenues": [
+        "Nature Energy",
+        "Journal of Power Sources",
+        "Applied Energy",
+        "IEEE TTE"
+      ]
+    }
+  },
+  "eea-11-2-1": {
+    "nodeId": "eea-11-2-1",
+    "title": "储能容量配置",
+    "englishTitle": "Energy Storage Sizing & Lifecycle Cost Optimization",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "储能与微电网",
+      "微网调度"
+    ],
+    "analogy": "给园区微电网配储能电站像买家用蓄水池：池子太小，白天多余的免费光伏全浪费掉，晚上还得买高价峰电；池子太大，前期买电池的巨额投资十年都赚不回本。容量配置把“功率（水管粗细）、容量（池子大小）、买电电费与电池折旧寿命”放进双层优化里算出最划算的配比。",
+    "workflow": {
+      "input": "全年 8760 小时负荷与风光曲线、分时电价、储能单位功率/容量造价、充放电效率及寿命参数",
+      "action": "建立规划-运行双层或单层混合整数优化模型，计及充放电循环老化成本与贴现全寿命周期成本",
+      "output": "最优额定功率（kW）与能量（kWh）、净现值/投资回收期、年自发自用率及电价敏感度曲面"
+    },
+    "researchStyle": [
+      {
+        "label": "规划-运行优化建模",
+        "percentage": 55
+      },
+      {
+        "label": "技术经济与敏感度分析",
+        "percentage": 30
+      },
+      {
+        "label": "典型日聚类与老化耦合",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimal rule-based energy management and sizing of a grid-connected renewable energy microgrid with hybrid storage using Levy Flight Algorithm (2024)",
+        "url": "https://openalex.org/W4403670072",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Grid energy storage",
+        "url": "https://en.wikipedia.org/wiki/Grid_energy_storage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（线性/混合整数规划）",
+        "工程经济学（贴现与年化）",
+        "Python（Pyomo/CVXPY）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "8760 小时或典型日聚合配置优化在普通笔记本配合开源/学术求解器即可完成",
+      "topVenues": [
+        "IEEE TSTE",
+        "Applied Energy",
+        "IEEE TSG",
+        "Journal of Energy Storage"
+      ]
+    }
+  },
+  "eea-11-2-2": {
+    "nodeId": "eea-11-2-2",
+    "title": "孤网功率平衡",
+    "englishTitle": "Islanded Microgrid Power Sharing & Frequency Control",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "储能与微电网",
+      "微网调度"
+    ],
+    "analogy": "海岛或停电后的园区微电网脱离了大电网靠山，必须靠几台储能、柴发和光伏自己凑钱买单：任何一毫秒发电与用电不平，频率就会立刻掉或飙。分层控制里，一次下垂靠频率信号实现“免通信秒级自动分担”，二次控制再像班长一样微调基准，把偏移的频率精确拉回 50 Hz。",
+    "workflow": {
+      "input": "孤岛微网多分布式电源容量、线路阻抗参数、负荷突增/云遮光伏事件及通信延迟条件",
+      "action": "搭建一次下垂（P-f/Q-V + 虚拟阻抗）与二次分布式一致性控制仿真，评估无功均分与频率恢复",
+      "output": "频率/电压瞬态偏差与恢复时间、各机组有功/无功按容量分配误差及储能 SOC 均衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "分层控制与仿真设计",
+        "percentage": 50
+      },
+      {
+        "label": "图论一致性与稳定性分析",
+        "percentage": 30
+      },
+      {
+        "label": "多源协调与通信容错",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A novel Decoupled Trigonometric Saturated droop controller for power sharing in islanded low-voltage microgrids (2018)",
+        "url": "https://openalex.org/W2905262574",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Microgrid",
+        "url": "https://en.wikipedia.org/wiki/Microgrid",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "微电网下垂控制基础",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "多逆变器孤岛微网动态仿真在个人电脑即可完整运行",
+      "topVenues": [
+        "IEEE TSG",
+        "IEEE TPEL",
+        "IEEE TIE",
+        "IEEE TSTE"
+      ]
+    }
+  },
+  "eea-12-1-1": {
+    "nodeId": "eea-12-1-1",
+    "title": "谐波源贡献估计",
+    "englishTitle": "Harmonic Emission Source Contribution Estimation",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电能质量与用电",
+      "扰动分析"
+    ],
+    "analogy": "公共并网点测出严重的谐波污染，就像一条河段水变浑了，上游工厂和下游工厂都一口咬定是对方排的污。非侵入式谐波责任划分不中断生产，只靠同步监测点上的谐波电压和电流波动，用复线性回归和诺顿等效模型反推出系统侧与用户侧各自排了多少“污水”。",
+    "workflow": {
+      "input": "公共连接点（PCC）同步录波的各次谐波电压/电流复相量序列（含背景谐波波动）",
+      "action": "比较波动量法、复数偏最小二乘（PLS）、独立成分分析（ICA）与抗差回归估计系统谐波阻抗",
+      "output": "各次谐波系统阻抗估计误差、用户与背景侧谐波电压贡献百分比及背景剧变时的稳定性对比"
+    },
+    "researchStyle": [
+      {
+        "label": "统计回归与信号分离",
+        "percentage": 50
+      },
+      {
+        "label": "谐波潮流与等效电路仿真",
+        "percentage": 35
+      },
+      {
+        "label": "现场实测数据抗噪验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Interharmonics in power systems (2001)",
+        "url": "https://openalex.org/W2146099749",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Harmonics (electrical power)",
+        "url": "https://en.wikipedia.org/wiki/Harmonics_(electrical_power)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路分析（戴维南/诺顿等效）",
+        "概率统计（线性回归与 ICA）",
+        "MATLAB 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "含多谐波源的合成/实测相量序列估计在普通笔记本即可快速完成",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TIM",
+        "IEEE TSG",
+        "IET GTD"
+      ]
+    }
+  },
+  "eea-12-1-2": {
+    "nodeId": "eea-12-1-2",
+    "title": "电压暂降分类",
+    "englishTitle": "Voltage Sag & Power Quality Disturbance Classification",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电能质量与用电",
+      "扰动分析"
+    ],
+    "analogy": "电压暂降就像灯光突然眨了一下眼，哪怕只持续半秒，却足以让半导体晶圆厂精密机台全线停摆。把一维电压波形送进 S 变换或小波变换展开成二维“时间-频率彩色心电图”，短路故障、大电机启动和变压器投切会呈现出截然不同的形状纹理，方便迅速追查元凶。",
+    "workflow": {
+      "input": "含噪声的单/复合电能质量扰动波形（按 IEEE 1159 合成或变电站公开录波，含暂降/谐波/振荡）",
+      "action": "提取 S 变换、小波包或变分模态分解（VMD）时频特征，对比传统分类器与端到端 1D/2D CNN",
+      "output": "单/复合扰动识别准确率、混淆矩阵、不同信噪比（20–40 dB）鲁棒性及单样本推理延迟"
+    },
+    "researchStyle": [
+      {
+        "label": "时频分析与特征工程",
+        "percentage": 45
+      },
+      {
+        "label": "模式识别与深度分类",
+        "percentage": 40
+      },
+      {
+        "label": "低噪与复合扰动评测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Combined Power Quality Disturbances Recognition Using Wavelet Packet Entropies and S-Transform (2015)",
+        "url": "https://openalex.org/W1885539543",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Voltage sag",
+        "url": "https://en.wikipedia.org/wiki/Voltage_sag",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（FFT/小波/S 变换）",
+        "电能质量基础（IEEE 1159）",
+        "Python 与 PyTorch"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "IEEE 1159 合成波形库与轻量分类模型在笔记本即可跑通，CNN 配单卡 GPU 更快",
+      "topVenues": [
+        "IEEE TPWRD",
+        "IEEE TII",
+        "IEEE TIM",
+        "IEEE TSG"
+      ]
+    }
+  },
+  "eea-12-2-1": {
+    "nodeId": "eea-12-2-1",
+    "title": "家庭负荷分解",
+    "englishTitle": "Non-Intrusive Load Monitoring (NILM)",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电能质量与用电",
+      "智能用电"
+    ],
+    "analogy": "不想在家里每个插座都装昂贵的智能监控器，非侵入式负荷监测（NILM）只在门口总电表装一只耳朵。因为冰箱压缩机启动有尖刺、空调是缓缓爬坡、微波炉是干脆方波，算法像能分辨交响乐里每种乐器的听音高手，单凭总功率曲线就能拆出每台电器何时开关、耗了多少度电。",
+    "workflow": {
+      "input": "公开低频/高频家庭总表与分项电器功耗数据集（如 REDD、UK-DALE、REFIT）",
+      "action": "完成事件检测与重采样对齐，对比组合优化、因子隐马尔可夫（FHMM）与 Seq2Point/Transformer",
+      "output": "各电器功率重构 MAE、状态识别 F1 分数、总电量占比误差及跨未见家庭的泛化性能"
+    },
+    "researchStyle": [
+      {
+        "label": "序列深度学习与建模",
+        "percentage": 50
+      },
+      {
+        "label": "公开数据集评测与对齐",
+        "percentage": 35
+      },
+      {
+        "label": "电器 V-I 轨迹特征提取",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nonintrusive appliance load monitoring (1992)",
+        "url": "https://openalex.org/W2123910460",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Nonintrusive load monitoring",
+        "url": "https://en.wikipedia.org/wiki/Nonintrusive_load_monitoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习/深度学习（CNN/RNN）",
+        "时间序列信号处理",
+        "Python（NILMTK/PyTorch）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统模型与公开数据探索 CPU 即可；Seq2Point/Transformer 训练建议单张消费级 GPU",
+      "topVenues": [
+        "IEEE TSG",
+        "Applied Energy",
+        "ACM BuildSys",
+        "Energy and Buildings"
+      ]
+    }
+  },
+  "eea-12-2-2": {
+    "nodeId": "eea-12-2-2",
+    "title": "充电负荷协调",
+    "englishTitle": "Coordinated EV Charging & Transformer Load Management",
+    "breadcrumb": [
+      "电气工程及其自动化",
+      "电能质量与用电",
+      "智能用电"
+    ],
+    "analogy": "晚七点小区几百辆电动车若一插枪就满功率狂充，撞上居民用电晚高峰会把老旧配变瞬间压垮。有序充电利用“停十小时只需充两小时”的弹性，把任务错峰平铺到后半夜，不花钱增容也能让大家早上满电出门。",
+    "workflow": {
+      "input": "电动车到达/离开时间与补电需求分布、基础居民负荷曲线、分时电价及配变额定容量上限",
+      "action": "建立谷值填充（Valley-Filling）或分布式凸优化模型，在满足离开前满电约束下调度充电功率",
+      "output": "配变最大负载率与峰谷差降幅、车主平均充电电费节省、未满足电量比例及 V2G 放电收益"
+    },
+    "researchStyle": [
+      {
+        "label": "随机建模与凸优化调度",
+        "percentage": 50
+      },
+      {
+        "label": "出行行为与配网仿真",
+        "percentage": 35
+      },
+      {
+        "label": "博弈定价与用户激励",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/1710.05533",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Decentralized Charging Control of Electric Vehicles in Residential Distribution Networks (2017)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Smart_charging",
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Smart charging"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "最优化方法（凸优化/线性规划）",
+        "概率统计（出行链建模）",
+        "Python（CVXPY/Pyomo）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开 ACN-Data/NHTS 充电与出行数据集在普通笔记本即可完整运行",
+      "topVenues": [
+        "IEEE TSG",
+        "IEEE TTE",
+        "IEEE TPWRS",
+        "Applied Energy"
+      ]
+    }
+  }
+}

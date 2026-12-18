@@ -1,0 +1,710 @@
+{
+  "phys-1-1-1": {
+    "nodeId": "phys-1-1-1",
+    "title": "非常规超导与强关联电子",
+    "englishTitle": "Unconventional Superconductivity and Strongly Correlated Electrons",
+    "breadcrumb": [
+      "物理学",
+      "凝聚态物理",
+      "强关联与拓扑物态"
+    ],
+    "analogy": "普通金属里的电子像各自独行的路人，彼此很少理睬；但在高温超导体或魔角石墨烯里，电子挤在狭窄空间里强烈互相推搡、排斥，反而跳起整齐的“双人舞”，让电流可以零电阻、零发热地永远奔跑。",
+    "workflow": {
+      "input": "铜基/铁基/镍基超导单晶或魔角石墨烯器件，以及 Hubbard 等多体模型哈密顿量",
+      "action": "在极低温强磁场下开展电输运、ARPES 或 STM 测量，或用张量网络、量子蒙特卡洛模拟多体电子配对",
+      "output": "揭示超导能隙对称性与配对机理的实验证据、新型超导相图或强关联多体理论模型"
+    },
+    "researchStyle": [
+      {
+        "label": "低温强场精密实验",
+        "percentage": 45
+      },
+      {
+        "label": "量子多体理论计算",
+        "percentage": 35
+      },
+      {
+        "label": "样品生长与微纳制备",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Unconventional superconductivity in magic-angle graphene superlattices (2018)",
+        "url": "https://arxiv.org/abs/1803.02342",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：High-temperature superconductivity",
+        "url": "https://en.wikipedia.org/wiki/High-temperature_superconductivity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与固体物理",
+        "热力学与统计物理",
+        "低温实验或 Python/C++ 数值基础"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "实验高度依赖稀释制冷机、超高真空 STM/ARPES；理论计算常需超算集群",
+      "topVenues": [
+        "Nature",
+        "Science",
+        "Physical Review Letters",
+        "Nature Physics"
+      ]
+    }
+  },
+  "phys-1-1-2": {
+    "nodeId": "phys-1-1-2",
+    "title": "拓扑绝缘体与拓扑半金属",
+    "englishTitle": "Topological Insulators and Topological Semimetals",
+    "breadcrumb": [
+      "物理学",
+      "凝聚态物理",
+      "强关联与拓扑物态"
+    ],
+    "analogy": "想象一块内部完全不导电的“巧克力”，但外层包着一层受数学法则保护的“单行高速路”：电子在表面或边缘奔跑时，就算遇到杂质坑洼也不会掉头撞车，从而大幅降低未来芯片的能量损耗。",
+    "workflow": {
+      "input": "候选拓扑晶体材料结构、能带对称性数据及第一性原理计算输入",
+      "action": "计算材料能带拓扑不变量并预测表面态，结合分子束外延生长薄膜，测试量子反常霍尔效应或马约拉纳特征",
+      "output": "发现新型拓扑物态材料与奇异准粒子信号，为低功耗自旋器件与拓扑量子计算铺路"
+    },
+    "researchStyle": [
+      {
+        "label": "能带理论与对称分析",
+        "percentage": 40
+      },
+      {
+        "label": "材料生长与输运测量",
+        "percentage": 40
+      },
+      {
+        "label": "第一性原理计算",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Atomic-scale interface engineering of Majorana edge modes in a 2D magnet-superconductor hybrid system (2019)",
+        "url": "https://arxiv.org/abs/1809.04503",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Topological insulator",
+        "url": "https://en.wikipedia.org/wiki/Topological_insulator",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与能带理论",
+        "群论与对称性基础",
+        "VASP 第一性原理或输运实验入门"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "理论方向用多核计算服务器即可；实验方向需 MBE 外延与低温强磁输运平台",
+      "topVenues": [
+        "Physical Review Letters",
+        "Nature Physics",
+        "Physical Review X",
+        "Reviews of Modern Physics"
+      ]
+    }
+  },
+  "phys-1-2-1": {
+    "nodeId": "phys-1-2-1",
+    "title": "二维量子材料物性",
+    "englishTitle": "Physics of Two-Dimensional Quantum Materials",
+    "breadcrumb": [
+      "物理学",
+      "凝聚态物理",
+      "低维材料与自旋电子学"
+    ],
+    "analogy": "如果用胶带能从铅笔芯里撕出只有一个原子厚的石墨烯，那么把不同种类的原子薄片像“原子级乐高”一样按特定角度叠在一起，就能凭空拼出自然界原本不存在的磁性、铁电或发光新性质。",
+    "workflow": {
+      "input": "过渡金属硫族化合物（TMDs）、六方氮化硼等层状晶体与微纳加工设计图",
+      "action": "机械剥离并精准转角堆垛范德华异质结，利用电子束光刻做电极，再进行低温光谱、激子或磁光测试",
+      "output": "揭示层间耦合与激子新物性的高质量实验数据，以及超薄光电/铁电原型器件"
+    },
+    "researchStyle": [
+      {
+        "label": "器件堆垛与微纳加工",
+        "percentage": 40
+      },
+      {
+        "label": "光学与电学物性表征",
+        "percentage": 40
+      },
+      {
+        "label": "第一性原理与模型分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Disorder in van der Waals heterostructures of 2D materials (2019)",
+        "url": "https://openalex.org/W2944931029",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transition metal dichalcogenide monolayers",
+        "url": "https://en.wikipedia.org/wiki/Transition_metal_dichalcogenide_monolayers",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "固体物理与半导体物理",
+        "光学基础与量子力学",
+        "数据分析（Python/Origin/MATLAB）"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需手套箱二维转移平台、洁净室微纳加工设备及低温显微光学测试系统",
+      "topVenues": [
+        "Nature Nanotechnology",
+        "Nature Materials",
+        "Physical Review Letters",
+        "Nano Letters"
+      ]
+    }
+  },
+  "phys-1-2-2": {
+    "nodeId": "phys-1-2-2",
+    "title": "自旋电子学与磁学",
+    "englishTitle": "Spintronics and Magnetism",
+    "breadcrumb": [
+      "物理学",
+      "凝聚态物理",
+      "低维材料与自旋电子学"
+    ],
+    "analogy": "传统电子器件只利用电子带“负电”这一张牌，跑起来容易发热；自旋电子学把电子自带的“微型指南针（自旋）”也用起来，通过翻转磁矩方向或移动纳米级磁涡旋来存 0 和 1，断电后数据也不会丢。",
+    "workflow": {
+      "input": "铁磁/反铁磁与重金属多层纳米薄膜、磁性斯格明子微磁仿真参数",
+      "action": "利用磁控溅射沉积薄膜并刻蚀霍尔条器件，施加脉冲电流测试自旋轨道矩翻转，配合 MuMax3 模拟磁矩动态",
+      "output": "更低功耗的磁矩电控翻转方案、新型非易失磁存储（MRAM）或类脑自旋原型器件"
+    },
+    "researchStyle": [
+      {
+        "label": "薄膜生长与器件测试",
+        "percentage": 45
+      },
+      {
+        "label": "磁成像与表征分析",
+        "percentage": 30
+      },
+      {
+        "label": "微磁模拟与理论",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Antiferromagnetic spintronics (2018)",
+        "url": "https://arxiv.org/abs/1606.04284",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Spintronics",
+        "url": "https://en.wikipedia.org/wiki/Spintronics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动力学与量子力学",
+        "固体物理与磁学基础",
+        "微磁仿真或微纳加工入门"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "实验需磁控溅射镀膜、磁力显微镜/克尔成像与综合物性测量系统；仿真需消费级 GPU",
+      "topVenues": [
+        "Nature Electronics",
+        "Nature Nanotechnology",
+        "Physical Review Letters",
+        "Applied Physics Letters"
+      ]
+    }
+  },
+  "phys-2-1-1": {
+    "nodeId": "phys-2-1-1",
+    "title": "超快激光与阿秒科学",
+    "englishTitle": "Ultrafast Lasers and Attosecond Science",
+    "breadcrumb": [
+      "物理学",
+      "光学与光子学",
+      "量子光学与超快光学"
+    ],
+    "analogy": "拍清蜂鸟扇翅需要高速快门，而电子绕原子核跑一圈只需百余阿秒（1 阿秒 = 10⁻¹⁸ 秒）。超快激光与阿秒科学就是造出人类史上最快的“闪光灯”，定格原子内部电子跃迁与化学键断裂的瞬间电影。",
+    "workflow": {
+      "input": "飞秒强激光脉冲、惰性气体靶室或待观测的凝聚态/分子样品",
+      "action": "在超高真空光路中通过高次谐波产生阿秒脉冲，搭建泵浦-探测系统测量飞秒/阿秒级瞬态光谱与光电子能谱",
+      "output": "更短脉宽或更高通量的阿秒光源技术，以及直接揭示电子超快动力学过程的时间分辨图谱"
+    },
+    "researchStyle": [
+      {
+        "label": "精密光学系统搭建",
+        "percentage": 50
+      },
+      {
+        "label": "超快光谱数据分析",
+        "percentage": 30
+      },
+      {
+        "label": "强场量子理论模拟",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "How to optimize high-order harmonic generation in gases (2022)",
+        "url": "https://arxiv.org/abs/2202.08202",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Attosecond physics",
+        "url": "https://en.wikipedia.org/wiki/Attosecond_physics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学与激光原理",
+        "量子力学与原子物理",
+        "实验光路调试与数据处理"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "依赖高功率飞秒激光放大器、隔振光学平台与超高真空极紫外（EUV）探测系统",
+      "topVenues": [
+        "Nature Photonics",
+        "Science",
+        "Physical Review Letters",
+        "Optica"
+      ]
+    }
+  },
+  "phys-2-1-2": {
+    "nodeId": "phys-2-1-2",
+    "title": "量子光学与精密测量",
+    "englishTitle": "Quantum Optics and Precision Measurement",
+    "breadcrumb": [
+      "物理学",
+      "光学与光子学",
+      "量子光学与超快光学"
+    ],
+    "analogy": "用普通尺子量头发丝会受限于最小刻度，而光晶格原子钟把原子用激光冷却到接近绝对零度并“挂”在光网里，让原子能级跃迁充当宇宙最稳的节拍器——走满整个宇宙年龄，误差也不到一秒。",
+    "workflow": {
+      "input": "冷原子团、单光子/压缩态光源与精密稳频激光器系统",
+      "action": "利用磁光阱冷却囚禁原子，精密调控激光相位与量子纠缠态，开展干涉条纹测量并系统排查环境噪声源",
+      "output": "突破标准量子极限的原子钟、重力仪、磁力计或可用于检验基本物理常数的超高精度读数"
+    },
+    "researchStyle": [
+      {
+        "label": "冷原子与光路实验",
+        "percentage": 50
+      },
+      {
+        "label": "噪声分析与误差预算",
+        "percentage": 25
+      },
+      {
+        "label": "量子计量理论设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Testing relativity in the lab with optical lattice atomic clocks (2023)",
+        "url": "https://openalex.org/W4323538120",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum optics",
+        "url": "https://en.wikipedia.org/wiki/Quantum_optics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与原子分子物理",
+        "电动力学与量子光学",
+        "PID 锁频控制与信号处理"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "实验需超高真空腔、超稳光学参考腔与多套窄线宽半导体激光器系统",
+      "topVenues": [
+        "Physical Review Letters",
+        "Nature Physics",
+        "Nature Photonics",
+        "Reviews of Modern Physics"
+      ]
+    }
+  },
+  "phys-2-2-1": {
+    "nodeId": "phys-2-2-1",
+    "title": "超表面与光子晶体",
+    "englishTitle": "Metasurfaces and Photonic Crystals",
+    "breadcrumb": [
+      "物理学",
+      "光学与光子学",
+      "微纳光子学与超构材料"
+    ],
+    "analogy": "传统相机镜头又厚又重，靠玻璃的弯曲厚度来折弯光线；光学超表面则在一片比头发丝薄百倍的平面上刻满亿万根纳米小柱子，每根柱子像微型指挥官分别调整光的相位，一张薄膜就能当望远镜或全息屏。",
+    "workflow": {
+      "input": "目标波前操控功能（如超构透镜、全息成像或拓扑光波导）与材料折射率参数",
+      "action": "用 FDTD 或 COMSOL 做电磁仿真与逆向优化，通过电子束光刻加工纳米结构并在光学平台实测成像效率",
+      "output": "超薄平板光学器件原型、高 Q 值光子晶体微腔或拓扑抗散射片上光路"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁仿真与逆向设计",
+        "percentage": 40
+      },
+      {
+        "label": "微纳加工与表征",
+        "percentage": 35
+      },
+      {
+        "label": "光学性能测试与分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Plasmonics Meets Metasurfaces: A Vision for Next Generation Planar Optical Systems (2026)",
+        "url": "https://openalex.org/W7124443274",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electromagnetic metasurface",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_metasurface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动力学与麦克斯韦方程组",
+        "物理光学与固体物理",
+        "FDTD/COMSOL 仿真与 Python"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真设计用多核工作站即可；器件实测依赖洁净室电子束光刻/刻蚀与显微光谱仪",
+      "topVenues": [
+        "Nature Photonics",
+        "Light: Science & Applications",
+        "Optica",
+        "ACS Photonics"
+      ]
+    }
+  },
+  "phys-3-1-1": {
+    "nodeId": "phys-3-1-1",
+    "title": "标准模型与新物理探索",
+    "englishTitle": "Standard Model and Beyond-Standard-Model Physics",
+    "breadcrumb": [
+      "物理学",
+      "理论物理与高能粒子物理",
+      "粒子物理与核物理"
+    ],
+    "analogy": "标准模型就像一块已经拼好绝大部分的物质拼图，却唯独缺了暗物质和中微子质量这几块关键碎片。高能物理学家要么把质子加速到接近光速对撞，在碎片海里淘金，要么躲进两公里深的地下矿井静等暗物质轻轻一撞。",
+    "workflow": {
+      "input": "大型对撞机（如 LHC）、地下暗物质或中微子实验的 PB 级探测器触发事例，或新物理拉格朗日量",
+      "action": "计算高阶费曼图散射截面，编写蒙特卡洛仿真与统计假设检验代码，从海量本底噪声中筛选稀有新粒子信号",
+      "output": "希格斯玻色子与中微子参数的更精确测量、新物理模型排除上限或潜在超出标准模型的异常线索"
+    },
+    "researchStyle": [
+      {
+        "label": "海量事例统计分析",
+        "percentage": 45
+      },
+      {
+        "label": "量子场论与唯象计算",
+        "percentage": 35
+      },
+      {
+        "label": "探测器仿真与标定",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Measurements of Higgs boson properties in the diphoton decay channel with 36 fb−1 of pp collision data at s=13 TeV with the ATLAS detector (2018)",
+        "url": "https://arxiv.org/abs/1802.04146",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Standard Model",
+        "url": "https://en.wikipedia.org/wiki/Standard_Model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与狭义相对论",
+        "量子场论与粒子物理导论",
+        "C++ / Python（ROOT 框架）与统计学"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "实验依托国际大科学装置（如 LHC、JUNO）与分布式网格计算；个人通过远程集群分析数据",
+      "topVenues": [
+        "Physical Review Letters",
+        "JHEP",
+        "Physical Review D",
+        "Physics Letters B"
+      ]
+    }
+  },
+  "phys-3-1-2": {
+    "nodeId": "phys-3-1-2",
+    "title": "强相互作用与核物理",
+    "englishTitle": "Strong Interactions and Nuclear Physics",
+    "breadcrumb": [
+      "物理学",
+      "理论物理与高能粒子物理",
+      "粒子物理与核物理"
+    ],
+    "analogy": "把夸克捆成质子和中子的强相互作用，像一根越拉越紧的橡皮筋，根本无法单独扯出一个夸克。只有在极端高温的重离子对撞中，或者在超级计算机的离散时空网格里，才能把质子“熔化”成宇宙诞生瞬间的夸克汤。",
+    "workflow": {
+      "input": "量子色动力学（QCD）离散格点作用量、重离子对撞实验数据或极端丰中子核素结构模型",
+      "action": "在超算上执行格点 QCD 路径积分采样，或利用流体力学与核多体模型拟合强子产额、核素质量与天体核合成路径",
+      "output": "强子质量谱与磁矩的精确理论预言、QCD 相图临界点约束，以及宇宙重元素起源的核物理机制"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模数值与格点计算",
+        "percentage": 45
+      },
+      {
+        "label": "核多体与场论建模",
+        "percentage": 35
+      },
+      {
+        "label": "核实验数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Heavy quarks and jets as probes of the QGP (2022)",
+        "url": "https://arxiv.org/abs/2203.16352",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum chromodynamics",
+        "url": "https://en.wikipedia.org/wiki/Quantum_chromodynamics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与原子核物理",
+        "量子场论基础",
+        "C++ / Fortran 与并行计算基础"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "格点 QCD 是国家级超算消耗大户；重离子实验需依托大型加速器装置",
+      "topVenues": [
+        "Physical Review Letters",
+        "Physical Review C",
+        "Physical Review D",
+        "Physics Letters B"
+      ]
+    }
+  },
+  "phys-3-2-1": {
+    "nodeId": "phys-3-2-1",
+    "title": "引力波与黑洞物理",
+    "englishTitle": "Gravitational Waves and Black Hole Physics",
+    "breadcrumb": [
+      "物理学",
+      "理论物理与高能粒子物理",
+      "引力、宇宙学与弦论"
+    ],
+    "analogy": "两个黑洞在亿万光年外相互旋进并撞合，就像在绷紧的时空蹦床上猛砸两颗铁球，激起以光速扩散的微弱涟漪。引力波物理既要从比质子还小万倍的镜面抖动里听出这段“宇宙啁啾”，也在追问掉进黑洞的信息去哪了。",
+    "workflow": {
+      "input": "爱因斯坦场方程、LIGO/Virgo/KAGRA 公开引力波应变时间序列，或全息对偶（AdS/CFT）理论模型",
+      "action": "通过数值相对论或后牛顿展开生成波形模板，用匹配滤波与贝叶斯推断反演双黑洞质量自旋，或推导黑洞熵公式",
+      "output": "双致密星并合天体物理参数目录、广义相对论强场检验结果，或黑洞热力学与量子引力新洞见"
+    },
+    "researchStyle": [
+      {
+        "label": "理论推导与几何计算",
+        "percentage": 45
+      },
+      {
+        "label": "波形建模与数值模拟",
+        "percentage": 30
+      },
+      {
+        "label": "贝叶斯信号数据分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Measuring gravitational waves from binary black hole coalescences. I. Signal to noise for inspiral, merger, and ringdown (1998)",
+        "url": "https://arxiv.org/abs/gr-qc/9701039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Gravitational wave",
+        "url": "https://en.wikipedia.org/wiki/Gravitational_wave",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "广义相对论与张量分析",
+        "量子力学与电动力学",
+        "Python / Mathematica 与贝叶斯统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论推导与 LIGO 公开数据入门分析在普通电脑即可；数值相对论需 HPC 集群",
+      "topVenues": [
+        "Physical Review Letters",
+        "Physical Review D",
+        "Classical and Quantum Gravity",
+        "Astrophysical Journal"
+      ]
+    }
+  },
+  "phys-4-1-1": {
+    "nodeId": "phys-4-1-1",
+    "title": "物理量子比特实现",
+    "englishTitle": "Physical Realization of Quantum Bits",
+    "breadcrumb": [
+      "物理学",
+      "量子信息与软物质交叉",
+      "量子计算与量子通信"
+    ],
+    "analogy": "量子比特像一枚能在桌面高速旋转、同时兼顾正反两面的硬币，但一丝微弱的热噪声或电磁干扰就会让它瞬间倒下。这个方向的科学家正在超导芯片、悬浮离子和激光镊子抓起的原子之间展开竞赛，比谁能让硬币转得更久、控得更准。",
+    "workflow": {
+      "input": "超导约瑟夫森结芯片、真空囚禁离子链或光镊中性原子阵列，以及微波/激光脉冲序列",
+      "action": "设计抗退相干比特结构与高保真度量子门脉冲，通过随机基准测试评估单双比特门错误率并开展纠错实验",
+      "output": "相干时间更长、门保真度突破纠错阈值的物理量子处理器原型与操控校准方案"
+    },
+    "researchStyle": [
+      {
+        "label": "量子测控与校准实验",
+        "percentage": 45
+      },
+      {
+        "label": "芯片/系统设计与制备",
+        "percentage": 30
+      },
+      {
+        "label": "开放量子系统模拟",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Towards Quantum Simulation with Circular Rydberg Atoms (2018)",
+        "url": "https://arxiv.org/abs/1707.04397",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Superconducting quantum computing",
+        "url": "https://en.wikipedia.org/wiki/Superconducting_quantum_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与量子信息基础",
+        "微波工程或激光光学基础",
+        "Python 测控与仿真（如 QuTiP）"
+      ],
+      "hardwareLevel": 5,
+      "hardwareNote": "实验依赖稀释制冷机、高精度任意波形发生器或超高真空激光系统；脉冲仿真笔记本可做",
+      "topVenues": [
+        "Nature",
+        "Science",
+        "PRX Quantum",
+        "Physical Review Letters"
+      ]
+    }
+  },
+  "phys-4-2-1": {
+    "nodeId": "phys-4-2-1",
+    "title": "非平衡态统计与软物质",
+    "englishTitle": "Nonequilibrium Statistical Physics and Soft Matter",
+    "breadcrumb": [
+      "物理学",
+      "量子信息与软物质交叉",
+      "统计物理与生物物理"
+    ],
+    "analogy": "惊鸟群能像一个整体在空中瞬时转向，蛋清受热会凝固，玻璃看着是固体内部却像被冻住的液体。这些远离热平衡、稍微一碰就变形的“软家伙”，正是非平衡统计物理用简洁数学法则去解密的主角。",
+    "workflow": {
+      "input": "活性胶体微球、细菌悬液或高分子溶液的显微追踪视频，以及朗之万/活性流体动力学方程",
+      "action": "搭建光学显微追踪实验或运行朗之万/分子动力学模拟，统计粒子关联函数、相分离标度律与熵产生率",
+      "output": "揭示集群运动、玻璃化转变或生物大分子自组装的普适物理规律与相图"
+    },
+    "researchStyle": [
+      {
+        "label": "统计理论与粗粒化建模",
+        "percentage": 40
+      },
+      {
+        "label": "随机模拟与数据分析",
+        "percentage": 35
+      },
+      {
+        "label": "桌面显微与流变实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nonequilibrium clustering of self-propelled rods (2006)",
+        "url": "https://arxiv.org/abs/cond-mat/0604490",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Active matter",
+        "url": "https://en.wikipedia.org/wiki/Active_matter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "热力学与统计物理",
+        "流体力学与随机过程基础",
+        "Python / C++ / LAMMPS 模拟基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多数模拟与理论工作只需多核工作站或单卡 GPU；实验多为小型光学显微与流变平台",
+      "topVenues": [
+        "Physical Review Letters",
+        "Physical Review X",
+        "Soft Matter",
+        "PNAS"
+      ]
+    }
+  }
+}

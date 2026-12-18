@@ -1,0 +1,474 @@
+{
+  "stat-1-1-1": {
+    "nodeId": "stat-1-1-1",
+    "title": "稀疏建模与变量选择",
+    "englishTitle": "Sparse Modeling and Variable Selection",
+    "breadcrumb": [
+      "统计学",
+      "数理统计与高维推断",
+      "高维与非参数统计"
+    ],
+    "analogy": "在几万个候选基因里只测了 200 位病人，想揪出真正致病的 5 个元凶，就像在全校两万人里只凭几十条线索找嫌疑人。稀疏建模（如 LASSO）主动把无关紧要的系数压成零，同时严格控制“冤枉好人”的错误发现率。",
+    "workflow": {
+      "input": "特征维度远大于样本量（p >> n）的高维统计模型或基因/金融观测数据",
+      "action": "设计惩罚回归、去偏估计或 Knockoffs 变量筛选流程，证明高维一致性、渐近正态性与 FDR 控制界，并做模拟对比",
+      "output": "兼具可解释性与统计显著性保证的变量选择新方法，以及相应的 R/Python 实现包"
+    },
+    "researchStyle": [
+      {
+        "label": "渐近理论与概率证明",
+        "percentage": 55
+      },
+      {
+        "label": "蒙特卡洛模拟实验",
+        "percentage": 25
+      },
+      {
+        "label": "方法设计与实证应用",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Unified Framework for Sparse Relaxed Regularized Regression: SR3 (2018)",
+        "url": "https://arxiv.org/abs/1807.05411",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lasso (statistics)",
+        "url": "https://en.wikipedia.org/wiki/Lasso_(statistics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等数理统计与回归分析",
+        "高维概率与线性代数",
+        "R 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论证明与常规模拟在普通多核笔记本或系里小型 CPU 服务器上即可完成",
+      "topVenues": [
+        "Annals of Statistics",
+        "JASA",
+        "JRSS-B",
+        "Biometrika"
+      ]
+    }
+  },
+  "stat-1-1-2": {
+    "nodeId": "stat-1-1-2",
+    "title": "非参数与半参数回归",
+    "englishTitle": "Nonparametric and Semiparametric Regression",
+    "breadcrumb": [
+      "统计学",
+      "数理统计与高维推断",
+      "高维与非参数统计"
+    ],
+    "analogy": "传统线性回归要求提前假设数据乖乖排成一条直线，万一现实是波浪曲线就会强行“削足适履”。非参数与半参数回归像请来一位灵活的裁缝，用核平滑和样条曲线让数据自己说话，连整条心电图曲线也能直接当样本分析。",
+    "workflow": {
+      "input": "未知函数形式的回归数据、连续记录的函数型数据（FDA）或跨源迁移样本",
+      "action": "构造核估计、再生核希尔伯特空间（RKHS）或半参数有效得分方程，推导极大极小收敛速率并用仿真验证",
+      "output": "摆脱强分布假设的稳健估计量、置信带构造方法，以及跨领域迁移学习统计推断框架"
+    },
+    "researchStyle": [
+      {
+        "label": "数理统计理论推导",
+        "percentage": 55
+      },
+      {
+        "label": "估计量与算法设计",
+        "percentage": 25
+      },
+      {
+        "label": "数值模拟与实证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "BASS: An R Package for Fitting and Performing Sensitivity Analysis of Bayesian Adaptive Spline Surfaces (2020)",
+        "url": "https://openalex.org/W3083404755",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Nonparametric regression",
+        "url": "https://en.wikipedia.org/wiki/Nonparametric_regression",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与实分析基础",
+        "线性模型与泛函分析入门",
+        "R / Python 统计编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "以纸笔推导和轻量级 R/Python 仿真为主，普通电脑即可胜任",
+      "topVenues": [
+        "Annals of Statistics",
+        "JASA",
+        "JRSS-B",
+        "Biometrika"
+      ]
+    }
+  },
+  "stat-2-1-1": {
+    "nodeId": "stat-2-1-1",
+    "title": "贝叶斯推断与计算",
+    "englishTitle": "Bayesian Inference and Computation",
+    "breadcrumb": [
+      "统计学",
+      "贝叶斯统计与计算统计",
+      "贝叶斯建模与抽样算法"
+    ],
+    "analogy": "频率学派把参数当成固定的死数字，贝叶斯统计则把知识当成随证据不断更新的“信念地图”——先带着已有经验出发，每看到一条新数据就刷新一次概率分布。当地图维度太高算不出面积时，MCMC 像一群随机漫步者用脚步把它量出来。",
+    "workflow": {
+      "input": "先验分布设定、复杂分层统计模型与带噪声的多源观测数据",
+      "action": "设计高效的哈密顿蒙特卡洛（HMC）、随机梯度 MCMC 或变分推断算法，分析混合速率与后验收缩性质",
+      "output": "可扩展至高维大数据的后验采样/近似算法，以及自带完整不确定性区间的概率推断模型"
+    },
+    "researchStyle": [
+      {
+        "label": "采样与计算算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "概率收敛与理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "分层建模与实证应用",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Variational Inference: A Review for Statisticians (2017)",
+        "url": "https://arxiv.org/abs/1601.00670",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bayesian inference",
+        "url": "https://en.wikipedia.org/wiki/Bayesian_inference",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与贝叶斯统计",
+        "马尔可夫链与随机过程",
+        "Python/R（Stan、PyMC 或 JAX）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "标准分层模型普通电脑即可；高维贝叶斯神经网络或大规模抽样需多核 CPU 或单卡 GPU",
+      "topVenues": [
+        "JASA",
+        "JRSS-B",
+        "Bayesian Analysis",
+        "Statistics and Computing"
+      ]
+    }
+  },
+  "stat-2-1-2": {
+    "nodeId": "stat-2-1-2",
+    "title": "实验设计与抽样调查",
+    "englishTitle": "Experimental Design and Survey Sampling",
+    "breadcrumb": [
+      "统计学",
+      "贝叶斯统计与计算统计",
+      "贝叶斯建模与抽样算法"
+    ],
+    "analogy": "想知道 App 换个按钮颜色能不能提高点击率，或者想用几千份问卷推算全国人口态度，瞎问只会浪费钱还得出偏差结论。实验设计与抽样调查教你花最少的流量和经费、把样本切得最巧，用最短时间测出最稳的真相。",
+    "workflow": {
+      "input": "有限的实验预算、多因素交互场景、在线流量网络或非随机缺失的调查数据",
+      "action": "构建最优/正交设计矩阵、A/B 测试方差缩减（如 CUPED）或复杂抽样加权估计量，控制网络干扰与偏差",
+      "output": "统计检验力更高的在线实验方案、无偏的总体估计量及可落地的抽样误差评估准则"
+    },
+    "researchStyle": [
+      {
+        "label": "设计理论与偏差分析",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与方差评估",
+        "percentage": 30
+      },
+      {
+        "label": "在线/调查场景建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Variance reduction combining pre-experiment and in-experiment data (2024)",
+        "url": "https://arxiv.org/abs/2410.09027",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：A/B testing",
+        "url": "https://en.wikipedia.org/wiki/A%2FB_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与假设检验",
+        "方差分析与回归模型",
+        "R 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论推导与在线实验仿真在普通电脑上即可高效完成",
+      "topVenues": [
+        "JASA",
+        "Biometrika",
+        "Technometrics",
+        "Survey Methodology"
+      ]
+    }
+  },
+  "stat-3-1-1": {
+    "nodeId": "stat-3-1-1",
+    "title": "观察性研究因果识别",
+    "englishTitle": "Causal Inference in Observational Studies",
+    "breadcrumb": [
+      "统计学",
+      "因果推断与生物医学统计",
+      "因果推断方法论"
+    ],
+    "analogy": "冰淇淋销量高的时候溺水人数也多，但这绝不意味着吃冰淇淋导致溺水——背后藏着“夏天高温”这个混杂因素。观察性因果推断就像侦探在无法做随机分组的现实世界里，剥离巧合与干扰，算出“究竟是谁引起了谁”。",
+    "workflow": {
+      "input": "无随机干预的观察性队列、政策面板或电子病历数据，以及潜在混杂与工具变量假设",
+      "action": "在潜在结果框架或因果图下，构造倾向得分、双重差分、工具变量或双重稳健估计量，并做敏感性分析",
+      "output": "具有明确识别条件与稳健置信区间的平均/异质性处理效应（ATE/HTE）估计方法与政策结论"
+    },
+    "researchStyle": [
+      {
+        "label": "识别理论与渐近性质",
+        "percentage": 45
+      },
+      {
+        "label": "模拟与敏感性检验",
+        "percentage": 30
+      },
+      {
+        "label": "真实政策/医学实证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Alternative causal inference methods in population health research: Evaluating tradeoffs and triangulating evidence (2019)",
+        "url": "https://openalex.org/W2995675284",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Causal inference",
+        "url": "https://en.wikipedia.org/wiki/Causal_inference",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与计量经济学基础",
+        "潜在结果框架与因果图入门",
+        "R / Python / Stata 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成绝大多数方法模拟与大规模观察性数据实证分析",
+      "topVenues": [
+        "JASA",
+        "Biometrika",
+        "Annals of Statistics",
+        "Econometrica"
+      ]
+    }
+  },
+  "stat-3-2-1": {
+    "nodeId": "stat-3-2-1",
+    "title": "生存分析与临床设计",
+    "englishTitle": "Survival Analysis and Clinical Trial Design",
+    "breadcrumb": [
+      "统计学",
+      "因果推断与生物医学统计",
+      "生物统计与临床试验"
+    ],
+    "analogy": "追踪一款抗癌新药能否延长生命时，实验结束仍有不少患者健康在世，或者中途失联搬家——这种“只知道至少活了多久”的数据叫删失数据。生物统计学一边妥善利用这些不完整记录，一边帮临床试验设计更早止损的动态方案。",
+    "workflow": {
+      "input": "含右删失/竞争风险的临床随访数据、生物标志物分组或新药分期试验方案",
+      "action": "扩展 Cox 比例风险与联合纵向-生存模型，设计贝叶斯适应性临床试验或孟德尔随机化分析，严格控制一类错误",
+      "output": "符合药监审评标准的临床试验设计方案、样本量计算准则与精准预后风险模型"
+    },
+    "researchStyle": [
+      {
+        "label": "生物统计方法建模",
+        "percentage": 45
+      },
+      {
+        "label": "临床试验仿真验证",
+        "percentage": 30
+      },
+      {
+        "label": "真实医学队列分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Survival Trial Design under the Cox Regression Model (2018)",
+        "url": "https://openalex.org/W2904925549",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Survival analysis",
+        "url": "https://en.wikipedia.org/wiki/Survival_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与生存分析",
+        "广义线性模型与临床试验常识",
+        "R 或 SAS 统计编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可运行生存模型拟合与大规模临床试验蒙特卡洛模拟",
+      "topVenues": [
+        "Biometrics",
+        "Biostatistics",
+        "Statistics in Medicine",
+        "JASA"
+      ]
+    }
+  },
+  "stat-4-1-1": {
+    "nodeId": "stat-4-1-1",
+    "title": "高频与非线性时间序列",
+    "englishTitle": "High-Frequency and Nonlinear Time Series",
+    "breadcrumb": [
+      "统计学",
+      "经济金融统计与时空数据科学",
+      "时间序列与金融统计"
+    ],
+    "analogy": "金融市场的波动就像脾气阴晴不定的海面：平静时连日无风，一旦起浪往往巨浪连着巨浪。高频与非线性时间序列从毫秒级成交记录里捕捉这种“波动聚集”和极端崩盘风险，让风控系统提前拉响警报。",
+    "workflow": {
+      "input": "宏观经济指标、股票高频逐笔成交数据或能源负荷等强相依时间序列",
+      "action": "建立 GARCH 波动率、状态空间/卡尔曼滤波、门限非线性或极值理论（EVT）模型，推导估计量渐近分布并做回测",
+      "output": "更精准的波动率预测、已实现风险度量（VaR/ES）及极端尾部事件预警框架"
+    },
+    "researchStyle": [
+      {
+        "label": "相依数据理论推导",
+        "percentage": 45
+      },
+      {
+        "label": "模型估计与回测实验",
+        "percentage": 35
+      },
+      {
+        "label": "金融/经济实证应用",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Extreme value theory",
+        "url": "https://en.wikipedia.org/wiki/Extreme_value_theory",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Autoregressive conditional heteroskedasticity",
+        "url": "https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "时间序列分析与随机过程",
+        "数理统计与计量基础",
+        "Python / R / MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规序列笔记本即可；处理全市场 TB 级高频逐笔数据需多核服务器与大内存",
+      "topVenues": [
+        "Journal of Econometrics",
+        "Journal of Business & Economic Statistics",
+        "Annals of Statistics",
+        "Econometric Theory"
+      ]
+    }
+  },
+  "stat-4-2-1": {
+    "nodeId": "stat-4-2-1",
+    "title": "空间计量与不确定性量化",
+    "englishTitle": "Spatial Econometrics and Uncertainty Quantification",
+    "breadcrumb": [
+      "统计学",
+      "经济金融统计与时空数据科学",
+      "时空统计与统计机器学习"
+    ],
+    "analogy": "空气质量传感器不可能插满城市的每一米，但相邻街区的 PM2.5 彼此相关。空间统计靠已知站点插值画出整城热力图；而保形预测等不确定性量化方法则教会黑箱 AI 在拿不准时老实说出“我有 90% 的把握答案落在这个区间里”。",
+    "workflow": {
+      "input": "带经纬度与时间戳的环境/气象/流行病观测数据，或任意机器学习黑箱预测器",
+      "action": "构建高斯过程/克里金时空协方差模型，或设计无分布保形预测（Conformal Prediction）校准流程并证明覆盖率",
+      "output": "带严格有限样本覆盖保证的预测区间、高效时空插值地图与分布外异常检测方法"
+    },
+    "researchStyle": [
+      {
+        "label": "时空与覆盖理论证明",
+        "percentage": 45
+      },
+      {
+        "label": "算法实现与扩展优化",
+        "percentage": 35
+      },
+      {
+        "label": "气象/AI 场景实证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "laGP: Large-Scale Spatial Modeling via Local Approximate Gaussian Processes in R (2016)",
+        "url": "https://openalex.org/W2514303448",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Conformal prediction",
+        "url": "https://en.wikipedia.org/wiki/Conformal_prediction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与线性代数",
+        "高斯过程与空间统计入门",
+        "Python / R 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "保形预测与中小规模时空数据笔记本可跑；海量空间高斯过程矩阵运算需多核服务器或 GPU",
+      "topVenues": [
+        "JASA",
+        "JRSS-B",
+        "Annals of Applied Statistics",
+        "NeurIPS"
+      ]
+    }
+  }
+}

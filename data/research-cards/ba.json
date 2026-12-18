@@ -1,0 +1,474 @@
+{
+  "ba-1-1-1": {
+    "nodeId": "ba-1-1-1",
+    "title": "战略转型与生态构建",
+    "englishTitle": "Strategic Transformation and Business Ecosystems",
+    "breadcrumb": [
+      "工商管理",
+      "企业战略管理与创新",
+      "商业模式与动态能力"
+    ],
+    "analogy": "诺基亚、柯达当年并非管理混乱，而是太擅长过去的成功，在智能手机和数码相机袭来时没能及时转身。战略管理研究大企业如何练就“既能稳住今天赚钱主业、又能押注明天颠覆技术”的双手互搏（双元创新），以及平台巨头怎么把成千上万开发者拧成一个共生共荣的商业生态。",
+    "workflow": {
+      "input": "典型标杆企业历年战略公告、高管深度访谈、行业颠覆性事件（如 AI 浪潮）及上市公司多维绩效面板数据",
+      "action": "运用纵向单/多案例扎根理论（Gioia 方法）、定性比较分析（fsQCA）或大样本面板回归，提炼动态能力演化机制",
+      "output": "揭示商业模式重构、平台生态治理平衡或传统在位企业战略韧性的管理学理论框架与实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "纵向案例与扎根理论",
+        "percentage": 40
+      },
+      {
+        "label": "战略面板计量/fsQCA",
+        "percentage": 35
+      },
+      {
+        "label": "战略管理理论建构",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An ecological perspective to master the complexities of the digital economy (2025)",
+        "url": "https://openalex.org/W4410125526",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dynamic capabilities",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_capabilities",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "企业战略管理与管理学原理",
+        "案例研究/扎根理论与计量基础",
+        "Stata / fsQCA / NVivo"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、上市公司数据库及企业访谈/二手公开年报与媒体档案",
+      "topVenues": [
+        "Strategic Management Journal",
+        "Academy of Management Journal",
+        "管理世界",
+        "南开管理评论"
+      ]
+    }
+  },
+  "ba-1-2-1": {
+    "nodeId": "ba-1-2-1",
+    "title": "技术创新战略",
+    "englishTitle": "Technology Innovation Strategy and R&D",
+    "breadcrumb": [
+      "工商管理",
+      "企业战略管理与创新",
+      "创新管理与产学研协同"
+    ],
+    "analogy": "大公司不一定把所有最聪明的大脑都雇在自己屋檐下——开放式创新教企业借力高校实验室、初创公司和专利联盟一起打怪升级；而那些名不见经传的“专精特新”小巨人，凭什么在一个细分零件上做到全球第一？研究者剖析从实验室专利到市场冠军的跃迁密码。",
+    "workflow": {
+      "input": "国家知识产权局/USPTO 专利申请与引用网络、产学研联合专利、“专精特新”企业名录及上市公司数字化转型面板",
+      "action": "构建专利原创性/突破性指标与合作网络特征，利用面板计量与 fsQCA 检验开放式创新与数字化赋能企业绩效的机制",
+      "output": "识别突破性创新路径、隐形冠军成长组态模式或产学研协同治理障碍的实证与案例研究"
+    },
+    "researchStyle": [
+      {
+        "label": "专利网络与面板实证",
+        "percentage": 50
+      },
+      {
+        "label": "隐形冠军深度案例/QCA",
+        "percentage": 30
+      },
+      {
+        "label": "创新管理理论对话",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Large-scale open innovation: open source vs. patent pools (2010)",
+        "url": "https://openalex.org/W2079803281",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Open innovation",
+        "url": "https://en.wikipedia.org/wiki/Open_innovation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "技术创新管理与战略管理",
+        "计量经济学与社会网络分析",
+        "Stata / Python（专利数据处理）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及智慧芽（PatSnap）、CNRDS、CSMAR 等专利与企业数据库",
+      "topVenues": [
+        "Research Policy",
+        "Strategic Management Journal",
+        "Organization Science",
+        "管理世界"
+      ]
+    }
+  },
+  "ba-2-1-1": {
+    "nodeId": "ba-2-1-1",
+    "title": "微观组织行为",
+    "englishTitle": "Micro Organizational Behavior and Leadership",
+    "breadcrumb": [
+      "工商管理",
+      "组织行为与人力资源管理",
+      "领导力与员工行为"
+    ],
+    "analogy": "为什么同一个人在 A 老板手下天天琢磨创新点子，换到 B 老板手下就只想准点摸鱼？当 AI 助手走进办公室、甚至由算法给你打绩效时，员工是觉得如虎添翼，还是产生“算法厌恶”和饭碗焦虑？微观组织行为用心理学问卷和实验，读懂职场人每天的动力、委屈与心理安全感。",
+    "workflow": {
+      "input": "多时点员工-主管配对问卷、经验抽样法（ESM）每日日记数据，以及职场人机协同情景实验样本",
+      "action": "运用多层次结构方程模型（MSEM）与调节中介分析（Mplus/R），检验领导风格或 AI 共事如何影响创新、建言与倦怠",
+      "output": "揭示职场心理安全感、人机信任建立或员工越轨/创新行为机制的实证论文与领导力培养建议"
+    },
+    "researchStyle": [
+      {
+        "label": "多时点问卷与 MSEM 统计",
+        "percentage": 50
+      },
+      {
+        "label": "情景/田野实验验证",
+        "percentage": 30
+      },
+      {
+        "label": "心理学理论假设推演",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Effect of Servant and Transformational Leadership Styles on Employee Creative Behavior: The Moderating Role of Authentic Leadership (2021)",
+        "url": "https://openalex.org/W3198002484",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transformational leadership",
+        "url": "https://en.wikipedia.org/wiki/Transformational_leadership",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "组织行为学与管理心理学",
+        "结构方程模型与实验设计",
+        "Mplus / SPSS / R 统计软件"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、在线调研平台（Credamo/Prolific）及企业员工配对问卷渠道",
+      "topVenues": [
+        "Journal of Applied Psychology",
+        "Academy of Management Journal",
+        "Personnel Psychology",
+        "心理学报"
+      ]
+    }
+  },
+  "ba-2-2-1": {
+    "nodeId": "ba-2-2-1",
+    "title": "零工经济与绩效激励",
+    "englishTitle": "Strategic HRM, Gig Economy, and Incentives",
+    "breadcrumb": [
+      "工商管理",
+      "组织行为与人力资源管理",
+      "战略人力资源管理"
+    ],
+    "analogy": "没有固定上司、靠 App 派单和星级评分管理的外卖骑手与网约车司机，是怎样被“看不见的算法经理”驱动着风驰电掣的？与此同时，整顿职场的 Z 世代年轻人为什么对画大饼免疫？这个方向在“帮企业激发高绩效”和“守护劳动者福祉与尊严”之间寻找可持续的用工与激励制度。",
+    "workflow": {
+      "input": "零工从业者深度访谈与田野观察、平台派单与评分规则、企业人力资源政策调研及员工离职/绩效配对数据",
+      "action": "结合质性扎根编码与多层次问卷/田野实验，剖析算法控制的双刃剑效应、高绩效工作系统（HPWS）与代际价值观差异",
+      "output": "优化算法人性化管理、提升 Z 世代组织认同或平衡零工灵活性与社会保障的实证论文与 HR 制度方案"
+    },
+    "researchStyle": [
+      {
+        "label": "问卷实证与多层次统计",
+        "percentage": 45
+      },
+      {
+        "label": "田野访谈与质性民族志",
+        "percentage": 35
+      },
+      {
+        "label": "激励制度与政策设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Navigating autonomy: unraveling the dual influence of job autonomy on workplace well-being in the gig economy (2024)",
+        "url": "https://openalex.org/W4400979724",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Algorithmic management",
+        "url": "https://en.wikipedia.org/wiki/Algorithmic_management",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "人力资源管理与劳动关系",
+        "定量（MSEM）与质性研究方法",
+        "SPSS / Mplus / NVivo"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、线上调研平台及面向企业或灵活用工群体的访谈渠道",
+      "topVenues": [
+        "Academy of Management Journal",
+        "Human Resource Management",
+        "Journal of Management",
+        "管理世界"
+      ]
+    }
+  },
+  "ba-3-1-1": {
+    "nodeId": "ba-3-1-1",
+    "title": "新消费场景",
+    "englishTitle": "Consumer Behavior in Emerging Consumption Contexts",
+    "breadcrumb": [
+      "工商管理",
+      "市场营销与消费者行为",
+      "消费者心理与行为实验"
+    ],
+    "analogy": "本来没打算买东西，为什么听直播间主播喊一句“321 上链接”就忍不住剁手？换成永不塌房的虚拟数字人代言，你还会掏钱吗？嘴上说支持环保，结账时为什么还是选了便宜两块的塑料袋？消费者行为学像心理学侦探，通过精巧的 A/B 对照实验拆解我们每次“买单”背后的大脑小剧场。",
+    "workflow": {
+      "input": "多组随机分组在线行为实验样本（Credamo/MTurk）、真实直播电商回放/田野测试或脑电/眼动神经营销记录",
+      "action": "设计多轮递进实验操纵单一变量（如真人 vs 虚拟主播、稀缺话术），用方差分析与中介/调节检验锁定心理机制与边界条件",
+      "output": "揭示冲动购买、AI/数字人信任或绿色消费“知行鸿沟”因果心理机制的行为实验论文与营销策划建议"
+    },
+    "researchStyle": [
+      {
+        "label": "多轮随机行为实验",
+        "percentage": 55
+      },
+      {
+        "label": "消费心理机制推演",
+        "percentage": 25
+      },
+      {
+        "label": "田野/神经营销辅助",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "How social and media cues induce live streaming impulse buying? SOR model perspective (2024)",
+        "url": "https://openalex.org/W4396934687",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：直播电商",
+        "url": "https://zh.wikipedia.org/wiki/%E7%9B%B4%E6%92%AD%E7%94%B5%E5%95%86",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "消费者行为学与社会心理学",
+        "实验设计与 SPSS PROCESS/R 统计",
+        "良好的营销现象洞察力"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与在线实验样本平台经费；若做眼动/脑电实验可借用商学院行为实验室",
+      "topVenues": [
+        "Journal of Consumer Research",
+        "Journal of Marketing Research",
+        "Journal of Consumer Psychology",
+        "南开管理评论"
+      ]
+    }
+  },
+  "ba-3-2-1": {
+    "nodeId": "ba-3-2-1",
+    "title": "数据驱动营销",
+    "englishTitle": "Quantitative Marketing and Brand Analytics",
+    "breadcrumb": [
+      "工商管理",
+      "市场营销与消费者行为",
+      "量化营销与品牌管理"
+    ],
+    "analogy": "广告界有句名言：“我知道一半广告费浪费了，但不知道是哪一半。”数据驱动营销用因果推断、结构模型和深度学习终结这种盲猜——从百万条小红书/抖音评论图像里挖出爆款基因，追踪消费者从线上刷视频到线下门店核销的全旅程，算出每一分营销预算到底带来了多少真实增量。",
+    "workflow": {
+      "input": "电商点击流与全渠道订单日志、社交媒体 UGC 文本/图片/短视频、广告投放 A/B 测试及品牌销量面板数据",
+      "action": "运用多模态深度学习提取情感与视觉特征，结合结构离散选择模型或大规模田野随机实验测算广告归因与价格弹性",
+      "output": "精准的销量预测与广告归因模型、全渠道客户旅程优化策略或国潮品牌资产量化评估框架"
+    },
+    "researchStyle": [
+      {
+        "label": "结构计量与因果建模",
+        "percentage": 45
+      },
+      {
+        "label": "非结构化 UGC 机器学习",
+        "percentage": 35
+      },
+      {
+        "label": "营销田野与归因实证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Sentiment Analysis of User-Generated Content: A Bibliometric Analysis (2022)",
+        "url": "https://openalex.org/W4389319558",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Omnichannel",
+        "url": "https://en.wikipedia.org/wiki/Omnichannel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "市场营销学与计量经济学",
+        "Python / R 与机器学习基础",
+        "离散选择模型与因果推断"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "结构计量与表格日志普通电脑即可；若处理海量 UGC 图片/视频多模态特征需单卡 GPU",
+      "topVenues": [
+        "Marketing Science",
+        "Journal of Marketing",
+        "Journal of Marketing Research",
+        "管理科学学报"
+      ]
+    }
+  },
+  "ba-4-1-1": {
+    "nodeId": "ba-4-1-1",
+    "title": "数智供应链",
+    "englishTitle": "Smart Supply Chain and Operations Optimization",
+    "breadcrumb": [
+      "工商管理",
+      "运营管理与创业管理",
+      "供应链与运营优化"
+    ],
+    "analogy": "一艘货轮卡在苏伊士运河、或者一场暴雪封路，为什么能让全球汽车厂停工、超市里的生鲜菜价飙升？运营与供应链管理用运筹优化和博弈论，精算平时该备多少安全库存、冷链车怎么走最省油最新鲜、废旧电池怎么回收再造，在突发断链时用最快速度恢复运转。",
+    "workflow": {
+      "input": "多级供应链网络结构、随机需求与中断概率分布、冷链保鲜衰减函数或双碳约束下的逆向物流回收场景",
+      "action": "建立 Stackelberg 博弈契约模型或随机/鲁棒整数规划，推导最优定价与库存策略，并用 Gurobi/启发式算法做数值仿真",
+      "output": "可协调上下游风险分担的供应链契约、高效冷链路径/库存优化算法或高韧性闭环供应链配置方案"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹优化/博弈数学建模",
+        "percentage": 55
+      },
+      {
+        "label": "求解器算法与数值仿真",
+        "percentage": 30
+      },
+      {
+        "label": "实证运营数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Low-Certainty-Need (LCN) supply chains: a new perspective in managing disruption risks and resilience (2018)",
+        "url": "https://openalex.org/W2889578227",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Supply chain resilience",
+        "url": "https://en.wikipedia.org/wiki/Supply_chain_resilience",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学与供应链管理",
+        "概率论与博弈论基础",
+        "Python / MATLAB（配合 Gurobi/CPLEX）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论博弈与常规算例笔记本即可；大规模随机整数规划与路径仿真需多核 CPU 工作站",
+      "topVenues": [
+        "Management Science",
+        "Operations Research",
+        "M&SOM",
+        "系统工程理论与实践"
+      ]
+    }
+  },
+  "ba-4-2-1": {
+    "nodeId": "ba-4-2-1",
+    "title": "创业生态与代际传承",
+    "englishTitle": "Entrepreneurship Ecosystems and Family Business Succession",
+    "breadcrumb": [
+      "工商管理",
+      "运营管理与创业管理",
+      "创业管理与家族企业"
+    ],
+    "analogy": "科学家或大学生怀揣好技术去创业，既缺钱又缺人脉，怎么靠“手头有什么就拼凑什么”（资源拼凑）活过死亡谷？第一次创业失败后怎么复盘东山再起？而在另一边，中国第一代白手起家的民营企业家正迎来交班潮，二代接班还是请职业经理人，往往决定一家百年企业的生死。",
+    "workflow": {
+      "input": "创业者/连续创业者深度访谈、高校科技园与孵化器生态数据，以及中国上市/非上市家族企业代际传承追踪面板",
+      "action": "运用多案例扎根理论剖析资源拼凑与失败学习过程，并结合面板计量检验二代接班、职业经理人治理对企业创新与绩效的影响",
+      "output": "硬科技创业孵化与失败学习机制模型、家族企业平稳代际传承治理指南及区域创业生态实证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "质性访谈与多案例研究",
+        "percentage": 45
+      },
+      {
+        "label": "家族/创业企业面板实证",
+        "percentage": 35
+      },
+      {
+        "label": "创业理论与政策分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Circular Entrepreneurial Orientation: Circular Bricolage and Entrepreneurial Bricolage as Drivers of Firm Performance (2025)",
+        "url": "https://openalex.org/W7125412816",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：家族生意",
+        "url": "https://zh.wikipedia.org/wiki/%E5%AE%B6%E6%97%8F%E7%94%9F%E6%84%8F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "创业管理与公司治理",
+        "案例研究/扎根理论与计量基础",
+        "Stata / NVivo / fsQCA"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、CSMAR 家族企业库及与创业者/企业家开展访谈调研的渠道",
+      "topVenues": [
+        "Journal of Business Venturing",
+        "Entrepreneurship Theory and Practice",
+        "Strategic Entrepreneurship Journal",
+        "管理世界"
+      ]
+    }
+  }
+}

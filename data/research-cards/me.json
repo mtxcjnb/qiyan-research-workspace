@@ -1,0 +1,2834 @@
+{
+  "me-1-1-1": {
+    "nodeId": "me-1-1-1",
+    "title": "连杆轨迹拟合",
+    "englishTitle": "Linkage Path Synthesis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械原理",
+      "机构综合"
+    ],
+    "analogy": "用四根用图钉首尾相连的小木条，怎么调整每根的长短和钉子位置，才能让中间某个点刚好画出一条 D 字形送纸曲线？连杆尺度综合就像在几百种杆长组合里寻宝，还要顺手避开卡死和装反分支的陷阱。",
+    "workflow": {
+      "input": "期望的离散轨迹目标点序列、安装空间边界与最小传动角约束",
+      "action": "建立闭环矢量位置方程，结合复数法、傅里叶描述符或差分进化优化杆长与铰链坐标，检验格拉霍夫与无分支缺陷条件",
+      "output": "最优四杆/六杆尺寸参数、最大轨迹追踪误差及整周运动仿真动画"
+    },
+    "researchStyle": [
+      {
+        "label": "机构运动学与优化",
+        "percentage": 50
+      },
+      {
+        "label": "数值仿真与绘图",
+        "percentage": 35
+      },
+      {
+        "label": "3D 打印样机验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dimensional synthesis of planar mechanisms: application to path generator linkages (MMT, 2001)",
+        "url": "https://openalex.org/W2007750701",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Four-bar linkage",
+        "url": "https://en.wikipedia.org/wiki/Four-bar_linkage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械原理",
+        "复数与平面几何",
+        "MATLAB/Python 优化算法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成演化优化与轨迹验证；样机可用低成本 3D 打印",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "ASME J. Mech. Robot.",
+        "ASME J. Mech. Des.",
+        "Proc. IMechE Part C"
+      ]
+    }
+  },
+  "me-1-1-2": {
+    "nodeId": "me-1-1-2",
+    "title": "凸轮运动优化",
+    "englishTitle": "Cam Motion Profile Optimization",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械原理",
+      "机构综合"
+    ],
+    "analogy": "发动机里的凸轮像一只高速旋转的歪鸡蛋，一圈圈顶起气门；如果蛋壳转折太尖锐，气门会被猛撞出冲击和噪声（跃度无穷大），压力角太大还会卡死自锁，所以必须用光滑多项式把轮廓打磨得如丝般顺滑。",
+    "workflow": {
+      "input": "从动件升程、推程/回程/休止角、基圆半径与最大许用压力角",
+      "action": "对比正弦、修正梯形与 B 样条/高次多项式运动规律，以最小化峰值加速度和跃度（Jerk）为目标反求实际凸轮廓线",
+      "output": "无刚性/柔性冲击的轮廓坐标点云、压力角分布曲线与曲率半径校核"
+    },
+    "researchStyle": [
+      {
+        "label": "运动规律解析与优化",
+        "percentage": 45
+      },
+      {
+        "label": "几何造型与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "高速动力学验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimization of Aircraft Cabin Door Handle Cam Profile Curve Based on Genetic Algorithm (2025)",
+        "url": "https://openalex.org/W7107944400",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：凸轮",
+        "url": "https://zh.wikipedia.org/wiki/%E5%87%B8%E8%BD%AE",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械原理",
+        "高等数学（微分几何与样条）",
+        "MATLAB/CAD 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成廓线优化、最小曲率校核与三维模型导出",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "ASME J. Mech. Des.",
+        "Proceedings of the IMechE Part C",
+        "Chinese Journal of Mechanical Engineering"
+      ]
+    }
+  },
+  "me-1-2-1": {
+    "nodeId": "me-1-2-1",
+    "title": "惯性力平衡",
+    "englishTitle": "Inertia Force Balancing of Mechanisms",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械原理",
+      "机构动力学"
+    ],
+    "analogy": "衣服全堆在一侧的洗衣机甩干时会咣咣满屋乱跳，因为旋转和往复部件的惯性力全甩给了机架；惯性力平衡就是在连杆恰当位置巧妙加装配重或反向平衡块，让系统总质心纹丝不动，把机架反力扼杀在内部。",
+    "workflow": {
+      "input": "多杆机构各构件质量、质心坐标、转动惯量及输入曲柄转速",
+      "action": "基于线性独立矢量法或质心静止条件配置配重质量与偏心距，在多体动力学中对比平衡前后的摇动力与摇动力矩峰值",
+      "output": "配重尺寸优化方案、机架支反力降幅百分比与驱动力矩波动对比"
+    },
+    "researchStyle": [
+      {
+        "label": "动力学建模与推导",
+        "percentage": 45
+      },
+      {
+        "label": "多体仿真（ADAMS）",
+        "percentage": 40
+      },
+      {
+        "label": "台架测力实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Shaking Force Balancing of the 3RRR PPM through Acceleration Control of the Center of Mass (2020)",
+        "url": "https://openalex.org/W3005866530",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Balancing conditions of planar mechanisms with multi-degree of freedom (2005)",
+        "url": "https://openalex.org/W2005336063",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "理论力学",
+        "机械原理与动力学",
+        "ADAMS 或 MATLAB/Simscape"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可运行多体动力学仿真与多目标配重优化",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "Multibody System Dynamics",
+        "Journal of Sound and Vibration",
+        "ASME J. Mech. Des."
+      ]
+    }
+  },
+  "me-1-2-2": {
+    "nodeId": "me-1-2-2",
+    "title": "间隙运动误差",
+    "englishTitle": "Joint Clearance Motion Error",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械原理",
+      "机构动力学"
+    ],
+    "analogy": "真实的销轴和轴孔之间不可能严丝合缝，总要留一点润滑和装配的微米级缝隙；低速时销轴还能紧贴孔壁，一到高速换向就会脱离腾空再狠狠撞上去，在末端砸出剧烈加速度尖峰和不可忽视的定位偏差。",
+    "workflow": {
+      "input": "含间隙运动副的径向间隙值、材料弹性模量、恢复系数与驱动转速",
+      "action": "嵌入 Lankarani-Nikravesh 非线性接触力与修正库仑摩擦模型，采用变步长刚性积分求解自由飞行、碰撞与连续接触三态切换",
+      "output": "轴心轨迹图、碰撞接触力尖峰、末端位移偏差及分岔/混沌相图"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性接触动力学",
+        "percentage": 45
+      },
+      {
+        "label": "高精度数值仿真",
+        "percentage": 40
+      },
+      {
+        "label": "高速摄像/测振实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Numerical and experimental study on dynamics of planar mechanical system with two revolute clearance joints (2021)",
+        "url": "https://openalex.org/W4206559759",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Kinematic pair",
+        "url": "https://en.wikipedia.org/wiki/Kinematic_pair",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "理论力学与分析力学",
+        "机械原理",
+        "数值微分方程与 ADAMS"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "微秒级碰撞步长仿真耗时较长，建议使用多核 CPU 电脑",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "Nonlinear Dynamics",
+        "Multibody System Dynamics",
+        "Int. J. Non-Linear Mech."
+      ]
+    }
+  },
+  "me-2-1-1": {
+    "nodeId": "me-2-1-1",
+    "title": "齿轮啮合精度",
+    "englishTitle": "Gear Meshing Accuracy and Modification",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械设计",
+      "传动设计"
+    ],
+    "analogy": "完全标准的渐开线齿轮一背上重载就会微微弯腰变形，导致下一个齿进场时发生“磕牙”；齿廓修形就像提前把齿顶和齿端削去几微米，让它们在满载受弯的那一刻刚好温柔贴合，大幅压低传动误差和啸叫。",
+    "workflow": {
+      "input": "齿轮几何参数（模数/齿数/压力角）、传递扭矩、偏载误差与材料属性",
+      "action": "进行加载齿面接触分析（LTCA）或有限元仿真，优化齿顶修缘与鼓形修形量，最小化峰值-谷值静态传动误差（PPTE）",
+      "output": "齿廓/齿向修形曲线图、接触应力云图及传动误差谐波幅值对比"
+    },
+    "researchStyle": [
+      {
+        "label": "接触力学与有限元",
+        "percentage": 45
+      },
+      {
+        "label": "修形参数优化",
+        "percentage": 35
+      },
+      {
+        "label": "齿轮试验台测振",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of Linear Tip Relief Modification in Power Transmission Efficiency of Spur Gears (2020)",
+        "url": "https://openalex.org/W3023248870",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：渐开线齿轮",
+        "url": "https://zh.wikipedia.org/wiki/%E6%BC%B8%E9%96%8B%E7%B7%9A%E9%BD%92%E8%BC%AA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械设计",
+        "弹性力学与有限元",
+        "Romax/MASTA 或 ABAQUS 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "精细三维齿轮非线性接触有限元需要较多 CPU 核心与 32GB+ 内存",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "ASME J. Mech. Des.",
+        "Mechanical Systems and Signal Processing",
+        "Tribology International"
+      ]
+    }
+  },
+  "me-2-1-2": {
+    "nodeId": "me-2-1-2",
+    "title": "带传动效率",
+    "englishTitle": "Belt Drive Transmission Efficiency",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械设计",
+      "传动设计"
+    ],
+    "analogy": "橡皮筋绕在两个轮子上拉动重物时，紧边被拉长、松边缩回去，皮带在轮面上一边转一边悄悄蠕动；这种不可避免的“弹性滑动”加上反复弯曲发热，就是带传动悄悄漏掉的功率，而初拉力过松或过紧都会让效率下滑。",
+    "workflow": {
+      "input": "平带/V 带截面积、摩擦系数、包角、初拉力、主动轮转速与负载扭矩",
+      "action": "基于欧拉公式与蠕变滑移模型计算紧松边张力分布及滑动弧占比，结合弯曲滞后损耗评估不同初拉力与转速下的总效率",
+      "output": "滑动曲线（效率-有效圆周力）、打滑临界边界与最优初拉力区间"
+    },
+    "researchStyle": [
+      {
+        "label": "力学解析与损耗建模",
+        "percentage": 40
+      },
+      {
+        "label": "数值仿真分析",
+        "percentage": 30
+      },
+      {
+        "label": "带传动试验台实测",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analytical flat belt drive model considering bilinear elastic behaviour with residual strains (MMT, 2023)",
+        "url": "https://openalex.org/W4386389973",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：带（机械）",
+        "url": "https://zh.wikipedia.org/wiki/%E5%B8%A6_(%E6%9C%BA%E6%A2%B0)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械设计",
+        "材料力学",
+        "MATLAB/Python 数据拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实测可在高校机械设计实验室标配带传动实验台完成",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "Tribology International",
+        "ASME J. Mech. Des.",
+        "Proc. IMechE Part C"
+      ]
+    }
+  },
+  "me-2-2-1": {
+    "nodeId": "me-2-2-1",
+    "title": "螺栓载荷分布",
+    "englishTitle": "Bolt Load Distribution in Joints",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械设计",
+      "连接设计"
+    ],
+    "analogy": "把两块钢板用一排螺丝拧紧再往外拉，外力并不是全由螺丝扛着，也不是每一颗螺丝和每一圈螺纹平均分摊——第一圈牙往往吃掉三成以上的力；算清预紧力和连接刚度比，才能防止紧固件从头一颗脆断或受振松动。",
+    "workflow": {
+      "input": "螺栓规格与性能等级、被连接件几何与刚度、预紧力及外部交变载荷",
+      "action": "建立精细螺纹或等效弹簧有限元模型，求解各螺纹牙承载比例、残余预紧力与分离临界载荷，依据 VDI 2230 进行校核",
+      "output": "多螺栓载荷分配系数、螺纹根部应力云图与防松/防分离安全系数"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元接触仿真",
+        "percentage": 45
+      },
+      {
+        "label": "刚度理论与规范校核",
+        "percentage": 30
+      },
+      {
+        "label": "超声波/应变片测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ultimate Strength Study of Bolt Assemblies Subjected to Preload under Three-Point Bending (2023)",
+        "url": "https://openalex.org/W4378087268",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Bolted joint",
+        "url": "https://en.wikipedia.org/wiki/Bolted_joint",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械设计（VDI 2230 基础）",
+        "材料力学",
+        "ANSYS/ABAQUS 接触分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "带真实螺旋角的三维螺纹接触网格量大，建议多核工作站或 32GB 内存",
+      "topVenues": [
+        "Engineering Failure Analysis",
+        "Int. J. Fatigue",
+        "Thin-Walled Structures",
+        "ASME J. Press. Vessel Technol."
+      ]
+    }
+  },
+  "me-2-2-2": {
+    "nodeId": "me-2-2-2",
+    "title": "过盈配合应力",
+    "englishTitle": "Interference Fit Contact Stress",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械设计",
+      "连接设计"
+    ],
+    "analogy": "高铁车轮和车轴之间没有焊缝也没有一颗螺丝，靠的是轴比孔硬生生大出零点几毫米，靠热胀冷缩死死抱在一起；抱得太松会在刹车时打滑脱轮，抱得太紧又会把轮毂撑裂，这都要在微米级公差带里精准拿捏。",
+    "workflow": {
+      "input": "轴与轮毂内外径、材料屈服强度、过盈量公差带、摩擦系数与离心转速",
+      "action": "结合拉梅厚壁圆筒解析解与三维有限元，分析端部边缘应力集中、温差装配与高速离心膨胀引起的接触压力衰减",
+      "output": "最大传递扭矩安全裕度、轴向接触压力分布及卸荷槽几何改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "弹性力学与有限元",
+        "percentage": 50
+      },
+      {
+        "label": "公差敏感度分析",
+        "percentage": 30
+      },
+      {
+        "label": "压装/微动疲劳实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Elastic-Plastic Stresses in Shrink Fit with A Solid Shaft (MATEC, 2019)",
+        "url": "https://openalex.org/W2968059442",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Interference fit",
+        "url": "https://en.wikipedia.org/wiki/Interference_fit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "弹性力学（厚壁圆筒）",
+        "互换性与测量技术",
+        "ANSYS/ABAQUS 仿真"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "轴对称模型普通电脑秒算；考虑弯矩与微动的三维模型需中高配电脑",
+      "topVenues": [
+        "Engineering Failure Analysis",
+        "Tribology International",
+        "Int. J. Mech. Sci.",
+        "Int. J. Fatigue"
+      ]
+    }
+  },
+  "me-3-1-1": {
+    "nodeId": "me-3-1-1",
+    "title": "薄壁结构变形",
+    "englishTitle": "Thin-Walled Structure Deformation Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "结构强度",
+      "有限元分析"
+    ],
+    "analogy": "易拉罐罐壁薄得像纸，用三维实体方块去切网格不仅费算力，还会因为“剪切自锁”算得比铁块还硬；用二维壳单元抽中面并做网格收敛验证，就像在保证抓准弯曲和屈曲的前提下，把计算量砍掉九成。",
+    "workflow": {
+      "input": "薄壁壳体/钣金件 CAD 模型、壁厚分布、边界约束与面内/弯曲载荷",
+      "action": "抽取几何中面并划分一阶/二阶壳单元，逐步加密网格开展收敛性验证，同时校核线性静力变形与特征值屈曲因子",
+      "output": "网格无关的位移与 Mises 应力云图、收敛误差曲线与临界屈曲载荷"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元建模与网格",
+        "percentage": 50
+      },
+      {
+        "label": "壳体力学理论校核",
+        "percentage": 30
+      },
+      {
+        "label": "参数化灵敏度分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Calculation of thin-walled axisymmetrically loaded structures using FEM-based nonlinearity (2020)",
+        "url": "https://openalex.org/W3008846688",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Finite element method in structural mechanics",
+        "url": "https://en.wikipedia.org/wiki/Finite_element_method_in_structural_mechanics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学",
+        "有限元法基础",
+        "ANSYS/ABAQUS/HyperMesh"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "中等配置 16GB–32GB 内存电脑即可流畅完成多数壳单元静力与屈曲分析",
+      "topVenues": [
+        "Thin-Walled Structures",
+        "Int. J. Mech. Sci.",
+        "Finite Elements in Analysis and Design",
+        "Composite Structures"
+      ]
+    }
+  },
+  "me-3-1-2": {
+    "nodeId": "me-3-1-2",
+    "title": "局部应力集中",
+    "englishTitle": "Local Stress Concentration Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "结构强度",
+      "有限元分析"
+    ],
+    "analogy": "撕一包零食时一旦在边缘剪出个小豁口，轻轻一拉就顺着口子裂开；机械零件上的尖角、油孔和退刀槽就像水流里的尖礁，会把力线猛地挤在一起。子模型技术像拿着高倍放大镜，只把圆角那一块切细网格算透。",
+    "workflow": {
+      "input": "含阶梯轴、孔洞或过渡圆角的全局零件模型及远场外载",
+      "action": "先跑粗糙全局模型提取切割边界位移，再对圆角局部建超细子模型，扫掠不同圆角半径与卸载槽尺寸计算理论应力集中系数 Kt",
+      "output": "Kt 随几何参数变化曲线、局部峰值应力收敛结果与平滑过渡优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "精细有限元与子模型",
+        "percentage": 50
+      },
+      {
+        "label": "弹性力学与参数优化",
+        "percentage": 35
+      },
+      {
+        "label": "光弹/DIC 应变实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Automated parametric analysis of stress concentration factors using MATLAB and ABAQUS (2026)",
+        "url": "https://openalex.org/W7204497750",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Stress concentration",
+        "url": "https://en.wikipedia.org/wiki/Stress_concentration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学",
+        "有限元基础",
+        "ANSYS/ABAQUS 操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "借助子模型技术，普通 16GB 内存电脑就能获得极高局部网格精度",
+      "topVenues": [
+        "Int. J. Fatigue",
+        "Engineering Fracture Mechanics",
+        "Engineering Failure Analysis",
+        "Fatigue Fract. Eng. Mater. Struct."
+      ]
+    }
+  },
+  "me-3-2-1": {
+    "nodeId": "me-3-2-1",
+    "title": "变幅载荷寿命",
+    "englishTitle": "Fatigue Life under Variable Amplitude Loading",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "结构强度",
+      "疲劳分析"
+    ],
+    "analogy": "反复弯折一根回形针，有时轻轻晃有时狠狠折，怎么把杂乱无章的受力记录折算成“还能撑几天”？雨流计数法像把雨水顺着屋檐滴落的路径拆成一个个闭合迟滞环，再用 Miner 法则把每次折腾扣掉的血条加总。",
+    "workflow": {
+      "input": "实测或仿真随机应力时间历程、材料 S-N 曲线及平均应力修正模型",
+      "action": "编写或调用四点雨流计数法提取幅值-均值频次矩阵，经 Goodman/Gerber 修正后按线性或非线性 Miner 法则累计损伤",
+      "output": "载荷循环雨流矩阵、总疲劳损伤度 D 及预测服役寿命里程/小时数"
+    },
+    "researchStyle": [
+      {
+        "label": "载荷谱处理与算法",
+        "percentage": 40
+      },
+      {
+        "label": "疲劳理论与寿命仿真",
+        "percentage": 35
+      },
+      {
+        "label": "疲劳台架试验对比",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Simple rainflow counting algorithms (Int. J. Fatigue, 1982)",
+        "url": "https://openalex.org/W2012475895",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Rainflow-counting algorithm",
+        "url": "https://en.wikipedia.org/wiki/Rainflow-counting_algorithm",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学与疲劳基础",
+        "信号处理入门",
+        "Python/MATLAB 或 nCode"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "雨流计数与寿命后处理在普通电脑即可；实测需液压伺服疲劳试验机",
+      "topVenues": [
+        "Int. J. Fatigue",
+        "Fatigue Fract. Eng. Mater. Struct.",
+        "Engineering Failure Analysis",
+        "Theoretical and Applied Fracture Mechanics"
+      ]
+    }
+  },
+  "me-3-2-2": {
+    "nodeId": "me-3-2-2",
+    "title": "裂纹扩展估计",
+    "englishTitle": "Fatigue Crack Growth Estimation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "结构强度",
+      "疲劳分析"
+    ],
+    "analogy": "挡风玻璃崩出一个小星点后并不会立刻炸碎，而是随着每次颠簸一毫米一毫米往前爬；断裂力学紧盯裂纹尖端的应力强度因子幅值 ΔK，用 Paris 定律算出它从被探伤仪发现到彻底失稳断掉还有多少次安全循环。",
+    "workflow": {
+      "input": "构件几何、初始缺陷尺寸、循环载荷谱及材料 Paris 参数 (C, m) 与断裂韧度",
+      "action": "利用 XFEM/围线积分或解析形状因子求解 ΔK，数值积分 Paris/Forman 方程追踪裂纹长度随循环数的扩展路径",
+      "output": "裂纹长度-循环数（a-N）曲线、临界失稳尺寸与无损检测周期建议"
+    },
+    "researchStyle": [
+      {
+        "label": "断裂力学与数值仿真",
+        "percentage": 45
+      },
+      {
+        "label": "裂纹扩展积分分析",
+        "percentage": 30
+      },
+      {
+        "label": "CT 试样扩展实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Critical Analysis of Crack Propagation Laws (J. Basic Engineering, 1963)",
+        "url": "https://openalex.org/W2062613656",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Paris' law",
+        "url": "https://en.wikipedia.org/wiki/Paris%27_law",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程断裂力学",
+        "有限元法（J 积分/XFEM）",
+        "ABAQUS/FRANC3D 或 Python"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维扩展普通电脑可算；三维自适应重划分裂纹扩展需中高配电脑",
+      "topVenues": [
+        "Engineering Fracture Mechanics",
+        "Int. J. Fatigue",
+        "Int. J. Fracture",
+        "Theoretical and Applied Fracture Mechanics"
+      ]
+    }
+  },
+  "me-4-1-1": {
+    "nodeId": "me-4-1-1",
+    "title": "机架固有频率",
+    "englishTitle": "Frame Natural Frequency and Modal Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械振动",
+      "模态分析"
+    ],
+    "analogy": "每口大钟敲起来都有自己专属的音高，机床和机器人机架也一样；如果电机或切削的激振节奏正好踩中它的固有频率，哪怕力气很小也会共振得天翻地覆。这方向既要靠有限元和锤击法听出音高，还要用加强筋把音高错开。",
+    "workflow": {
+      "input": "机架三维模型、材料弹性模量/密度、连接刚度及激励工作频段",
+      "action": "开展有限元自由/约束模态求解，并与力锤激励实验测得的频响函数（FRF）进行 MAC 振型相关性对标，迭代调整筋板布局",
+      "output": "前 N 阶固有频率表、动画振型图、FRF 拟合曲线与避频优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元模态仿真",
+        "percentage": 40
+      },
+      {
+        "label": "锤击法实验模态分析",
+        "percentage": 35
+      },
+      {
+        "label": "模型修正与结构改型",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Linear fit method for modal parameter estimation using frequency response function (JSME, 2019)",
+        "url": "https://openalex.org/W2937066457",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Modal analysis",
+        "url": "https://en.wikipedia.org/wiki/Modal_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动基础",
+        "有限元法",
+        "信号处理（FFT/FRF）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真需 16GB+ 内存电脑；实验模态需力锤、加速度计与数采仪",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Mechanical Systems and Signal Processing",
+        "ASME J. Vib. Acoust.",
+        "Int. J. Mach. Tools Manuf."
+      ]
+    }
+  },
+  "me-4-1-2": {
+    "nodeId": "me-4-1-2",
+    "title": "转子临界转速",
+    "englishTitle": "Rotor Critical Speed Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械振动",
+      "模态分析"
+    ],
+    "analogy": "高速旋转的陀螺比静止时更“倔”，因为陀螺效应会让转子的固有频率随着转速一起分叉变化；坎贝尔图就是把这些随转速抬升或压低的频率线和激振斜线画在一起，标出所有会剧烈甩动的临界转速雷区，让机组快速越过。",
+    "workflow": {
+      "input": "转轴/圆盘几何与惯量、滑动或滚动轴承刚度阻尼系数及工作转速范围",
+      "action": "建立含陀螺矩阵的 Timoshenko 梁有限元转子模型，扫掠转速求解复特征值并绘制坎贝尔图，识别正进动临界转速与油膜涡动失稳点",
+      "output": "坎贝尔图、各阶临界转速安全隔离裕度及不平衡响应振幅曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "转子动力学建模",
+        "percentage": 45
+      },
+      {
+        "label": "复特征值与仿真分析",
+        "percentage": 35
+      },
+      {
+        "label": "高速转子台架验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Unbalance Response Analysis of a Rotor Kit with Two Identical Discs Between Bearings (2023)",
+        "url": "https://openalex.org/W4384823472",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Campbell diagram",
+        "url": "https://en.wikipedia.org/wiki/Campbell_diagram",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动与转子动力学",
+        "有限元基础",
+        "MATLAB/ANSYS/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维梁转子模型普通电脑极快；实验验证需实验室高速转子试验台",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Mechanical Systems and Signal Processing",
+        "ASME J. Eng. Gas Turbines Power",
+        "Nonlinear Dynamics"
+      ]
+    }
+  },
+  "me-4-2-1": {
+    "nodeId": "me-4-2-1",
+    "title": "吸振器调谐",
+    "englishTitle": "Dynamic Vibration Absorber Tuning",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械振动",
+      "减振降噪"
+    ],
+    "analogy": "台北 101 大楼里挂着一颗几百吨的大钢球，大风吹歪大楼时，它故意反着步调晃动把振动能量抢过来消耗掉；动力吸振器调谐就是用 Den Hartog 定点理论精准配好这颗小球的质量、弹簧和阻尼，把主结构共振峰削成矮平双峰。",
+    "workflow": {
+      "input": "主结构等效质量/刚度/阻尼、允许附加质量比与外部宽带/单频激励",
+      "action": "基于定点理论或 H∞/H2 准则推导吸振器最优频率比与阻尼比，进一步评估宽频失谐鲁棒性或惯容/非线性能量阱改进效果",
+      "output": "主结构振幅放大系数对比曲线、最优参数公式与共振峰衰减分贝值"
+    },
+    "researchStyle": [
+      {
+        "label": "振动解析与参数优化",
+        "percentage": 45
+      },
+      {
+        "label": "频域与时域仿真",
+        "percentage": 35
+      },
+      {
+        "label": "激振台缩比实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Friction-Induced Vibration Suppression via the Tuned Mass Damper: Optimal Tuning Strategy (2020)",
+        "url": "https://openalex.org/W3101760652",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Tuned mass damper",
+        "url": "https://en.wikipedia.org/wiki/Tuned_mass_damper",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动基础",
+        "复数频响与微积分",
+        "MATLAB/Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成全部解析与数值优化；实物验证可用悬臂梁与激振器",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Mechanical Systems and Signal Processing",
+        "ASME J. Vib. Acoust.",
+        "Nonlinear Dynamics"
+      ]
+    }
+  },
+  "me-4-2-2": {
+    "nodeId": "me-4-2-2",
+    "title": "齿轮箱声辐射",
+    "englishTitle": "Gearbox Acoustic Radiation Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机械振动",
+      "减振降噪"
+    ],
+    "analogy": "齿轮箱里的嗡嗡啸叫，源头是齿轮啮合刚度起伏撞出的内部振动力，经轴承传到箱体薄壁后，整个外壳就像一把大音箱把声音放大辐射出去；阶次分析能在升速彩图里把跟随转速成倍飙升的啮合噪声一眼揪出来。",
+    "workflow": {
+      "input": "齿轮啮合动态激励力、箱体有限元网格、材料阻尼与声场麦克风测点",
+      "action": "通过振动-声学耦合（FEM/BEM）计算箱体表面振速辐射的声压级，并结合升速瀑布图与阶次切片识别主导啮合阶次与箱体共振板面",
+      "output": "升速阶次彩图、声压级频谱、声学面板贡献度排序与加筋降噪方案"
+    },
+    "researchStyle": [
+      {
+        "label": "振动声学耦合仿真",
+        "percentage": 45
+      },
+      {
+        "label": "阶次信号处理分析",
+        "percentage": 30
+      },
+      {
+        "label": "半消声室声学测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analysis of Computed Order Tracking (Mechanical Systems and Signal Processing, 1997)",
+        "url": "https://openalex.org/W2004436946",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Order tracking (signal processing)",
+        "url": "https://en.wikipedia.org/wiki/Order_tracking_(signal_processing)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动与声学基础",
+        "信号处理（STFT/阶次）",
+        "ANSYS/Actran/VA One"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "声学边界元/有限元高频仿真需大内存工作站；实测需半消声室",
+      "topVenues": [
+        "Applied Acoustics",
+        "Journal of Sound and Vibration",
+        "Mechanical Systems and Signal Processing",
+        "Mechanism and Machine Theory"
+      ]
+    }
+  },
+  "me-5-1-1": {
+    "nodeId": "me-5-1-1",
+    "title": "纹理减摩效果",
+    "englishTitle": "Friction Reduction of Surface Texturing",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "摩擦与润滑",
+      "表面摩擦"
+    ],
+    "analogy": "并不是越像镜子一样光滑就越省力——两块玻璃沾水反而吸得死紧；用激光在金属表面刻出微米级的小凹坑（织构），就像藏了无数迷你油库、磨屑垃圾桶和微型水翼，靠流体动压悄悄把摩擦副托起一层膜。",
+    "workflow": {
+      "input": "织构形状（圆坑/沟槽）、深径比、面积率、润滑油粘度与载荷速度",
+      "action": "联立含空化边界条件的雷诺方程或 CFD 计算微凹坑动压承载力，并在球-盘/销-盘摩擦磨损试验机上对比干湿摩擦系数",
+      "output": "最优织构几何参数窗口、膜压分布云图与摩擦系数-时间演变曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "摩擦学试验与表征",
+        "percentage": 40
+      },
+      {
+        "label": "微流体润滑仿真",
+        "percentage": 35
+      },
+      {
+        "label": "激光微织构工艺",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Review on Friction Reduction by Laser Textured Surfaces in Internal Combustion Engines (2022)",
+        "url": "https://openalex.org/W4313392961",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Tribology",
+        "url": "https://en.wikipedia.org/wiki/Tribology",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "摩擦学原理",
+        "流体力学基础",
+        "MATLAB/COMSOL 仿真"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真可在电脑完成；实验需激光打标机、摩擦磨损试验机与轮廓仪",
+      "topVenues": [
+        "Tribology International",
+        "Wear",
+        "Tribology Letters",
+        "ASME J. Tribol."
+      ]
+    }
+  },
+  "me-5-1-2": {
+    "nodeId": "me-5-1-2",
+    "title": "磨损形貌分类",
+    "englishTitle": "Wear Morphology Classification",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "摩擦与润滑",
+      "表面摩擦"
+    ],
+    "analogy": "零件磨坏后的表面就像犯罪现场：平行的犁沟是硬颗粒刮出的磨粒磨损，撕裂坑洞是局部焊死扯开的粘着磨损，鱼鳞状剥落则是疲劳作祟；用三维白光干涉仪扫出微米级地形图，就能定量算磨损体积并反推死因。",
+    "workflow": {
+      "input": "磨痕三维轮廓点云、光学/SEM 显微图像及 ISO 25178 表面粗糙度参数",
+      "action": "去倾、滤波并提取高度/空间/功能轮廓参数与磨损体积，结合机器学习或深度学习对磨粒、粘着、氧化与疲劳磨损形貌分类",
+      "output": "磨损机理分类准确率矩阵、比磨损率及主导形貌特征敏感度排序"
+    },
+    "researchStyle": [
+      {
+        "label": "表面表征与图像处理",
+        "percentage": 40
+      },
+      {
+        "label": "磨损试验与微观分析",
+        "percentage": 35
+      },
+      {
+        "label": "模式识别与分类",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analysis of Wear Particles Formed in Boundary-Lubricated Sliding Contacts (Tribology Letters, 2016)",
+        "url": "https://openalex.org/W2442691695",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Wear",
+        "url": "https://en.wikipedia.org/wiki/Wear",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "摩擦学与材料表征",
+        "数字图像处理基础",
+        "Python 机器学习库"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "数据处理普通电脑即可；样本采集需依托实验室 SEM 或白光干涉仪",
+      "topVenues": [
+        "Wear",
+        "Tribology International",
+        "Surface Topography: Metrology and Properties",
+        "ASME J. Tribol."
+      ]
+    }
+  },
+  "me-5-2-1": {
+    "nodeId": "me-5-2-1",
+    "title": "油膜承载估算",
+    "englishTitle": "Hydrodynamic Oil Film Load Estimation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "摩擦与润滑",
+      "轴承润滑"
+    ],
+    "analogy": "高速转动的汽轮机大轴重达几十吨，却能稳稳悬浮在比头发丝还薄的机油层上零金属接触；就像汽车雨天高速冲过积水会“打水漂”一样，轴旋转把黏稠的油硬挤进越来越窄的楔形缝隙，靠雷诺方程算出托起整根轴的巨大油压。",
+    "workflow": {
+      "input": "滑动轴承宽径比、半径间隙、偏心率、润滑油温粘特性与轴颈转速",
+      "action": "采用有限差分法离散二维雷诺方程并施加 Reynolds/JFO 空化边界，积分油膜压力求解承载力、偏位角、最小膜厚与端泄流量",
+      "output": "二维/三维油膜压力分布云图、索默菲尔德数图表与油膜刚度阻尼系数"
+    },
+    "researchStyle": [
+      {
+        "label": "偏微分方程数值求解",
+        "percentage": 50
+      },
+      {
+        "label": "热弹流耦合拓展",
+        "percentage": 30
+      },
+      {
+        "label": "轴承台架测压验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Average Flow Model for Determining Effects of 3D Roughness on Partial Hydrodynamic Lubrication (1978)",
+        "url": "https://openalex.org/W1986184186",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Reynolds equation",
+        "url": "https://en.wikipedia.org/wiki/Reynolds_equation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学与摩擦学",
+        "数值计算（有限差分法）",
+        "MATLAB/Python/C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "二维等温雷诺方程普通电脑秒级收敛；三维热弹流耦合需较高配置",
+      "topVenues": [
+        "Tribology International",
+        "ASME J. Tribol.",
+        "Proc. IMechE Part J",
+        "Tribology Transactions"
+      ]
+    }
+  },
+  "me-5-2-2": {
+    "nodeId": "me-5-2-2",
+    "title": "滚动接触分析",
+    "englishTitle": "Rolling Contact and EHL Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "摩擦与润滑",
+      "轴承润滑"
+    ],
+    "analogy": "滚珠轴承里一颗钢球压在滚道上的瞬间压强高达上吉帕——比马里亚纳海沟还深十倍！在如此高压下，润滑油瞬间变得像玻璃一样黏稠，坚硬的钢材也被压出一块微小凹陷，两者互相牵扯就是弹流润滑（EHL）的神奇世界。",
+    "workflow": {
+      "input": "滚动体与滚道等效曲率半径、法向载荷、卷吸速度及油品压粘系数",
+      "action": "联立雷诺方程、赫兹弹性变形积分与 Roelands 压粘方程，利用多重网格法迭代求解接触区中心膜厚、最小膜厚与次峰压力",
+      "output": "接触区压力尖峰与马蹄形膜厚分布图、次表面最大剪应力位置"
+    },
+    "researchStyle": [
+      {
+        "label": "强非线性数值求解",
+        "percentage": 50
+      },
+      {
+        "label": "赫兹/EHL 理论分析",
+        "percentage": 30
+      },
+      {
+        "label": "光干涉测膜厚实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hydrodynamic force and moment in pure rolling lubricated contacts: Point contacts (IMechE Part J, 2010)",
+        "url": "https://openalex.org/W4247538131",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Contact mechanics",
+        "url": "https://en.wikipedia.org/wiki/Contact_mechanics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "弹性力学（赫兹接触）",
+        "润滑理论",
+        "数值分析与编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "点接触精细网格多重网格求解建议使用多核 CPU 与 16GB+ 内存",
+      "topVenues": [
+        "Tribology International",
+        "ASME J. Tribol.",
+        "Tribology Letters",
+        "Wear"
+      ]
+    }
+  },
+  "me-6-1-1": {
+    "nodeId": "me-6-1-1",
+    "title": "铣削力预测",
+    "englishTitle": "Milling Force Prediction",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "切削加工",
+      "切削机理"
+    ],
+    "analogy": "螺旋立铣刀像把高速旋转的麻花钻侧着削铁，每一毫米刀刃切入和切出工件时，吃刀厚度都在按正弦规律不停变化；微元机械力模型把整把刀切成几十片薄饼，先通过几刀标定实验摸清力系数，再实时把每片受力拼出总切削力波形。",
+    "workflow": {
+      "input": "刀具几何（齿数/螺旋角/直径）、每齿进给量、切深切宽与测力仪标定数据",
+      "action": "用线性回归从槽铣平均力反求剪切与犁耕力系数，考虑刀具径向跳动与瞬时未变形切屑厚度，沿轴向微元积分预测三向瞬态铣削力",
+      "output": "单圈 X/Y/Z 三向铣削力预测波形、峰值误差与径向跳动辨识参数"
+    },
+    "researchStyle": [
+      {
+        "label": "力学建模与编程",
+        "percentage": 40
+      },
+      {
+        "label": "切削标定与验证实验",
+        "percentage": 35
+      },
+      {
+        "label": "误差与频谱分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Pocket milling with tool engagement detection (J. Manufacturing Systems, 1992)",
+        "url": "https://openalex.org/W1991210165",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Milling (machining)",
+        "url": "https://en.wikipedia.org/wiki/Milling_(machining)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "金属切削原理",
+        "微积分与空间几何",
+        "MATLAB/Python 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真普通电脑即可；实验验证需数控铣床与 Kistler 三向测力仪",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "CIRP Annals",
+        "ASME J. Manuf. Sci. Eng.",
+        "J. Mater. Process. Technol."
+      ]
+    }
+  },
+  "me-6-1-2": {
+    "nodeId": "me-6-1-2",
+    "title": "切削热分布",
+    "englishTitle": "Cutting Temperature and Heat Distribution",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "切削加工",
+      "切削机理"
+    ],
+    "analogy": "切钛合金时刀尖瞬间飙到上千度，几乎全部切削功都变成了三个紧挨着的小火炉（剪切面、前刀面摩擦、后刀面摩擦）；研究热量到底有多少被滚烫铁屑带走、多少灌进刀具和工件，直接决定刀具寿命和表面烧伤。",
+    "workflow": {
+      "input": "工件与刀具热物性、切削速度与进给、材料本构（Johnson-Cook）及摩擦参数",
+      "action": "建立移动热源解析模型或热-力耦合有限元切削仿真，求解热量分配比、刀-屑界面最高温升与已加工表面热影响层深度",
+      "output": "刀-屑-工件稳态/瞬态温度场云图、热量分配比例与热电偶/红外对标"
+    },
+    "researchStyle": [
+      {
+        "label": "热力耦合仿真",
+        "percentage": 45
+      },
+      {
+        "label": "传热解析建模",
+        "percentage": 25
+      },
+      {
+        "label": "测温切削实验",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Thermal modeling of the metal cutting process (Int. J. Mechanical Sciences, 2000)",
+        "url": "https://openalex.org/W57047973",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：切削加工",
+        "url": "https://zh.wikipedia.org/wiki/%E5%88%87%E5%89%8A%E5%8A%A0%E5%B7%A5",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "金属切削原理",
+        "传热学",
+        "ABAQUS/DEFORM/AdvantEdge 仿真"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "热力耦合大变形切削仿真耗时较长，建议多核工作站；实测需红外热像仪",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "CIRP Annals",
+        "J. Mater. Process. Technol.",
+        "ASME J. Manuf. Sci. Eng."
+      ]
+    }
+  },
+  "me-6-2-1": {
+    "nodeId": "me-6-2-1",
+    "title": "表面粗糙度预测",
+    "englishTitle": "Machined Surface Roughness Prediction",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "切削加工",
+      "加工质量"
+    ],
+    "analogy": "车刀和铣刀走过金属后，会像犁田一样留下一排排微米级的小垄沟；进给量、刀尖圆弧决定理论纹理，而积屑瘤、机床振动和刀具磨损会把它弄花。用响应面实验设计少切几块料，就能摸清哪组工艺参数最又光又快。",
+    "workflow": {
+      "input": "切削速度、进给量、背吃刀量、刀尖圆弧半径及轮廓仪实测 Ra/Rz 数据",
+      "action": "采用中心复合或 Box-Behnken 响应面设计开展试验，经方差分析（ANOVA）剔除不显著项，并对比几何仿真与回归/机器学习模型",
+      "output": "Ra/Rz 二次响应面预测方程、参数显著性排序与效率-光洁度最优窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "试验设计与统计分析",
+        "percentage": 40
+      },
+      {
+        "label": "加工与轮廓检测实验",
+        "percentage": 35
+      },
+      {
+        "label": "表面形貌建模与预测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Effective ABC-SVM Approach for Surface Roughness Prediction in Manufacturing Processes (2019)",
+        "url": "https://openalex.org/W2949597371",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Surface roughness",
+        "url": "https://en.wikipedia.org/wiki/Surface_roughness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械制造技术基础",
+        "概率统计与试验设计（DOE）",
+        "Python/MATLAB/Minitab"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "统计建模普通电脑即可；实验需依托机床加工与表面粗糙度测量仪",
+      "topVenues": [
+        "J. Mater. Process. Technol.",
+        "Int. J. Adv. Manuf. Technol.",
+        "Precision Engineering",
+        "Journal of Manufacturing Processes"
+      ]
+    }
+  },
+  "me-6-2-2": {
+    "nodeId": "me-6-2-2",
+    "title": "加工颤振分析",
+    "englishTitle": "Machining Chatter Stability Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "切削加工",
+      "加工质量"
+    ],
+    "analogy": "粉笔斜着划黑板突然发出刺耳尖叫并留下一串波浪点，机床上叫“再生颤振”——这一刀切在上一刀留下的波浪面上，振动越滚越大，瞬间毁掉零件和刀具。画出一张“叶瓣图”，就能精准挑出既切得深又绝对安静的甜点转速。",
+    "workflow": {
+      "input": "刀尖点频响函数（FRF，模态参数）、刀具齿数与标定的切削力系数",
+      "action": "建立含时滞的再生颤振动力学方程，利用零阶解析法或半离散法求解主轴转速-极限轴向切深稳定边界，生成叶瓣图并实验验证",
+      "output": "颤振稳定域叶瓣图（SLD）、颤振频率预测与高切除率无颤振甜点区间"
+    },
+    "researchStyle": [
+      {
+        "label": "时滞动力学与数值法",
+        "percentage": 45
+      },
+      {
+        "label": "锤击法模态与切削验证",
+        "percentage": 35
+      },
+      {
+        "label": "主动/被动抑振拓展",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Chatter Stability of Machining Operations (ASME J. Manuf. Sci. Eng., 2020)",
+        "url": "https://openalex.org/W3043735498",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Machining vibrations",
+        "url": "https://en.wikipedia.org/wiki/Machining_vibrations",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动基础",
+        "金属切削原理",
+        "MATLAB 编程与信号处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "叶瓣图计算普通电脑秒出；实验需数控机床、力锤及加速度/声学传感器",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "CIRP Annals",
+        "ASME J. Manuf. Sci. Eng.",
+        "Mechanical Systems and Signal Processing"
+      ]
+    }
+  },
+  "me-7-1-1": {
+    "nodeId": "me-7-1-1",
+    "title": "板材回弹预测",
+    "englishTitle": "Sheet Metal Springback Prediction",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "成形与连接",
+      "塑性成形"
+    ],
+    "analogy": "徒手把一根钢尺弯成直角，松手后它总会倔强地往回弹开几度；汽车高强钢车门冲压也是如此，模具一抬起，残余弹性应力立刻把零件拉歪。必须用精确的屈服准则和随动硬化模型算准回弹量，再把模具故意多弯一点做模面补偿。",
+    "workflow": {
+      "input": "板材单拉/拉压循环曲线、各向异性系数、板厚、模具几何与压边力",
+      "action": "采用显式冲压+隐式回弹两步有限元仿真，对比各向异性屈服准则（Hill48/Yld2000）与 Yoshida-Uemori 硬化模型对回弹角和减薄率的影响",
+      "output": "回弹后三维型面偏差云图、最大减薄率及反向模面补偿迭代方案"
+    },
+    "researchStyle": [
+      {
+        "label": "弹塑性有限元仿真",
+        "percentage": 45
+      },
+      {
+        "label": "本构模型标定",
+        "percentage": 30
+      },
+      {
+        "label": "冲压与三维扫描实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Influence of constitutive model in springback prediction using the split-ring test (IJMS, 2009)",
+        "url": "https://openalex.org/W2093831667",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：冲压",
+        "url": "https://zh.wikipedia.org/wiki/%E8%A1%9D%E5%A3%93",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "塑性力学基础",
+        "冲压成形工艺",
+        "AutoForm/Dynaform/ABAQUS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "壳单元精细冲压与隐式回弹求解建议多核 CPU 与 32GB 内存",
+      "topVenues": [
+        "Int. J. Plasticity",
+        "J. Mater. Process. Technol.",
+        "Int. J. Mech. Sci.",
+        "CIRP Annals"
+      ]
+    }
+  },
+  "me-7-1-2": {
+    "nodeId": "me-7-1-2",
+    "title": "拉深起皱分析",
+    "englishTitle": "Deep Drawing Wrinkling Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "成形与连接",
+      "塑性成形"
+    ],
+    "analogy": "拿一张圆形糖纸硬往小酒杯里塞，外圈周长突然变短，糖纸为了有地方去就会鼓出一圈裙边褶皱；压边圈就像一只轻轻按住糖纸边缘的手——按太轻照样起皱，按太重又会把杯底硬生生扯破，研究的就是中间那条安全成形窗口。",
+    "workflow": {
+      "input": "板料几何尺寸、成形极限图（FLD）、摩擦系数、压边力与拉延筋布局",
+      "action": "模拟拉深过程法兰区切向压应力与主次应变轨迹，将其投射至 FLD 判别起皱与破裂边界，优化恒定或变压边力曲线",
+      "output": "压边力安全工艺窗口（起皱-破裂边界）、应变分布云图与防皱优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "成形仿真与失稳分析",
+        "percentage": 45
+      },
+      {
+        "label": "工艺参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "拉深模具试验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Theoretical, numerical, and experimental investigation of plastic wrinkling in deep drawing (JMPT, 2010)",
+        "url": "https://openalex.org/W2025989265",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Deep drawing",
+        "url": "https://en.wikipedia.org/wiki/Deep_drawing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "塑性成形原理",
+        "材料力学与失稳",
+        "LS-DYNA/AutoForm/ABAQUS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "显式动力学板料成形仿真推荐多核电脑；实验需依托液压机与模具",
+      "topVenues": [
+        "J. Mater. Process. Technol.",
+        "Int. J. Mech. Sci.",
+        "Thin-Walled Structures",
+        "Int. J. Mater. Form."
+      ]
+    }
+  },
+  "me-7-2-1": {
+    "nodeId": "me-7-2-1",
+    "title": "热变形仿真",
+    "englishTitle": "Welding Thermal Distortion Simulation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "成形与连接",
+      "连接工艺"
+    ],
+    "analogy": "电焊枪像一支滚烫的细画笔划过冷钢板，焊缝局部瞬间熔化膨胀又被周围冷金属死死挤住，冷却收缩后整块板子就会像烤焦的鱿鱼干一样翘曲拧巴，内部还憋着随时可能引发开裂的残余拉应力。",
+    "workflow": {
+      "input": "焊接电流/电压/速度、热效率、随温度变化的材料物性、夹具与焊缝顺序",
+      "action": "编写双椭球（Goldak）移动热源子程序求解瞬态温度场，再单向耦合至热弹塑性力学模型，评估不同焊接顺序与夹具约束下的角变形",
+      "output": "熔池热循环曲线、纵向/横向残余应力分布及最小变形焊接顺序方案"
+    },
+    "researchStyle": [
+      {
+        "label": "热弹塑性耦合仿真",
+        "percentage": 50
+      },
+      {
+        "label": "子程序开发与工艺优化",
+        "percentage": 25
+      },
+      {
+        "label": "金相与残余应力测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of TIG Welding Sequences on Residual Stress and Distortion Using Finite Element Simulations (2018)",
+        "url": "https://openalex.org/W2899702111",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：残余应力",
+        "url": "https://zh.wikipedia.org/wiki/%E6%AE%98%E9%A4%98%E6%87%89%E5%8A%9B",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与材料力学",
+        "焊接冶金基础",
+        "ABAQUS (DFLUX)/Simufact/SYSWELD"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "三维瞬态移动热源焊接仿真计算量极大，通常需多核工作站或超算",
+      "topVenues": [
+        "J. Mater. Process. Technol.",
+        "Journal of Manufacturing Processes",
+        "Int. J. Press. Vessels Pip.",
+        "Welding Journal"
+      ]
+    }
+  },
+  "me-7-2-2": {
+    "nodeId": "me-7-2-2",
+    "title": "胶接接头剥离",
+    "englishTitle": "Adhesive Joint Peel and Debonding",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "成形与连接",
+      "连接工艺"
+    ],
+    "analogy": "用透明胶带粘住两张纸，平着往两边拉极难扯断，可一旦从边角掀起来撕就轻松到底；金属与复合材料胶接接头也怕端部剪应力和剥离应力集中，内聚力模型把胶层拆成一排会先拉伸变软再逐个拉断的虚拟微型弹簧。",
+    "workflow": {
+      "input": "被粘物刚度、搭接长度、胶层厚度及内聚力牵引-分离本构参数（强度与断裂能）",
+      "action": "在胶层嵌入内聚力单元（CZM），对比平端、斜削端与圆角胶瘤设计，追踪裂纹从搭接两端萌生、扩展直至失稳脱粘的全过程",
+      "output": "载荷-位移失效曲线、剥离/剪切应力分布及最优搭接长度与端部构型"
+    },
+    "researchStyle": [
+      {
+        "label": "损伤力学与有限元",
+        "percentage": 45
+      },
+      {
+        "label": "单搭接拉伸/剥离实验",
+        "percentage": 35
+      },
+      {
+        "label": "胶层参数反演辨识",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Investigation of Defect Effects on Adhesively Bonded Joint Strength Using Cohesive Zone Modeling (2018)",
+        "url": "https://openalex.org/W2904984396",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Adhesive bonding",
+        "url": "https://en.wikipedia.org/wiki/Adhesive_bonding",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学与断裂力学",
+        "有限元（CZM）",
+        "ABAQUS/ANSYS 操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "粘性正则化 CZM 仿真可在普通工作站运行；实验需万能材料试验机",
+      "topVenues": [
+        "Int. J. Adhes. Adhes.",
+        "Composite Structures",
+        "Engineering Fracture Mechanics",
+        "J. Adhes."
+      ]
+    }
+  },
+  "me-8-1-1": {
+    "nodeId": "me-8-1-1",
+    "title": "支撑结构优化",
+    "englishTitle": "Additive Manufacturing Support Optimization",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "增材制造",
+      "成形规划"
+    ],
+    "analogy": "3D 打印就像从下往上盖积木，不能凭空在半空中挤塑料或烧金属，悬垂角度太大的屋檐必须先搭脚手架；可脚手架越多越费料、打印越久，事后掰掉还留麻点。支撑优化就是摆正打印姿态并设计极简树状支架，既撑得住又省料好拆。",
+    "workflow": {
+      "input": "待打印零件 STL 三角网格、临界自支撑悬垂角与打印平台尺寸",
+      "action": "检测下表面过悬垂区域并优化零件空间摆放方位，对比网格/树状/拓扑优化支撑策略，核算支撑体积、打印耗时与接触面拆除难度",
+      "output": "最优打印姿态四元数、轻量化树状支撑网格与耗材/时间节省比例"
+    },
+    "researchStyle": [
+      {
+        "label": "计算几何与优化算法",
+        "percentage": 45
+      },
+      {
+        "label": "切片仿真与评估",
+        "percentage": 30
+      },
+      {
+        "label": "3D 打印实物对比",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Topology optimization of 3D self-supporting structures for additive manufacturing (Additive Manufacturing, 2016)",
+        "url": "https://openalex.org/W2414629819",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：3D 打印",
+        "url": "https://zh.wikipedia.org/wiki/3D%E6%89%93%E5%8D%B0",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算几何与网格处理",
+        "增材制造工艺基础",
+        "Python/C++/MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法开发普通电脑即可；FDM 桌面级打印机即可低成本完成大量对比",
+      "topVenues": [
+        "Additive Manufacturing",
+        "Computer-Aided Design",
+        "Rapid Prototyping Journal",
+        "Virtual and Physical Prototyping"
+      ]
+    }
+  },
+  "me-8-1-2": {
+    "nodeId": "me-8-1-2",
+    "title": "分层精度控制",
+    "englishTitle": "Adaptive Slicing and Staircase Error Control",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "增材制造",
+      "成形规划"
+    ],
+    "analogy": "用等高乐高积木拼一座圆山包，陡峭悬崖处一层切厚一点也看不出锯齿，平缓山顶却会露出难看的“梯田台阶”；自适应切片根据每一高度的曲面斜率动态调薄或调厚层高，在保住尖顶光滑度的同时省下大量打印时间。",
+    "workflow": {
+      "input": "三维 CAD/STL 曲面模型、最小/最大许用层厚及最大容许尖顶高（Cusp Height）",
+      "action": "沿构建方向逐层计算面片法向与 Z 轴夹角，依据局部曲率与尖顶高误差准则动态分配下一层厚度，并生成可执行的 G-code",
+      "output": "变层厚切片序列、表面台阶误差分布图及对比等层厚的时间压缩率"
+    },
+    "researchStyle": [
+      {
+        "label": "几何切片算法开发",
+        "percentage": 50
+      },
+      {
+        "label": "精度-效率仿真评估",
+        "percentage": 30
+      },
+      {
+        "label": "打印试样轮廓实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Minimizing printing time and volumetric error by GPU-accelerated adaptive slicing (Manufacturing Letters, 2021)",
+        "url": "https://openalex.org/W3164401656",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Slicer (3D printing)",
+        "url": "https://en.wikipedia.org/wiki/Slicer_(3D_printing)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机图形学/计算几何",
+        "增材制造基础",
+        "C++/Python 与 G-code"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可快速切片复杂网格；桌面 3D 打印机与显微镜即可验证",
+      "topVenues": [
+        "Additive Manufacturing",
+        "Computer-Aided Design",
+        "Int. J. Adv. Manuf. Technol.",
+        "Journal of Manufacturing Systems"
+      ]
+    }
+  },
+  "me-8-2-1": {
+    "nodeId": "me-8-2-1",
+    "title": "打印方向效应",
+    "englishTitle": "Build Orientation and Anisotropy Effects",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "增材制造",
+      "质量评价"
+    ],
+    "analogy": "3D 打印出来的零件像一摞粘在一起的千层饼，顺着饼面方向拉非常结实，垂直饼面往上扯却容易从层间缝隙“撕书”一样断开；这方向量化不同打印倾角下的力学各向异性，让设计师把零件最吃力的方向躲开脆弱的层间结合面。",
+    "workflow": {
+      "input": "同批次 0°/45°/90° 等多角度打印标准拉伸/弯曲试样及扫描路径参数",
+      "action": "开展单轴拉伸与断口显微观测，提取弹性模量、屈服强度与延伸率的方向依赖性，结合蔡-胡等各向异性准则或显微孔隙分布建模型",
+      "output": "力学性能极坐标图、各向异性指数、断口失效特征与受力姿态设计指南"
+    },
+    "researchStyle": [
+      {
+        "label": "打印与力学性能实验",
+        "percentage": 45
+      },
+      {
+        "label": "微观形貌与孔隙表征",
+        "percentage": 30
+      },
+      {
+        "label": "各向异性本构建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FDM Dimensional Error as a Function of Raster Angle and Build Orientation: Eleven Materials (2019)",
+        "url": "https://openalex.org/W2905002374",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Fused filament fabrication",
+        "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学",
+        "增材制造工艺",
+        "试验设计与统计学"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "高分子 FDM 门槛较低；金属 SLM 试样打印与万能试验机需依托课题组",
+      "topVenues": [
+        "Additive Manufacturing",
+        "Materials & Design",
+        "Mater. Sci. Eng. A",
+        "Rapid Prototyping Journal"
+      ]
+    }
+  },
+  "me-8-2-2": {
+    "nodeId": "me-8-2-2",
+    "title": "翘曲变形预测",
+    "englishTitle": "Thermal Warping Prediction in 3D Printing",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "增材制造",
+      "质量评价"
+    ],
+    "analogy": "金属激光打印时，新铺上去的一层被瞬间烤到上千度又在毫秒内骤冷收缩，可它已经被焊死在下面凉透的厚底板上动弹不得；层层累加的收缩拉力会把零件边角像薯片一样拽翘，甚至把刮刀撞断，必须提前靠固有应变法预测并反向预变形。",
+    "workflow": {
+      "input": "零件几何、基板厚度、激光功率/扫描策略、预热温度与固有应变张量",
+      "action": "通过小尺度悬臂梁标定固有应变或开展分层激活热-力耦合有限元，模拟打印完毕与线切割脱板后的残余应力释放与翘曲量",
+      "output": "脱板前后 Z 向翘曲云图、高开裂风险区预警及预变形补偿几何模型"
+    },
+    "researchStyle": [
+      {
+        "label": "固有应变/热力仿真",
+        "percentage": 50
+      },
+      {
+        "label": "标定与扫描实验",
+        "percentage": 30
+      },
+      {
+        "label": "扫描策略与预变形优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Residual stresses in selective laser sintering and selective laser melting (Rapid Prototyping J., 2006)",
+        "url": "https://openalex.org/W2072455331",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Selective laser melting",
+        "url": "https://en.wikipedia.org/wiki/Selective_laser_melting",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有限元法与传热学",
+        "增材制造机理",
+        "ANSYS Additive/Simufact/ABAQUS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "零件级固有应变仿真需多核 CPU 与 32GB+ 内存；微尺度熔池需超算",
+      "topVenues": [
+        "Additive Manufacturing",
+        "J. Mater. Process. Technol.",
+        "Materials & Design",
+        "Virtual and Physical Prototyping"
+      ]
+    }
+  },
+  "me-9-1-1": {
+    "nodeId": "me-9-1-1",
+    "title": "自由曲面加工",
+    "englishTitle": "Freeform Surface Toolpath Planning",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数控技术",
+      "刀路规划"
+    ],
+    "analogy": "用一颗球头铣刀把一块铁疙瘩削成光滑的汽车引擎盖，就像用圆珠笔一排排涂满曲面：排得太密加工慢到天黑，排得太稀相邻两刀之间会留出锯齿状小山脊（残留高度）。等残高刀路会根据曲面平缓与陡峭自动调节步距，用最短路程削出均匀光洁度。",
+    "workflow": {
+      "input": "NURBS 自由曲面模型、球头/环形刀半径、许用最大残留高度与弦差",
+      "action": "对比等参数、等截面与等残高刀路生成算法，沿曲率方向计算无干涉刀位点（CL）与五轴刀轴矢量，检查局部过切与全局碰撞",
+      "output": "无干涉等残高刀位点轨迹、总刀路长度缩短率及残留高度分布云图"
+    },
+    "researchStyle": [
+      {
+        "label": "微分几何与 CAM 算法",
+        "percentage": 45
+      },
+      {
+        "label": "切削仿真与干涉校验",
+        "percentage": 35
+      },
+      {
+        "label": "五轴机床加工验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Estimation of scallop height in freeform surface CNC Machining (IJAMT, 2019)",
+        "url": "https://openalex.org/W2968805644",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：数值控制 (CNC)",
+        "url": "https://zh.wikipedia.org/wiki/%E6%95%B0%E5%80%BC%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微分几何（曲率与 NURBS）",
+        "数控加工技术",
+        "C++/MATLAB 或 UG/VERICUT"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "刀路算法开发与仿真在普通电脑即可；实切验证需三轴/五轴加工中心",
+      "topVenues": [
+        "Computer-Aided Design",
+        "Int. J. Mach. Tools Manuf.",
+        "CIRP Annals",
+        "Robotics and Computer-Integrated Manufacturing"
+      ]
+    }
+  },
+  "me-9-1-2": {
+    "nodeId": "me-9-1-2",
+    "title": "平滑轨迹过渡",
+    "englishTitle": "Smooth Corner Blending and Spline Interpolation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数控技术",
+      "刀路规划"
+    ],
+    "analogy": "传统 CAM 吐出的刀路是由上万段微小直线首尾拼成的折线，机床一碰到尖锐折角就得急刹车再起步，不仅慢得像爬，还把工件表面震出振纹；在拐角悄悄塞进一段 G2/G3 连续的 B 样条或贝塞尔弯道，像赛车切内弯一样既不超误差红线又一路丝滑狂飙。",
+    "workflow": {
+      "input": "连续 G01 微小直线段队列、最大容许轮廓/弦误差与各轴加加速度上限",
+      "action": "在拐角处构造解析局部对称 PH 曲线或 NURBS 光滑过渡段，保证切线与曲率连续并严格受限于误差包络内，衔接前瞻速度插补",
+      "output": "C2/G2 连续平滑参数曲线、转角过弯速度提升率与弦误差校验波形"
+    },
+    "researchStyle": [
+      {
+        "label": "曲线造型与插补算法",
+        "percentage": 50
+      },
+      {
+        "label": "动力学与仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "数控控制器实测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modifying the shape of rational B-splines. Part 1: curves (Computer-Aided Design, 1989)",
+        "url": "https://openalex.org/W4242901978",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Non-uniform rational B-spline (NURBS)",
+        "url": "https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算几何（B 样条/贝塞尔）",
+        "数控原理",
+        "C++/MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与运动学仿真在普通电脑即可完成全部高精度校验",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "Computer-Aided Design",
+        "IEEE/ASME TMECH",
+        "Robotics and Computer-Integrated Manufacturing"
+      ]
+    }
+  },
+  "me-9-2-1": {
+    "nodeId": "me-9-2-1",
+    "title": "热误差补偿",
+    "englishTitle": "Machine Tool Thermal Error Compensation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数控技术",
+      "机床精度"
+    ],
+    "analogy": "精密机床早上刚开机和下午连转八小时后，加工出来的零件尺寸可能差出几十微米——因为主轴轴承和丝杠发烧引发了热胀冷缩。在机身上挑几个最敏感的“体温计”贴点，就能靠回归模型实时算出主轴漂移了多少并指挥数控系统反向挪回。",
+    "workflow": {
+      "input": "变转速/变室温下多路温度传感器序列及电涡流位移传感器测得的主轴漂移",
+      "action": "用模糊聚类与灰色关联消除共线性、筛选最优关键温度测点，建立多元回归/LSTM 热误差预测模型并在跨季节工况下测试泛化鲁棒性",
+      "output": "精简温度测点布置方案、热漂移残差削减率（如降低 80% 以上）与补偿模块"
+    },
+    "researchStyle": [
+      {
+        "label": "统计/时序建模算法",
+        "percentage": 40
+      },
+      {
+        "label": "测温与漂移采集实验",
+        "percentage": 35
+      },
+      {
+        "label": "特征选择与鲁棒验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Machine Learning in Self-Compensation of Thermal Errors of CNC Machine Tools – A Review (2022)",
+        "url": "https://openalex.org/W4290673610",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Machine tool",
+        "url": "https://en.wikipedia.org/wiki/Machine_tool",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数控机床基础",
+        "数理统计与回归",
+        "Python/MATLAB 数据分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "建模可在公开或课题组数据上用普通电脑完成；采数需机床与位移传感器",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "CIRP Annals",
+        "Precision Engineering",
+        "Mechanical Systems and Signal Processing"
+      ]
+    }
+  },
+  "me-9-2-2": {
+    "nodeId": "me-9-2-2",
+    "title": "几何误差辨识",
+    "englishTitle": "Machine Tool Geometric Error Identification",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数控技术",
+      "机床精度"
+    ],
+    "analogy": "哪怕一台三轴机床的导轨直度只歪了千分之一毫米，三个轴的定位、偏摆、俯仰和垂直度加起来有整整 21 项误差互相叠加；双球杆仪就像一根高精度电子圆规，让机床画几个圆就能从变成椭圆或花生的图形里，把隐藏的每一项几何误差精准解耦出来。",
+    "workflow": {
+      "input": "三轴/五轴机床运动链拓扑、球杆仪圆轨迹或激光干涉仪实测偏差数据",
+      "action": "基于多体系统理论与齐次变换矩阵建立空间综合误差模型，设计辨识路径并用最小二乘/SVD 解耦各项位置相关几何误差（PDGE）",
+      "output": "各项几何误差元素辨识表、辨识矩阵条件数与补偿后空间圆度对比"
+    },
+    "researchStyle": [
+      {
+        "label": "多体运动学与逆向辨识",
+        "percentage": 45
+      },
+      {
+        "label": "仪器测量实验",
+        "percentage": 35
+      },
+      {
+        "label": "灵敏度与补偿验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mapping model between workpiece geometric tolerance and end pose error of CNC machine tool (2021)",
+        "url": "https://openalex.org/W3136678547",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Introducing engineering undergraduates to CNC machine tool error compensation (2022)",
+        "url": "https://openalex.org/W4283218664",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器人/机床运动学（齐次变换）",
+        "线性代数（最小二乘/SVD）",
+        "MATLAB 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "辨识算法仿真普通电脑即可；实测需 Renishaw 球杆仪或激光干涉仪",
+      "topVenues": [
+        "Int. J. Mach. Tools Manuf.",
+        "Precision Engineering",
+        "CIRP Annals",
+        "ASME J. Manuf. Sci. Eng."
+      ]
+    }
+  },
+  "me-10-1-1": {
+    "nodeId": "me-10-1-1",
+    "title": "零件族自动生成",
+    "englishTitle": "Parametric Modeling and Part Family Generation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数字化设计",
+      "参数化建模"
+    ],
+    "analogy": "每次客户换个螺栓尺寸或减速器模数就从零画一张三维图，工程师早晚累垮；参数化建模就像把图纸写成带公式的 Excel 模板——只改表格里的“齿数”和“模数”，整台齿轮箱的草图、孔位、倒角和工程图瞬间跟着自动重算再生。",
+    "workflow": {
+      "input": "系列化零件的设计规范、尺寸驱动参数表、几何约束与拓扑变化规则",
+      "action": "在 CAD 平台建立全约束主模型与知识工程关系式，利用 API 二次开发（如 Python/C#）批量读取配置表自动生成三维零件与 BOM",
+      "output": "可复用参数化模板库、自动生成脚本与无特征重建失败的变型零件族"
+    },
+    "researchStyle": [
+      {
+        "label": "CAD 二次开发与工程",
+        "percentage": 50
+      },
+      {
+        "label": "知识规则与约束建模",
+        "percentage": 35
+      },
+      {
+        "label": "再生鲁棒性测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Parametric Computation: History and Future (Architectural Design, 2016)",
+        "url": "https://openalex.org/W2538531432",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Parametric design",
+        "url": "https://en.wikipedia.org/wiki/Parametric_design",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械制图与三维 CAD",
+        "面向对象编程（Python/C#）",
+        "机械设计规范"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规 16GB 内存带入门独立显卡的电脑即可流畅运行 SolidWorks/NX/FreeCAD",
+      "topVenues": [
+        "Computer-Aided Design",
+        "Advanced Engineering Informatics",
+        "ASME J. Comput. Inf. Sci. Eng.",
+        "Computers in Industry"
+      ]
+    }
+  },
+  "me-10-1-2": {
+    "nodeId": "me-10-1-2",
+    "title": "装配公差分配",
+    "englishTitle": "Assembly Tolerance Analysis and Allocation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数字化设计",
+      "参数化建模"
+    ],
+    "analogy": "十个零件首尾拼成一台精密镜头，如果按最倒霉的“十个全偏大到极限”来定公差，加工费会贵上天；用蒙特卡洛方法在电脑里随机抓几十万套服从正态分布的虚拟零件试装，就能在保证 99.7% 合格率的前提下把最贵工序的公差放宽省大钱。",
+    "workflow": {
+      "input": "装配体三维尺寸链与形位公差、各工序制造成本-公差函数及目标合格率",
+      "action": "建立矢量环或雅可比-旋量偏差传递模型，开展极值法、均方根与蒙特卡洛统计仿真，以总加工成本最低反向优化各组成环公差",
+      "output": "关键装配间隙分布直方图、公差贡献度排序（帕累托图）与最优分配表"
+    },
+    "researchStyle": [
+      {
+        "label": "统计仿真与蒙特卡洛",
+        "percentage": 45
+      },
+      {
+        "label": "公差优化与建模",
+        "percentage": 35
+      },
+      {
+        "label": "制造成本敏感度分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparison of Assembly Tolerance Analysis by Direct Linearization and Modified Monte Carlo (ASME, 1995)",
+        "url": "https://openalex.org/W160971144",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Tolerance analysis",
+        "url": "https://en.wikipedia.org/wiki/Tolerance_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "互换性与测量技术（GD&T）",
+        "概率论与数理统计",
+        "Python/MATLAB 或 CETOL"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "百万次蒙特卡洛抽样在普通电脑数秒内即可完成",
+      "topVenues": [
+        "ASME J. Manuf. Sci. Eng.",
+        "Computer-Aided Design",
+        "Precision Engineering",
+        "Int. J. Prod. Res."
+      ]
+    }
+  },
+  "me-10-2-1": {
+    "nodeId": "me-10-2-1",
+    "title": "轻量化结构",
+    "englishTitle": "Structural Topology Optimization for Lightweighting",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数字化设计",
+      "优化设计"
+    ],
+    "analogy": "给航空支架减重不是凭感觉瞎挖几个圆洞，拓扑优化像大自然的骨骼生长法则：把一整块初始材料切成百万个小方块，每轮计算后把偷懒不受力的“闲置方块”削掉，把省下来的料补到受力主干上，最终长出既像鸟骨般纤细又硬朗的仿生构型。",
+    "workflow": {
+      "input": "最大设计空间网格、载荷与固定边界、目标体积分数与制造工艺约束",
+      "action": "基于变密度法（SIMP）或水平集法迭代求解柔度最小化与伴随灵敏度，施加过滤消除棋盘格，并对结果做几何光滑重构与强度复核",
+      "output": "最优拓扑密度云图、重构后可制造 CAD 模型及减重率-刚度对比表"
+    },
+    "researchStyle": [
+      {
+        "label": "优化算法与伴随灵敏度",
+        "percentage": 45
+      },
+      {
+        "label": "有限元仿真与几何重构",
+        "percentage": 40
+      },
+      {
+        "label": "增材制造样件验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Topology optimization of 2D continua for minimum compliance using parallel computing (SMO, 2006)",
+        "url": "https://openalex.org/W2160992632",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Topology optimization",
+        "url": "https://en.wikipedia.org/wiki/Topology_optimization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有限元法与弹性力学",
+        "最优化基础（梯度/MMA）",
+        "MATLAB/OptiStruct/ANSYS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维 88 行 MATLAB 普通电脑秒跑；大规模三维多工况优化需大内存工作站",
+      "topVenues": [
+        "Structural and Multidisciplinary Optimization",
+        "Comput. Methods Appl. Mech. Eng.",
+        "Int. J. Numer. Methods Eng.",
+        "Additive Manufacturing"
+      ]
+    }
+  },
+  "me-10-2-2": {
+    "nodeId": "me-10-2-2",
+    "title": "多目标选型",
+    "englishTitle": "Multi-Objective Design and Surrogate Modeling",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "数字化设计",
+      "优化设计"
+    ],
+    "analogy": "设计机械部件往往既想更轻、又想更结实、还得更便宜，可跑一次高精度有限元要两小时，直接上遗传算法搜几千代要算到明年；先挑几十个代表点算准，训练一个毫秒级出答案的克里金“替身模型”，再放手画出整条最优权衡前沿。",
+    "workflow": {
+      "input": "设计变量上下界、高耗时仿真模型接口及多个相互冲突的性能目标",
+      "action": "用拉丁超立方抽样（LHS）采样并构建 Kriging/RBF 代理模型，结合主动加点准则提升精度后运行 NSGA-II 提取非支配解集",
+      "output": "代理模型交叉验证误差、帕累托最优前沿图与 TOPSIS 折中选型方案"
+    },
+    "researchStyle": [
+      {
+        "label": "代理建模与演化优化",
+        "percentage": 45
+      },
+      {
+        "label": "参数化仿真集成",
+        "percentage": 40
+      },
+      {
+        "label": "多属性决策分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Evolutionary Many-Objective Optimization Algorithm (NSGA-III) (IEEE TEVC, 2013)",
+        "url": "https://openalex.org/W2022485595",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：多目标优化",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%9A%E7%9B%AE%E6%A0%87%E4%BC%98%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与试验设计",
+        "有限元参数化基础",
+        "Python/MATLAB/Isight"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "代理模型与 NSGA-II 极轻快，算力瓶颈仅取决于底层样本仿真次数",
+      "topVenues": [
+        "Structural and Multidisciplinary Optimization",
+        "ASME J. Mech. Des.",
+        "Engineering Optimization",
+        "Applied Soft Computing"
+      ]
+    }
+  },
+  "me-11-1-1": {
+    "nodeId": "me-11-1-1",
+    "title": "丝杠定位偏差",
+    "englishTitle": "Ball Screw Positioning Error Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机电一体化",
+      "执行机构"
+    ],
+    "analogy": "滚珠丝杠像把旋转变成直线的精密螺丝千斤顶，哪怕电机的码盘转得一分不差，丝杠本身磨得有微米级螺距误差、掉头时滚珠和滚道之间有空程“旷量”，再加上受热伸长，工作台实际走到的地方依然会差那么一截。",
+    "workflow": {
+      "input": "全行程双向多轮激光干涉仪位置读数、丝杠温升与预紧力等级",
+      "action": "依据 ISO 230-2 分离系统性螺距累积误差、双向反向间隙与随机重复定位误差，建立分段线性/样条螺距补偿表并评估热伸长贡献",
+      "output": "双向定位误差与反向差值曲线、重复定位精度指标及补偿后残差报告"
+    },
+    "researchStyle": [
+      {
+        "label": "误差建模与补偿算法",
+        "percentage": 40
+      },
+      {
+        "label": "精密测量与实验",
+        "percentage": 35
+      },
+      {
+        "label": "传动刚度/热力分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Preload Loss Detection in a Ball Screw System Using Interacting Models (IEEE OJIM, 2023)",
+        "url": "https://openalex.org/W4385894366",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：滚珠丝杠",
+        "url": "https://zh.wikipedia.org/wiki/%E6%BB%9A%E7%8F%A0%E4%B8%9D%E6%9D%A0",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机电传动控制",
+        "机械制造精度与测量",
+        "MATLAB/Python 数据处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "数据分析普通电脑即可；实测需滚珠丝杠滑台与光栅尺/激光干涉仪",
+      "topVenues": [
+        "Precision Engineering",
+        "Mechanism and Machine Theory",
+        "IEEE/ASME TMECH",
+        "Int. J. Mach. Tools Manuf."
+      ]
+    }
+  },
+  "me-11-1-2": {
+    "nodeId": "me-11-1-2",
+    "title": "气动执行响应",
+    "englishTitle": "Pneumatic Actuator Dynamic Response",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机电一体化",
+      "执行机构"
+    ],
+    "analogy": "液压油像一根几乎压不短的硬铁棍，推一头另一头立刻动；气缸里的压缩空气却像一根软绵绵的弹簧，气阀打开后要先憋足气压才推得动，还夹杂着阀口节流死区和爬行摩擦，想让它精准停在半路必须算透气体热力学动态。",
+    "workflow": {
+      "input": "气源压力、比例方向阀流量系数、气缸腔体容积、负载质量与摩擦参数",
+      "action": "联立理想气体状态方程、能量方程、等熵阀口质量流量公式与牛顿运动方程搭建 Simulink 模型，设计非线性或压力-位置双环控制",
+      "output": "两腔压力与活塞位移阶跃响应曲线、稳态定位精度及频宽特性图"
+    },
+    "researchStyle": [
+      {
+        "label": "热力学-动力学建模",
+        "percentage": 40
+      },
+      {
+        "label": "非线性控制仿真",
+        "percentage": 35
+      },
+      {
+        "label": "比例气动台架实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Position Control of Pneumatic Actuators Using Three-Mode Discrete-Valued MPC (Actuators, 2019)",
+        "url": "https://openalex.org/W2962888844",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Pneumatic actuator",
+        "url": "https://en.wikipedia.org/wiki/Pneumatic_actuator",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "液压与气压传动",
+        "工程热力学基础",
+        "自动控制与 Simulink/AMESim"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实验需气泵、比例阀、气压传感器与磁致伸缩尺",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "Control Engineering Practice",
+        "Mechatronics",
+        "Proc. IMechE Part I"
+      ]
+    }
+  },
+  "me-11-2-1": {
+    "nodeId": "me-11-2-1",
+    "title": "柔顺插装分析",
+    "englishTitle": "Compliant Peg-in-Hole Assembly Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机电一体化",
+      "自动装配"
+    ],
+    "analogy": "往钥匙孔里插钥匙时，你从不靠死背三维坐标硬捅，而是先轻轻抵住倒角，手腕微微晃动顺着手感滑进去；机械臂做精密轴孔插装也一样，靠被动柔顺（RCC）或主动阻抗让一点点对中偏差顺势化解，绝不发生楔紧（Wedging）或卡死（Jamming）。",
+    "workflow": {
+      "input": "轴孔直径与微米级间隙、倒角尺寸、摩擦系数、初始位置/角度偏差",
+      "action": "解析倒角引导、一点接触与两点接触的静力平衡与无卡死边界条件，结合多体/物理仿真优化柔顺中心位置或螺旋搜孔力控策略",
+      "output": "楔紧/卡死安全判据图、插装全过程六维接触力曲线与装配成功率统计"
+    },
+    "researchStyle": [
+      {
+        "label": "接触静力学与机理分析",
+        "percentage": 35
+      },
+      {
+        "label": "物理引擎仿真与控制",
+        "percentage": 40
+      },
+      {
+        "label": "机械臂精密插装实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Force/Torque Sensorless Compliant Control Strategy for Assembly Tasks Using a 6-DOF Robot (2019)",
+        "url": "https://openalex.org/W2965879861",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Remote center compliance (RCC)",
+        "url": "https://en.wikipedia.org/wiki/Remote_center_compliance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "理论力学与静摩擦",
+        "机器人学与力控基础",
+        "MuJoCo/PyBullet/ADAMS"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "接触仿真在普通电脑即可；真机验证需高精度机械臂与腕部六维力传感器",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TASE",
+        "Robotics and Computer-Integrated Manufacturing",
+        "ICRA"
+      ]
+    }
+  },
+  "me-11-2-2": {
+    "nodeId": "me-11-2-2",
+    "title": "视觉引导装配",
+    "englishTitle": "Vision-Guided Robotic Assembly",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "机电一体化",
+      "自动装配"
+    ],
+    "analogy": "你伸手拿水杯时，眼睛看清杯子在视野里的位置，大脑自然知道手该往前伸多少厘米——因为眼睛和手已经完成“对齐”；手眼标定就是解出 AX=XB 这个几何方程，把相机眼里的像素坐标精准翻译成机械臂底座的毫米坐标。",
+    "workflow": {
+      "input": "多组机械臂末端位姿与对应标定板图像（眼在手上或眼在手外）、待装工件图像",
+      "action": "完成相机内参标定与 AX=XB 手眼变换求解，运行 2D/6D 位姿估计识别工件目标位姿，并通过重投影与抓取定位误差溯源评估总精度",
+      "output": "标定外参旋转平移矩阵、误差传播敏感度分析与闭环抓取/对准误差"
+    },
+    "researchStyle": [
+      {
+        "label": "计算机视觉与几何标定",
+        "percentage": 40
+      },
+      {
+        "label": "系统集成与 ROS 开发",
+        "percentage": 35
+      },
+      {
+        "label": "真机/仿真装配评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Comparative Review of Hand-Eye Calibration Techniques for Vision Guided Robots (IEEE Access, 2021)",
+        "url": "https://openalex.org/W3195533065",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Hand–eye calibration problem",
+        "url": "https://en.wikipedia.org/wiki/Hand%E2%80%93eye_calibration_problem",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（刚体变换）",
+        "计算机视觉基础（OpenCV）",
+        "机器人学与 Python/C++"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可在 Gazebo/Isaac Sim 仿真；真机需工业相机/深度相机与机械臂",
+      "topVenues": [
+        "Robotics and Computer-Integrated Manufacturing",
+        "IEEE TASE",
+        "IEEE TIM",
+        "ICRA"
+      ]
+    }
+  },
+  "me-12-1-1": {
+    "nodeId": "me-12-1-1",
+    "title": "柔性作业排程",
+    "englishTitle": "Flexible Job Shop Scheduling (FJSP)",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "智能制造",
+      "车间调度"
+    ],
+    "analogy": "车间里有十个订单、每单五道工序，而且同一道工序既能给老机床做也能给快机床做，像同时给几十桌客人安排有限几位擅长不同菜系的厨师；柔性作业排程要把“谁来做”和“先做哪道”一起排好，在零撞车的前提下把整批活干完的甘特图压到最短。",
+    "workflow": {
+      "input": "工件工序前后约束、各工序可选机器集合与对应加工时间、换模/能耗成本",
+      "action": "建立混合整数规划（MIP）小规模基准，并设计双层编码遗传算法、模因算法或图神经网络强化学习求解器，在 Brandimarte 标准算例评测",
+      "output": "无冲突调度甘特图、最大完工时间（Makespan）与精确/下界解的 GAP"
+    },
+    "researchStyle": [
+      {
+        "label": "组合优化与启发式算法",
+        "percentage": 55
+      },
+      {
+        "label": "标准算例仿真评测",
+        "percentage": 30
+      },
+      {
+        "label": "动态插单/重调度建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Minimizing makespan and carbon emissions in green flexible job shop scheduling (Scientific Reports, 2023)",
+        "url": "https://openalex.org/W4366463438",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Job-shop scheduling",
+        "url": "https://en.wikipedia.org/wiki/Job-shop_scheduling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学与组合优化",
+        "数据结构与算法",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典启发式算法普通电脑极快；若结合深度强化学习建议入门级 GPU",
+      "topVenues": [
+        "Int. J. Prod. Res.",
+        "European Journal of Operational Research",
+        "Computers & Industrial Engineering",
+        "IEEE TASE"
+      ]
+    }
+  },
+  "me-12-1-2": {
+    "nodeId": "me-12-1-2",
+    "title": "物料配送优化",
+    "englishTitle": "AGV Material Handling and Routing Optimization",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "智能制造",
+      "车间调度"
+    ],
+    "analogy": "在纵横交错的窄巷道工厂里，几十台无人搬运车（AGV）忙着给工位送零件：如果只管自己抄近路，很快就会在十字路口顶牛死锁；多车路径规划加上“时间窗”维度，像空管一样错开每台车经过路口的时间，兼顾不缺料、不堵车和低电量。",
+    "workflow": {
+      "input": "车间栅格/路网地图、工位物料需求时间窗、AGV 载重/电量与速度参数",
+      "action": "结合时间窗 A*、基于冲突搜索（CBS）或车辆路径问题（VRPTW）算法联合规划派单顺序与无碰撞轨迹，测试高密度车流下的死锁率",
+      "output": "无顶点/边冲突的时空路径表、配送准时率、总空驶里程与算法耗时"
+    },
+    "researchStyle": [
+      {
+        "label": "路径规划与运筹算法",
+        "percentage": 50
+      },
+      {
+        "label": "多车离散/连续仿真",
+        "percentage": 35
+      },
+      {
+        "label": "异常拥堵与充电策略",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Effective Optimization Method for Integrated Scheduling of Multiple AGV Problems (2024)",
+        "url": "https://openalex.org/W4396595904",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：自动导引车 (AGV)",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E5%8A%A8%E5%AF%BC%E5%BC%95%E8%BD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与搜索算法（A*）",
+        "运筹学基础",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可快速模拟数十台 AGV 在大型仓库路网中的实时调度",
+      "topVenues": [
+        "IEEE TASE",
+        "Int. J. Prod. Res.",
+        "Computers & Industrial Engineering",
+        "Robotics and Computer-Integrated Manufacturing"
+      ]
+    }
+  },
+  "me-12-2-1": {
+    "nodeId": "me-12-2-1",
+    "title": "刀具磨损估计",
+    "englishTitle": "Tool Wear Monitoring and Estimation",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "智能制造",
+      "设备管理"
+    ],
+    "analogy": "菜刀切钝了不仅费力，声音也会从清脆变得沉闷；机床里的铣刀藏在高压冷却液里看不见摸不着，但只要监听主轴电流微涨、振动频谱抬升和声发射尖峰，就能像老中医把脉一样，在不停车拆刀的情况下实时估出刀刃后刀面磨掉多少微米。",
+    "workflow": {
+      "input": "加工中同步采集的切削力、振动、主轴电流/声发射信号与显微镜实测 VB 磨损值",
+      "action": "去除空切段并提取时频域与小波包特征，使用随机森林、一维 CNN 或物理约束网络回归预测磨损量并测试跨切削参数泛化能力",
+      "output": "刀具全寿命磨损追踪曲线（VB）、RMSE/MAE 误差与换刀预警阈值"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与机器学习",
+        "percentage": 50
+      },
+      {
+        "label": "公开数据集/实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "物理机理特征挖掘",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Tool-Wear Condition Monitoring in CNC Machines Based on Fusion Stray Flux-Current Processing (Sensors, 2021)",
+        "url": "https://openalex.org/W4200370649",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Tool wear",
+        "url": "https://en.wikipedia.org/wiki/Tool_wear",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（FFT/小波）",
+        "机器学习/深度学习入门",
+        "Python 与金属切削常识"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用 PHM 2010/NASA 等公开铣削数据集开发；深度网络建议入门 GPU",
+      "topVenues": [
+        "Mechanical Systems and Signal Processing",
+        "Journal of Manufacturing Systems",
+        "IEEE TII",
+        "Int. J. Mach. Tools Manuf."
+      ]
+    }
+  },
+  "me-12-2-2": {
+    "nodeId": "me-12-2-2",
+    "title": "产线节拍分析",
+    "englishTitle": "Production Line Cycle Time and Bottleneck Analysis",
+    "breadcrumb": [
+      "机械设计制造及其自动化",
+      "智能制造",
+      "设备管理"
+    ],
+    "analogy": "一条装配线的真正出货速度，不取决于最快的机器人，而取决于最慢、最容易堵车的那一只“木桶短板”；离散事件仿真把每台机器的加工波动、故障停机和换料搬运搬进虚拟工厂跑上一个月，精准指出改哪一处瓶颈花钱最少、提产最多。",
+    "workflow": {
+      "input": "产线工艺拓扑、各工位加工时间分布、MTBF/MTTR 故障参数、缓存与人力配置",
+      "action": "在 Plant Simulation/FlexSim 或 SimPy 中搭建离散事件仿真模型，利用活跃期法或转移瓶颈法识别动态瓶颈工位并开展 what-if 改善方案对比",
+      "output": "各工位利用率（工作/阻塞/饥饿/故障）堆叠图、产线平衡率与吞吐量提升报告"
+    },
+    "researchStyle": [
+      {
+        "label": "离散事件建模与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "工业工程与统计分析",
+        "percentage": 35
+      },
+      {
+        "label": "现场数据采集与改善",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparative Analysis of Analytical and Discrete-Event Simulation Models of Assembly Line Systems (2019)",
+        "url": "https://openalex.org/W2982230291",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：离散事件仿真",
+        "url": "https://zh.wikipedia.org/wiki/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工业工程与生产运作",
+        "概率统计与排队论",
+        "SimPy (Python) 或 Plant Simulation"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "离散事件仿真计算开销极小，普通电脑即可高速跑完多方案对比",
+      "topVenues": [
+        "Int. J. Prod. Res.",
+        "Journal of Manufacturing Systems",
+        "Computers & Industrial Engineering",
+        "Winter Simulation Conference (WSC)"
+      ]
+    }
+  }
+}

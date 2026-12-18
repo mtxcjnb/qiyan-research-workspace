@@ -1,0 +1,2834 @@
+{
+  "ai-1-1-1": {
+    "nodeId": "ai-1-1-1",
+    "title": "泛化误差估计",
+    "englishTitle": "Generalization Error Estimation",
+    "breadcrumb": [
+      "人工智能",
+      "机器学习基础",
+      "统计学习"
+    ],
+    "analogy": "就像学生刷完一套练习册拿了满分，老师不能靠这套旧题判断他高考能考多少，而得用交叉验证和学习曲线把题拆开轮流摸底，估出他面对真正新题时的发挥水平。",
+    "workflow": {
+      "input": "有限规模的标注数据集、候选学习模型族与损失函数定义",
+      "action": "执行 K 折/留一交叉验证、绘制样本量学习曲线并结合方差-偏差分解估计泛化界",
+      "output": "无偏或低方差的泛化误差估计值、置信区间及过拟合/欠拟合诊断结论"
+    },
+    "researchStyle": [
+      {
+        "label": "统计学习理论与证明",
+        "percentage": 50
+      },
+      {
+        "label": "重采样与实证评测",
+        "percentage": 35
+      },
+      {
+        "label": "实验脚本与可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典理论：稳定性对泛化充分且对经验风险最小化一致充要",
+        "url": "https://openalex.org/W2162341153",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Generalization Error（泛化误差）",
+        "url": "https://en.wikipedia.org/wiki/Generalization_error",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "机器学习基础",
+        "Python（scikit-learn）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成经典模型与合成数据的交叉验证及学习曲线实验",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "COLT",
+        "JMLR"
+      ]
+    }
+  },
+  "ai-1-1-2": {
+    "nodeId": "ai-1-1-2",
+    "title": "类别不平衡校正",
+    "englishTitle": "Class Imbalance Correction",
+    "breadcrumb": [
+      "人工智能",
+      "机器学习基础",
+      "统计学习"
+    ],
+    "analogy": "像在一万笔正常交易里揪出三笔欺诈：如果模型偷懒全猜“正常”，准确率高达 99.97% 却毫无用处；校正就是给稀有的欺诈样本加重罚分，逼着模型睁大眼睛把它们认出来。",
+    "workflow": {
+      "input": "长尾或极端偏斜的多分类/二分类数据集与原始分类模型",
+      "action": "应用代价敏感重加权、焦点损失、重采样（SMOTE）或对数几率调整（Logit Adjustment）",
+      "output": "在少数类上显著提升的宏平均 F1 / PR-AUC 指标及各类别召回率平衡报告"
+    },
+    "researchStyle": [
+      {
+        "label": "损失函数与采样算法",
+        "percentage": 45
+      },
+      {
+        "label": "长尾基准实证对比",
+        "percentage": 35
+      },
+      {
+        "label": "理论校准与边界分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "JAIR 经典论文：SMOTE 合成少数类过采样技术",
+        "url": "https://arxiv.org/abs/1106.1813",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "实证辨析：To SMOTE, or not to SMOTE?",
+        "url": "https://arxiv.org/abs/2201.08528",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习分类与评估指标",
+        "概率统计",
+        "Python 与 PyTorch/sklearn"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "表格与小规模基准单机可跑；若跑 ImageNet-LT 等视觉长尾需单卡 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "TPAMI"
+      ]
+    }
+  },
+  "ai-1-2-1": {
+    "nodeId": "ai-1-2-1",
+    "title": "批量大小效应",
+    "englishTitle": "Batch Size Effects in Stochastic Optimization",
+    "breadcrumb": [
+      "人工智能",
+      "机器学习基础",
+      "优化方法"
+    ],
+    "analogy": "蒙着眼下山时，小批量像只问身边 3 个人的方向，脚步摇晃但容易抖出浅坑；大批量像先汇总 300 人的意见再迈步，走得稳当却可能卡在平庸的小山坳里，步子（学习率）得跟着调整。",
+    "workflow": {
+      "input": "神经网络模型、训练数据集及多组批量大小与学习率缩放配置",
+      "action": "控制计算预算测量梯度噪声尺度、临界批量大小、收敛步数与测试集泛化差距",
+      "output": "批量大小-学习率缩放律曲线及不同并行度下的吞吐-精度权衡规律"
+    },
+    "researchStyle": [
+      {
+        "label": "可控消融与缩放实验",
+        "percentage": 50
+      },
+      {
+        "label": "随机优化理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "损失地形曲率测量",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICLR 论文：On the Convergence of Adam and Beyond",
+        "url": "https://arxiv.org/abs/1904.09237",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stochastic Gradient Descent（随机梯度下降）",
+        "url": "https://en.wikipedia.org/wiki/Stochastic_gradient_descent",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微积分与线性代数",
+        "深度学习与 SGD 原理",
+        "PyTorch 训练与日志监控"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "在 CIFAR/小模型上单卡即可验证；超大批量缩放规律需多卡梯度累积或集群",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "JMLR"
+      ]
+    }
+  },
+  "ai-1-2-2": {
+    "nodeId": "ai-1-2-2",
+    "title": "自适应步长比较",
+    "englishTitle": "Adaptive Learning Rate Optimizer Comparison",
+    "breadcrumb": [
+      "人工智能",
+      "机器学习基础",
+      "优化方法"
+    ],
+    "analogy": "徒步穿越时，SGD 像全程按固定步幅走；AdamW 这类自适应优化器则像给每条腿装了地形感应器，陡坡自动迈小碎步防摔倒，缓坡放大步赶路，刚开始还先慢走几步热身（预热）。",
+    "workflow": {
+      "input": "视觉、语言等不同任务基准模型与候选优化器（SGD、AdamW、Lion、Muon 等）",
+      "action": "在统一超参搜索预算下对比学习率预热、权重衰减解耦对收敛速度、稳定性与显存的影响",
+      "output": "公平基准下的优化器性能榜单、超参敏感度热力图及收敛理论保证"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模公平基准评测",
+        "percentage": 45
+      },
+      {
+        "label": "优化算法设计与证明",
+        "percentage": 35
+      },
+      {
+        "label": "分布式训练与显存分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICLR 2019 经典论文：Decoupled Weight Decay Regularization（AdamW）",
+        "url": "https://arxiv.org/abs/1711.05101",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：超参数优化",
+        "url": "https://zh.wikipedia.org/wiki/%E8%B6%85%E5%8F%82%E6%95%B0%E4%BC%98%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "最优化基础与微积分",
+        "深度学习与反向传播",
+        "PyTorch 与超参调优"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "公平对比多组超参消耗较多算力，建议配备至少 1–2 张中高端 GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "JMLR"
+      ]
+    }
+  },
+  "ai-2-1-1": {
+    "nodeId": "ai-2-1-1",
+    "title": "深层梯度传播",
+    "englishTitle": "Gradient Propagation in Deep Networks",
+    "breadcrumb": [
+      "人工智能",
+      "深度网络",
+      "网络结构"
+    ],
+    "analogy": "像几百人排成一队玩“传话游戏”，没有残差连接时，末尾的反馈传到队头早就微弱得听不见（梯度消失）或被添油加醋喊破音（爆炸）；残差与归一化就像加了直通对讲机和稳压器。",
+    "workflow": {
+      "input": "不同深度、宽度与归一化位置（Pre-LN/Post-LN）的深度神经网络结构",
+      "action": "理论分析雅可比矩阵奇异值分布与信号传播方差，实测各层梯度范数及可训练深度极限",
+      "output": "稳定前反向信号传播的初始化、残差缩放方案及无预热深层训练配方"
+    },
+    "researchStyle": [
+      {
+        "label": "信号传播理论分析",
+        "percentage": 50
+      },
+      {
+        "label": "深度结构消融实验",
+        "percentage": 35
+      },
+      {
+        "label": "谱诊断与可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CVPR 经典论文：深度残差学习（ResNet）",
+        "url": "https://arxiv.org/abs/1512.03385",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Residual Neural Network（残差神经网络）",
+        "url": "https://en.wikipedia.org/wiki/Residual_neural_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "矩阵分析与线性代数",
+        "深度学习与反向传播",
+        "PyTorch 自定义模块"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "中等规模视觉/语言骨干网实验需单张 16GB/24GB GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "CVPR"
+      ]
+    }
+  },
+  "ai-2-1-2": {
+    "nodeId": "ai-2-1-2",
+    "title": "长序列建模",
+    "englishTitle": "Long-Sequence Modeling Architectures",
+    "breadcrumb": [
+      "人工智能",
+      "深度网络",
+      "网络结构"
+    ],
+    "analogy": "读一本十万字小说时，标准注意力像每读一个字都要回头核对前面所有字，开销暴涨；稀疏注意力和状态空间模型则像只翻关键批注或边读边记一页浓缩笔记，用线性代价读完长书。",
+    "workflow": {
+      "input": "超长文本、基因组、音频或长程竞技场（LRA）基准序列数据",
+      "action": "设计稀疏/线性注意力、状态空间模型（如 Mamba）或混合架构，评测记忆召回与吞吐",
+      "output": "时间/显存复杂度降至线性的序列主干网络及不同长度下的外推精度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "序列架构与算法创新",
+        "percentage": 45
+      },
+      {
+        "label": "长程基准与吞吐评测",
+        "percentage": 30
+      },
+      {
+        "label": "CUDA/Triton 硬件适配",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Neurocomputing 综述：深度学习注意力机制回顾",
+        "url": "https://openalex.org/W3146366485",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "稀疏投影注意力：面向长序列建模的高效计算框架",
+        "url": "https://openalex.org/W7162244357",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Transformer 原理",
+        "PyTorch 与 CUDA 基础",
+        "线性代数与信号处理入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "长序列训练显存占用高，通常需要 24GB–80GB 级别 GPU 或多卡支持",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "COLM"
+      ]
+    }
+  },
+  "ai-2-2-1": {
+    "nodeId": "ai-2-2-1",
+    "title": "无标签特征评估",
+    "englishTitle": "Self-Supervised Representation Evaluation",
+    "breadcrumb": [
+      "人工智能",
+      "深度网络",
+      "表征学习"
+    ],
+    "analogy": "像一个没看过教材答案、靠自己观察万物总结规律的学生，通过把同一只猫的不同角度拉近、把猫和狗推远（对比学习）练出好眼力；线性探测就是用一张极简考卷检验他学到的特征好不好用。",
+    "workflow": {
+      "input": "大规模无标注图像/文本数据集与预训练好的自监督编码器",
+      "action": "冻结主干网络执行线性探测、kNN 检索或测量表征对齐度/均匀性与坍缩秩",
+      "output": "无标签特征的下游迁移精度榜单、表征几何诊断指标及坍缩预警"
+    },
+    "researchStyle": [
+      {
+        "label": "自监督表征与几何分析",
+        "percentage": 40
+      },
+      {
+        "label": "下游探针与迁移评测",
+        "percentage": 40
+      },
+      {
+        "label": "理论互信息/光谱分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICML 2020 经典论文：视觉表征对比学习框架 SimCLR",
+        "url": "https://arxiv.org/abs/2002.05709",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Self-Supervised Learning（自监督学习）",
+        "url": "https://en.wikipedia.org/wiki/Self-supervised_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习基础",
+        "Python 与 PyTorch",
+        "线性代数与余弦相似度"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仅做线性探测单卡即可快速完成；从头预训练大规模对比模型需多卡集群",
+      "topVenues": [
+        "ICML",
+        "NeurIPS",
+        "ICLR",
+        "CVPR"
+      ]
+    }
+  },
+  "ai-2-2-2": {
+    "nodeId": "ai-2-2-2",
+    "title": "掩码重建策略",
+    "englishTitle": "Masked Image & Language Modeling",
+    "breadcrumb": [
+      "人工智能",
+      "深度网络",
+      "表征学习"
+    ],
+    "analogy": "像玩高难度“完形填空”或拼图：故意遮掉一张照片里 75% 的方块，逼着模型不能靠抄旁边像素蒙混过关，而必须真正理解“这是一只长耳朵的兔子”才能把空缺补全。",
+    "workflow": {
+      "input": "无标签图像、视频或文本序列及不同的掩码比例与采样策略（随机/块状/语义）",
+      "action": "用非对称编码器-解码器重建被遮挡的像素、词元或潜特征，并在下游任务上全量微调评测",
+      "output": "最优遮挡比例与掩码引导策略，以及预训练效率与迁移精度的对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "预训练策略与架构实验",
+        "percentage": 40
+      },
+      {
+        "label": "遮挡比例与目标消融",
+        "percentage": 45
+      },
+      {
+        "label": "重建质量与表征可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CVPR 2022 经典论文：Masked Autoencoders Are Scalable Vision Learners（MAE）",
+        "url": "https://arxiv.org/abs/2111.06377",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Autoencoder（自编码器）",
+        "url": "https://en.wikipedia.org/wiki/Autoencoder",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Vision Transformer / BERT 基础",
+        "PyTorch 训练",
+        "计算机视觉或 NLP 入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "小数据集单卡可复现；ImageNet 规模 MAE 预训练建议多张中高端 GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "NeurIPS",
+        "ICLR"
+      ]
+    }
+  },
+  "ai-3-1-1": {
+    "nodeId": "ai-3-1-1",
+    "title": "小目标检测",
+    "englishTitle": "Small Object Detection",
+    "breadcrumb": [
+      "人工智能",
+      "计算机视觉",
+      "视觉识别"
+    ],
+    "analogy": "像在千米高空拍下的航拍大图里找一辆小汽车：经过普通网络几轮缩放后，汽车早就糊成不到一个像素点；特征金字塔就像同时备好望远镜和放大镜，把浅层高清细节和深层语义拼在一起找。",
+    "workflow": {
+      "input": "航拍、遥感或交通监控等包含大量极小尺寸目标（<32×32 像素）的图像数据集",
+      "action": "改进多尺度特征金字塔、切片推理、微小框相似度度量（如 NWD）与标签分配策略",
+      "output": "在小目标子集（AP_s）上召回率与精度显著提升的检测器及漏检可视化"
+    },
+    "researchStyle": [
+      {
+        "label": "检测架构与损失改进",
+        "percentage": 40
+      },
+      {
+        "label": "多尺度/航拍基准评测",
+        "percentage": 40
+      },
+      {
+        "label": "数据增强与后处理工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE JSTARS：基于改进 YOLOv8 的遥感小目标检测算法",
+        "url": "https://openalex.org/W4389352554",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "ECCV 经典论文：SSD 单阶段多框目标检测器",
+        "url": "https://arxiv.org/abs/1512.02325",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉基础（CNN/YOLO/DETR）",
+        "PyTorch 与 MMDetection",
+        "目标检测 IoU/mAP 指标"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "高分辨率航拍图显存开销较大，建议单张 16GB–24GB GPU 及以上",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "TPAMI"
+      ]
+    }
+  },
+  "ai-3-1-2": {
+    "nodeId": "ai-3-1-2",
+    "title": "细粒度分类",
+    "englishTitle": "Fine-Grained Visual Categorization",
+    "breadcrumb": [
+      "人工智能",
+      "计算机视觉",
+      "视觉识别"
+    ],
+    "analogy": "普通分类是区分“鸟和狗”，细粒度分类则是区分“红嘴鸥和黑嘴鸥”——它们体型毛色几乎一模一样，必须学会用局部注意力死盯住嘴尖那一丁点颜色和羽毛纹路的细微差别。",
+    "workflow": {
+      "input": "类间差异极小、类内姿态变化大的细粒度图像集（如 CUB-200 鸟类、车型、花卉）",
+      "action": "结合弱监督局部部件定位、高阶特征交互、对比难例挖掘或图文提示微调放大判别细节",
+      "output": "能精准聚焦判别性局部区域的分类模型及热力图可解释性分析"
+    },
+    "researchStyle": [
+      {
+        "label": "局部注意力与表征设计",
+        "percentage": 45
+      },
+      {
+        "label": "细粒度基准对比与消融",
+        "percentage": 35
+      },
+      {
+        "label": "注意力热力图分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access：面向细粒度视觉分类的多尺度渐进互补融合网络",
+        "url": "https://openalex.org/W4285114594",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Computer Vision（计算机视觉）",
+        "url": "https://en.wikipedia.org/wiki/Computer_vision",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与 CNN/ViT",
+        "PyTorch 编程",
+        "迁移学习基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "经典细粒度数据集规模适中，单张 12GB–24GB 消费级 GPU 即可高效实验",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "TIP"
+      ]
+    }
+  },
+  "ai-3-2-1": {
+    "nodeId": "ai-3-2-1",
+    "title": "单目深度估计",
+    "englishTitle": "Monocular Depth Estimation",
+    "breadcrumb": [
+      "人工智能",
+      "计算机视觉",
+      "三维理解"
+    ],
+    "analogy": "闭上一只眼看世界时，其实没法用几何三角算清距离，但你凭常识知道“近大远小、脚踩地面、遮挡物在前”；单目深度估计就是教模型只靠一张普通照片，猜出每个像素离镜头有多远。",
+    "workflow": {
+      "input": "单张 RGB 图像（或无标注单目视频序列）及激光雷达采集的稀疏深度真值",
+      "action": "采用尺度不变损失、自监督重投影光度误差或大规模合成/真实数据混合训练估计深度图",
+      "output": "稠密的相对/度量深度图与点云重建结果，以及 AbsRel / δ1 精度评估"
+    },
+    "researchStyle": [
+      {
+        "label": "三维几何与损失建模",
+        "percentage": 50
+      },
+      {
+        "label": "跨域泛化基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "点云可视化与工程",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Sensors：用于自监督单目深度估计的联合软硬注意力机制",
+        "url": "https://openalex.org/W3206374331",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Depth Perception（深度感知）",
+        "url": "https://en.wikipedia.org/wiki/Depth_perception",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与相机投影几何",
+        "深度学习与 PyTorch",
+        "计算机视觉基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "微调或复现 NYUv2/KITTI 需单卡 GPU；大规模基础深度模型训练需多卡",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "TPAMI"
+      ]
+    }
+  },
+  "ai-3-2-2": {
+    "nodeId": "ai-3-2-2",
+    "title": "新视角合成",
+    "englishTitle": "Novel View Synthesis (NeRF & 3DGS)",
+    "breadcrumb": [
+      "人工智能",
+      "计算机视觉",
+      "三维理解"
+    ],
+    "analogy": "绕着一座雕像随便拍几十张照片，新视角合成就像把雕像原封不动搬进电脑变成可自由旋转的全息模型——NeRF 像用神经网络记住每个点的颜色密度，3D 高斯泼溅则像撒下百万颗半透明彩色棉球快速拼出逼真画面。",
+    "workflow": {
+      "input": "带相机内外参（如 COLMAP 估计）的多视角静态或动态场景照片",
+      "action": "通过可微体渲染或 3D 高斯光栅化优化场景三维表示，提升视角一致性、几何精度与渲染帧率",
+      "output": "任意新机位下的照片级渲染图像/视频及 PSNR、SSIM、FPS 指标对比"
+    },
+    "researchStyle": [
+      {
+        "label": "三维表示与渲染算法",
+        "percentage": 40
+      },
+      {
+        "label": "多视角场景评测与消融",
+        "percentage": 30
+      },
+      {
+        "label": "CUDA 光栅化与工程",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "动态场景下 3D 高斯泼溅与 NeRF 的新视角合成主观质量评估",
+        "url": "https://arxiv.org/abs/2501.08072",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Neural Radiance Field（神经辐射场 NeRF）",
+        "url": "https://en.wikipedia.org/wiki/Neural_radiance_field",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与立体几何",
+        "计算机图形学基础",
+        "PyTorch 与 COLMAP/CUDA 入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单个 3DGS 场景在 24GB GPU 上几分钟即可训练；大规模城市场景需更大显存",
+      "topVenues": [
+        "SIGGRAPH",
+        "CVPR",
+        "ICCV",
+        "ECCV"
+      ]
+    }
+  },
+  "ai-4-1-1": {
+    "nodeId": "ai-4-1-1",
+    "title": "中文实体消歧",
+    "englishTitle": "Chinese Entity Disambiguation",
+    "breadcrumb": [
+      "人工智能",
+      "自然语言处理",
+      "语言理解"
+    ],
+    "analogy": "看到句子里的“苹果”，它既可能是水果、科技公司，也可能是老电影；中文实体消歧没有空格分词帮忙，更得结合前后文线索（如“发布会”还是“榨汁”），把它精准链接到百科里唯一对应的词条。",
+    "workflow": {
+      "input": "包含歧义实体指称的中文句子与外部知识库（如维基/百度百科）候选实体卡片",
+      "action": "通过双塔召回候选实体，再用交叉编码器或大模型对比上下文与实体描述完成精排消歧",
+      "output": "每个实体指称对应的唯一知识库 ID 及链接准确率（Accuracy / Micro-F1）"
+    },
+    "researchStyle": [
+      {
+        "label": "上下文编码与排序模型",
+        "percentage": 40
+      },
+      {
+        "label": "中文消歧基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "知识库索引与预处理",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SIGIR 经典论文：基于图的网页文本集体实体链接方法",
+        "url": "https://openalex.org/W2085337304",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "Entropy 综述：面向维基百科实体的词义消歧与实体链接方法",
+        "url": "https://openalex.org/W7130418637",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与中文 NLP 基础",
+        "信息检索与双塔/交叉编码器",
+        "PyTorch/HuggingFace"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张 16GB/24GB GPU 即可微调 BERT/BGE 或中小参数中文大模型",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "NAACL",
+        "COLING"
+      ]
+    }
+  },
+  "ai-4-1-2": {
+    "nodeId": "ai-4-1-2",
+    "title": "跨句关系抽取",
+    "englishTitle": "Document-Level Relation Extraction",
+    "breadcrumb": [
+      "人工智能",
+      "自然语言处理",
+      "语言理解"
+    ],
+    "analogy": "像看侦探小说拼线索：第一段说“张三创立了星火公司”，第五段说“该公司总部设在杭州”，单看哪一句都不知道，必须把跨越多段的指代和证据句连成一张图，才能推出“张三创办的企业位于杭州”。",
+    "workflow": {
+      "input": "包含多个实体及其共指指称的长篇文档（如新闻、生物医学论文）",
+      "action": "构建文档级实体图或局部上下文池化，联合预测所有实体对的语义关系并定位支撑证据句",
+      "output": "文档级三元组知识列表、对应证据句索引及 Ign-F1 / Evidence-F1 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "图推理与注意力架构",
+        "percentage": 45
+      },
+      {
+        "label": "长文档基准评测与分析",
+        "percentage": 35
+      },
+      {
+        "label": "证据可解释性验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "结合跨句语义的依存增强图聚合文档级关系抽取网络",
+        "url": "https://openalex.org/W4409572792",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Relationship Extraction（关系抽取）",
+        "url": "https://en.wikipedia.org/wiki/Relationship_extraction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NLP 与信息抽取基础",
+        "PyTorch 与 Transformer",
+        "图神经网络入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "DocRED 等经典数据集在单张 16GB/24GB GPU 上即可流畅训练",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "AAAI",
+        "NAACL"
+      ]
+    }
+  },
+  "ai-4-2-1": {
+    "nodeId": "ai-4-2-1",
+    "title": "摘要事实一致性",
+    "englishTitle": "Factual Consistency in Summarization",
+    "breadcrumb": [
+      "人工智能",
+      "自然语言处理",
+      "语言生成"
+    ],
+    "analogy": "请助手把一篇长报道浓缩成三句话，结果他顺手把“下跌 3%”写成了“上涨 3%”，或者把甲公司的事安在了乙公司头上；这项研究就像严谨的事实核查编辑，逐句核对摘要有没有脱离原文瞎编。",
+    "workflow": {
+      "input": "原始长文档与模型生成的候选摘要文本",
+      "action": "结合自然语言推断（NLI）、原子事实拆解、问答核对或实体对齐评估并修正事实幻觉",
+      "output": "摘要事实一致性得分、具体矛盾片段定位及与人类标注的相关系数"
+    },
+    "researchStyle": [
+      {
+        "label": "自动化核查指标与模型",
+        "percentage": 40
+      },
+      {
+        "label": "人工幻觉标注与相关性",
+        "percentage": 40
+      },
+      {
+        "label": "事实增强解码与后编辑",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TACL 2022 论文：基于 NLI 的摘要事实不一致检测（SummaC）",
+        "url": "https://arxiv.org/abs/2111.09525",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automatic Summarization（自动文本摘要）",
+        "url": "https://en.wikipedia.org/wiki/Automatic_summarization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NLP 与文本生成基础",
+        "NLI 与问答任务概念",
+        "相关系数（Spearman/Pearson）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用单卡 GPU 跑 NLI 核查器或调用 LLM API 做原子事实验证",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "TACL",
+        "NAACL"
+      ]
+    }
+  },
+  "ai-4-2-2": {
+    "nodeId": "ai-4-2-2",
+    "title": "低资源翻译",
+    "englishTitle": "Low-Resource Machine Translation",
+    "breadcrumb": [
+      "人工智能",
+      "自然语言处理",
+      "语言生成"
+    ],
+    "analogy": "教模型翻英汉有上亿句双语对照教材，但翻濒危小语种可能只有几千句；低资源翻译就像先靠亲戚语种（多语言迁移）找语感，再把单语文章“倒翻回去”自造练习题（回译）硬啃下来。",
+    "workflow": {
+      "input": "稀缺的双语平行句对、丰富的单语语料及相近高资源语言的多语言预训练模型",
+      "action": "应用迭代回译、跨语言词表共享、词典引导或参数高效适配缓解过拟合与语种干扰",
+      "output": "低资源语向上的译文质量提升（BLEU / chrF++ / COMET）及罕见词翻译分析"
+    },
+    "researchStyle": [
+      {
+        "label": "数据增强与跨语言迁移",
+        "percentage": 40
+      },
+      {
+        "label": "多语种评测与错误分析",
+        "percentage": 40
+      },
+      {
+        "label": "语料清洗与分词工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access 综述：低资源神经机器翻译系统文献回顾",
+        "url": "https://openalex.org/W4388953014",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "ICLR 经典论文：基于联合对齐与翻译的神经机器翻译（Bahdanau）",
+        "url": "https://arxiv.org/abs/1409.0473",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器翻译与 Seq2Seq/Transformer",
+        "Python 与 HuggingFace/Fairseq",
+        "翻译评测指标（BLEU/chrF）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "微调 NLLB/mBART 等开源多语模型单张 24GB GPU 即可胜任",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "WMT",
+        "TACL"
+      ]
+    }
+  },
+  "ai-5-1-1": {
+    "nodeId": "ai-5-1-1",
+    "title": "领域微调效率",
+    "englishTitle": "Parameter-Efficient Fine-Tuning (PEFT / LoRA)",
+    "breadcrumb": [
+      "人工智能",
+      "大语言模型",
+      "训练与适配"
+    ],
+    "analogy": "把通用大模型变成懂医疗或法律的专家，全量微调像重新装修整栋摩天大楼的承重墙；LoRA 则像只在墙外挂几块可拆卸的低秩“专业功能板”，不到 1% 的参数改动就能省下大半显存。",
+    "workflow": {
+      "input": "预训练大语言模型权重与特定垂直领域的指令/问答微调数据集",
+      "action": "冻结主干权重，对比不同 LoRA 秩选择、插入位置、量化微调（QLoRA）与初始化方法",
+      "output": "显存与算力开销骤降的轻量适配器权重及“性能-显存-遗忘率”权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "高效适配算法与秩分析",
+        "percentage": 45
+      },
+      {
+        "label": "下游基准与消融评测",
+        "percentage": 35
+      },
+      {
+        "label": "显存与吞吐系统测量",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICLR 2022 经典论文：大语言模型低秩适配 LoRA",
+        "url": "https://arxiv.org/abs/2106.09685",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fine-tuning（深度学习微调）",
+        "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Transformer 与大模型基础",
+        "线性代数（矩阵低秩分解）",
+        "PyTorch 与 PEFT/LLaMA-Factory"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "借助 QLoRA，单张 24GB 显卡即可微调 7B–14B 开源大模型",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ACL",
+        "EMNLP"
+      ]
+    }
+  },
+  "ai-5-1-2": {
+    "nodeId": "ai-5-1-2",
+    "title": "偏好对齐评估",
+    "englishTitle": "Preference Alignment & Bias Evaluation",
+    "breadcrumb": [
+      "人工智能",
+      "大语言模型",
+      "训练与适配"
+    ],
+    "analogy": "用人类偏好（DPO/RLHF）调教大模型，有时模型会学会“讨好裁判”的小聪明——哪怕内容空洞，只要把回答写得又长又客气、排版带项目符号就能拿高分；评估就是要揪出这种长度偏差和表面讨好。",
+    "workflow": {
+      "input": "经 RLHF/DPO 等对齐算法训练的模型、成对人类偏好数据及裁判模型（LLM-as-a-Judge）",
+      "action": "控制回答长度与格式变量，执行成对胜率检验、去偏正则化训练并测量对齐税",
+      "output": "去长度偏差的真实胜率榜单、对齐算法优劣对比及奖励黑客（Reward Hacking）诊断"
+    },
+    "researchStyle": [
+      {
+        "label": "对齐目标与去偏算法",
+        "percentage": 40
+      },
+      {
+        "label": "严格受控评测与标注",
+        "percentage": 45
+      },
+      {
+        "label": "奖励模型与泛化分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2023 经典论文：Direct Preference Optimization（DPO）",
+        "url": "https://arxiv.org/abs/2305.18290",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "代表论文：Fine-Tuning Language Models from Human Preferences",
+        "url": "https://arxiv.org/abs/1909.08593",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "大语言模型微调基础",
+        "概率统计与逻辑回归",
+        "RLHF / DPO 核心概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "7B 级 DPO 训练建议 1–4 张 24GB–80GB GPU；评测可结合 API 裁判",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "ICML",
+        "COLM"
+      ]
+    }
+  },
+  "ai-5-2-1": {
+    "nodeId": "ai-5-2-1",
+    "title": "分块策略比较",
+    "englishTitle": "Document Chunking Strategies for RAG",
+    "breadcrumb": [
+      "人工智能",
+      "大语言模型",
+      "检索增强"
+    ],
+    "analogy": "把一本厚书剪成小卡片方便检索：按固定字数硬剪可能把一句关键结论劈成两半；剪太长又混进一堆无关废话干扰模型。比较分块策略就是在找最顺手、最不割裂语义的“剪纸刀法”。",
+    "workflow": {
+      "input": "多领域长文档语料库（技术手册、论文、财报）与对应问答及标准证据片段",
+      "action": "固定总检索字数预算，对比固定长度、滑动重叠、层次结构与语义切分对召回和问答的影响",
+      "output": "各分块策略在不同文档类型下的证据召回率、生成准确率与索引开销对比表"
+    },
+    "researchStyle": [
+      {
+        "label": "检索增强对照实验",
+        "percentage": 50
+      },
+      {
+        "label": "语义切分算法与管线",
+        "percentage": 35
+      },
+      {
+        "label": "错误案例与边界分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2020 经典论文：面向知识密集型 NLP 任务的检索增强生成（RAG）",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Retrieval-Augmented Generation（检索增强生成）",
+        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 编程",
+        "信息检索（BM25/向量检索）",
+        "RAG 基本流程与 LLM API"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "结合开源 Embedding 模型与云端 LLM API，普通笔记本即可完整跑通",
+      "topVenues": [
+        "EMNLP",
+        "ACL",
+        "SIGIR",
+        "CIKM"
+      ]
+    }
+  },
+  "ai-5-2-2": {
+    "nodeId": "ai-5-2-2",
+    "title": "引文可信度评测",
+    "englishTitle": "Citation Faithfulness & Attribution Evaluation",
+    "breadcrumb": [
+      "人工智能",
+      "大语言模型",
+      "检索增强"
+    ],
+    "analogy": "像老师检查学生论文里的参考文献：有些学生虽然在句尾标了 “[1]”，但翻开文献 [1] 一看，里面根本没提这件事或者意思完全相反；这项研究专门核查 AI 标出的每一个引用是不是真凭实据。",
+    "workflow": {
+      "input": "检索增强生成系统输出的带角标回答文本及其引用的原始证据段落集合",
+      "action": "将回答拆解为独立声明，利用 NLI 或细粒度核验器分别计算引用召回率（有无漏引）与精确率（有无乱引）",
+      "output": "系统引文精确率/召回率评分、虚假引用错误分类及可归因生成改进方法"
+    },
+    "researchStyle": [
+      {
+        "label": "归因评测与基准构建",
+        "percentage": 45
+      },
+      {
+        "label": "细粒度证据对齐算法",
+        "percentage": 30
+      },
+      {
+        "label": "人工抽检与一致性验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "科学写作中 ChatGPT 参考文献的 AI 幻觉现象实证调查",
+        "url": "https://openalex.org/W4364363895",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hallucination（人工智能幻觉）",
+        "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NLP 与 RAG 基础",
+        "自然语言推断（NLI）概念",
+        "Python 与评测指标设计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用单张 GPU 运行开源 NLI 模型或直接调用 API 完成批量评测",
+      "topVenues": [
+        "ACL",
+        "EMNLP",
+        "NAACL",
+        "SIGIR"
+      ]
+    }
+  },
+  "ai-6-1-1": {
+    "nodeId": "ai-6-1-1",
+    "title": "少步采样误差",
+    "englishTitle": "Few-Step Diffusion Sampling & Distillation",
+    "breadcrumb": [
+      "人工智能",
+      "生成模型",
+      "扩散过程"
+    ],
+    "analogy": "标准扩散模型画一张图要像下山走 50 步小碎步，每步微调去噪；少步采样想把它压缩成 1 到 4 步“大跨步”，研究如何设计高阶求解器和蒸馏方法，才不会因为步子迈太大把画面画糊或画歪。",
+    "workflow": {
+      "input": "预训练扩散/流匹配模型、随机噪声与不同的采样步数及噪声调度表",
+      "action": "推导高阶 ODE 数值求解器（如 DPM-Solver）或进行一致性蒸馏，量化截断与离散化误差",
+      "output": "1–8 步即可生成高清样本的加速采样器及 FID/CLIP Score 与步数权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "数值 ODE/SDE 与蒸馏",
+        "percentage": 50
+      },
+      {
+        "label": "生成质量与速度评测",
+        "percentage": 35
+      },
+      {
+        "label": "概率流理论推导",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "代表论文：支持单步与少步采样的一致性模型 Consistency Models",
+        "url": "https://arxiv.org/abs/2303.01469",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "EMPURPLE：重新思考少步扩散蒸馏中超越反向 KL 的多样性损失",
+        "url": "https://openalex.org/W7221119632",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与微积分/微分方程",
+        "扩散模型（DDPM/Flow Matching）原理",
+        "PyTorch"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "设计免训练采样器单卡可测；大规模文生图一致性蒸馏需多张 40GB/80GB GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "ICML",
+        "CVPR"
+      ]
+    }
+  },
+  "ai-6-1-2": {
+    "nodeId": "ai-6-1-2",
+    "title": "条件生成控制",
+    "englishTitle": "Controllable Diffusion Generation",
+    "breadcrumb": [
+      "人工智能",
+      "生成模型",
+      "扩散过程"
+    ],
+    "analogy": "给 AI 画家下指令时，引导强度调太低它就放飞自我不听指挥，调太高又画面僵硬、千篇一律且色彩过曝；条件控制就是给画家配上线稿、姿态草图和精准的“听话度旋钮”，兼顾听话与自然多样。",
+    "workflow": {
+      "input": "预训练扩散模型及文本、边缘图、深度图、人体姿态等多模态控制条件",
+      "action": "调节无分类器引导（CFG）策略、接入 ControlNet 等轻量旁路模块并平衡保真与多样性",
+      "output": "精准服从空间/语义条件的生成结果及“对齐度-多样性-伪影”帕累托前沿"
+    },
+    "researchStyle": [
+      {
+        "label": "引导策略与控制模块",
+        "percentage": 45
+      },
+      {
+        "label": "多维生成质量评测",
+        "percentage": 35
+      },
+      {
+        "label": "视觉对比与用户调研",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2025 论文：面向扩散与流模型的熵校正引导机制",
+        "url": "https://arxiv.org/abs/2504.13987",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：扩散模型（Diffusion Model）",
+        "url": "https://zh.wikipedia.org/wiki/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "扩散模型与 Cross-Attention",
+        "PyTorch 与 Diffusers 库",
+        "图像生成评测指标（FID/CLIP）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "推理端免训练引导单卡 16GB/24GB 可做；微调 ControlNet 需 1–4 张中高端 GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "NeurIPS",
+        "SIGGRAPH"
+      ]
+    }
+  },
+  "ai-6-2-1": {
+    "nodeId": "ai-6-2-1",
+    "title": "潜空间解耦",
+    "englishTitle": "Disentangled Representation Learning",
+    "breadcrumb": [
+      "人工智能",
+      "生成模型",
+      "潜变量模型"
+    ],
+    "analogy": "好比给修图软件设计独立的滑块：拉动“光照”只变亮暗，拉动“微笑”只动嘴角，拉动“眼镜”只换镜框，互不串台；如果没解耦，拉一下“微笑”可能连发型和背景颜色都跟着乱变。",
+    "workflow": {
+      "input": "包含多个独立底层变化因子的数据集（如 dSprites、3DShapes）与变分自编码器（VAE）",
+      "action": "通过调节 KL 权重（β-VAE）、互信息惩罚或弱监督成对约束，分离各潜变量维度语义",
+      "output": "可独立操控单因子的潜空间表示及 MIG/DCI 解耦度与重建质量权衡指标"
+    },
+    "researchStyle": [
+      {
+        "label": "概率图与信息论建模",
+        "percentage": 50
+      },
+      {
+        "label": "解耦指标与可控遍历",
+        "percentage": 30
+      },
+      {
+        "label": "可识别性理论证明",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "L-VAE：带可学习 β 参数的解耦表征变分自编码器",
+        "url": "https://arxiv.org/abs/2507.02619",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：变分自编码器（VAE）",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8F%98%E5%88%86%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与变分推断基础",
+        "信息论（KL 散度/互信息）",
+        "PyTorch 与 VAE 实现"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典合成解耦基准数据集轻量，单张入门级 GPU 即可快速迭代",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "AISTATS"
+      ]
+    }
+  },
+  "ai-6-2-2": {
+    "nodeId": "ai-6-2-2",
+    "title": "离散表征利用率",
+    "englishTitle": "Discrete Tokenization & Codebook Utilization",
+    "breadcrumb": [
+      "人工智能",
+      "生成模型",
+      "潜变量模型"
+    ],
+    "analogy": "像给图像配一本有 8192 个常用汉字的字典（VQ-VAE 码本），结果模型偷懒反复只用其中 50 个字去拼所有照片，剩下八千多个字全积灰闲置（码本坍缩），导致画质粗糙、词汇量浪费。",
+    "workflow": {
+      "input": "图像/音频/视频数据与向量量化自编码器（VQ-VAE/VQGAN）的码本参数",
+      "action": "监测码本激活率与困惑度，采用死码重置、余弦归一化、无查找量化（LFQ）或旋转技巧",
+      "output": "接近 100% 利用率的高容量离散分词器及 rFID 重建保真度提升报告"
+    },
+    "researchStyle": [
+      {
+        "label": "量化机制与优化技巧",
+        "percentage": 50
+      },
+      {
+        "label": "大规模重建与扩容评测",
+        "percentage": 35
+      },
+      {
+        "label": "梯度估计理论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2017 经典论文：Neural Discrete Representation Learning（VQ-VAE）",
+        "url": "https://arxiv.org/abs/1711.00937",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：向量量化（Vector Quantization）",
+        "url": "https://zh.wikipedia.org/wiki/%E5%90%91%E9%87%8F%E9%87%8F%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与自编码器",
+        "PyTorch 与直通估计器（STE）",
+        "生成模型基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "小图像单卡可验证；ImageNet 高分辨率大码本分词器训练需多卡 GPU",
+      "topVenues": [
+        "ICLR",
+        "CVPR",
+        "NeurIPS",
+        "ICML"
+      ]
+    }
+  },
+  "ai-7-1-1": {
+    "nodeId": "ai-7-1-1",
+    "title": "图文细粒度匹配",
+    "englishTitle": "Fine-Grained Image-Text Matching",
+    "breadcrumb": [
+      "人工智能",
+      "多模态智能",
+      "模态对齐"
+    ],
+    "analogy": "粗粒度匹配只分得清“猫和狗”，细粒度匹配则要分清“穿着红毛衣的猫坐在蓝沙发左边”和“穿着蓝毛衣的猫坐在红沙发右边”，必须把句子里的每个修饰词和画面里的局部区域一一对上号。",
+    "workflow": {
+      "input": "图文配对数据集及故意调换属性、关系或方位的难负样本文本/图像",
+      "action": "提取区域/词元级特征并引入跨模态注意力或组合性难负样本对比学习强化细粒度区分",
+      "output": "对属性绑定与空间关系敏感的图文匹配模型及检索 Recall@K 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "跨模态对齐与难例挖掘",
+        "percentage": 45
+      },
+      {
+        "label": "组合性基准评测与消融",
+        "percentage": 35
+      },
+      {
+        "label": "区域-词元注意力可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CVPR 2023 论文：对比语言-图像学习的可复现缩放律（OpenCLIP）",
+        "url": "https://arxiv.org/abs/2212.07143",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Contrastive Language–Image Pre-training（CLIP）",
+        "url": "https://en.wikipedia.org/wiki/Contrastive_language%E2%80%93image_pre-training",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "视觉与 NLP 基础（CLIP）",
+        "对比学习与 InfoNCE",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "在 COCO/Flickr30K 上微调 CLIP 类模型单张 24GB GPU 即可胜任",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ACL",
+        "NeurIPS"
+      ]
+    }
+  },
+  "ai-7-1-2": {
+    "nodeId": "ai-7-1-2",
+    "title": "音画同步判别",
+    "englishTitle": "Audio-Visual Synchronization",
+    "breadcrumb": [
+      "人工智能",
+      "多模态智能",
+      "模态对齐"
+    ],
+    "analogy": "看配音错位的电影时，哪怕声音只比嘴型慢了 0.2 秒你都会觉得别扭；音画同步判别就是训练模型同时盯着唇动/敲击动作和声波频谱，精准测出声画之间有没有时间偏移、差了多少毫秒。",
+    "workflow": {
+      "input": "包含说话、乐器演奏或物理碰撞的视频帧序列与对应音频波形/梅尔频谱",
+      "action": "人工构造时间偏移负样本，用跨模态时空注意力预测声画对齐偏移量或同步概率",
+      "output": "声画延迟偏移估计值、唇音同步误差（LSE）及错位视频自动校正方案"
+    },
+    "researchStyle": [
+      {
+        "label": "音视频时空表征建模",
+        "percentage": 40
+      },
+      {
+        "label": "偏移检测与跨场景评测",
+        "percentage": 40
+      },
+      {
+        "label": "视听预处理与解码工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICSIP 论文：基于优化音频特征的音画同步检测",
+        "url": "https://openalex.org/W2909343056",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Audio-to-Video Synchronization（音画同步）",
+        "url": "https://en.wikipedia.org/wiki/Audio-to-video_synchronization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号处理基础（梅尔频谱/STFT）",
+        "PyTorch 与音视频处理",
+        "多模态注意力机制"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "视频解码和存储开销较大，建议配备大容量 SSD 与 1–2 张 24GB GPU",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "INTERSPEECH",
+        "ICASSP"
+      ]
+    }
+  },
+  "ai-7-2-1": {
+    "nodeId": "ai-7-2-1",
+    "title": "图表问答",
+    "englishTitle": "Chart Question Answering (ChartQA)",
+    "breadcrumb": [
+      "人工智能",
+      "多模态智能",
+      "联合推理"
+    ],
+    "analogy": "像考公务员行测的资料分析题：面对一张密密麻麻的折线图和柱状图，模型不能只瞎猜大概趋势，得先精准定位图例、读出具体坐标刻度数值，再做加减乘除和同比环比推理。",
+    "workflow": {
+      "input": "科研论文、财报中的柱状图/折线图/饼图图像及需要数值推理的自然语言问题",
+      "action": "结合高分辨率视觉编码、底层数据表抽取或代码/工具执行，完成视觉定位与精确计算",
+      "output": "准确的数值或分析型回答及与图表元素绑定的中间数据表/推理步骤"
+    },
+    "researchStyle": [
+      {
+        "label": "多模态微调与工具增强",
+        "percentage": 40
+      },
+      {
+        "label": "图表数据合成与评测",
+        "percentage": 40
+      },
+      {
+        "label": "视觉定位与OCR分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACL 2022 论文：图表视觉与逻辑推理问答基准 ChartQA",
+        "url": "https://arxiv.org/abs/2203.10244",
+        "tag": "基准论文"
+      },
+      {
+        "type": "paper",
+        "title": "面向科学图表推理的树搜索引导算法",
+        "url": "https://openalex.org/W4413698536",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "视觉-语言模型（VLM）基础",
+        "Python 与 Matplotlib（数据合成）",
+        "OCR 与文档理解入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "评测或微调 7B 级开源 VLM 需单张 24GB GPU，也可结合商用多模态 API",
+      "topVenues": [
+        "ACL",
+        "CVPR",
+        "EMNLP",
+        "ICDAR"
+      ]
+    }
+  },
+  "ai-7-2-2": {
+    "nodeId": "ai-7-2-2",
+    "title": "长视频问答",
+    "englishTitle": "Long-Form Video Question Answering",
+    "breadcrumb": [
+      "人工智能",
+      "多模态智能",
+      "联合推理"
+    ],
+    "analogy": "要回答一部两小时电影里“主角第一次见到猫时手里拿了什么”，不可能每秒截 30 张图全塞进模型；长视频问答就像先快进扫出关键帧和时间戳，再把那几秒倒回去放大细看并作答。",
+    "workflow": {
+      "input": "数十分钟至数小时的长视频、可选字幕轨及涉及跨时段因果关系的用户问题",
+      "action": "设计自适应关键帧采样、分层记忆压缩或时序检索机制，定位证据片段并做联合推理",
+      "output": "带起止时间戳证据的问答结果及在有限视觉词元预算下的准确率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "关键帧检索与记忆压缩",
+        "percentage": 40
+      },
+      {
+        "label": "长视频基准评测与消融",
+        "percentage": 40
+      },
+      {
+        "label": "视频解码与推理加速",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access：SLICE——面向长视频理解的高效免微调关键帧采样框架",
+        "url": "https://openalex.org/W7148238585",
+        "tag": "最新研究"
+      },
+      {
+        "type": "paper",
+        "title": "ETR：面向条件视频问答的以事件为中心的时序推理",
+        "url": "https://openalex.org/W7134198772",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "多模态大模型基础",
+        "Python 与视频解码（Decord/OpenCV）",
+        "信息检索与时序建模"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "长视频存储占数百 GB，多帧视觉词元推理建议 24GB–80GB 显卡",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "NeurIPS",
+        "ACL"
+      ]
+    }
+  },
+  "ai-8-1-1": {
+    "nodeId": "ai-8-1-1",
+    "title": "稀疏奖励探索",
+    "englishTitle": "Exploration under Sparse Rewards",
+    "breadcrumb": [
+      "人工智能",
+      "强化学习",
+      "策略学习"
+    ],
+    "analogy": "像玩一款超难的闯关游戏，只有走完一百步拿钥匙开宝箱才会加 1 分，前面九十九步全显示 0 分；探索算法就像给智能体装上“好奇心”，每到达一个没见过的新房间就发一颗内在糖果鼓励它继续往前走。",
+    "workflow": {
+      "input": "仅在终点或极少数状态给出反馈的强化学习环境（如蒙特祖玛的复仇、迷宫）",
+      "action": "引入基于计数、预测误差（RND）或信息增益的内在奖励，提升状态空间覆盖率",
+      "output": "能在零外在反馈初期自主解锁关键路径的策略及状态覆盖/回报学习曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "探索激励与算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "多随机种子仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "样本复杂度理论分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2016 论文：融合时间抽象与内在动机的分层深度强化学习",
+        "url": "https://arxiv.org/abs/1604.06057",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "Entropy 综述：信息论视角下的强化学习内在动机",
+        "url": "https://arxiv.org/abs/1908.06976",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习基础（MDP/PPO/DQN）",
+        "概率统计与信息论",
+        "Python 与 Gymnasium/PyTorch"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "需并行仿真与多随机种子跑实验，多核 CPU 搭配单张 GPU 即可入门",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "AAMAS"
+      ]
+    }
+  },
+  "ai-8-1-2": {
+    "nodeId": "ai-8-1-2",
+    "title": "连续动作优化",
+    "englishTitle": "Continuous Control Policy Optimization",
+    "breadcrumb": [
+      "人工智能",
+      "强化学习",
+      "策略学习"
+    ],
+    "analogy": "下棋只需在有限格子里选一步，而教机器狗走路或开赛车需要每秒微调十几个关节的力矩和方向盘角度（连续实数）；这类研究专门解决如何在平滑的动作空间里又稳又省样本量地练出好动作。",
+    "workflow": {
+      "input": "高维连续状态与动作的物理仿真环境（如 MuJoCo、DeepMind Control）",
+      "action": "优化 Actor-Critic 架构、策略梯度裁剪（PPO）、最大熵目标（SAC）或高更新数据比（UTD）",
+      "output": "样本效率高、训练方差小的连续控制策略及各任务归一化得分曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "策略优化算法与稳定性",
+        "percentage": 50
+      },
+      {
+        "label": "物理仿真基准多轮评测",
+        "percentage": 35
+      },
+      {
+        "label": "函数逼近理论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：近端策略优化算法（PPO）",
+        "url": "https://arxiv.org/abs/1707.06347",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Proximal Policy Optimization（近端策略优化）",
+        "url": "https://en.wikipedia.org/wiki/Proximal_policy_optimization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习（策略梯度/Actor-Critic）",
+        "微积分与概率分布",
+        "MuJoCo/Isaac Gym 与 PyTorch"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "MuJoCo 经典基准单卡 GPU 或多核 CPU 几小时内即可跑出结果",
+      "topVenues": [
+        "ICML",
+        "NeurIPS",
+        "ICLR",
+        "CoRL"
+      ]
+    }
+  },
+  "ai-8-2-1": {
+    "nodeId": "ai-8-2-1",
+    "title": "离线价值高估",
+    "englishTitle": "Offline RL & Value Overestimation",
+    "breadcrumb": [
+      "人工智能",
+      "强化学习",
+      "离线与多智能体"
+    ],
+    "analogy": "不允许上路试驾，只能靠看别人的历史行车录像学开车；一旦模型脑补出一个录像里从未出现过的奇怪动作（分布外动作），它容易盲目自信地觉得这一招分超高；保守学习就是逼它对没见过的动作留三分警惕。",
+    "workflow": {
+      "input": "固定不变的历史交互轨迹数据集（如 D4RL），训练期间禁止与环境交互",
+      "action": "采用保守 Q 学习（CQL）、隐式 Q 学习（IQL）或策略行为约束抑制分布外动作价值高估",
+      "output": "在仅靠静态日志条件下超越原始行为策略的稳健策略及 Q 值校准对比"
+    },
+    "researchStyle": [
+      {
+        "label": "悲观估计与约束算法",
+        "percentage": 50
+      },
+      {
+        "label": "D4RL 离线基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "分布偏移理论界推导",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2020 经典论文：离线强化学习保守 Q 学习（CQL）",
+        "url": "https://arxiv.org/abs/2006.04779",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "利用 Q 学习正则化决策 Transformer 缓解离线 RL 分布偏移",
+        "url": "https://openalex.org/W7154097624",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习（Q-learning/Bellman 方程）",
+        "分布偏移概念",
+        "PyTorch 与 D4RL"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "离线训练无需频繁物理仿真，单张消费级 GPU 即可高效完成 D4RL 对比",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "CoRL"
+      ]
+    }
+  },
+  "ai-8-2-2": {
+    "nodeId": "ai-8-2-2",
+    "title": "合作任务分工",
+    "englishTitle": "Cooperative Multi-Agent RL & Credit Assignment",
+    "breadcrumb": [
+      "人工智能",
+      "强化学习",
+      "离线与多智能体"
+    ],
+    "analogy": "像一支五人篮球队赢了球，裁判只发一个团队总分，如果不搞清楚“谁传的好球、谁一直在场边摸鱼”（信用分配），大家就容易吃大锅饭；价值分解就是把总功劳合理拆解到每个队员的默契配合上。",
+    "workflow": {
+      "input": "多智能体协同仿真环境（如星际争霸微操 SMAC、多机器人协作）与全局团队奖励",
+      "action": "采用集中训练分散执行（CTDE）、价值分解（QMIX/VDN）或反事实基线实现信用分配与角色分工",
+      "output": "无需全局通信即可默契配合的分散式策略及胜率/角色专业化演化分析"
+    },
+    "researchStyle": [
+      {
+        "label": "多智能体博弈与分解算法",
+        "percentage": 45
+      },
+      {
+        "label": "协同环境大规模评测",
+        "percentage": 35
+      },
+      {
+        "label": "行为涌现与分工可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICML 2018 经典论文：深度多智能体单调价值函数分解（QMIX）",
+        "url": "https://arxiv.org/abs/1803.11485",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-Agent Reinforcement Learning（多智能体强化学习）",
+        "url": "https://en.wikipedia.org/wiki/Multi-agent_reinforcement_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "强化学习基础",
+        "基础博弈论与协作概念",
+        "PyTorch 与 PyMARL"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "SMAC/MPE 等标准环境多核 CPU 加单张 GPU 即可运行",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "AAMAS"
+      ]
+    }
+  },
+  "ai-9-1-1": {
+    "nodeId": "ai-9-1-1",
+    "title": "缺失关系补全",
+    "englishTitle": "Knowledge Graph Completion",
+    "breadcrumb": [
+      "人工智能",
+      "知识与推理",
+      "知识图谱"
+    ],
+    "analogy": "现实中的百科知识图谱总有漏网之鱼：它知道“居里夫人出生在华沙”和“华沙是波兰首都”，却忘了连上“国籍是波兰”这条线；补全研究就是把实体和关系映到几何空间里，顺藤摸瓜猜出漏掉的连线。",
+    "workflow": {
+      "input": "不完整的知识图谱三元组集合（如 FB15k-237、WN18RR）及待查询缺项",
+      "action": "训练知识图谱嵌入（TransE/RotatE）、图神经网络或子图推理模型对候选实体打分排序",
+      "output": "高置信度的补全候选三元组及 MRR（平均倒数排名）、Hits@1/3/10 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "几何嵌入与图推理模型",
+        "percentage": 45
+      },
+      {
+        "label": "链接预测基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "关系模式表达能力证明",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EMNLP 2025 论文：Less Is MuRE——重审浅层知识图谱嵌入",
+        "url": "https://openalex.org/W4416036433",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：知识图谱（Knowledge Graph）",
+        "url": "https://zh.wikipedia.org/wiki/%E7%9F%A5%E8%AD%98%E5%9C%96%E8%AD%9C",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与线性代数",
+        "深度学习与 PyTorch",
+        "知识图谱基本概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典静态基准数据集轻量，单张入门级 GPU 即可快速跑完实验",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "WWW",
+        "KDD"
+      ]
+    }
+  },
+  "ai-9-1-2": {
+    "nodeId": "ai-9-1-2",
+    "title": "时序事实更新",
+    "englishTitle": "Temporal Knowledge Graph Reasoning",
+    "breadcrumb": [
+      "人工智能",
+      "知识与推理",
+      "知识图谱"
+    ],
+    "analogy": "很多事实是有“保质期”的——例如“某球员效力于某俱乐部”只在 2018 到 2022 年成立；时序知识图谱给每条关系贴上时间戳和有效区间，防止模型把早已过期的旧闻当成今天的现状来回答。",
+    "workflow": {
+      "input": "带时间戳或起止有效区间的四元组事件流（如 ICEWS、GDELT、Wikidata 时序版）",
+      "action": "融合时间编码与动态图演化机制，完成历史缺失插值、未来事件外推及冲突旧事实失效更新",
+      "output": "随时间动态演化的关系预测排序及不同时间跨度下的准确率评估"
+    },
+    "researchStyle": [
+      {
+        "label": "动态图与时间编码建模",
+        "percentage": 45
+      },
+      {
+        "label": "历史外推基准严格评测",
+        "percentage": 35
+      },
+      {
+        "label": "时序冲突与一致性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACM Computing Surveys 综述：Knowledge Graphs（含时序推理）",
+        "url": "https://arxiv.org/abs/2003.02320",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "Temporal-LLM-KGC：大模型知识图谱补全中时序证据的诊断研究",
+        "url": "https://openalex.org/W7225783515",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "知识图谱与图神经网络",
+        "时间序列与位置编码",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张 16GB/24GB GPU 即可完成常规时序知识图谱基准训练",
+      "topVenues": [
+        "WWW",
+        "ACL",
+        "EMNLP",
+        "SIGIR"
+      ]
+    }
+  },
+  "ai-9-2-1": {
+    "nodeId": "ai-9-2-1",
+    "title": "规则归纳",
+    "englishTitle": "Neuro-Symbolic Rule Induction",
+    "breadcrumb": [
+      "人工智能",
+      "知识与推理",
+      "逻辑推理"
+    ],
+    "analogy": "深度学习像凭直觉认出“这是爷爷”，却说不出为什么；规则归纳则像从大量家谱例子里自己总结出一条人人都看得懂的铁律：“如果 A 是 B 的爸爸，且 B 是 C 的爸爸，那么 A 就是 C 的爷爷”。",
+    "workflow": {
+      "input": "结构化事实库（或知识图谱）及正反例谓词查询样本",
+      "action": "结合归纳逻辑编程（ILP）、可微逻辑规则学习或大模型搜索，挖掘带置信度的霍恩子句规则",
+      "output": "人类可读、可解释的一阶逻辑规则集合及跨图谱泛化推理准确率"
+    },
+    "researchStyle": [
+      {
+        "label": "神经符号与逻辑搜索",
+        "percentage": 55
+      },
+      {
+        "label": "可解释性与外推评测",
+        "percentage": 30
+      },
+      {
+        "label": "形式化逻辑理论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "综合综述：基于逻辑规则的知识图谱推理",
+        "url": "https://openalex.org/W4388017394",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Inductive Logic Programming（归纳逻辑编程）",
+        "url": "https://en.wikipedia.org/wiki/Inductive_logic_programming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与一阶逻辑",
+        "搜索算法与 Prolog 入门",
+        "机器学习/PyTorch 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "逻辑规则搜索主要消耗 CPU；结合神经可微模块时单卡 GPU 即可",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "AAAI",
+        "IJCAI"
+      ]
+    }
+  },
+  "ai-9-2-2": {
+    "nodeId": "ai-9-2-2",
+    "title": "推理链验证",
+    "englishTitle": "Chain-of-Thought Process Verification",
+    "breadcrumb": [
+      "人工智能",
+      "知识与推理",
+      "逻辑推理"
+    ],
+    "analogy": "改数学大题不能只看最后框出来的数字对不对，因为学生可能中间两步算错却歪打正着蒙对了答案；推理链验证就是像严格阅卷老师那样逐行给步骤打钩，或者把算式送进 Python/Lean 里当场验算。",
+    "workflow": {
+      "input": "数学、代码或逻辑题及大模型生成的多步思维链（CoT）推理轨迹",
+      "action": "训练过程奖励模型（PRM）或将步骤翻译为符号/程序代码交由外部求解器逐行校验",
+      "output": "每一步的正确性概率、首个出错步骤定位及测试时搜索（Best-of-N）精度提升"
+    },
+    "researchStyle": [
+      {
+        "label": "过程奖励与符号验证",
+        "percentage": 45
+      },
+      {
+        "label": "步骤级基准评测与搜索",
+        "percentage": 35
+      },
+      {
+        "label": "自动过程标注管线",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICLR 2024 代表论文：过程监督与推理链验证 Let’s Verify Step by Step",
+        "url": "https://arxiv.org/abs/2305.20050",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Prompt Engineering（提示工程与思维链）",
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "大模型推理与提示工程",
+        "Python 与数理逻辑/Lean 入门",
+        "机器学习分类与排序"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "评测与符号验证单机/API 即可；训练 7B 过程奖励模型需 1–4 张 24GB+ GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ICML",
+        "ACL"
+      ]
+    }
+  },
+  "ai-10-1-1": {
+    "nodeId": "ai-10-1-1",
+    "title": "示范轨迹模仿",
+    "englishTitle": "Imitation Learning from Demonstrations",
+    "breadcrumb": [
+      "人工智能",
+      "具身智能",
+      "机器人学习"
+    ],
+    "analogy": "像新手学骑车只靠看教练录的视频照猫画虎：刚开始手把只偏了 1 度，因为没学过“歪了怎么救回来”，下一秒偏成 5 度、20 度直接摔倒（误差累积）；模仿学习就是教机器人既会学动作，又懂得把偏航拉回正轨。",
+    "workflow": {
+      "input": "人类通过遥操作或动捕采集的“观测-动作”机器人示范轨迹数据集",
+      "action": "采用动作分块（ACT）、扩散策略（Diffusion Policy）或交互式纠正（DAgger）抑制复合误差",
+      "output": "能稳定复现抓取、插拔、叠衣等灵巧操作任务的机器人控制策略及成功率"
+    },
+    "researchStyle": [
+      {
+        "label": "策略建模与误差抑制",
+        "percentage": 40
+      },
+      {
+        "label": "仿真与真机采集评测",
+        "percentage": 40
+      },
+      {
+        "label": "遥操作与控制工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2016 经典论文：生成对抗模仿学习（GAIL）",
+        "url": "https://arxiv.org/abs/1606.03476",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "ACM Computing Surveys 综述：模仿学习方法全景回顾",
+        "url": "https://openalex.org/W2604382266",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "PyTorch 与深度学习",
+        "机器人运动学基础",
+        "Robomimic/MuJoCo 仿真入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真基准单张 24GB GPU 即可；真机实验需课题组机械臂与遥操作设备",
+      "topVenues": [
+        "RSS",
+        "CoRL",
+        "ICRA",
+        "IJRR"
+      ]
+    }
+  },
+  "ai-10-1-2": {
+    "nodeId": "ai-10-1-2",
+    "title": "跨场景操作",
+    "englishTitle": "Cross-Scene & Sim-to-Real Manipulation",
+    "breadcrumb": [
+      "人工智能",
+      "具身智能",
+      "机器人学习"
+    ],
+    "analogy": "在灯光完美的实验室里练得炉火纯青的机械臂，一搬到阳光刺眼、桌布花哨的新厨房就抓空；跨场景操作就像在仿真训练时故意天天换灯光、换桌面纹理、换摩擦系数（域随机化），练出“见多识广”的适应力。",
+    "workflow": {
+      "input": "源仿真/实验室场景的操作数据及目标新环境的视觉/物理差异描述",
+      "action": "结合视觉与物理域随机化、3D 点云不变表征或预训练视觉底座，测试零样本/少样本迁移",
+      "output": "跨背景、跨光照、跨物体材质仍保持高成功率的泛化操作策略"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真迁移与域随机化",
+        "percentage": 40
+      },
+      {
+        "label": "泛化梯度基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "3D 视觉与硬件部署",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "arXiv 论文：面向机器人操作的鲁棒视觉仿真到现实迁移",
+        "url": "https://arxiv.org/abs/2307.15320",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Domain Adaptation（域自适应）",
+        "url": "https://en.wikipedia.org/wiki/Domain_adaptation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉与 3D 点云",
+        "强化学习或模仿学习",
+        "Isaac Sim/Sapien 等仿真器"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "高保真物理渲染与并行域随机化通常需要 RTX 3090/4090 或 A100 级 GPU",
+      "topVenues": [
+        "CoRL",
+        "RSS",
+        "ICRA",
+        "CVPR"
+      ]
+    }
+  },
+  "ai-10-2-1": {
+    "nodeId": "ai-10-2-1",
+    "title": "长任务分解",
+    "englishTitle": "Long-Horizon Task Planning & Decomposition",
+    "breadcrumb": [
+      "人工智能",
+      "具身智能",
+      "自主智能体"
+    ],
+    "analogy": "对智能体说“帮我办一场生日派对”太笼统，它很容易做到一半忘事；长任务分解就像把它拆成“订蛋糕→发邀请→买气球→布置客厅”一张带先后依赖的清单，每做完一步核对进度，遇到缺货还能动态改计划。",
+    "workflow": {
+      "input": "开放式复杂高层目标、环境初始状态及智能体可用的底层技能/动作原语集",
+      "action": "设计层次规划、树搜索或带反思重规划的智能体框架，监控子目标达成与执行失败恢复",
+      "output": "结构化子任务依赖图、端到端长程任务完成率与平均交互步数"
+    },
+    "researchStyle": [
+      {
+        "label": "规划框架与反思机制",
+        "percentage": 45
+      },
+      {
+        "label": "交互沙盒/仿真评测",
+        "percentage": 40
+      },
+      {
+        "label": "失败模式与轨迹分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access：面向长程移动操作的双大模型分层任务规划与技能落地",
+        "url": "https://openalex.org/W4415970976",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automated Planning and Scheduling（自动规划与调度）",
+        "url": "https://en.wikipedia.org/wiki/Automated_planning_and_scheduling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 LLM Agent 框架",
+        "经典规划/搜索算法入门",
+        "JSON/状态机设计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 ALFWorld/WebArena 等沙盒配合云端 LLM API，普通电脑即可开展",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "ACL",
+        "ICML"
+      ]
+    }
+  },
+  "ai-10-2-2": {
+    "nodeId": "ai-10-2-2",
+    "title": "工具选择评估",
+    "englishTitle": "Tool Use & Function Calling Evaluation",
+    "breadcrumb": [
+      "人工智能",
+      "具身智能",
+      "自主智能体"
+    ],
+    "analogy": "给 AI 递上一个装满上百把工具的箱子（查天气、发邮件、查数据库），评估它是不是真能“拧螺丝拿改锥而不是拿锤子”，既要选对 API、填对参数格式，还要在缺少必要信息时懂得先反问而不是乱调。",
+    "workflow": {
+      "input": "用户自然语言指令、海量 API 文档 Schema（JSON 定义）与沙盒模拟环境",
+      "action": "检验工具检索准确率、函数名与参数类型一致性、多轮依赖调用及不可行请求的拒答能力",
+      "output": "分维度的函数调用准确率榜单、参数幻觉分析及工具调用增强数据"
+    },
+    "researchStyle": [
+      {
+        "label": "沙盒基准与评测设计",
+        "percentage": 45
+      },
+      {
+        "label": "工具检索与微调方法",
+        "percentage": 35
+      },
+      {
+        "label": "调用错误归因分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2023 论文：Toolformer——语言模型自学调用外部工具",
+        "url": "https://arxiv.org/abs/2302.04761",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "ICLR 2024 论文：ToolLLM——面向万级真实 API 的工具调用基准与方法",
+        "url": "https://arxiv.org/abs/2307.16789",
+        "tag": "基准论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 REST API / JSON Schema",
+        "LLM Function Calling 机制",
+        "软件测试基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "调用 API 评测普通电脑即可；若微调开源工具调用模型需单张 24GB GPU",
+      "topVenues": [
+        "ICLR",
+        "NeurIPS",
+        "EMNLP",
+        "ACL"
+      ]
+    }
+  },
+  "ai-11-1-1": {
+    "nodeId": "ai-11-1-1",
+    "title": "低比特量化误差",
+    "englishTitle": "Low-Bit Model Quantization",
+    "breadcrumb": [
+      "人工智能",
+      "高效智能计算",
+      "模型压缩"
+    ],
+    "analogy": "把大模型参数从 16 位高精度浮点数压成 4 位整数，就像把高清照片压成小尺寸图省空间；难点在于极少数数值大得离谱的“离群值”，如果一把尺子一刀切，其他普通参数全会被压成零，必须靠分组量化和平滑缩放来护住精度。",
+    "workflow": {
+      "input": "全精度/半精度预训练大模型权重与少量无标签校准数据集",
+      "action": "分析权重与激活值离群分布，采用分组量化、SmoothQuant、AWQ 或旋转变换压至 4/2 比特",
+      "output": "显存缩小 4–8 倍的量化模型及困惑度（PPL）、下游精度与实测解码速度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "量化算法与误差分析",
+        "percentage": 45
+      },
+      {
+        "label": "压缩率-精度基准评测",
+        "percentage": 30
+      },
+      {
+        "label": "低比特推理核适配",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MLSys 2024 最佳论文：激活感知大模型权重量化（AWQ）",
+        "url": "https://arxiv.org/abs/2306.00978",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：模型量化（Model Quantization）",
+        "url": "https://zh.wikipedia.org/wiki/%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与 Transformer",
+        "计算机组成（定点数/浮点数表示）",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张 24GB GPU 即可对 7B–14B 模型做后训练量化（PTQ）实验",
+      "topVenues": [
+        "ICML",
+        "ICLR",
+        "NeurIPS",
+        "MLSys"
+      ]
+    }
+  },
+  "ai-11-1-2": {
+    "nodeId": "ai-11-1-2",
+    "title": "结构化剪枝",
+    "englishTitle": "Structured Neural Network Pruning",
+    "breadcrumb": [
+      "人工智能",
+      "高效智能计算",
+      "模型压缩"
+    ],
+    "analogy": "非结构化剪枝像从一本书里随机挖掉零散的字，书页还是那么厚，在普通显卡上很难真提速；结构化剪枝则像直接把整段冗余的废话、整条不重要的通道或注意力头整块剪掉，让模型既瘦身又立刻跑得更快。",
+    "workflow": {
+      "input": "预训练深度网络（CNN/Transformer）及校准/微调数据集",
+      "action": "度量通道、神经元或注意力头的重要性得分，移除低重要度整块结构并配合轻量恢复微调",
+      "output": "参数量与 FLOPs 缩减的紧凑模型及在真实硬件上的端到端延迟加速比"
+    },
+    "researchStyle": [
+      {
+        "label": "重要性度量与剪枝算法",
+        "percentage": 40
+      },
+      {
+        "label": "稀疏恢复与基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "真实硬件延迟 profiling",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access：基于特征相关性得分的训练期渐进通道剪枝",
+        "url": "https://arxiv.org/abs/2002.09958",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：模型压缩（Model Compression）",
+        "url": "https://zh.wikipedia.org/wiki/%E6%A8%A1%E5%9E%8B%E5%8E%8B%E7%BC%A9",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与模型架构",
+        "线性代数与矩阵乘法",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张消费级 GPU 即可完成视觉/7B 级语言模型的剪枝与实测延迟对比",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "CVPR",
+        "MLSys"
+      ]
+    }
+  },
+  "ai-11-2-1": {
+    "nodeId": "ai-11-2-1",
+    "title": "长上下文缓存",
+    "englishTitle": "KV Cache Compression & Management",
+    "breadcrumb": [
+      "人工智能",
+      "高效智能计算",
+      "推理系统"
+    ],
+    "analogy": "大模型每生成一个新字都要回头看之前算好的草稿纸（KV 缓存），聊得越长草稿纸堆得越高，很快把显卡显存撑爆；缓存管理就像一边像操作系统那样按页整理抽屉（PagedAttention），一边把早就不重要的旧草稿压扁或扔掉。",
+    "workflow": {
+      "input": "超长上下文推理请求与大模型逐层生成的 Key/Value 缓存张量",
+      "action": "设计分页显存管理、注意力驱逐策略（H2O/SnapKV）、KV 量化或跨层共享压缩机制",
+      "output": "显存峰值大幅下降、吞吐量成倍提升的长上下文推理系统及精度保持评估"
+    },
+    "researchStyle": [
+      {
+        "label": "显存管理与系统工程",
+        "percentage": 50
+      },
+      {
+        "label": "缓存压缩算法与评测",
+        "percentage": 35
+      },
+      {
+        "label": "显存带宽 profiling 分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SOSP 2023 论文：基于 PagedAttention 的大模型 KV 缓存高效管理（vLLM）",
+        "url": "https://arxiv.org/abs/2309.06180",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：PagedAttention",
+        "url": "https://zh.wikipedia.org/wiki/PagedAttention",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Transformer 注意力与推理流程",
+        "操作系统内存分页概念",
+        "PyTorch/Triton/vLLM 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "验证长上下文显存瓶颈与吞吐需 24GB–80GB GPU（如 RTX 4090 / A100）",
+      "topVenues": [
+        "SOSP",
+        "OSDI",
+        "MLSys",
+        "NeurIPS"
+      ]
+    }
+  },
+  "ai-11-2-2": {
+    "nodeId": "ai-11-2-2",
+    "title": "批处理调度",
+    "englishTitle": "LLM Serving & Continuous Batching",
+    "breadcrumb": [
+      "人工智能",
+      "高效智能计算",
+      "推理系统"
+    ],
+    "analogy": "静态批处理像旅游大巴，哪怕车上 9 个人早就游完回来了，也必须干等最后 1 个拍照磨蹭的游客才能发车；连续批处理则像旋转寿司或地铁，有人刚下车（生成结束），新乘客立刻补位上车，大幅拉高运力并缩短首字等待。",
+    "workflow": {
+      "input": "动态到达的异构长度大模型推理请求流与首字延迟（TTFT）/词间延迟（TPOT）SLO",
+      "action": "实现迭代级连续批处理、分块预填充（Chunked Prefill）、预填充-解码分离及优先级调度",
+      "output": "高吞吐、低尾延迟的在线推理调度器及在不同 QPS 下的有效吞吐（Goodput）曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "推理系统架构与调度",
+        "percentage": 60
+      },
+      {
+        "label": "排队仿真与真实负载评测",
+        "percentage": 25
+      },
+      {
+        "label": "性能剖析与 SLO 优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICPP 论文：大模型推理服务中异构 SLO 保障的多资源感知批处理",
+        "url": "https://openalex.org/W7212361308",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：vLLM 推理引擎",
+        "url": "https://zh.wikipedia.org/wiki/VLLM",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "操作系统调度与并发",
+        "大模型 Prefill/Decode 阶段特性",
+        "Python/C++ 与 vLLM"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需至少单张 24GB/40GB GPU 实测在线服务；PD 分离需多卡环境",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "MLSys",
+        "NSDI"
+      ]
+    }
+  },
+  "ai-12-1-1": {
+    "nodeId": "ai-12-1-1",
+    "title": "分布外识别",
+    "englishTitle": "Out-of-Distribution (OOD) Detection",
+    "breadcrumb": [
+      "人工智能",
+      "可信人工智能",
+      "可靠性评估"
+    ],
+    "analogy": "一个只学过区分猫和狗的模型，某天突然看到一只长颈鹿，它绝不能自信满满地喊“99% 是狗”；分布外识别就是教模型拥有“知之为知之，不知为不知”的自知之明，遇到陌生物种立刻举手拒答。",
+    "workflow": {
+      "input": "已训练的分布内分类模型、分布内测试集及未见类别的分布外测试样本",
+      "action": "利用能量分数、马氏距离、特征裁剪（ReAct）或异常曝光训练区分已知与未知样本",
+      "output": "样本分布外异常得分及 FPR@95TPR（95% 召回下的误报率）和 AUROC 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "评分函数与表征分析",
+        "percentage": 45
+      },
+      {
+        "label": "OpenOOD 基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "统计判别边界分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICML 2023 论文：特征空间混合能量模型用于分布外检测",
+        "url": "https://arxiv.org/abs/2305.16966",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "ACM Computing Surveys 经典综述：Anomaly Detection",
+        "url": "https://openalex.org/W2122646361",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习分类基础",
+        "概率论与距离度量",
+        "PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于 OpenOOD 基准，单张 16GB/24GB GPU 即可快速完成多数后处理方法评测",
+      "topVenues": [
+        "NeurIPS",
+        "ICLR",
+        "ICML",
+        "CVPR"
+      ]
+    }
+  },
+  "ai-12-1-2": {
+    "nodeId": "ai-12-1-2",
+    "title": "置信度校正",
+    "englishTitle": "Confidence Calibration",
+    "breadcrumb": [
+      "人工智能",
+      "可信人工智能",
+      "可靠性评估"
+    ],
+    "analogy": "像靠谱的天气预报员：当他说“明天降水概率 80%”时，在过去一百个类似预报里就该真有八十天下雨；现代深度网络常常“过度自信”，说 99% 其实只对七成，温度缩放就像给它的打分表重新校准刻度。",
+    "workflow": {
+      "input": "模型在保留验证集上的原始预测 logits/概率分布及真实标签",
+      "action": "应用温度缩放、等渗回归、标签平滑或集成方法，并用预期校准误差（ECE）与可靠性图评估",
+      "output": "概率含义真实的校准后模型、可靠性诊断图及分布偏移下的校准稳定性报告"
+    },
+    "researchStyle": [
+      {
+        "label": "统计校准方法与指标",
+        "percentage": 45
+      },
+      {
+        "label": "跨域与大模型校准评测",
+        "percentage": 35
+      },
+      {
+        "label": "可靠性可视化与分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICML 2017 经典论文：On Calibration of Modern Neural Networks（温度缩放）",
+        "url": "https://arxiv.org/abs/1706.04599",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Calibration (statistics)（统计校准）",
+        "url": "https://en.wikipedia.org/wiki/Calibration_(statistics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与信息论",
+        "深度学习分类与交叉熵",
+        "Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "后处理校准仅需操作验证集 logits，普通笔记本即可秒级完成",
+      "topVenues": [
+        "ICML",
+        "NeurIPS",
+        "ICLR",
+        "AAAI"
+      ]
+    }
+  },
+  "ai-12-2-1": {
+    "nodeId": "ai-12-2-1",
+    "title": "特征归因稳定性",
+    "englishTitle": "Stability & Faithfulness of Feature Attribution",
+    "breadcrumb": [
+      "人工智能",
+      "可信人工智能",
+      "可解释与公平"
+    ],
+    "analogy": "向医生解释“AI 为什么判定这张肺片异常”时，如果把图片微调一个肉眼看不见的像素，SHAP 画出的重点病灶热力图就从左肺跳到了右肺，医生肯定不敢信；稳定性研究就是要确保解释结果既忠于模型又经得起轻微扰动。",
+    "workflow": {
+      "input": "待解释的黑盒模型、输入样本及候选归因方法（SHAP、LIME、积分梯度等）",
+      "action": "施加微小输入扰动或特征遮挡检验，量化归因向量的敏感度（Lipschitz）与忠实度",
+      "output": "各解释方法的稳定性/忠实度雷达图及抗扰动平滑归因改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "可解释性评测与扰动",
+        "percentage": 45
+      },
+      {
+        "label": "博弈论/归因算法改进",
+        "percentage": 35
+      },
+      {
+        "label": "高风险领域案例分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NeurIPS 2017 经典论文：模型预测统一解释框架 SHAP",
+        "url": "https://arxiv.org/abs/1705.07874",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cooperative Game Theory（合作博弈论）",
+        "url": "https://en.wikipedia.org/wiki/Cooperative_game_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习基础",
+        "微积分与合作博弈（Shapley 值）入门",
+        "Python 与 SHAP/Captum"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "表格与小图像归因单机可跑；大规模深度模型多次采样扰动建议单卡 GPU",
+      "topVenues": [
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "FAccT"
+      ]
+    }
+  },
+  "ai-12-2-2": {
+    "nodeId": "ai-12-2-2",
+    "title": "群体误差差异",
+    "englishTitle": "Group Fairness & Disparity Evaluation",
+    "breadcrumb": [
+      "人工智能",
+      "可信人工智能",
+      "可解释与公平"
+    ],
+    "analogy": "一款人脸识别或信贷模型总体准确率高达 95%，但如果拆开一看：对 A 群体准确 99%，对人数较少的 B 群体却只有 75%，就会造成严重不公；这项研究专门把总分拆到每个细分群体，用置信区间查清差距并缩小偏见。",
+    "workflow": {
+      "input": "含敏感属性或细分人群标签（如年龄、性别、地域）的测试数据与模型预测结果",
+      "action": "执行分层分组评估，计算人口统计学均等、机会均等与假阳性率差异及其自助法置信区间",
+      "output": "多维群体误差差异审计报告、交叉子群短板识别及重加权/后处理缓解方案"
+    },
+    "researchStyle": [
+      {
+        "label": "公平性度量与统计审计",
+        "percentage": 45
+      },
+      {
+        "label": "去偏算法与权衡评测",
+        "percentage": 35
+      },
+      {
+        "label": "社会影响与伦理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ACM Computing Surveys 综述：机器学习中的偏见与公平性",
+        "url": "https://arxiv.org/abs/1908.09635",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fairness (machine learning)（机器学习公平性）",
+        "url": "https://en.wikipedia.org/wiki/Fairness_(machine_learning)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与置信区间",
+        "机器学习评估指标",
+        "Python（Fairlearn/AIF360）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "绝大多数公平性审计与后处理缓解实验在普通笔记本上即可完成",
+      "topVenues": [
+        "FAccT",
+        "NeurIPS",
+        "ICML",
+        "AIES"
+      ]
+    }
+  }
+}

@@ -1,0 +1,710 @@
+{
+  "chem-1-1-1": {
+    "nodeId": "chem-1-1-1",
+    "title": "金属-有机框架与共价有机框架",
+    "englishTitle": "Metal-Organic Frameworks and Covalent Organic Frameworks",
+    "breadcrumb": [
+      "化学",
+      "无机化学与材料化学",
+      "配位化学与多孔材料"
+    ],
+    "analogy": "把金属节点当接头、有机长链当支架，就能搭出一座纳米级的“分子脚手架”——这就是 MOF 和 COF。一克粉末展开的内部表面积可以盖满一个足球场，专门用来像海绵一样精准捕集二氧化碳或筛选特定分子。",
+    "workflow": {
+      "input": "金属盐/团簇前驱体、功能化有机配体以及目标孔道拓扑与吸附/催化性能需求",
+      "action": "通过溶剂热或界面合成制备晶体，利用单晶 XRD、氮气吸脱附与电镜表征孔结构，再测试气体分离或催化活性",
+      "output": "具备高比表面积、高稳定性与高选择性的新型多孔晶体材料及其构效关系规律"
+    },
+    "researchStyle": [
+      {
+        "label": "晶体合成与条件优化",
+        "percentage": 45
+      },
+      {
+        "label": "结构表征与孔道解析",
+        "percentage": 30
+      },
+      {
+        "label": "吸附/催化性能测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Metal–Organic Frameworks for CO2 Capture: Improving Adsorption Performance Through Modification Methods (2026)",
+        "url": "https://openalex.org/W7153205690",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Metal–organic framework",
+        "url": "https://en.wikipedia.org/wiki/Metal%E2%80%93organic_framework",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机化学与配位化学",
+        "有机合成与晶体学基础",
+        "仪器分析（XRD/BET/IR）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "合成只需常规烘箱与通风橱；结构与性能表征依赖 XRD、气体吸附仪和电镜平台",
+      "topVenues": [
+        "JACS",
+        "Angewandte Chemie",
+        "Nature Chemistry",
+        "Advanced Materials"
+      ]
+    }
+  },
+  "chem-1-1-2": {
+    "nodeId": "chem-1-1-2",
+    "title": "团簇与稀土配合物",
+    "englishTitle": "Nanoclusters and Rare-Earth Complexes",
+    "breadcrumb": [
+      "化学",
+      "无机化学与材料化学",
+      "配位化学与多孔材料"
+    ],
+    "analogy": "如果说普通纳米颗粒像抓一把大小不一的沙子，金属团簇则是精确到“恰好 25 个金原子配 18 个保护壳”的艺术品；稀土配合物则像装了能量天线的微型灯泡，把吸收的光高效转化为色彩极纯的发光或单分子磁记忆。",
+    "workflow": {
+      "input": "贵金属盐、稀土离子、手性或共轭有机配体与配位调控策略",
+      "action": "在温和或无水无氧条件下精准还原/配位并培养单晶，解析原子级结构后测定荧光量子产率、手性光学或磁弛豫",
+      "output": "原子精确的金属团簇或高效稀土发光/单分子磁体材料，阐明结构与光电/磁学性质的直接联系"
+    },
+    "researchStyle": [
+      {
+        "label": "精准合成与单晶培养",
+        "percentage": 45
+      },
+      {
+        "label": "单晶解析与质谱表征",
+        "percentage": 30
+      },
+      {
+        "label": "光电磁物性测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Recent Advances in Metal Nanoclusters: From Novel Synthesis to Emerging Applications (2025)",
+        "url": "https://openalex.org/W4414425907",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Single-molecule magnet",
+        "url": "https://en.wikipedia.org/wiki/Single-molecule_magnet",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机化学与结构化学",
+        "配位化学与光谱学",
+        "单晶数据解析（Olex2）基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖单晶 X 射线衍射仪、高分辨质谱、稳态/瞬态荧光光谱及 SQUID 磁学测量仪",
+      "topVenues": [
+        "JACS",
+        "Angewandte Chemie",
+        "Chemical Science",
+        "Inorganic Chemistry"
+      ]
+    }
+  },
+  "chem-1-2-1": {
+    "nodeId": "chem-1-2-1",
+    "title": "纳米晶与异质结可控合成",
+    "englishTitle": "Controlled Synthesis of Nanocrystals and Heterostructures",
+    "breadcrumb": [
+      "化学",
+      "无机化学与材料化学",
+      "固体与纳米无机化学"
+    ],
+    "analogy": "把同一块半导体切到几纳米大小，它发出的光就会随尺寸从红变绿再变蓝——这就是量子点的魔法。更极致的是把贵金属打散成一个个孤立的“单原子”锚定在载体上，让每个昂贵原子都站上催化第一线，绝不藏在内部偷懒。",
+    "workflow": {
+      "input": "无机金属前驱体、表面配体/载体材料及目标晶面、尺寸或配位环境设计",
+      "action": "通过热注入、水热或高温热解精准控制成核生长，借助球差电镜、同步辐射 XAS 确认微结构并评估光电磁/催化表现",
+      "output": "单分散纳米晶、核壳异质结、单原子催化剂或高离子电导率无机固态电解质"
+    },
+    "researchStyle": [
+      {
+        "label": "湿化学/固相合成调控",
+        "percentage": 45
+      },
+      {
+        "label": "先进微结构表征",
+        "percentage": 35
+      },
+      {
+        "label": "构效机理与计算辅助",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Do we achieve “1 + 1 > 2” in dual-atom or dual-single-atom catalysts? (2024)",
+        "url": "https://openalex.org/W4399150954",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum dot",
+        "url": "https://en.wikipedia.org/wiki/Quantum_dot",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机与固体化学",
+        "物理化学（成核与界面）",
+        "材料表征技术（TEM/XPS/XRD）"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "合成台面投入适中，但高水平表征依赖透射电镜（TEM）、XPS 及同步辐射光源机时",
+      "topVenues": [
+        "Nature Materials",
+        "Nature Nanotechnology",
+        "JACS",
+        "Advanced Materials"
+      ]
+    }
+  },
+  "chem-2-1-1": {
+    "nodeId": "chem-2-1-1",
+    "title": "金属有机与有机小分子催化",
+    "englishTitle": "Organometallic and Organocatalysis",
+    "breadcrumb": [
+      "化学",
+      "有机化学与合成化学",
+      "不对称催化与绿色合成"
+    ],
+    "analogy": "许多药物分子像左右手一样互为镜像，左手治病、右手可能失效甚至致毒。不对称催化就像请来一位戴着“手性模具”的分子媒人，只用极少量催化剂，就能精准只撮合出“左手”产物，还能直接激活平时懒得反应的碳氢键。",
+    "workflow": {
+      "input": "简单易得的有机底物、手性配体/催化剂库与目标手性骨架或 C-H 活化反应",
+      "action": "在手套箱或光反应器中筛选催化体系与溶剂温度，柱层析分离产物，用核磁和手性 HPLC 测定产率与对映选择性（ee）",
+      "output": "高收率、高立体选择性的新催化反应方法学，以及通过机理实验证实的催化循环路径"
+    },
+    "researchStyle": [
+      {
+        "label": "反应筛选与合成实验",
+        "percentage": 55
+      },
+      {
+        "label": "产物分离与谱学鉴定",
+        "percentage": 25
+      },
+      {
+        "label": "反应机理研究",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "When metal-catalyzed C–H functionalization meets visible-light photocatalysis (2020)",
+        "url": "https://openalex.org/W3044012335",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photoredox catalysis",
+        "url": "https://en.wikipedia.org/wiki/Photoredox_catalysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有机化学与反应机理",
+        "有机合成实验操作",
+        "核磁共振（NMR）与 HPLC 谱图解析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖标准有机合成通风橱、手套箱，以及共享核磁共振仪与液相/质谱分析平台",
+      "topVenues": [
+        "JACS",
+        "Angewandte Chemie",
+        "Nature Catalysis",
+        "ACS Catalysis"
+      ]
+    }
+  },
+  "chem-2-1-2": {
+    "nodeId": "chem-2-1-2",
+    "title": "有机电化学合成",
+    "englishTitle": "Organic Electrosynthesis",
+    "breadcrumb": [
+      "化学",
+      "有机化学与合成化学",
+      "不对称催化与绿色合成"
+    ],
+    "analogy": "传统有机合成常要倒进大量有毒、昂贵的氧化剂或还原剂来“搬运电子”，反应完还留下一堆化学废料。有机电化学合成直接插上电源，用最干净的电流当试剂，在室温下把原料变成目标分子，绿色又环保。",
+    "workflow": {
+      "input": "有机底物、支持电解质、电极材料（碳/铂/镍等）以及直流电源或微通道流动反应器",
+      "action": "调控恒电流/恒电位参数与电解池构型，借助循环伏安（CV）测定氧化还原电位，拓展底物范围并尝试克级放大",
+      "output": "免外加化学氧化还原剂的绿色电合成新路线，兼顾高选择性与连续化放大潜力"
+    },
+    "researchStyle": [
+      {
+        "label": "电合成条件优化",
+        "percentage": 50
+      },
+      {
+        "label": "产物纯化与鉴定",
+        "percentage": 25
+      },
+      {
+        "label": "电化学机理表征",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Electrochemical generation of nitrogen-centered radicals for organic synthesis (2021)",
+        "url": "https://openalex.org/W3142320664",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electrosynthesis",
+        "url": "https://en.wikipedia.org/wiki/Electrosynthesis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有机化学与自由基反应",
+        "基础物理化学与电化学",
+        "核磁共振谱图解析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "在普通有机实验室只需一台恒流电源或电化学工作站即可起步，设备门槛低于多数化学方向",
+      "topVenues": [
+        "JACS",
+        "Angewandte Chemie",
+        "Nature Synthesis",
+        "Organic Letters"
+      ]
+    }
+  },
+  "chem-2-2-1": {
+    "nodeId": "chem-2-2-1",
+    "title": "复杂天然产物全合成",
+    "englishTitle": "Total Synthesis of Complex Natural Products",
+    "breadcrumb": [
+      "化学",
+      "有机化学与合成化学",
+      "天然产物与化学生物学合成"
+    ],
+    "analogy": "像紫杉醇这类来自深山植物或深海生物的救命分子，三维骨架复杂得宛如微缩版哥特式教堂。全合成化学家先用“逆合成分析”倒推拆图，再从最便宜的石油化工小原料出发，像搭榫卯建筑一样一步步精准复刻出来。",
+    "workflow": {
+      "input": "具有复杂多环/多手性中心和显著生物活性的天然产物目标分子结构",
+      "action": "设计简洁的逆合成路线，在通风橱中执行十几到数十步串联反应、解决关键环化与立体化学难题并逐步纯化",
+      "output": "步骤更短、总收率更高的天然产物全合成路线，并提供足量样品及类似物用于药物活性筛选"
+    },
+    "researchStyle": [
+      {
+        "label": "多步湿实验与纯化",
+        "percentage": 60
+      },
+      {
+        "label": "逆合成路线设计",
+        "percentage": 25
+      },
+      {
+        "label": "立体结构与活性确证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The application of desymmetric enantioselective reduction of cyclic 1,3-dicarbonyl compounds in the total synthesis of terpenoid and alkaloid natural products (2025)",
+        "url": "https://openalex.org/W4415149761",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Total synthesis",
+        "url": "https://en.wikipedia.org/wiki/Total_synthesis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等有机化学与逆合成分析",
+        "扎实的有机合成实验技能",
+        "二维核磁共振结构解析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖通风橱、低温反应浴与高场核磁共振/高分辨质谱共享平台",
+      "topVenues": [
+        "JACS",
+        "Angewandte Chemie",
+        "Nature Chemistry",
+        "Organic Letters"
+      ]
+    }
+  },
+  "chem-3-1-1": {
+    "nodeId": "chem-3-1-1",
+    "title": "单细胞与活体成像分析",
+    "englishTitle": "Single-Cell and In Vivo Bioimaging Analysis",
+    "breadcrumb": [
+      "化学",
+      "分析化学与化学生物学",
+      "生命分析与传感"
+    ],
+    "analogy": "想知道活体肿瘤内部或单个细胞里某一种酶此刻在哪干活，不开刀怎么看？分析化学家设计出会“认人”的智能荧光探针和拉曼标签，送进体内后只有碰到目标分子才亮起穿透力极强的近红外微光，给生命活动做高清直播。",
+    "workflow": {
+      "input": "目标生物标志物（如活性氧、酶、肿瘤受体）、荧光/拉曼探针分子或微流控芯片设计",
+      "action": "合成并筛选高信噪比探针，先在溶液验证灵敏度与选择性，再开展细胞共聚焦成像或小动物近红外活体成像",
+      "output": "高时空分辨率的分子成像工具或即时检测（POCT）传感芯片，助力疾病早期诊断与手术导航"
+    },
+    "researchStyle": [
+      {
+        "label": "探针合成与传感优化",
+        "percentage": 40
+      },
+      {
+        "label": "细胞与活体成像实验",
+        "percentage": 40
+      },
+      {
+        "label": "光谱与图像数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NIR-II Fluorescence Imaging for In Vivo Quantitative Analysis (2024)",
+        "url": "https://openalex.org/W4398782723",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Surface-enhanced Raman spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Surface-enhanced_Raman_spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分析化学与仪器分析",
+        "有机合成与细胞培养基础",
+        "荧光/拉曼光谱原理"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖激光共聚焦显微镜、拉曼光谱仪及小动物活体光学成像系统与动物房资质",
+      "topVenues": [
+        "Analytical Chemistry",
+        "JACS",
+        "Angewandte Chemie",
+        "Nature Methods"
+      ]
+    }
+  },
+  "chem-3-1-2": {
+    "nodeId": "chem-3-1-2",
+    "title": "质谱与色谱联用技术",
+    "englishTitle": "Mass Spectrometry and Chromatography Coupling",
+    "breadcrumb": [
+      "化学",
+      "分析化学与化学生物学",
+      "生命分析与传感"
+    ],
+    "analogy": "一滴血里混着上万种蛋白质和代谢物，色谱像一条“长跑赛道”，按性格快慢把它们排成单列依次冲线；质谱则是终点处的“超级电子秤”，瞬间称出每个分子的精确体重并敲碎看零件，甚至能直接在组织切片上画成分地图。",
+    "workflow": {
+      "input": "复杂生物体液、组织切片、环境水样或手性药物混合物",
+      "action": "优化样品前处理与色谱分离梯度，开发新型原位离子源，采集高分辨串联质谱数据并结合数据库检索定量",
+      "output": "更高灵敏度与通量的分离检测方法、组织空间代谢图谱或新型疾病蛋白质组标志物"
+    },
+    "researchStyle": [
+      {
+        "label": "方法开发与仪器联用",
+        "percentage": 45
+      },
+      {
+        "label": "谱图解析与生物信息",
+        "percentage": 35
+      },
+      {
+        "label": "离子源/材料硬件改进",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Spatial proteomics: a powerful discovery tool for cell biology (2019)",
+        "url": "https://openalex.org/W2909924790",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Liquid chromatography–mass spectrometry",
+        "url": "https://en.wikipedia.org/wiki/Liquid_chromatography%E2%80%93mass_spectrometry",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分析化学与仪器分析",
+        "色谱与质谱基础",
+        "Python / R 组学数据处理"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "高度依赖液质联用仪（LC-MS/MS）、高分辨 Orbitrap/TOF 质谱及质谱成像平台",
+      "topVenues": [
+        "Analytical Chemistry",
+        "Nature Methods",
+        "Journal of Proteome Research",
+        "Analytica Chimica Acta"
+      ]
+    }
+  },
+  "chem-3-2-1": {
+    "nodeId": "chem-3-2-1",
+    "title": "靶向蛋白降解与化学探针",
+    "englishTitle": "Targeted Protein Degradation and Chemical Probes",
+    "breadcrumb": [
+      "化学",
+      "分析化学与化学生物学",
+      "化学生物学"
+    ],
+    "analogy": "传统小分子药物像往坏蛋白的钥匙孔里塞口香糖，有些蛋白根本没有孔可塞；PROTAC 蛋白降解剂则像一副“双头手铐”，一头铐住致病蛋白，另一头铐住细胞自带的“垃圾回收酶”，直接把坏蛋白拖去彻底粉碎。",
+    "workflow": {
+      "input": "难成药致病蛋白靶点结构、E3 泛素连接酶配体库或活性蛋白质组探针需求",
+      "action": "设计并合成带不同连接链的 PROTAC/分子胶或共价探针，通过 Western Blot 和化学蛋白质组学验证降解效率与选择性",
+      "output": "可高效选择性清除目标蛋白的先导降解分子，或精准钓取未知药物靶点的化学探针工具"
+    },
+    "researchStyle": [
+      {
+        "label": "分子设计与有机合成",
+        "percentage": 40
+      },
+      {
+        "label": "细胞活性与机制验证",
+        "percentage": 40
+      },
+      {
+        "label": "蛋白质组学筛选",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Targeted protein degradation: from mechanisms to clinic (2024)",
+        "url": "https://openalex.org/W4396230754",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Proteolysis targeting chimera",
+        "url": "https://en.wikipedia.org/wiki/Proteolysis_targeting_chimera",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有机化学与药物化学",
+        "生物化学与分子细胞生物学",
+        "基础蛋白免疫印迹与质谱概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需同时具备有机合成通风橱、细胞培养间及共享质谱/流式分析设施",
+      "topVenues": [
+        "Nature Chemical Biology",
+        "JACS",
+        "Journal of Medicinal Chemistry",
+        "ACS Central Science"
+      ]
+    }
+  },
+  "chem-4-1-1": {
+    "nodeId": "chem-4-1-1",
+    "title": "电催化与光催化",
+    "englishTitle": "Electrocatalysis and Photocatalysis",
+    "breadcrumb": [
+      "化学",
+      "物理化学与能源化学",
+      "催化与电化学能源"
+    ],
+    "analogy": "水和二氧化碳化学性质极稳，就像躺在深坑里的石头，想把它们变成绿氢或燃料得费九牛二虎之力。电催化与光催化就是在太阳能或绿电驱动下，为反应修一条低矮的“盘山隧道”，低能耗完成人工光合作用。",
+    "workflow": {
+      "input": "催化剂电极材料、水/二氧化碳/氮气反应体系与电解槽或模拟太阳光反应器",
+      "action": "制备并修饰催化活性位点，测试极化曲线、法拉第效率与长循环稳定性，配合原位光谱和 DFT 计算锁定反应中间体",
+      "output": "过电位更低、产物选择性更高且更耐腐蚀的催化剂体系，以及清晰的原子级催化机理"
+    },
+    "researchStyle": [
+      {
+        "label": "催化剂合成与测试",
+        "percentage": 45
+      },
+      {
+        "label": "原位表征与机理分析",
+        "percentage": 30
+      },
+      {
+        "label": "DFT 理论计算辅助",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Theory-oriented screening and discovery of advanced energy transformation materials in electrocatalysis (2021)",
+        "url": "https://openalex.org/W3212187599",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electrocatalyst",
+        "url": "https://en.wikipedia.org/wiki/Electrocatalyst",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学与电化学原理",
+        "无机/材料合成基础",
+        "气相色谱与原位光谱入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "常规测试需电化学工作站与气相色谱；深入机理依赖原位红外/拉曼与同步辐射表征",
+      "topVenues": [
+        "Nature Catalysis",
+        "Nature Energy",
+        "JACS",
+        "Energy & Environmental Science"
+      ]
+    }
+  },
+  "chem-4-1-2": {
+    "nodeId": "chem-4-1-2",
+    "title": "二次电池化学",
+    "englishTitle": "Rechargeable Battery Chemistry",
+    "breadcrumb": [
+      "化学",
+      "物理化学与能源化学",
+      "催化与电化学能源"
+    ],
+    "analogy": "可充电电池像一把“摇椅”，充放电时锂或钠离子在正负极之间来回搬家。但跑得太快时，离子会在负极表面长出像针一样的“枝晶”，甚至刺破隔膜引发起火。研究者通过改良电解液和电极界面，让搬家既快又稳还更耐跑。",
+    "workflow": {
+      "input": "正负极活性材料（如高镍、硅碳、锂金属）、新型电解液/固态电解质配方",
+      "action": "在氩气手套箱内组装扣式或软包电池，开展充放电循环、倍率与阻抗测试，并用冷冻电镜和 XPS 解剖界面膜（SEI）",
+      "output": "能量密度更高、循环寿命更长、低温或快充性能更优的电池材料与电解液调控策略"
+    },
+    "researchStyle": [
+      {
+        "label": "材料制备与电池测试",
+        "percentage": 45
+      },
+      {
+        "label": "界面表征与失效分析",
+        "percentage": 35
+      },
+      {
+        "label": "溶剂化/力学模拟",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Intermetallic interphases in lithium metal and lithium ion batteries (2021)",
+        "url": "https://openalex.org/W3178108666",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Solid-state battery",
+        "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学与电化学",
+        "材料科学与工程基础",
+        "电化学阻抗与充放电数据分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "核心依赖氩气手套箱、多通道蓝电/新威电池测试仪，以及 XPS/电镜等表征平台",
+      "topVenues": [
+        "Nature Energy",
+        "Joule",
+        "Advanced Materials",
+        "Energy & Environmental Science"
+      ]
+    }
+  },
+  "chem-4-2-1": {
+    "nodeId": "chem-4-2-1",
+    "title": "量子化学与分子动力学",
+    "englishTitle": "Quantum Chemistry and Molecular Dynamics",
+    "breadcrumb": [
+      "化学",
+      "物理化学与能源化学",
+      "理论与计算化学"
+    ],
+    "analogy": "不用穿白大褂、不闻一丁点试剂味，就能在电脑里“做化学实验”。量子化学用薛定谔方程算清化学键断与连的精确能垒，分子动力学则像超高速摄像机，逐飞秒播放成千上万个分子如何碰撞、折叠与反应。",
+    "workflow": {
+      "input": "分子或晶体三维坐标、待解析的催化/光化学反应路径或机器学习势函数训练集",
+      "action": "运行 Gaussian/ORCA/VASP 做 DFT 过渡态搜索，或训练 MLIP 驱动大规模分子动力学模拟，提取自由能面",
+      "output": "定量解释实验选择性的反应能垒图、激发态演化轨迹或高通量筛选出的候选分子/催化剂"
+    },
+    "researchStyle": [
+      {
+        "label": "理论计算与模拟运行",
+        "percentage": 50
+      },
+      {
+        "label": "机理分析与建模",
+        "percentage": 30
+      },
+      {
+        "label": "算法/势函数开发",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Efficient and transferable machine learning potentials for the simulation of crystal defects in bcc Fe and W (2021)",
+        "url": "https://openalex.org/W3207252639",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Density functional theory",
+        "url": "https://en.wikipedia.org/wiki/Density_functional_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学与结构化学/量子力学",
+        "Linux 命令行与 Python 编程",
+        "基础有机/催化化学常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纯干实验，无需通风橱；但大规模 DFT 与机器学习势训练依赖多核 CPU/GPU 计算集群",
+      "topVenues": [
+        "Journal of Chemical Theory and Computation",
+        "Journal of Chemical Physics",
+        "JACS",
+        "Nature Computational Science"
+      ]
+    }
+  }
+}

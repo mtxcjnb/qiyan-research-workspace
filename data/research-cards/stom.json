@@ -1,0 +1,415 @@
+{
+  "stom-1-1-1": {
+    "nodeId": "stom-1-1-1",
+    "title": "牙髓再生与微创治疗",
+    "englishTitle": "Pulp Regeneration and Minimally Invasive Endodontics",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔内科学",
+      "牙体牙髓与根尖周病"
+    ],
+    "analogy": "蛀牙伤到牙神经后，传统根管治疗像把树干掏空再灌满水泥，牙齿从此失去生命力、容易劈裂。牙髓再生研究则借助牙髓干细胞、生物支架和温和抗菌策略，尝试让掏空的根管重新长出带血管和神经的“活牙髓”。",
+    "workflow": {
+      "input": "牙髓干细胞（DPSCs）、生物陶瓷封闭剂/水凝胶支架、致龋菌生物膜及牙髓损伤动物模型",
+      "action": "在体外评估材料抗菌性与促成牙本质/血管分化能力，结合显微根管技术开展动物原位再生或微创保髓临床随访",
+      "output": "兼具长效封闭与生物活性的新型盖髓/再生材料，以及提高年轻恒牙保髓成功率的微创方案"
+    },
+    "researchStyle": [
+      {
+        "label": "干细胞与材料湿实验",
+        "percentage": 45
+      },
+      {
+        "label": "微生物与组织学表征",
+        "percentage": 30
+      },
+      {
+        "label": "微创临床疗效随访",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Regenerative endodontics: a comprehensive review (2018)",
+        "url": "https://openalex.org/W2808439730",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Regenerative endodontics",
+        "url": "https://en.wikipedia.org/wiki/Regenerative_endodontics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "牙体牙髓病学与口腔组织病理",
+        "细胞生物学与口腔微生物基础",
+        "基础医学统计学"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖口腔细胞/微生物实验室、微 CT、组织切片平台及口腔显微镜临床条件",
+      "topVenues": [
+        "Journal of Dental Research",
+        "International Endodontic Journal",
+        "Journal of Endodontics",
+        "International Journal of Oral Science"
+      ]
+    }
+  },
+  "stom-1-2-1": {
+    "nodeId": "stom-1-2-1",
+    "title": "牙周免疫与全身关联",
+    "englishTitle": "Periodontal Immunology and Systemic Associations",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔内科学",
+      "牙周病与口腔黏膜病"
+    ],
+    "analogy": "口腔绝不是孤立的房间，牙周发炎溃烂就像给全身免疫系统开了一道“后门”。致病菌和炎症因子顺着血流游走，可能加重糖尿病、动脉硬化甚至认知衰退；同时，研究者也在盯紧口腔白斑等黏膜病变，防止其悄悄癌变。",
+    "workflow": {
+      "input": "牙周炎/口腔潜在恶性病变（OPMD）患者龈沟液、唾液菌群与血液样本，以及结扎法牙周炎小鼠模型",
+      "action": "运用 16S/宏基因组测序、流式免疫分型与临床双向队列分析，解析牙周-全身炎症串扰通路及组织引导再生材料",
+      "output": "牙周炎与慢病关联的因果机制证据、口腔黏膜癌变无创预警标志物或促牙周再生屏障膜"
+    },
+    "researchStyle": [
+      {
+        "label": "免疫与菌群机制实验",
+        "percentage": 45
+      },
+      {
+        "label": "临床队列与流行病学",
+        "percentage": 35
+      },
+      {
+        "label": "再生材料与组织评价",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Periodontal Disease: A Risk Factor for Diabetes and Cardiovascular Disease (2019)",
+        "url": "https://openalex.org/W2925248657",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Periodontal disease",
+        "url": "https://en.wikipedia.org/wiki/Periodontal_disease",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "牙周病学与口腔黏膜病学",
+        "免疫学与口腔微生物学",
+        "R / SPSS 队列与生信基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖口腔基础免疫/厌氧菌实验室、微 CT 及多学科联合临床随访样本库",
+      "topVenues": [
+        "Journal of Clinical Periodontology",
+        "Periodontology 2000",
+        "Journal of Dental Research",
+        "Journal of Periodontology"
+      ]
+    }
+  },
+  "stom-2-1-1": {
+    "nodeId": "stom-2-1-1",
+    "title": "口腔癌诊疗与功能重建",
+    "englishTitle": "Oral Cancer Management and Functional Reconstruction",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔颌面外科学",
+      "颌面肿瘤与创伤重建"
+    ],
+    "analogy": "口腔颌面肿瘤手术不仅要彻底切干净癌细胞，还得保住患者说话、吞咽和容貌。医生先在电脑里按三维 CT 设计“木工拼接图”，再借用患者自身小腿腓骨或前臂带血管皮瓣，用比头发丝还细的线吻合血管，精准拼回缺损的颌骨与舌头。",
+    "workflow": {
+      "input": "口腔鳞癌（OSCC）患者病理组织、颈部淋巴结影像、三维颌面 CT 及术后语音咀嚼功能随访",
+      "action": "挖掘肿瘤转移与免疫逃逸分子靶点，并结合 3D 打印手术导板与血管化游离皮瓣数字化设计，评估重建精度与生存率",
+      "output": "口腔癌淋巴结转移预测模型、数字化精准颌面重建导板方案及术后生活质量改善证据"
+    },
+    "researchStyle": [
+      {
+        "label": "数字化外科与临床随访",
+        "percentage": 45
+      },
+      {
+        "label": "肿瘤转移分子与免疫研究",
+        "percentage": 35
+      },
+      {
+        "label": "三维影像与导板设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The ending is not the end: Lymph node metastasis in oral squamous cell carcinoma (2024)",
+        "url": "https://openalex.org/W4405752591",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Oral cancer",
+        "url": "https://en.wikipedia.org/wiki/Oral_cancer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "口腔颌面外科学与肿瘤学",
+        "头颈部应用解剖学",
+        "三维重建软件（ProPlan/Mimics）与统计"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依托口腔颌面外科手术平台、医用 3D 打印中心及肿瘤转化医学实验室",
+      "topVenues": [
+        "Oral Oncology",
+        "Journal of Dental Research",
+        "Head & Neck",
+        "International Journal of Oral Science"
+      ]
+    }
+  },
+  "stom-2-1-2": {
+    "nodeId": "stom-2-1-2",
+    "title": "正颌外科与颞下颌关节",
+    "englishTitle": "Orthognathic Surgery and Temporomandibular Joint Disorders",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔颌面外科学",
+      "颌面肿瘤与创伤重建"
+    ],
+    "analogy": "颞下颌关节是每天开合上千次的“人体精密合页”，而“地包天”“偏颌”则是上下颌骨这副门框天生没对齐。正颌外科在电脑里先把骨头和软组织脸型预演一遍，再通过微创截骨与关节镜修复，同时校准咬合功能与面部对称。",
+    "workflow": {
+      "input": "牙颌面畸形或颞下颌关节紊乱病（TMD）患者的 CBCT、关节 MRI、口内扫描与面部三维照片",
+      "action": "执行虚拟手术规划（VSP）与软组织变形预测建模，术后对比截骨误差、关节盘复位率及长期咬合稳定性",
+      "output": "高精度三维正颌模拟算法/导板、TMD 微创关节镜阶梯治疗方案及术后气道与美学评价标准"
+    },
+    "researchStyle": [
+      {
+        "label": "三维影像测量与模拟",
+        "percentage": 45
+      },
+      {
+        "label": "临床术式对照与随访",
+        "percentage": 40
+      },
+      {
+        "label": "关节软骨生物力学/机制",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "3D Virtual Treatment Planning of Orthognathic Surgery (2016)",
+        "url": "https://openalex.org/W2546972760",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Orthognathic surgery",
+        "url": "https://en.wikipedia.org/wiki/Orthognathic_surgery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "口腔颌面外科学与口腔正畸基础",
+        "口腔颌面影像诊断学",
+        "三维软件与医学统计基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖 CBCT、关节 MRI、三维面扫仪及正颌/关节镜临床病例数据库",
+      "topVenues": [
+        "Journal of Oral and Maxillofacial Surgery",
+        "International Journal of Oral and Maxillofacial Surgery",
+        "Journal of Dental Research",
+        "JDR Clinical & Translational Research"
+      ]
+    }
+  },
+  "stom-3-1-1": {
+    "nodeId": "stom-3-1-1",
+    "title": "种植体表面改性",
+    "englishTitle": "Dental Implant Surface Modification",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔修复、种植与正畸学",
+      "口腔种植与骨结合"
+    ],
+    "analogy": "种植牙就像往牙槽骨里拧进一颗“人工牙根”。光滑的金属柱子骨头抓不住，还容易在牙龈边缘滋生细菌引发发炎。表面改性是在钛或氧化锆表面刻出微纳米级沟槽并披上智能抗菌/促成骨涂层，让骨细胞爱上它、细菌站不住脚。",
+    "workflow": {
+      "input": "纯钛/钛合金或氧化锆种植体基底、功能纳米涂层配方、成骨细胞与口腔致病菌株",
+      "action": "采用阳极氧化、微弧氧化或水热法修饰表面，用 SEM/XPS 表征形貌，经体外抗菌/成骨及动物骨植入拉拔测试验证",
+      "output": "骨结合更快、抗种植体周围炎能力更强的表面改性技术，或新型引导骨再生（GBR）支架材料"
+    },
+    "researchStyle": [
+      {
+        "label": "表面改性制备与表征",
+        "percentage": 40
+      },
+      {
+        "label": "细胞抗菌与动物植入",
+        "percentage": 40
+      },
+      {
+        "label": "界面力学与免疫分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Surface Modification and Functionalities for Titanium Dental Implants (2023)",
+        "url": "https://openalex.org/W4385415733",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Osseointegration",
+        "url": "https://en.wikipedia.org/wiki/Osseointegration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "口腔种植学与口腔材料学",
+        "基础材料表面表征（SEM/接触角）",
+        "细胞培养与动物实验基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖材料涂层制备设备、电镜/微 CT 共享平台及小/大动物骨植入实验中心",
+      "topVenues": [
+        "Clinical Oral Implants Research",
+        "Biomaterials",
+        "Acta Biomaterialia",
+        "Journal of Dental Research"
+      ]
+    }
+  },
+  "stom-3-2-1": {
+    "nodeId": "stom-3-2-1",
+    "title": "隐形矫治与骨改建",
+    "englishTitle": "Clear Aligner Therapy and Alveolar Bone Remodeling",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔修复、种植与正畸学",
+      "数字化正畸与生物力学"
+    ],
+    "analogy": "牙齿能排齐，靠的是持续轻柔的推力让受压一侧的牙槽骨悄悄“融化让路”，受拉一侧慢慢“长出新骨”。透明隐形牙套靠一套高分子膜片精准施力，但远比钢丝难控——研究者用有限元仿真和 AI 头影测量，让每颗牙都按剧本移动不跑偏。",
+    "workflow": {
+      "input": "正畸患者 CBCT 与口扫三维模型、热压膜高分子材料力学参数及头颅侧位片",
+      "action": "建立牙-牙周膜-牙槽骨-矫治器有限元模型优化附件设计，训练 AI 自动定点算法，并探索力学信号调控骨改建的机制",
+      "output": "更精准的隐形矫治生物力学方案、AI 辅助头影测量工具或加速正畸移动的生物学干预线索"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元生物力学仿真",
+        "percentage": 40
+      },
+      {
+        "label": "临床数字化测量与 AI",
+        "percentage": 35
+      },
+      {
+        "label": "牙槽骨改建分子实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A systematic review of biomechanics of clear aligners by finite element analysis (2025)",
+        "url": "https://openalex.org/W4411930929",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clear aligners",
+        "url": "https://en.wikipedia.org/wiki/Clear_aligners",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "口腔正畸学与口腔解剖生理",
+        "有限元软件（Mimics/ANSYS/Abaqus）",
+        "Python/医学统计基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数字化测量与有限元仿真用高性能多核工作站即可；骨改建湿实验需细胞力学加载仪与动物房",
+      "topVenues": [
+        "AJODO",
+        "Angle Orthodontist",
+        "European Journal of Orthodontics",
+        "Journal of Dental Research"
+      ]
+    }
+  },
+  "stom-4-1-1": {
+    "nodeId": "stom-4-1-1",
+    "title": "仿生与抗菌修复材料",
+    "englishTitle": "Biomimetic and Antibacterial Restorative Materials",
+    "breadcrumb": [
+      "口腔医学",
+      "口腔生物材料与数字化口腔",
+      "新型牙科材料与 3D 打印"
+    ],
+    "analogy": "补牙用的树脂材料固化时如果稍微缩水，边缘就会裂开微米级缝隙，细菌钻进去引发“二次蛀牙”。仿生与抗菌修复材料一边模仿天然牙釉质坚硬耐磨的晶体排列，一边在树脂和 3D 打印陶瓷里加入长效抑菌因子，让假牙越补越像真牙。",
+    "workflow": {
+      "input": "复合树脂单体/抗菌填料、牙釉质仿生矿化肽或 3D 打印氧化锆陶瓷浆料",
+      "action": "合成并光固化/3D 打印成型样品，测定聚合收缩率、弯曲强度、耐磨性、抗菌生物膜及细胞毒性，并评估矿化层微结构",
+      "output": "低收缩、高美学、长效抗菌的新型补牙树脂、仿生再矿化凝胶或高精度椅旁 CAD/CAM 陶瓷修复体"
+    },
+    "researchStyle": [
+      {
+        "label": "材料配方设计与成型",
+        "percentage": 45
+      },
+      {
+        "label": "力学与微结构表征",
+        "percentage": 35
+      },
+      {
+        "label": "抗菌与生物相容评价",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Advancements in CAD/CAM technology: Options for practical implementation (2016)",
+        "url": "https://openalex.org/W2290108649",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：CAD/CAM dentistry",
+        "url": "https://en.wikipedia.org/wiki/CAD%2FCAM_dentistry",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "口腔材料学与高分子化学基础",
+        "口腔修复学常识",
+        "力学测试与电镜表征基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖口腔材料合成室、齿科光固化/DLP 3D 打印机、万能材料试验机与 SEM",
+      "topVenues": [
+        "Dental Materials",
+        "Journal of Dental Research",
+        "Journal of Dentistry",
+        "Advanced Functional Materials"
+      ]
+    }
+  }
+}

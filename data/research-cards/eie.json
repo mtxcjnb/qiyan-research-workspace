@@ -1,0 +1,2834 @@
+{
+  "eie-1-1-1": {
+    "nodeId": "eie-1-1-1",
+    "title": "微弱信号放大",
+    "englishTitle": "Low-Noise Weak Signal Amplification",
+    "breadcrumb": [
+      "电子信息工程",
+      "模拟电子",
+      "放大电路"
+    ],
+    "analogy": "在嘈杂的菜市场里录下一只蚊子扇动翅膀的声音，如果只把录音机音量拧到最大，只会得到震耳欲聋的噪音；微弱信号放大依靠低噪声仪表放大器和高共模抑制比（CMRR），把左右耳同时听到的背景轰鸣抵消，只精准放大微伏级的目标心电或脑电信号。",
+    "workflow": {
+      "input": "微伏至毫伏级生理/传感微弱源信号、源内阻参数、50Hz 强共模工频干扰及运放噪声手册",
+      "action": "在 LTspice 中搭建三运放仪表放大器或斩波稳零前端，进行输入等效噪声、失调漂移与共模抑制比仿真，并制板实测底噪",
+      "output": "低噪声放大电路原理图、输入参考噪声谱密度曲线及信噪比/CMRR 实测验证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "模拟电路设计与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "噪声与屏蔽硬件实测",
+        "percentage": 35
+      },
+      {
+        "label": "噪声理论模型计算",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A 0.6-µW Chopper Amplifier Using a Noise-Efficient DC Servo Loop and Squeezed-Inverter Stage for Power-Efficient Biopotential Sensing (2020)",
+        "url": "https://openalex.org/W3014259670",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Instrumentation amplifier",
+        "url": "https://en.wikipedia.org/wiki/Instrumentation_amplifier",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "模拟电子技术（运放虚短/虚断、差分放大）",
+        "热噪声/闪烁噪声与分贝基础",
+        "LTspice 仿真与示波器使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "前期可用免费 LTspice 完成全套噪声仿真；实物验证需基础示波器、信号源与面包板/PCB",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TCAS-I",
+        "IEEE TCAS-II",
+        "IEEE TBioCAS"
+      ]
+    }
+  },
+  "eie-1-1-2": {
+    "nodeId": "eie-1-1-2",
+    "title": "宽带增益补偿",
+    "englishTitle": "Wideband Amplifier Frequency Compensation",
+    "breadcrumb": [
+      "电子信息工程",
+      "模拟电子",
+      "放大电路"
+    ],
+    "analogy": "放大器像个追随指令的舵手，高频时反应慢半拍（相位滞后）；如果反应延迟刚好凑够 180 度且放大倍数还大于 1，负反馈就会翻脸变成正反馈，让电路自己尖叫自激。宽带补偿就像调校阻尼器，既要拉宽工作频带又要守住安全的相位裕度。",
+    "workflow": {
+      "input": "多级运放/跨阻放大器（TIA）电路拓扑、寄生极点/零点参数、容性负载范围与目标带宽",
+      "action": "开展 AC 交流环路增益分析绘制波特图，对比主极点、密勒补偿与超前-滞后调零电容，检验阶跃响应过冲与相位裕度",
+      "output": "兼顾高增益带宽积与 ≥60° 相位裕度的补偿网络参数、波特图与瞬态稳定时间对比"
+    },
+    "researchStyle": [
+      {
+        "label": "频域仿真与环路分析",
+        "percentage": 45
+      },
+      {
+        "label": "极零点理论与推导",
+        "percentage": 35
+      },
+      {
+        "label": "阶跃响应实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Three-Stage Operational Amplifier with Frequency Compensation Using Cascade Zero (2023)",
+        "url": "https://openalex.org/W4378234674",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Phase margin",
+        "url": "https://en.wikipedia.org/wiki/Phase_margin",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "拉普拉斯变换、波特图与反馈稳定性",
+        "模拟电子技术（多级放大器）",
+        "LTspice/Multisim 交流与瞬态仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 LTspice 即可完成极零点与波特图仿真；进阶可用实验室频谱仪/网络分析仪测实板",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TCAS-I",
+        "IEEE TCAS-II",
+        "Analog Integrated Circuits and Signal Processing"
+      ]
+    }
+  },
+  "eie-1-2-1": {
+    "nodeId": "eie-1-2-1",
+    "title": "通带平坦度",
+    "englishTitle": "Active Filter Passband Flatness",
+    "breadcrumb": [
+      "电子信息工程",
+      "模拟电子",
+      "有源滤波"
+    ],
+    "analogy": "滤波器像给声音划界的筛子：巴特沃斯滤波器追求通带内像镜面一样平坦（不偏袒任何合法频率），切比雪夫为了切得更陡峭愿意容忍一点波纹；可现实里买的电阻电容总有 ±5% 误差，会让精心设计的平直曲线发生歪斜起伏。",
+    "workflow": {
+      "input": "截止频率、通带纹波与阻带衰减指标，以及商用贴片电阻/电容的容差分布（1%/5%/10%）",
+      "action": "设计 Sallen-Key 或多路反馈（MFB）二/四阶巴特沃斯与切比雪夫滤波器，在 SPICE 中运行蒙特卡洛容差仿真评估最坏波动",
+      "output": "不同拓扑对元件灵敏度的定量对比、通带最大平坦度偏差直方图及低灵敏度选型指南"
+    },
+    "researchStyle": [
+      {
+        "label": "滤波器综合与灵敏度",
+        "percentage": 45
+      },
+      {
+        "label": "蒙特卡洛 SPICE 仿真",
+        "percentage": 35
+      },
+      {
+        "label": "扫频仪实测对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Equal-valued-capacitor active- RC -network realisation of a 3rd-order lowpass Butterworth characteristic (1971)",
+        "url": "https://openalex.org/W1987014045",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Butterworth filter",
+        "url": "https://en.wikipedia.org/wiki/Butterworth_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（传递函数与频率响应）",
+        "有源滤波器拓扑（Sallen-Key/MFB）",
+        "LTspice 蒙特卡洛仿真与 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仿真完全免费且支持千次容差抽样；实物对比只需几十元阻容件与运放芯片配合扫频仪",
+      "topVenues": [
+        "IEEE TCAS-I",
+        "IEEE TCAS-II",
+        "IEEE TIM",
+        "ISCAS"
+      ]
+    }
+  },
+  "eie-1-2-2": {
+    "nodeId": "eie-1-2-2",
+    "title": "工频干扰抑制",
+    "englishTitle": "Power-Line Notch Filter Interference Suppression",
+    "breadcrumb": [
+      "电子信息工程",
+      "模拟电子",
+      "有源滤波"
+    ],
+    "analogy": "教室和医院墙壁里埋满 50Hz 交流电线，测心电图时总会叠加讨厌的“嗡嗡”正弦波；双 T 陷波器像一把精准的频率手术刀，只在 50Hz 处挖出一道又深又窄的坑把干扰彻底吞掉，同时尽量不伤及旁边 40Hz 和 60Hz 的有用信号。",
+    "workflow": {
+      "input": "叠加 50/60Hz 及其谐波干扰的实测心电/传感波形、目标衰减深度（如 ≥40dB）与带宽要求",
+      "action": "对比无源/有源可调 Q 值双 T 陷波器与数字 IIR 陷波，分析品质因数（Q）过高引发的振铃效应与元件失配导致的陷波频点偏移",
+      "output": "不同 Q 值下的陷波深度-振铃失真权衡曲线、波形信噪比提升对比及实用电路/参数表"
+    },
+    "researchStyle": [
+      {
+        "label": "陷波电路设计与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "时频域失真评测",
+        "percentage": 35
+      },
+      {
+        "label": "生物电实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Real-Time Fast Fourier Transform-Based Notch Filter for Single-Frequency Noise Cancellation: Application to Electrocardiogram Signal Denoising (2021)",
+        "url": "https://openalex.org/W3127154647",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Band-stop filter",
+        "url": "https://en.wikipedia.org/wiki/Band-stop_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "复频域响应与品质因数 Q 概念",
+        "运放有源滤波与 FFT 频谱分析",
+        "LTspice 与 Python/MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用公开 MIT-BIH 心电数据叠加模拟工频，或用几元钱的通用运放搭双 T 电路实测",
+      "topVenues": [
+        "IEEE TBME",
+        "IEEE TIM",
+        "IEEE TCAS-II",
+        "Biomedical Signal Processing and Control"
+      ]
+    }
+  },
+  "eie-2-1-1": {
+    "nodeId": "eie-2-1-1",
+    "title": "跨时钟数据传递",
+    "englishTitle": "Clock Domain Crossing and Async FIFO Design",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字逻辑",
+      "时序设计"
+    ],
+    "analogy": "两个模块按各自不同步的节拍器工作，直接递交数据就像在旋转木马之间扔接力棒，随时可能抓在半空变成既不是 0 也不是 1 的亚稳态；异步 FIFO 借助“格雷码”（每次只变 1 个比特）传递读写指针，即使慢了一拍也绝不会看错格数。",
+    "workflow": {
+      "input": "源/目的异步时钟频率比、突发数据宽度与吞吐速率要求，以及目标 FPGA 工艺库",
+      "action": "用 Verilog 实现两级触发器同步器、握手机制与格雷码异步 FIFO，计算最小安全深度，注入随机相位偏移仿真并做静态 CDC 检查",
+      "output": "可综合异步 FIFO RTL 代码、最小深度推导公式、MTBF 亚稳态可靠性分析及上板测试报告"
+    },
+    "researchStyle": [
+      {
+        "label": "RTL 硬件描述与架构",
+        "percentage": 50
+      },
+      {
+        "label": "功能仿真与 CDC 检查",
+        "percentage": 30
+      },
+      {
+        "label": "时序与深度理论分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Low-Power Asynchronous FIFO Based on Idle-Awareness and Hierarchical Update Control (2026)",
+        "url": "https://openalex.org/W7203759692",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clock domain crossing",
+        "url": "https://en.wikipedia.org/wiki/Clock_domain_crossing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字逻辑（触发器建立/保持时间、亚稳态）",
+        "Verilog/SystemVerilog 硬件描述语言",
+        "Verilator/ModelSim 或 Vivado"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "全套 RTL 编写与跨时钟仿真可在 PC 免费工具（Vivado/Verilator）完成",
+      "topVenues": [
+        "IEEE TVLSI",
+        "DAC",
+        "ICCAD",
+        "FPGA"
+      ]
+    }
+  },
+  "eie-2-1-2": {
+    "nodeId": "eie-2-1-2",
+    "title": "流水线性能优化",
+    "englishTitle": "Digital Pipeline Retiming and Optimization",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字逻辑",
+      "时序设计"
+    ],
+    "analogy": "如果组装一辆汽车需要一道长达 1 小时的超长工序（关键路径），工厂每小时只能出一辆车；流水线就是把它拆成四道 15 分钟的工位，并用寄存器（暂存架）隔开，甚至微调隔板位置（重定时），让传送带主频直接翻四倍。",
+    "workflow": {
+      "input": "复杂组合逻辑数据通路（如乘加器 MAC、FIR 滤波器或 CRC 校验）与目标时钟频率/面积预算",
+      "action": "定位综合后的最差负裕量（WNS）关键路径，施加多级流水线切分与寄存器重定时（Retiming），对比 Fmax、吞吐、延迟与 LUT/FF 面积",
+      "output": "最高主频-延迟-资源占用三维权衡曲线、重定时前后时序报告及优化后的 RTL 设计"
+    },
+    "researchStyle": [
+      {
+        "label": "数字架构与综合调优",
+        "percentage": 50
+      },
+      {
+        "label": "静态时序分析（STA）",
+        "percentage": 30
+      },
+      {
+        "label": "图论重定时算法理解",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Asymptotically efficient retiming under setup and hold constraints (1998)",
+        "url": "https://openalex.org/W2076883294",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Retiming",
+        "url": "https://en.wikipedia.org/wiki/Retiming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字电路与静态时序分析（WNS/TNS）",
+        "Verilog 编程与 FPGA 综合流程",
+        "Vivado/Quartus 或 Yosys 工具链"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "无需实体开发板即可在 Vivado 或开源 Yosys/OpenSTA 中获得准确的综合后时序与资源报告",
+      "topVenues": [
+        "DAC",
+        "ICCAD",
+        "IEEE TCAD",
+        "IEEE TVLSI"
+      ]
+    }
+  },
+  "eie-2-2-1": {
+    "nodeId": "eie-2-2-1",
+    "title": "状态机覆盖",
+    "englishTitle": "FSM Verification and Assertion Coverage",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字逻辑",
+      "硬件验证"
+    ],
+    "analogy": "芯片流片一次动辄上百万，如果控制器的有限状态机（FSM）里藏着一个“进去就再也出不来的死胡同”或罕见的非法跳转，出厂后就会彻底死机；状态机验证用受约束随机激励和断言，确保每条岔路口和角落都被踩过且绝不越界。",
+    "workflow": {
+      "input": "典型数字控制器 FSM（如 SPI/UART/缓存一致性或交通灯/仲裁器）的 RTL 代码与功能规约",
+      "action": "编写 SystemVerilog 断言（SVA）定义安全/活性属性，结合定向/受约束随机仿真与开源形式化验证（SymbiYosys）补齐状态转移覆盖率",
+      "output": "状态/弧/翻转覆盖率闭合报告、死锁与非法状态反例波形及自动化断言验证平台"
+    },
+    "researchStyle": [
+      {
+        "label": "断言与形式化验证",
+        "percentage": 50
+      },
+      {
+        "label": "测试平台与激励构建",
+        "percentage": 35
+      },
+      {
+        "label": "覆盖率缺陷统计分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Formal verification",
+        "url": "https://en.wikipedia.org/wiki/Formal_verification",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Finite-state machine",
+        "url": "https://en.wikipedia.org/wiki/Finite-state_machine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有限状态机（Moore/Mealy）设计",
+        "Verilog/SystemVerilog 与 SVA 基础",
+        "开源 SymbiYosys 或 Cocotb/Verilator"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯软件仿真与形式化验证工具（如 OSS CAD Suite）完全免费，在普通电脑即可流畅运行",
+      "topVenues": [
+        "DAC",
+        "FMCAD",
+        "CAV",
+        "DATE"
+      ]
+    }
+  },
+  "eie-2-2-2": {
+    "nodeId": "eie-2-2-2",
+    "title": "接口时序检查",
+    "englishTitle": "Hardware Bus Interface Protocol Verification",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字逻辑",
+      "硬件验证"
+    ],
+    "analogy": "芯片内部模块之间靠 AXI、APB 或 Wishbone 总线“握手”传数据，就像两人递水杯必须严格遵守“举杯—确认—松手”的礼仪；接口时序检查派一个铁面无私的裁判（Monitor/Assertion）盯着每个时钟沿，抓出任何抢跑、反悔或反压丢数的违规行为。",
+    "workflow": {
+      "input": "待测总线主/从设备 IP（如 AXI-Lite/SPI/I²C）RTL 代码与官方协议时序规范文档",
+      "action": "基于 Cocotb 或 UVM-lite 搭建含随机反压、突发长度与复位注入的激励发生器，并用协议检查器/计分板统计功能覆盖率与违规波形",
+      "output": "可复用总线协议验证 VIP（校验 IP）、功能覆盖率交叉矩阵及注入 Bug 检出率报告"
+    },
+    "researchStyle": [
+      {
+        "label": "验证架构与自动化工程",
+        "percentage": 50
+      },
+      {
+        "label": "协议规范与断言编写",
+        "percentage": 30
+      },
+      {
+        "label": "覆盖率驱动回归分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ASIC/SoC Functional Design Verification (2017)",
+        "url": "https://openalex.org/W2725129414",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Functional verification",
+        "url": "https://en.wikipedia.org/wiki/Functional_verification",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字总线握手协议（valid/ready）",
+        "Python（Cocotb）或 SystemVerilog 基础",
+        "波形查看（GTKWave）与 Git"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "Python Cocotb + Verilator/Icarus Verilog 组合完全开源轻量，普通笔记本即可实战",
+      "topVenues": [
+        "DAC",
+        "DATE",
+        "IEEE TCAD",
+        "DVCon"
+      ]
+    }
+  },
+  "eie-3-1-1": {
+    "nodeId": "eie-3-1-1",
+    "title": "采样精度评估",
+    "englishTitle": "ADC Dynamic Performance and ENOB Evaluation",
+    "breadcrumb": [
+      "电子信息工程",
+      "混合信号",
+      "模数转换"
+    ],
+    "analogy": "买了一颗标称 12 位分辨率的 ADC 芯片，就像买了一把刻着 4096 格的精密尺子；但受到电路热噪声、时钟抖动和非线性失真拖累，真正读得准的可能只有 10.5 位（有效位数 ENOB）。该方向用超纯净单音正弦波给 ADC 做全方位体检。",
+    "workflow": {
+      "input": "超低失真单音正弦激励（满足相干采样条件或加窗）、不同采样率与输入频率下的 ADC 原始码流",
+      "action": "按 IEEE 1241 标准执行高点数 FFT 频谱分析，分离基波、谐波与底噪，计算 SNR、THD、SFDR、SINAD 与 ENOB 指标",
+      "output": "ADC 动态频谱特征图、ENOB 随输入频率与时钟抖动退化曲线及自动化 IEEE 1241 评测脚本"
+    },
+    "researchStyle": [
+      {
+        "label": "频谱测试与标准算法",
+        "percentage": 45
+      },
+      {
+        "label": "混合信号硬件实测",
+        "percentage": 35
+      },
+      {
+        "label": "噪声/抖动误差建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Look-Up Table-Based Digital Calibration for the Correction of Pipeline Analog-to-Digital Converter Non-Idealities (2024)",
+        "url": "https://openalex.org/W4405718503",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Effective number of bits",
+        "url": "https://en.wikipedia.org/wiki/Effective_number_of_bits",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "ADC 量化噪声公式（6.02N+1.76）",
+        "FFT 相干采样与窗函数基础",
+        "MATLAB/Python 与基础信号源"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "行为级仿真可在 PC 完成；实物测试可用 MCU 内置 ADC 或高速 ADC 评估板配低失真信号源",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TIM",
+        "IEEE TCAS-I",
+        "ISSCC"
+      ]
+    }
+  },
+  "eie-3-1-2": {
+    "nodeId": "eie-3-1-2",
+    "title": "通道失配校正",
+    "englishTitle": "Time-Interleaved ADC Mismatch Calibration",
+    "breadcrumb": [
+      "电子信息工程",
+      "混合信号",
+      "模数转换"
+    ],
+    "analogy": "一台 ADC 最高只能每秒拍 1 亿张，为了达到 4 亿张，工程师让四台 ADC 轮流上阵（时间交织 TI-ADC）；可一旦其中一台稍微偏亮（增益失配）、偏暗（失调）或按快门晚了半皮秒（时间偏斜），拼出来的频谱里就会冒出讨厌的镜像杂散鬼影。",
+    "workflow": {
+      "input": "多通道（如 4/8 通道）TI-ADC 行为级模型或实测采样数据，含失调、增益与采样时间偏斜失配",
+      "action": "实现均值/方差估计与基于分数延迟滤波器/自适应 LMS 的后台数字盲校正算法，对比校正前后的 SFDR 与 SNDR 提升",
+      "output": "通道失配杂散抑制前后频谱对比图、校准收敛步数曲线及数字补偿滤波器硬件复杂度分析"
+    },
+    "researchStyle": [
+      {
+        "label": "数字后台校准算法",
+        "percentage": 50
+      },
+      {
+        "label": "频谱建模与行为仿真",
+        "percentage": 30
+      },
+      {
+        "label": "硬件开销与 FPGA 验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Impact of Combined Channel Mismatch Effects in Time-Interleaved ADCs (2005)",
+        "url": "https://openalex.org/W2161512530",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Analog-to-digital converter",
+        "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "采样定理与多速率数字信号处理",
+        "自适应滤波（LMS）与 FFT 基础",
+        "MATLAB/Simulink 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典 TI-ADC 建模与盲校准算法研究在 MATLAB/Python 上即可高质量复现与创新",
+      "topVenues": [
+        "IEEE TCAS-I",
+        "IEEE JSSC",
+        "IEEE TIM",
+        "ISCAS"
+      ]
+    }
+  },
+  "eie-3-2-1": {
+    "nodeId": "eie-3-2-1",
+    "title": "输出线性度",
+    "englishTitle": "DAC Static Linearity (INL/DNL) Characterization",
+    "breadcrumb": [
+      "电子信息工程",
+      "混合信号",
+      "数模转换"
+    ],
+    "analogy": "数模转换器（DAC）把数字码变成楼梯状的模拟电压：理想的楼梯每级台阶高度完全一致、整体笔直向上；现实中电阻网络总有微小差异，导致某级台阶忽高忽低（DNL）甚至整段楼梯微微拱起（INL），严重时还会倒退走下坡路。",
+    "workflow": {
+      "input": "全码字或分段斜坡扫描下的 DAC 输出电压序列（来自高精度万用表/ADC 采集或晶体管级仿真）",
+      "action": "提取端点拟合与最小二乘拟合下的 DNL/INL 曲线，评估单调性边界，并对比动态元件匹配（DEM）等数字线性化改善效果",
+      "output": "INL/DNL 全码字误差分布图、静态非线性引发的谐波失真关联分析及查找表预失真方案"
+    },
+    "researchStyle": [
+      {
+        "label": "静态参数测试与拟合",
+        "percentage": 45
+      },
+      {
+        "label": "电路建模与 DEM 算法",
+        "percentage": 35
+      },
+      {
+        "label": "自动化测量脚本工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Theoretical total harmonic distortion evaluation based on digital to analogue converter mismatch to improve the linearity of successive approximation register analogue to digital converter (2021)",
+        "url": "https://openalex.org/W3197380329",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Integral nonlinearity",
+        "url": "https://en.wikipedia.org/wiki/Integral_nonlinearity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "DAC 架构（R-2R、电流舵、温度计码）",
+        "INL/DNL 与单调性定义",
+        "Python/MATLAB 与基础仪器控制"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用行为仿真或百元级外接 DAC 模块配合高分辨率万用表/ADC 开发板自动扫测全码",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TCAS-I",
+        "IEEE TIM",
+        "IEEE TCAS-II"
+      ]
+    }
+  },
+  "eie-3-2-2": {
+    "nodeId": "eie-3-2-2",
+    "title": "波形重建质量",
+    "englishTitle": "DAC Waveform Reconstruction and Image Rejection",
+    "breadcrumb": [
+      "电子信息工程",
+      "混合信号",
+      "数模转换"
+    ],
+    "analogy": "DAC 直接吐出的电压不是丝滑曲线，而是像乐高积木搭出来的锯齿台阶（零阶保持 ZOH）；这不仅让高频成分悄悄变矮（Sinc 滚降），还在采样率之外产生大量高频镜像杂音。重建滤波就像一块精密砂纸，把锯齿打磨成原本光滑的模拟波。",
+    "workflow": {
+      "input": "直接数字频率合成（DDS）或任意波形数据流、DAC 采样率及不同阶数重建低通滤波器参数",
+      "action": "对比直接 ZOH 输出、过采样（2x/4x/8x）插值加数字逆 Sinc 补偿与模拟抗镜像滤波器，测量高频幅值平坦度与镜像抑制比",
+      "output": "时域台阶平滑前后波形对比、频域镜像杂散衰减指标及过采样-模拟滤波阶数成本权衡"
+    },
+    "researchStyle": [
+      {
+        "label": "采样与重建信号仿真",
+        "percentage": 45
+      },
+      {
+        "label": "模数协同滤波设计",
+        "percentage": 35
+      },
+      {
+        "label": "示波器/频谱仪实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "First-order Hold DAC Reconstruction Filtering for Efficient Image Rejection (2022)",
+        "url": "https://openalex.org/W4311217726",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Zero-order hold",
+        "url": "https://en.wikipedia.org/wiki/Zero-order_hold",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "奈奎斯特采样定理与 Sinc 频谱",
+        "模拟/数字低通滤波器与过采样",
+        "MATLAB/Python 与 LTspice"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "Simulink/Python 即可直观演示重建频谱；配合 FPGA/STM32 DDS 与 RC/运放滤波可做实物演示",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TCAS-I",
+        "IEEE TSP",
+        "ISCAS"
+      ]
+    }
+  },
+  "eie-4-1-1": {
+    "nodeId": "eie-4-1-1",
+    "title": "近频分量分辨",
+    "englishTitle": "Spectral Resolution and Windowing Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字信号处理",
+      "频谱分析"
+    ],
+    "analogy": "有限时间内截断一段信号做 FFT，就像透过一扇小窗户看两颗挨得很近、一亮一暗的星星：窗户太方正（矩形窗）虽能看清极近的两颗星，但亮星耀眼的旁瓣光芒会直接把暗星吞没；换上柔和边缘的窗函数（汉宁/凯泽）能压暗旁瓣，却又让星星变胖。",
+    "workflow": {
+      "input": "含双近频分量或强弱悬殊（如差 60dB）的多音合成/实测机械振动信号及固定采样时长",
+      "action": "系统对比矩形、汉宁、布莱克曼-哈里斯与凯泽窗的主瓣宽度与旁瓣衰减，并结合补零、Zoom-FFT 或 MUSIC/ESPRIT 超分辨算法",
+      "output": "窗函数分辨率-动态范围对比图谱、强干扰下弱信号检测门限及高分辨率频谱估计代码"
+    },
+    "researchStyle": [
+      {
+        "label": "频谱分析与超分辨算法",
+        "percentage": 50
+      },
+      {
+        "label": "数值仿真与边界测试",
+        "percentage": 35
+      },
+      {
+        "label": "实测信号案例剖析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Window Functions and Spectral Leakage (2006)",
+        "url": "https://openalex.org/W4300750140",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Window function",
+        "url": "https://en.wikipedia.org/wiki/Window_function",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统、DFT/FFT 与频谱泄漏",
+        "窗函数主瓣与旁瓣基本概念",
+        "Python（NumPy/SciPy）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与数值仿真任务，普通电脑即可秒级运行所有窗函数与子空间超分辨对比",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE SPL",
+        "ICASSP",
+        "Signal Processing"
+      ]
+    }
+  },
+  "eie-4-1-2": {
+    "nodeId": "eie-4-1-2",
+    "title": "瞬态特征提取",
+    "englishTitle": "Non-Stationary Transient Feature Extraction",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字信号处理",
+      "频谱分析"
+    ],
+    "analogy": "普通傅里叶变换能告诉你一首钢琴曲里弹过哪些音符，却忘了告诉你每个音符是什么时候按下的；面对轴承裂纹撞击、雷电脉冲等一闪而过的瞬态信号，短时傅里叶和小波包就像一份精密的五线谱，同时锁定“发生时刻”与“精确音高”。",
+    "workflow": {
+      "input": "非平稳故障冲击信号（如凯斯西储轴承数据集 CWRU）、心电 QRS 波或雷达线性调频脉冲",
+      "action": "对比不同窗长的 STFT、连续小波变换（CWT）、小波包分解（WPD）与同步压缩变换，评估时频聚集度（熵）与微弱冲击信噪比",
+      "output": "高清晰度二维时频谱图、小波基/分解层数选型对比及基于能量熵的故障分类特征集"
+    },
+    "researchStyle": [
+      {
+        "label": "时频变换与小波算法",
+        "percentage": 50
+      },
+      {
+        "label": "故障数据集特征评测",
+        "percentage": 35
+      },
+      {
+        "label": "数学基函数性质分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Time–frequency feature representation using energy concentration: An overview of recent advances (2008)",
+        "url": "https://openalex.org/W2145487065",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Short-time Fourier transform",
+        "url": "https://en.wikipedia.org/wiki/Short-time_Fourier_transform",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "傅里叶变换与海森堡时频不确定性",
+        "小波变换与滤波器组基础",
+        "Python（PyWavelets）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托丰富公开机械振动与生物电数据集，普通笔记本即可完成全部时频分析与分类实验",
+      "topVenues": [
+        "IEEE TSP",
+        "Mechanical Systems and Signal Processing",
+        "ICASSP",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "eie-4-2-1": {
+    "nodeId": "eie-4-2-1",
+    "title": "回声抵消",
+    "englishTitle": "Adaptive Acoustic Echo Cancellation",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字信号处理",
+      "自适应处理"
+    ],
+    "analogy": "开免提视频会议时，对方说话从你喇叭放出来，在房间墙壁反弹一圈又钻回你麦克风，害得对方听见自己的延迟回音；自适应回声抵消就像在麦克风旁实时模拟出房间的声学反射路径，提前造出一份“反相回声”把原回声精准抵消。",
+    "workflow": {
+      "input": "远端参考语音、模拟/实录房间冲激响应（RIR）及含近端人声叠加的双讲（Double-Talk）麦克风信号",
+      "action": "实现 LMS、归一化 LMS（NLMS）与频域分块自适应滤波（PBFDAF）并接入双讲检测器，评测 ERLE 回声抑制比与收敛速度",
+      "output": "稳态与突变动静下的收敛曲线、双讲语音保真度（PESQ/STOI）对比及实时处理耗时评估"
+    },
+    "researchStyle": [
+      {
+        "label": "自适应滤波算法设计",
+        "percentage": 50
+      },
+      {
+        "label": "声学数据集评测与听测",
+        "percentage": 30
+      },
+      {
+        "label": "收敛稳定性理论分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Acoustic echo cancellation using a computationally efficient transform domain LMS adaptive filter (2010)",
+        "url": "https://openalex.org/W2168791387",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Adaptive filter",
+        "url": "https://en.wikipedia.org/wiki/Adaptive_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字滤波器（FIR/卷积）与 FFT",
+        "最速下降法与随机信号基础",
+        "Python/MATLAB 音频处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用开源微软 AEC Challenge 数据集与普通笔记本即可开展完整仿真与客观评测",
+      "topVenues": [
+        "ICASSP",
+        "IEEE/ACM TASLP",
+        "INTERSPEECH",
+        "IEEE TSP"
+      ]
+    }
+  },
+  "eie-4-2-2": {
+    "nodeId": "eie-4-2-2",
+    "title": "周期噪声跟踪",
+    "englishTitle": "Adaptive Periodic Noise Tracking (RLS)",
+    "breadcrumb": [
+      "电子信息工程",
+      "数字信号处理",
+      "自适应处理"
+    ],
+    "analogy": "在飞机发动机旁或变速电机车间里，恼人的轰鸣基频会随着转速不断爬升或下降，固定频率滤波器很快就会脱靶；递归最小二乘（RLS）像装了精准雷达的追踪器，通过调节“遗忘因子”忘掉过时记忆，紧咬并实时抵消漂移的周期噪声。",
+    "workflow": {
+      "input": "含时变基频及高次谐波的周期干扰信号（如变速引擎、电力谐波）叠加宽带有用目标信号",
+      "action": "实现带遗忘因子的 RLS 与变步长 NLMS 自适应谱线增强器（ALE）/陷波器，在频率阶跃与扫频下对比跟踪滞后、稳态失调与计算量",
+      "output": "遗忘因子对跟踪速度与稳态方差的权衡曲线、动态降噪信噪比增益及数值稳定性（QR-RLS）验证"
+    },
+    "researchStyle": [
+      {
+        "label": "递归估计与自适应算法",
+        "percentage": 50
+      },
+      {
+        "label": "数值仿真与复杂度评测",
+        "percentage": 30
+      },
+      {
+        "label": "矩阵代数与稳定性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Adaptive Lattice-Based RLS Algorithms (2019)",
+        "url": "https://openalex.org/W4250468084",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Recursive least squares filter",
+        "url": "https://en.wikipedia.org/wiki/Recursive_least_squares_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（最小二乘与矩阵求逆引理）",
+        "自适应滤波基础（LMS/RLS）",
+        "MATLAB 或 Python（NumPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与数值实验，普通 PC 可快速运行扫频噪声跟踪与数值溢出压力测试",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE SPL",
+        "ICASSP",
+        "Signal Processing"
+      ]
+    }
+  },
+  "eie-5-1-1": {
+    "nodeId": "eie-5-1-1",
+    "title": "混响语音恢复",
+    "englishTitle": "Speech Dereverberation and Intelligibility Recovery",
+    "breadcrumb": [
+      "电子信息工程",
+      "音频与语音",
+      "语音增强"
+    ],
+    "analogy": "在空荡荡的大浴室或体育馆里说话，墙壁把前一个字的尾音拖得很长，和下一个字糊成一团听不清；混响语音恢复（去混响）利用统计预测或时频处理，把拖泥带水的晚期反射尾音干净利落地剪掉，还原贴耳直达的清脆人声。",
+    "workflow": {
+      "input": "干净语音经不同混响时间（RT60=0.3–1.2s）房间冲激响应卷积后的单/多通道混响录音",
+      "action": "对比频谱减法、加权预测误差（WPE）与轻量级神经网络去混响，在公开基准上评估语音可懂度（STOI）与感知质量（PESQ/SRMR）",
+      "output": "去混响前后语谱图对比、不同 RT60 下的客观指标提升表及端到端语音识别词错率（WER）降幅"
+    },
+    "researchStyle": [
+      {
+        "label": "语音信号处理算法",
+        "percentage": 45
+      },
+      {
+        "label": "基准评测与语谱分析",
+        "percentage": 35
+      },
+      {
+        "label": "声学建模与深度学习",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Suppression of acoustic noise in speech using spectral subtraction (1979)",
+        "url": "https://openalex.org/W2128653836",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Speech enhancement",
+        "url": "https://en.wikipedia.org/wiki/Speech_enhancement",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "STFT 语谱图与卷积混响模型",
+        "概率统计或基础 PyTorch",
+        "Python（librosa/nara_wpe/pyroomacoustics）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传统 WPE/谱减法在 CPU 即可运行；若加入神经网络去混响使用单张入门 GPU 即可",
+      "topVenues": [
+        "ICASSP",
+        "INTERSPEECH",
+        "IEEE/ACM TASLP",
+        "WASPAA"
+      ]
+    }
+  },
+  "eie-5-1-2": {
+    "nodeId": "eie-5-1-2",
+    "title": "非平稳降噪",
+    "englishTitle": "Non-Stationary Speech Noise Suppression",
+    "breadcrumb": [
+      "电子信息工程",
+      "音频与语音",
+      "语音增强"
+    ],
+    "analogy": "空调的嗡嗡声很平稳容易滤掉，但咖啡馆里突然摔碎杯子、路边鸣笛和旁边人聊天（非平稳噪声）瞬息万变；该方向在语音的二维时频图上画一张精细的“透明遮罩（时频掩码）”，精准放行属于人声的像素，实时挡住乱入的突发噪音。",
+    "workflow": {
+      "input": "公开语音降噪数据集（如 VoiceBank+DEMAND、DNS Challenge），覆盖多档低信噪比突发噪声",
+      "action": "对比维纳滤波/MMSE 与轻量级时频掩码网络（如 RNNoise/DCCRN），量化信噪比增益（SI-SDR）、语音失真度与实时因子（RTF）",
+      "output": "不同噪声类型下的客观质量评分（PESQ/DNSMOS）矩阵、音乐噪声抑制效果及实时流式推理原型"
+    },
+    "researchStyle": [
+      {
+        "label": "时频掩码与模型训练",
+        "percentage": 45
+      },
+      {
+        "label": "传统信号处理对比",
+        "percentage": 30
+      },
+      {
+        "label": "主观/客观评测分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multichannel Speech Enhancement Based On Time-Frequency Masking Using Subband Long Short-Term Memory (2019)",
+        "url": "https://openalex.org/W2975955714",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：語音增強",
+        "url": "https://zh.wikipedia.org/wiki/%E8%AA%9E%E9%9F%B3%E5%A2%9E%E5%BC%B7",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "短时傅里叶变换与信噪比概念",
+        "深度学习基础（RNN/CNN）与 PyTorch",
+        "Python 音频处理与评测库"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统方法仅需 CPU；轻量级时频掩码网络在单张消费级 GPU 上数小时即可训练完成",
+      "topVenues": [
+        "ICASSP",
+        "INTERSPEECH",
+        "IEEE/ACM TASLP",
+        "NeurIPS"
+      ]
+    }
+  },
+  "eie-5-2-1": {
+    "nodeId": "eie-5-2-1",
+    "title": "声源定位",
+    "englishTitle": "Microphone Array Sound Source Localization",
+    "breadcrumb": [
+      "电子信息工程",
+      "音频与语音",
+      "声学感知"
+    ],
+    "analogy": "人类仅靠两只耳朵就能听声辨位，秘密在于声音到达左耳和右耳的微秒级时间差；智能音箱的环形麦克风阵列放大了这项技能，用广义互相关（GCC-PHAT）算出每对麦克风的到达时差（TDOA），再用几何交汇精准锁定说话人方向。",
+    "workflow": {
+      "input": "线阵/环阵多通道麦克风同步录音（含不同信噪比与室内混响）及声源真实方位角/坐标",
+      "action": "实现经典 GCC-PHAT 时差估计、SRP-PHAT 空间谱扫描与 MUSIC 子空间算法，测试多声源并发与强混响下的定位角度误差",
+      "output": "二维/极坐标空间声源能量谱图、平均绝对角度误差（MAE）对比及实时追踪演示系统"
+    },
+    "researchStyle": [
+      {
+        "label": "阵列信号处理算法",
+        "percentage": 50
+      },
+      {
+        "label": "声学仿真与实录评测",
+        "percentage": 30
+      },
+      {
+        "label": "几何优化与多源追踪",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Modified SRP-PHAT Functional for Robust Real-Time Sound Source Localization With Scalable Spatial Sampling (2010)",
+        "url": "https://openalex.org/W2008750120",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Acoustic location",
+        "url": "https://en.wikipedia.org/wiki/Acoustic_location",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "互相关函数、FFT 与声速/几何基础",
+        "线性代数（特征分解）",
+        "Python（pyroomacoustics）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "借助开源 pyroomacoustics 即可精确仿真任意室内阵列；也可百元购入 USB 麦克风阵列实测",
+      "topVenues": [
+        "ICASSP",
+        "IEEE/ACM TASLP",
+        "IEEE TSP",
+        "WASPAA"
+      ]
+    }
+  },
+  "eie-5-2-2": {
+    "nodeId": "eie-5-2-2",
+    "title": "场景声音分类",
+    "englishTitle": "Acoustic Scene Classification",
+    "breadcrumb": [
+      "电子信息工程",
+      "音频与语音",
+      "声学感知"
+    ],
+    "analogy": "闭上眼睛听 10 秒钟周围环境音，你很容易分辨出自己身处地铁站、公园还是繁忙街道；场景声音分类把声音转换成模拟人耳听觉灵敏度的“梅尔频谱图”，让分类器学会认出不同场所独特的声学纹理，还要适应不同手机麦克风的录音差异。",
+    "workflow": {
+      "input": "公开声学场景数据集（如 DCASE TAU Urban Acoustic Scenes、ESC-50）及跨录制设备标签",
+      "action": "提取对数梅尔频谱与数据增强（SpecAugment/Mixup），对比传统 SVM 与轻量级 CNN/AST 模型，分析混淆矩阵与跨设备泛化掉点",
+      "output": "多类别分类准确率与混淆矩阵热图、域自适应改进增益及模型参数量/FLOPs 对比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "音频特征与深度分类",
+        "percentage": 50
+      },
+      {
+        "label": "跨设备泛化实验评测",
+        "percentage": 30
+      },
+      {
+        "label": "错误案例与频谱分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Acoustic scene classification using inter- and intra-subarray spatial features in distributed microphone array (2024)",
+        "url": "https://openalex.org/W4405661978",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mel-frequency cepstrum",
+        "url": "https://en.wikipedia.org/wiki/Mel-frequency_cepstrum",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "梅尔刻度与语谱图提取基础",
+        "图像/音频 CNN 分类与混淆矩阵",
+        "Python（torchaudio/librosa）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张消费级 GPU 或 Colab 即可轻松完成 DCASE 轻量级声学场景分类训练与评测",
+      "topVenues": [
+        "ICASSP",
+        "INTERSPEECH",
+        "IEEE/ACM TASLP",
+        "DCASE Workshop"
+      ]
+    }
+  },
+  "eie-6-1-1": {
+    "nodeId": "eie-6-1-1",
+    "title": "低照度增强",
+    "englishTitle": "Low-Light Image Enhancement",
+    "breadcrumb": [
+      "电子信息工程",
+      "图像与视频",
+      "图像处理"
+    ],
+    "analogy": "漆黑夜晚拍出的照片一团死黑，如果像修图软件那样粗暴把亮度拉高十倍，藏在暗部里的雪花噪点和偏色也会跟着炸开；基于 Retinex 理论的增强把图像拆成“物体原本颜色（反射）”和“环境光线（照度）”，只把暗淡的光线提亮，同时按住噪声与过曝。",
+    "workflow": {
+      "input": "公开配对/非配对暗光图像数据集（如 LOL、LIME、ExDark）及真实手机夜景样张",
+      "action": "对比直方图均衡、多尺度 Retinex、LIME 与轻量无监督网络，评估 PSNR、SSIM、LPIPS 与噪声放大",
+      "output": "暗光增强前后视觉对比与暗部噪声放大局部图、客观指标矩阵及高光区域防过曝分析"
+    },
+    "researchStyle": [
+      {
+        "label": "图像复原与 Retinex 建模",
+        "percentage": 45
+      },
+      {
+        "label": "深度学习与实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "主观视觉与色彩分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "GAN Architecture Leveraging a Retinex Model With Colored Illumination for Low-Light Image Restoration (2023)",
+        "url": "https://openalex.org/W4385521854",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Color balance",
+        "url": "https://en.wikipedia.org/wiki/Color_balance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理（直方图、HSV/RGB、滤波）",
+        "图像质量指标（PSNR/SSIM）",
+        "Python（OpenCV/PyTorch）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统 Retinex/CLAHE 仅需 CPU；轻量级夜景增强网络在单张消费级 GPU 上即可训练测试",
+      "topVenues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "IEEE TIP"
+      ]
+    }
+  },
+  "eie-6-1-2": {
+    "nodeId": "eie-6-1-2",
+    "title": "运动模糊恢复",
+    "englishTitle": "Motion Blur Image Restoration and Deblurring",
+    "breadcrumb": [
+      "电子信息工程",
+      "图像与视频",
+      "图像处理"
+    ],
+    "analogy": "在行驶的车上抓拍路牌，手抖一下照片就拖出长长的重影；这在数学上相当于清晰照片被一根代表抖动轨迹的小画笔（点扩散函数 PSF）涂抹（卷积）了一遍。去模糊就是猜出这支画笔的形状并做稳健的逆运算，还不能把图像噪声放大成满屏波纹。",
+    "workflow": {
+      "input": "合成均匀运动模糊图像（已知/未知 PSF）及真实动态模糊基准数据集（如 GoPro/RealBlur）",
+      "action": "对比逆滤波、维纳滤波、Richardson-Lucy 迭代与基于稀疏先验的盲去卷积/轻量网络，测试不同噪声水平下的振铃效应与复原精度",
+      "output": "PSNR/SSIM 随信噪比变化曲线、模糊核估计可视化及传统优化与深度学习方法的速度-质量对比"
+    },
+    "researchStyle": [
+      {
+        "label": "逆问题求解与去卷积",
+        "percentage": 45
+      },
+      {
+        "label": "正则化与先验建模",
+        "percentage": 35
+      },
+      {
+        "label": "图像基准实验评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SID: Sensor-Assisted Image Deblurring System for Mobile Devices (2019)",
+        "url": "https://openalex.org/W2970698699",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wiener deconvolution",
+        "url": "https://en.wikipedia.org/wiki/Wiener_deconvolution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "二维傅里叶变换与卷积定理",
+        "线性代数与正则化优化入门",
+        "Python（OpenCV/SciPy/PyTorch）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "维纳滤波与变分盲去模糊在 CPU 即可运行；深度去模糊复现需单张消费级 GPU",
+      "topVenues": [
+        "CVPR",
+        "IEEE TIP",
+        "ICCV",
+        "IEEE TPAMI"
+      ]
+    }
+  },
+  "eie-6-2-1": {
+    "nodeId": "eie-6-2-1",
+    "title": "视频稳像",
+    "englishTitle": "Digital Video Stabilization",
+    "breadcrumb": [
+      "电子信息工程",
+      "图像与视频",
+      "视频处理"
+    ],
+    "analogy": "边跑步边举着手机拍 Vlog，画面上下剧烈晃动看得人头晕；电子视频稳像不需要昂贵的机械云台，而是靠追踪画面相邻帧的像素运动（特征点/光流）还原出颤抖轨迹，用滤波器把它熨平，再轻微裁剪边缘还原出丝滑如滑轨般的镜头。",
+    "workflow": {
+      "input": "手持行走/奔跑/变焦等公开抖动视频集（如 NUS 稳像数据集）及单应性/网格变换模型",
+      "action": "实现“特征点/光流运动估计 → L1/高斯/卡尔曼轨迹平滑 → 帧变换与裁剪”，评测裁剪率、畸变度与稳定性得分",
+      "output": "稳像前后相机运动轨迹对比曲线、三大客观指标（Cropping/Distortion/Stability）及实时处理帧率"
+    },
+    "researchStyle": [
+      {
+        "label": "几何运动估计与光流",
+        "percentage": 45
+      },
+      {
+        "label": "轨迹平滑与优化算法",
+        "percentage": 35
+      },
+      {
+        "label": "视频评测与工程实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust motion filtering as an enabler to video stabilization for a tele-operated mobile robot (2013)",
+        "url": "https://openalex.org/W2021845335",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Image stabilization",
+        "url": "https://en.wikipedia.org/wiki/Image_stabilization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理与特征点（ORB/SIFT）",
+        "二维仿射/单应性矩阵与 RANSAC",
+        "Python/C++ 与 OpenCV"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 OpenCV 在普通笔记本上即可复现完整视频稳像管线，也可直接用手机自拍抖动素材测试",
+      "topVenues": [
+        "CVPR",
+        "SIGGRAPH",
+        "IEEE TIP",
+        "ACM MM"
+      ]
+    }
+  },
+  "eie-6-2-2": {
+    "nodeId": "eie-6-2-2",
+    "title": "压缩失真评价",
+    "englishTitle": "Video Compression Distortion and Quality Assessment",
+    "breadcrumb": [
+      "电子信息工程",
+      "图像与视频",
+      "视频处理"
+    ],
+    "analogy": "把几 GB 的高清原片压成几十 MB 时，码率过低会出现马赛克和细节涂抹；该方向一边画 H.264/HEVC/AV1 的码率-失真曲线，一边检验 SSIM/VMAF 能否贴合人眼的挑剔眼光。",
+    "workflow": {
+      "input": "无压缩 YUV 标准测试序列（涵盖静态、高速运动、纹理与动画）及开源编码器（x264/x265/SVT-AV1）",
+      "action": "在多档 QP/CRF 与码率控制模式（CBR/VBR）下批量编码，计算 PSNR、SSIM、VMAF 与 Bjøntegaard 增量码率（BD-Rate）及编码耗时",
+      "output": "各编码标准的 RD 率失真对比曲线、BD-Rate 节省率汇总表及与主观 MOS 分数的相关性分析"
+    },
+    "researchStyle": [
+      {
+        "label": "编码基准实测与剖析",
+        "percentage": 45
+      },
+      {
+        "label": "图像质量评价指标分析",
+        "percentage": 35
+      },
+      {
+        "label": "率失真理论与统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Image quality assessment: from error visibility to structural similarity (2004)",
+        "url": "https://openalex.org/W2133665775",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Structural similarity",
+        "url": "https://en.wikipedia.org/wiki/Structural_similarity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "视频编码基础（帧内/帧间预测、QP、YUV）",
+        "FFmpeg 命令行与质量指标（PSNR/SSIM/VMAF）",
+        "Python 数据分析与绘图"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多核 CPU 主机可显著加速 HEVC/AV1 批量编码测试，无需昂贵专业硬件",
+      "topVenues": [
+        "IEEE TCSVT",
+        "IEEE TIP",
+        "DCC",
+        "ICIP"
+      ]
+    }
+  },
+  "eie-7-1-1": {
+    "nodeId": "eie-7-1-1",
+    "title": "天线小型化",
+    "englishTitle": "Electrically Small Antenna Miniaturization",
+    "breadcrumb": [
+      "电子信息工程",
+      "电磁场与天线",
+      "辐射特性"
+    ],
+    "analogy": "传统高效天线的长度最好接近信号波长的一半，可手机和智能手表里根本塞不下十几厘米的金属棒；天线小型化就像把一根长铁丝反复弯折成回字形、开槽或贴上高介电陶瓷来“拉长电流走的路”，同时硬扛住缩小后必然袭来的带宽变窄和效率暴跌。",
+    "workflow": {
+      "input": "目标工作频段（如 2.4GHz/Sub-6GHz）、受限封装尺寸、基板介电常数及最小辐射效率指标",
+      "action": "在 HFSS/CST 中对比微带贴片、曲折线（Meander）、开槽与倒 F 天线（PIFA），利用特征模分析或参数扫描优化电长度与效率权衡",
+      "output": "小型化天线三维结构模型、回波损耗 S11/增益/辐射效率曲线及与 Chu 物理极限的差距评估"
+    },
+    "researchStyle": [
+      {
+        "label": "全波电磁仿真与优化",
+        "percentage": 55
+      },
+      {
+        "label": "电磁理论与等效电路",
+        "percentage": 25
+      },
+      {
+        "label": "打板与暗室/网分实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Chu's Limit and Switched Electrically Small Antennas (2007)",
+        "url": "https://openalex.org/W2049050837",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electrical length",
+        "url": "https://en.wikipedia.org/wiki/Electrical_length",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场与电磁波、天线基本参数",
+        "S 参数（S11）与辐射效率/Q 值概念",
+        "HFSS/CST 或开源 openEMS 仿真"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "全波电磁仿真较吃内存与 CPU（建议 ≥16GB 内存）；实物验证需实验室矢量网络分析仪",
+      "topVenues": [
+        "IEEE TAP",
+        "IEEE AWPL",
+        "IEEE TMTT",
+        "AP-S"
+      ]
+    }
+  },
+  "eie-7-1-2": {
+    "nodeId": "eie-7-1-2",
+    "title": "宽带匹配",
+    "englishTitle": "Wideband Antenna Impedance Matching",
+    "breadcrumb": [
+      "电子信息工程",
+      "电磁场与天线",
+      "辐射特性"
+    ],
+    "analogy": "发射机向天线输送高频能量就像把水从粗管灌进细管，如果阻抗不匹配（不是标准的 50 欧姆），能量就会像撞墙一样反弹回去（回波损耗）；宽带匹配借助史密斯圆图设计多节调谐网络，让天线在很宽一段频率内都能把能量顺畅吐向空中。",
+    "workflow": {
+      "input": "待匹配天线的宽频段复数输入阻抗数据（Touchstone .s1p 文件）与目标 50Ω 系统阻抗/S11 门限",
+      "action": "在史密斯圆图与 ADS/Python 中设计多阶 L/T/π 型集总参数网络、四分之一波长渐变线或实频技术（RFT），评估 -10dB 阻抗带宽",
+      "output": "匹配网络拓扑与元件值、匹配前后 S11/VSWR 对比曲线及元件寄生效应容差分析"
+    },
+    "researchStyle": [
+      {
+        "label": "电路综合与史密斯圆图",
+        "percentage": 45
+      },
+      {
+        "label": "射频仿真与参数优化",
+        "percentage": 35
+      },
+      {
+        "label": "网分实测与调试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impedance matching with an adjustable segmented transmission line (2009)",
+        "url": "https://openalex.org/W2028972747",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Impedance matching",
+        "url": "https://en.wikipedia.org/wiki/Impedance_matching",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微波技术（传输线、反射系数、史密斯圆图）",
+        "集总电感电容与 S 参数基础",
+        "ADS/QUCS 或 Python（scikit-rf）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 scikit-rf 与 QUCS 在普通电脑即可完成阻抗匹配综合；进阶可用 NanoVNA 便携网分实测",
+      "topVenues": [
+        "IEEE TAP",
+        "IEEE TMTT",
+        "IEEE AWPL",
+        "IEEE TCAS-I"
+      ]
+    }
+  },
+  "eie-7-2-1": {
+    "nodeId": "eie-7-2-1",
+    "title": "板级串扰分析",
+    "englishTitle": "PCB-Level Crosstalk and Signal Integrity Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "电磁场与天线",
+      "电磁兼容"
+    ],
+    "analogy": "高速电路板（PCB）上并排紧挨着的两根铜走线，就像隔音很差的两间宿舍：一旦攻击线（Aggressor）传出陡峭的高速脉冲，交变电场和磁场就会隔空串门，在安静的受害线（Victim）上感应出虚假毛刺（近端 NEXT 与远端 FEXT 串扰），引发逻辑误判。",
+    "workflow": {
+      "input": "PCB 叠层参数（介质厚度、介电常数）、微带/带状线宽、并行耦合长度、走线间距与信号上升沿时间",
+      "action": "建立耦合传输线二维场求解器或 SPICE 仿真模型，扫描 1W–5W 间距、端接电阻与中间保护地线（Guard Trace）对 NEXT/FEXT 峰值的抑制",
+      "output": "串扰耦合系数随间距/上升沿变化曲线、3W 经验法则失效边界分析及 PCB 布线抑制指南"
+    },
+    "researchStyle": [
+      {
+        "label": "信号完整性仿真分析",
+        "percentage": 50
+      },
+      {
+        "label": "电磁耦合与传输线建模",
+        "percentage": 30
+      },
+      {
+        "label": "测试板 TDR/示波器验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of Dielectric Permittivity Non-Uniformity on Microwave Far-End Crosstalk in Coupled PCB Microstrip Transmission Lines (2025)",
+        "url": "https://openalex.org/W4417438488",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Crosstalk",
+        "url": "https://en.wikipedia.org/wiki/Crosstalk",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传输线理论、互容与互感耦合",
+        "PCB 叠层与参考地平面概念",
+        "ADS/HyperLynx/LTspice 与 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "耦合微带线串扰规律可在电脑端通过免费 SPICE/SI 工具或开源 solver 完整仿真",
+      "topVenues": [
+        "IEEE TEMC",
+        "IEEE TCPMT",
+        "IEEE TMTT",
+        "DesignCon"
+      ]
+    }
+  },
+  "eie-7-2-2": {
+    "nodeId": "eie-7-2-2",
+    "title": "屏蔽效能仿真",
+    "englishTitle": "Electromagnetic Shielding Effectiveness Simulation",
+    "breadcrumb": [
+      "电子信息工程",
+      "电磁场与天线",
+      "电磁兼容"
+    ],
+    "analogy": "给精密芯片或主机盖上一层金属屏蔽罩，就像给它穿上一件防电磁辐射的“法拉第铠甲”；可现实中为了散热和插线，罩子上不得不开各种小孔和缝隙。屏蔽效能仿真研究不同金属材质、厚度和孔缝形状，究竟在哪些频点会被电磁波钻空子。",
+    "workflow": {
+      "input": "屏蔽腔体三维尺寸、金属电导率/磁导率与厚度、散热孔阵/缝隙几何参数及入射平面波频段",
+      "action": "结合传输线解析模型与 CST/HFSS/COMSOL 全波仿真，计算反射/吸收损耗及腔体谐振频点，对比单长缝与等面积多孔阵的屏蔽效能（SE）",
+      "output": "全频段屏蔽效能（dB）曲线、谐振泄漏尖峰定位及最优散热开孔布局/尺寸设计规范"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁兼容全波仿真",
+        "percentage": 55
+      },
+      {
+        "label": "解析公式与腔体建模",
+        "percentage": 30
+      },
+      {
+        "label": "参数敏感性与优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A network of ports to estimate shielding effectiveness of an enclosure with apertures (2016)",
+        "url": "https://openalex.org/W2555366353",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electromagnetic shielding",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_shielding",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场与趋肤深度、波阻抗基础",
+        "平面波反射/透射与谐振腔概念",
+        "CST/HFSS/COMSOL 或 MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "全波三维电磁仿真建议 16–32GB 内存多核 PC；解析级屏蔽模型在普通笔记本即可秒算",
+      "topVenues": [
+        "IEEE TEMC",
+        "IEEE TAP",
+        "IEEE TMTT",
+        "EMC Europe"
+      ]
+    }
+  },
+  "eie-8-1-1": {
+    "nodeId": "eie-8-1-1",
+    "title": "微带滤波特性",
+    "englishTitle": "Microstrip Bandpass Filter Characteristics",
+    "breadcrumb": [
+      "电子信息工程",
+      "射频与微波",
+      "无源网络"
+    ],
+    "analogy": "到了几 GHz 的微波高频段，普通小电阻小电感会变得像天线一样乱漏电；工程师干脆直接在电路板表面刻出特定形状和间距的铜箔条（发夹型、平行耦合微带线），利用电磁波在铜条间的谐振与耦合，就能“画”出只放行指定频段的超薄滤波器。",
+    "workflow": {
+      "input": "中心频率、相对带宽、通带插入损耗（S21）、回波损耗（S11）与阻带抑制指标及介质板材参数",
+      "action": "由低通原型综合耦合矩阵，提取谐振器外部品质因数（Qe）与耦合系数（k），在 ADS/HFSS 中完成微带版图建模与电磁-电路协同优化",
+      "output": "可加工微带滤波器版图（DXF/Gerber）、全波 S 参数曲线及介电常数/蚀刻误差容差分析"
+    },
+    "researchStyle": [
+      {
+        "label": "耦合综合与电磁仿真",
+        "percentage": 55
+      },
+      {
+        "label": "版图设计与协同优化",
+        "percentage": 25
+      },
+      {
+        "label": "制板与网分实测对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Investigation of external quality factor and coupling coefficient for a novel SIR based microstrip tri-band bandpass filter (2021)",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0258386",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Microstrip",
+        "url": "https://en.wikipedia.org/wiki/Microstrip",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微波工程（微带线、谐振器、S 参数）",
+        "滤波器低通原型与耦合系数综合",
+        "ADS/HFSS 电磁仿真工具"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在电脑即可完成；若做 2–3GHz 实物验证，普通 FR4/罗杰斯打板配合 NanoVNA 即可测 S 参数",
+      "topVenues": [
+        "IEEE TMTT",
+        "IEEE MWTL",
+        "IEEE TCAS-I",
+        "IMS"
+      ]
+    }
+  },
+  "eie-8-1-2": {
+    "nodeId": "eie-8-1-2",
+    "title": "功分均衡性",
+    "englishTitle": "RF Power Divider Amplitude and Phase Balance",
+    "breadcrumb": [
+      "电子信息工程",
+      "射频与微波",
+      "无源网络"
+    ],
+    "analogy": "相控阵雷达或多天线基站常需要把一路射频信号精准平分成两路（如威尔金森功分器），既要求两路水流一样大（幅度均衡）、到达步调完全一致（相位均衡），还要求其中一根水管堵住时，水流绝不能倒灌进另一根相邻水管（高端口隔离度）。",
+    "workflow": {
+      "input": "工作频段、功率分配比（等分/不等分）、最大允许幅相不平衡度及输出端口隔离度指标",
+      "action": "运用奇偶模分析法推导单节/多节威尔金森功分器阻抗与隔离电阻，仿真对比微带弯曲、隔离电阻寄生参数对幅相误差与 S32 的影响",
+      "output": "宽带功分器版图与 S 参数曲线、幅相不平衡度（dB/°）及端口隔离度实测对比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "奇偶模理论与电路综合",
+        "percentage": 40
+      },
+      {
+        "label": "微波版图仿真与调优",
+        "percentage": 40
+      },
+      {
+        "label": "多端口网分实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power dividers and directional couplers",
+        "url": "https://en.wikipedia.org/wiki/Power_dividers_and_directional_couplers",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wilkinson power divider",
+        "url": "https://en.wikipedia.org/wiki/Wilkinson_power_divider",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微波网络 S 参数与奇偶模分析法",
+        "四分之一波长阻抗变换器",
+        "ADS/HFSS 或开源 scikit-rf"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在 PC 即可完成；两路/三端口实测借助实验室矢量网络分析仪或低频 NanoVNA",
+      "topVenues": [
+        "IEEE TMTT",
+        "IEEE MWTL",
+        "IEEE TAP",
+        "EuMC"
+      ]
+    }
+  },
+  "eie-8-2-1": {
+    "nodeId": "eie-8-2-1",
+    "title": "低噪放权衡",
+    "englishTitle": "Low-Noise Amplifier (LNA) Noise-Gain Trade-Off",
+    "breadcrumb": [
+      "电子信息工程",
+      "射频与微波",
+      "接收前端"
+    ],
+    "analogy": "手机天线收到的信号经过几公里空气衰减已微弱如耳语，低噪声放大器（LNA）是站在最门口的第一道接力棒：如果它自己嗓门带着沙哑杂音，后面放得再大也救不回来。难点在于让它“噪音最低”和“放大最大”往往对应不同的阻抗点，只能在圆图上巧妙折中。",
+    "workflow": {
+      "input": "射频晶体管/MOSFET 噪声与 S 参数模型、目标频段、增益、噪声系数（NF）及功耗约束",
+      "action": "在 ADS 中检查 Rollett 稳定因子 K，绘制等噪声系数圆与等可用增益圆，结合源极退化电感实现噪声与输入回波损耗（S11）同步匹配",
+      "output": "LNA 完整原理图与偏置网络、噪声系数/增益/稳定性/线性度（IIP3）多指标权衡报告"
+    },
+    "researchStyle": [
+      {
+        "label": "射频电路仿真与匹配",
+        "percentage": 50
+      },
+      {
+        "label": "噪声/稳定性理论分析",
+        "percentage": 30
+      },
+      {
+        "label": "实板测试与功耗评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Design of a Low Noise Amplifier (2019)",
+        "url": "https://arxiv.org/abs/1912.13029",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Low-noise amplifier",
+        "url": "https://en.wikipedia.org/wiki/Low-noise_amplifier",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "射频微电子/微波电路（弗里斯噪声公式）",
+        "史密斯圆图、稳定性 K 因子与 S 参数",
+        "Keysight ADS 或 Cadence Virtuoso"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "ADS 仿真即可完成等噪圆与稳定性全流程；实物测噪声系数需课题组频谱仪与噪声源",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TMTT",
+        "RFIC",
+        "IEEE MWTL"
+      ]
+    }
+  },
+  "eie-8-2-2": {
+    "nodeId": "eie-8-2-2",
+    "title": "混频失真分析",
+    "englishTitle": "RF Mixer Intermodulation and IIP3 Distortion Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "射频与微波",
+      "接收前端"
+    ],
+    "analogy": "收音机或手机用混频器把几 GHz 的高频信号搬到低频方便处理，就像给两段频率做乘法；但真实晶体管存在非线性，当附近同时有两个很强的干扰电台时，它们会互相撞击生出正好落在你频道里的“假电台（三阶互调 IMD3）”，把微弱真信号彻底淹没。",
+    "workflow": {
+      "input": "二极管/吉尔伯特单元（Gilbert Cell）混频器模型、本振（LO）驱动功率及双音（Two-Tone）射频激励",
+      "action": "运行谐波平衡（Harmonic Balance）仿真，扫描输入射频功率提取 1dB 压缩点（P1dB）、三阶截点（IIP3）、变频损耗与端口隔离度",
+      "output": "双音互调失真频谱图、IIP3 随本振功率与直流偏置变化曲线及线性化改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性谐波平衡仿真",
+        "percentage": 50
+      },
+      {
+        "label": "幂级数与失真理论",
+        "percentage": 30
+      },
+      {
+        "label": "双音频谱仪实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On-Wafer Intermodulation Distortion and Third Order Intercept Measurements Using Computer Controlled Microwave Tuners (1995)",
+        "url": "https://openalex.org/W2062757915",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Third-order intercept point",
+        "url": "https://en.wikipedia.org/wiki/Third-order_intercept_point",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "超外差接收机与混频变频原理",
+        "泰勒级数展开、IMD3/P1dB/IIP3 定义",
+        "ADS 谐波平衡或 LTspice 仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "双音谐波平衡仿真在普通电脑即可完成；实物验证需双路射频信号源与频谱分析仪",
+      "topVenues": [
+        "IEEE TMTT",
+        "IEEE JSSC",
+        "IEEE TCAS-I",
+        "RFIC"
+      ]
+    }
+  },
+  "eie-9-1-1": {
+    "nodeId": "eie-9-1-1",
+    "title": "多通道采样同步",
+    "englishTitle": "Multi-Channel ADC Sampling Synchronization",
+    "breadcrumb": [
+      "电子信息工程",
+      "嵌入式电子",
+      "接口系统"
+    ],
+    "analogy": "想靠四路麦克风测声源方向，或同时测三相电网的电压相位差，如果单片机按顺序一个个轮流读（通道 1 读完再读通道 2），它们看到的其实是不同瞬间的世界；同步采样用同一根硬件触发脉冲或并行 ADC，让所有通道在同一纳秒同时按下快门。",
+    "workflow": {
+      "input": "多路同频同相正弦参考信号、单 ADC 多路复用 vs 双/多同步 ADC 芯片及单片机硬件触发总线",
+      "action": "对比软件顺序轮询、多路复用扫描与硬件同步触发 + DMA 采集，通过互相关或 FFT 相位差精确测算各通道间的孔径延迟与相位偏差",
+      "output": "不同同步架构的通道间时间偏差（ns/μs）对比、相位误差数字插值补偿算法及驱动模板"
+    },
+    "researchStyle": [
+      {
+        "label": "嵌入式外设与硬件触发",
+        "percentage": 45
+      },
+      {
+        "label": "相位差实测与示波验证",
+        "percentage": 35
+      },
+      {
+        "label": "同步偏差校准算法",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Development of data acquisition systems by using a domain-specific modeling language (2011)",
+        "url": "https://openalex.org/W1999652531",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data acquisition",
+        "url": "https://en.wikipedia.org/wiki/Data_acquisition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "单片机 ADC 多通道、定时器与 DMA",
+        "信号相位差与互相关/FFT 计算",
+        "C 语言与基础信号源/示波器"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块支持双/三重同步 ADC 的 STM32 开发板（如 STM32F4/G4）加函数信号源即可实测",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE Sensors Journal",
+        "Measurement",
+        "IEEE TIE"
+      ]
+    }
+  },
+  "eie-9-1-2": {
+    "nodeId": "eie-9-1-2",
+    "title": "总线吞吐比较",
+    "englishTitle": "Embedded SPI and I²C Bus Throughput Comparison",
+    "breadcrumb": [
+      "电子信息工程",
+      "嵌入式电子",
+      "接口系统"
+    ],
+    "analogy": "芯片内部和传感器之间连线常用 SPI 和 I²C 两种“走廊”：I²C 只需两根线就能挂上百个设备，但大家得轮流举手报地址等确认，走得慢；SPI 是独立专线的双向高速公路，快出几十倍却每多挂一个设备就得占一根片选线。该方向定量测出两者的有效载荷效率。",
+    "workflow": {
+      "input": "MCU 主控、多档总线时钟（100kHz–3.4MHz I²C、1–50MHz SPI）、不同单次传输包长及总线负载电容",
+      "action": "分别用轮询、中断与 DMA 驱动方式收发数据，用逻辑分析仪抓取起始位、应答位与帧间空隙，计算协议有效载荷吞吐率与 CPU 占用",
+      "output": "包长-有效吞吐率对比曲线、上拉电阻与电容对 I²C 波形上升沿限制分析及外设选型指南"
+    },
+    "researchStyle": [
+      {
+        "label": "总线驱动与实测剖析",
+        "percentage": 55
+      },
+      {
+        "label": "逻辑分析仪波形检查",
+        "percentage": 25
+      },
+      {
+        "label": "协议效率与建模分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "USART, SPI, and I2C: Serial Communication Protocols (2017)",
+        "url": "https://openalex.org/W2772565361",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Serial Peripheral Interface",
+        "url": "https://en.wikipedia.org/wiki/Serial_Peripheral_Interface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "SPI 与 I²C 物理层与帧格式基础",
+        "C 语言嵌入式驱动（中断/DMA）",
+        "逻辑分析仪或示波器基本操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两块几十元的 STM32/ESP32 开发板（或外接传感器）配简易 USB 逻辑分析仪即可完整评测",
+      "topVenues": [
+        "IEEE TIM",
+        "ACM TECS",
+        "IEEE Embedded Systems Letters",
+        "Microprocessors and Microsystems"
+      ]
+    }
+  },
+  "eie-9-2-1": {
+    "nodeId": "eie-9-2-1",
+    "title": "待机能耗分解",
+    "englishTitle": "Embedded Terminal Standby Power Breakdown",
+    "breadcrumb": [
+      "电子信息工程",
+      "嵌入式电子",
+      "终端设计"
+    ],
+    "analogy": "一块标称待机只要 2 微安的单片机，焊到自己画的电路板上却莫名其妙耗电 500 微安，电池三天就干了；待机能耗分解像侦探拿着高精度电流表逐个排查，揪出悬空引脚漏电、LDO 静态电流、上拉电阻偷电和频繁误触发的唤醒源。",
+    "workflow": {
+      "input": "完整嵌入式终端板卡（含电源芯片、MCU、外设传感器、LED/上拉电阻）与高动态范围电流剖析仪",
+      "action": "通过逐级隔离跳线、切换 Sleep/Stop/Standby 模式及记录外部中断唤醒日志，拆解静态漏电与动态尖峰各自的毫安时占比",
+      "output": "终端待机电流饼状分解图、典型硬件/软件漏电排查清单及优化前后电池续航对比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "硬件电路排查与实测",
+        "percentage": 55
+      },
+      {
+        "label": "电流曲线剖析与统计",
+        "percentage": 25
+      },
+      {
+        "label": "低功耗固件状态调优",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ultralow-Power Electronics for Biomedical Applications (2008)",
+        "url": "https://openalex.org/W2155190990",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Low-power electronics",
+        "url": "https://en.wikipedia.org/wiki/Low-power_electronics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "基础模拟电路（LDO/DC-DC 静态电流）",
+        "MCU 睡眠模式、GPIO 状态与唤醒源",
+        "电流分析仪（如 PPK2）与万用表"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块常见低功耗开发板加一台几百元的 USB 功耗剖析仪即可精准捕捉纳安到毫安级波形",
+      "topVenues": [
+        "SenSys",
+        "MobiSys",
+        "IEEE TVLSI",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "eie-9-2-2": {
+    "nodeId": "eie-9-2-2",
+    "title": "显示刷新优化",
+    "englishTitle": "Embedded Display Refresh and Double Buffering",
+    "breadcrumb": [
+      "电子信息工程",
+      "嵌入式电子",
+      "终端设计"
+    ],
+    "analogy": "在单片机驱动的小彩屏上画动画，如果一边擦除重写显存一边让屏幕扫描显示，画面就会像被刀切开一样上下撕裂闪烁；双缓冲就像给画家准备两张画板，观众看前一张时画家在背面偷偷画好下一帧，画完趁扫描间隙瞬间翻转，既流畅又省内存。",
+    "workflow": {
+      "input": "资源受限 MCU 与 SPI/RGB 小尺寸屏幕（如 TFT-LCD/OLED）、LVGL 图形界面及有限片上 SRAM",
+      "action": "对比单缓冲、局部脏矩形双缓冲、全帧双缓冲与 DMA+TE（防撕裂信号）同步传输，实测最大帧率（FPS）、画面撕裂与 SRAM 占用",
+      "output": "帧率-内存占用-撕裂率对比表、总线带宽瓶颈分析及低内存高帧率 GUI 刷新配置方案"
+    },
+    "researchStyle": [
+      {
+        "label": "嵌入式图形与 DMA 优化",
+        "percentage": 55
+      },
+      {
+        "label": "帧率与带宽实测评测",
+        "percentage": 30
+      },
+      {
+        "label": "内存分配策略分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dynamic refresh‐rate scaling via frame buffer monitoring for power‐aware LCD management (2006)",
+        "url": "https://openalex.org/W4242388537",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multiple buffering",
+        "url": "https://en.wikipedia.org/wiki/Multiple_buffering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "帧缓冲区、SPI/DMA 与像素格式（RGB565）",
+        "C 语言与基础嵌入式 GUI（如 LVGL）",
+        "STM32/ESP32 开发板与逻辑分析仪"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "几十元的 ESP32/STM32 开发板配一块十几元的 SPI 彩屏即可直观看到撕裂与提速效果",
+      "topVenues": [
+        "ACM TECS",
+        "IEEE Embedded Systems Letters",
+        "IEEE TCE",
+        "EMSOFT"
+      ]
+    }
+  },
+  "eie-10-1-1": {
+    "nodeId": "eie-10-1-1",
+    "title": "定点误差传播",
+    "englishTitle": "Fixed-Point Quantization Error Propagation",
+    "breadcrumb": [
+      "电子信息工程",
+      "可编程硬件",
+      "算术单元"
+    ],
+    "analogy": "在 FPGA 芯片里直接做 64 位浮点运算极其奢侈，像用精密天平去称一袋土豆；工程师通常把小数转成固定位宽的整数（定点数 Q 格式），但字长截得太短或粗暴向下取整，会让每一步的四舍五入误差像滚雪球一样放大，最终算崩滤波器或神经网络。",
+    "workflow": {
+      "input": "典型浮点算法（如 IIR/FIR 滤波器、FFT 或矩阵乘）、目标输出 SQNR 精度上限与动态范围样本",
+      "action": "分别用区间/仿射算术解析法与浮点对照仿真搜索各节点最优整数/小数位宽，对比截断、四舍五入与饱和溢出处理对精度与面积的影响",
+      "output": "字长-精度-LUT/DSP 资源占用帕累托前沿、零溢出保障分析及自动化浮点转定点配置"
+    },
+    "researchStyle": [
+      {
+        "label": "数值精度分析与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "FPGA 综合与资源评测",
+        "percentage": 35
+      },
+      {
+        "label": "误差传播理论建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "SQNR Estimation of Fixed-Point DSP Algorithms (2010)",
+        "url": "https://openalex.org/W2043168911",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fixed-point arithmetic",
+        "url": "https://en.wikipedia.org/wiki/Fixed-point_arithmetic",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "二进制补码与定点数 Q 格式表示",
+        "数字滤波/FFT 误差与信噪比（SQNR）",
+        "MATLAB/Python 与 Verilog/Vivado"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "精度仿真与 FPGA 综合资源统计均可在普通 PC 上借助免费软件工具链完整完成",
+      "topVenues": [
+        "IEEE TCAD",
+        "IEEE TCAS-I",
+        "FCCM",
+        "FPL"
+      ]
+    }
+  },
+  "eie-10-1-2": {
+    "nodeId": "eie-10-1-2",
+    "title": "旋转运算加速",
+    "englishTitle": "CORDIC Hardware Rotation Acceleration",
+    "breadcrumb": [
+      "电子信息工程",
+      "可编程硬件",
+      "算术单元"
+    ],
+    "analogy": "在没有乘法器的廉价芯片里怎么算出 sin(37°) 或向量极坐标？CORDIC 像一位只靠对折折纸的数学魔术师，把任意角度拆成预设微角度旋转，每步只需廉价的加减法和移位，迭代十几轮就能逼近极高精度。",
+    "workflow": {
+      "input": "目标三角/双曲/开方函数精度要求（如 12–24 位）、吞吐率指标及 FPGA 器件资源库",
+      "action": "用 Verilog 实现迭代串行、全展开流水线与免缩放因子/高基 CORDIC 架构，扫描迭代深度与内部保护位宽，评测误差、Fmax 与 LUT 面积",
+      "output": "最大相位/幅度误差随迭代次数收敛曲线、三种架构的吞吐-面积比对比及可参数化 IP 核"
+    },
+    "researchStyle": [
+      {
+        "label": "算术微架构 RTL 设计",
+        "percentage": 50
+      },
+      {
+        "label": "数值误差与收敛分析",
+        "percentage": 30
+      },
+      {
+        "label": "FPGA 综合与时序评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Story of Unified Cordic (2000)",
+        "url": "https://openalex.org/W1593072123",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：CORDIC",
+        "url": "https://en.wikipedia.org/wiki/CORDIC",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "向量旋转矩阵与三角函数基础",
+        "定点数移位与 Verilog 流水线设计",
+        "Vivado/Quartus 与 Python 精度校验"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "RTL 仿真、数值对比与 FPGA 综合面积/时序报告均无需实体开发板即可在 PC 完成",
+      "topVenues": [
+        "IEEE TC",
+        "IEEE TVLSI",
+        "ARITH",
+        "FPL"
+      ]
+    }
+  },
+  "eie-10-2-1": {
+    "nodeId": "eie-10-2-1",
+    "title": "快速傅里叶流水线",
+    "englishTitle": "Pipelined FFT Architecture on FPGA",
+    "breadcrumb": [
+      "电子信息工程",
+      "可编程硬件",
+      "并行架构"
+    ],
+    "analogy": "雷达和 5G 基站要求源源不断地对实时数据流做快速傅里叶变换（FFT），不能等整批算完再收下一批；流水线 FFT（如 R2SDF/R2MDC）像把蝶形运算拆成串联的旋转寿司台，每一级配一段刚好够长的延迟缓冲线，实现每个时钟周期吐出一个频谱点。",
+    "workflow": {
+      "input": "FFT 点数（如 256/1024/4096 点）、定点数位宽、实时数据吞吐率及目标 FPGA 的 DSP/BRAM 约束",
+      "action": "对比原位内存型（Memory-based）、R2SDF 与 R2²SDF 单路延迟反馈流水线架构，综合评测乘法器/BRAM 占用、SQNR 精度与最高时钟频率",
+      "output": "多架构资源-吞吐-延迟综合对比矩阵、蝶形级联调度图及可综合流水线 FFT RTL 模块"
+    },
+    "researchStyle": [
+      {
+        "label": "并行硬件架构与 RTL",
+        "percentage": 50
+      },
+      {
+        "label": "DSP 算法硬件映射",
+        "percentage": 30
+      },
+      {
+        "label": "综合资源与精度评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Low Power Pipelined FFT Processor Architecture on FPGA (2018)",
+        "url": "https://openalex.org/W2920521851",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fast Fourier transform",
+        "url": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "基-2/基-4 FFT 蝶形信号流图",
+        "FPGA 片上资源（DSP48/BRAM/LUT）",
+        "Verilog/HLS 与 Vivado 综合仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "通过 Vivado 仿真与综合即可拿到精确 DSP/BRAM/时序数据；进阶可在入门 FPGA 板上实测",
+      "topVenues": [
+        "IEEE TVLSI",
+        "IEEE TCAS-I",
+        "FPL",
+        "FCCM"
+      ]
+    }
+  },
+  "eie-10-2-2": {
+    "nodeId": "eie-10-2-2",
+    "title": "卷积窗口复用",
+    "englishTitle": "FPGA Line-Buffer Convolution Window Reuse",
+    "breadcrumb": [
+      "电子信息工程",
+      "可编程硬件",
+      "并行架构"
+    ],
+    "analogy": "对高清图像做 3×3 卷积滤波时，如果每个像素都要去外部内存重复读九次邻居，带宽和电费会瞬间被拖垮；行缓存（Line Buffer）像在芯片内部放两根传送带，顺手兜住刚流过的两行像素，每个像素只需从外部读一次，就能拼出源源不断的滑动窗口。",
+    "workflow": {
+      "input": "输入图像分辨率、卷积核尺寸（3×3/5×5/7×7）、通道并行度及 FPGA 片上 BRAM 与片外带宽上限",
+      "action": "基于 Verilog 或 HLS 实现双行缓存 + 移位寄存器滑动窗口，对比直接访存与窗口复用在访存字节数、BRAM 消耗、启动间隔（II）与帧率上的差异",
+      "output": "访存带宽削减倍数与屋顶线（Roofline）分析图、边界填充处理方案及实测吞吐报告"
+    },
+    "researchStyle": [
+      {
+        "label": "数据流与片上存储优化",
+        "percentage": 50
+      },
+      {
+        "label": "HLS/RTL 硬件实现",
+        "percentage": 35
+      },
+      {
+        "label": "带宽-算力屋顶线分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "High-Throughput Line Buffer Microarchitecture for Arbitrary Sized Streaming Image Processing (2019)",
+        "url": "https://openalex.org/W2920405056",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Field-programmable gate array",
+        "url": "https://en.wikipedia.org/wiki/Field-programmable_gate_array",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "二维图像卷积与边界填充原理",
+        "FIFO/移位寄存器与 BRAM 基础",
+        "Verilog 或 Vitis HLS（C++）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "Vitis HLS/Vivado 联合仿真可在 PC 验证周期级吞吐与资源，若上板可用入门 Zynq/PYNQ 开发板",
+      "topVenues": [
+        "FPGA",
+        "FCCM",
+        "FPL",
+        "IEEE TVLSI"
+      ]
+    }
+  },
+  "eie-11-1-1": {
+    "nodeId": "eie-11-1-1",
+    "title": "脉冲时间估计",
+    "englishTitle": "Sub-Sample Pulse Arrival Time Estimation",
+    "breadcrumb": [
+      "电子信息工程",
+      "电子测量",
+      "波形测量"
+    ],
+    "analogy": "激光雷达和超声波测距靠精准测出回波脉冲的到达时刻，可即使示波器每秒采样 10 亿次，相邻两个采样点之间也还隔着 1 纳秒（光能飞 30 厘米）；利用恒比定时和亚采样插值拟合，就能在两个点之间精确定位出几十皮秒级的真实出发瞬间。",
+    "workflow": {
+      "input": "不同信噪比与上升沿宽度的脉冲采样波形（含高斯白噪声、幅度起伏与触发抖动）及真实延迟",
+      "action": "对比前沿固定阈值、数字恒比定时（CFD）、抛物线/Sinc 插值与互相关匹配滤波，统计不同采样率下的时间估计标准差与幅度游走误差",
+      "output": "亚采样时间分辨率与克拉美-罗下界（CRLB）对比曲线、抗幅度抖动评估及轻量级估计算法"
+    },
+    "researchStyle": [
+      {
+        "label": "参数估计与插值算法",
+        "percentage": 50
+      },
+      {
+        "label": "误差下界与统计建模",
+        "percentage": 30
+      },
+      {
+        "label": "波形采集实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Review of methods for time interval measurements with picosecond resolution (2003)",
+        "url": "https://openalex.org/W1996874179",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Time-to-digital converter",
+        "url": "https://en.wikipedia.org/wiki/Time-to-digital_converter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号采样、插值与信噪比基础",
+        "概率统计（方差与最小二乘拟合）",
+        "Python/MATLAB 与基础示波器"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "合成波形与 CRLB 对比在 PC 即可完成；进阶可从普通数字示波器导出 CSV 实测脉冲验证",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TNS",
+        "Measurement",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "eie-11-1-2": {
+    "nodeId": "eie-11-1-2",
+    "title": "频率计精度",
+    "englishTitle": "Reciprocal Frequency Counter Precision Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "电子测量",
+      "波形测量"
+    ],
+    "analogy": "传统测频法数 1 秒内经过几个脉冲，测几 MHz 很准，可测 10Hz 低频时哪怕只差 ±1 个脉冲误差就高达 10%；等精度测频法让计时闸门严格卡在被测信号的整数个周期上，同时用极高频标准时钟去量闸门有多长，无论高频低频都能稳享同等超高精度。",
+    "workflow": {
+      "input": "跨数量级频率被测信号（Hz 至数十 MHz）、标准参考晶振频率/稳定度及预设闸门时间",
+      "action": "在 FPGA 上实现直接测频、测周与等精度测频（含游标/多周期同步扩展），对比全频段相对误差、±1 计数量化极限与测量刷新耗时",
+      "output": "全频段相对误差曲线对比、晶振温漂对精度天花板的影响分析及 FPGA 硬件测频核"
+    },
+    "researchStyle": [
+      {
+        "label": "测频原理与误差建模",
+        "percentage": 40
+      },
+      {
+        "label": "FPGA 硬件实现与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "信号源/晶振实测校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Design of Equal Precision Frequency Meter Based on FPGA (2012)",
+        "url": "https://openalex.org/W2033311648",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Frequency counter",
+        "url": "https://en.wikipedia.org/wiki/Frequency_counter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字计数器与跨时钟同步基础",
+        "量化误差与晶振稳定度（ppm）概念",
+        "Verilog/FPGA 与基础函数信号源"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块百元级入门 FPGA 开发板（甚至单片机）配合实验室信号源即可完整复现与标定",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TUFFC",
+        "Measurement",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "eie-11-2-1": {
+    "nodeId": "eie-11-2-1",
+    "title": "虚拟示波器延时",
+    "englishTitle": "Virtual Oscilloscope End-to-End Latency",
+    "breadcrumb": [
+      "电子信息工程",
+      "电子测量",
+      "仪器系统"
+    ],
+    "analogy": "把电脑屏幕变成示波器（虚拟仪器）虽然便宜灵活，但波形从探头出发要经过 ADC 采集、USB/网口打包、电脑驱动缓冲、软件触发计算到显卡渲染整整一条长链；该方向拆解每一站的排队耗时与“死区时间”，尽量减少错过一闪而过毛刺的概率。",
+    "workflow": {
+      "input": "前端高速采集卡（或 USB/FPGA 模拟数据源）、不同采样率/缓存块大小与上位机渲染刷新周期",
+      "action": "在采集、传输、环形队列、触发搜索与 GUI 绘制各环节打高精度时间戳，对比阻塞式与异步流水线架构的端到端延时与漏采率",
+      "output": "分阶段延时瀑布图、缓存深度与波形捕获率（wfms/s）权衡曲线及低延时上位机架构原型"
+    },
+    "researchStyle": [
+      {
+        "label": "上位机与总线系统工程",
+        "percentage": 55
+      },
+      {
+        "label": "端到端延时剖析实测",
+        "percentage": 30
+      },
+      {
+        "label": "触发与缓冲调度优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Design of virtual digital oscilloscope based on LabVIEW (2021)",
+        "url": "https://openalex.org/W3170956793",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Oscilloscope",
+        "url": "https://en.wikipedia.org/wiki/Oscilloscope",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "ADC 采集、USB/TCP 数据传输与多线程",
+        "环形缓冲区与基础 GUI 绘图（Qt/OpenGL）",
+        "C++/Python 与硬件采集基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用一块 STM32/FPGA（或高速 USB 声卡/简易逻辑分析仪）连接 PC 搭建真实端到端链路",
+      "topVenues": [
+        "IEEE TIM",
+        "Measurement",
+        "Computer Standards & Interfaces",
+        "I2MTC"
+      ]
+    }
+  },
+  "eie-11-2-2": {
+    "nodeId": "eie-11-2-2",
+    "title": "自动扫频一致性",
+    "englishTitle": "Automated Frequency-Sweep Calibration Consistency",
+    "breadcrumb": [
+      "电子信息工程",
+      "电子测量",
+      "仪器系统"
+    ],
+    "analogy": "给一个滤波器测全频段幅频曲线，就像用秤称苹果却忘了先“去皮”：测试线缆本身的衰减、信号源各频点输出不平以及接头每次拧紧的微小差异，都会混进结果里；自动扫频系统通过直通/开路/短路校准并自动化控制，让不同时间测出的曲线高度重合。",
+    "workflow": {
+      "input": "可编程信号源与示波器/网分（通过 SCPI/PyVISA 控制）、待测无源/有源滤波器及校准件",
+      "action": "编写 Python 自动扫频脚本，对比未校准、直通（Thru）归一化与多次重接/温漂下的重复性测试，评估扫频点数、等待稳定时间与误差带",
+      "output": "全频段重复性标准差与校准前后幅频对比曲线、自动化 SCPI 测试软件及测量不确定度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "自动化测控脚本工程",
+        "percentage": 45
+      },
+      {
+        "label": "误差校准与不确定度",
+        "percentage": 35
+      },
+      {
+        "label": "重复性硬件实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Thru-Reflect-Line: An Improved Technique for Calibrating the Dual Six-Port Automatic Network Analyzer (1979)",
+        "url": "https://openalex.org/W2111068907",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Network analyzer (electrical)",
+        "url": "https://en.wikipedia.org/wiki/Network_analyzer_(electrical)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "幅频响应与测量不确定度基础",
+        "SCPI 仪器控制指令（USB/LAN/VISA）",
+        "Python（PyVISA/NumPy/Matplotlib）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "使用本科电工电子实验室常见的支持 USB/LAN 的信号源与示波器即可直接开展自动化评测",
+      "topVenues": [
+        "IEEE TIM",
+        "Measurement",
+        "Metrologia",
+        "I2MTC"
+      ]
+    }
+  },
+  "eie-12-1-1": {
+    "nodeId": "eie-12-1-1",
+    "title": "逻辑功耗估计",
+    "englishTitle": "Digital Logic Switching Power Estimation",
+    "breadcrumb": [
+      "电子信息工程",
+      "集成电路与封装",
+      "芯片设计"
+    ],
+    "analogy": "芯片里的晶体管每次从 0 翻到 1 都要给微小电容充一次电，就像人进出房间反复按开关；如果某个模块此刻闲着没事，时钟信号却还在每秒十亿次地敲门（动态功耗），就会白白发烫。逻辑功耗估计靠统计翻转率，并用“时钟门控”自动关掉空房间的总电闸。",
+    "workflow": {
+      "input": "典型数字电路 RTL（如 ALU、FIR 或精简 RISC-V 核）、开源标准单元库（如 Sky130）与真实激励波形（SAIF/VCD）",
+      "action": "对比无向量统计估计与基于翻转率（Activity Factor）的门级功耗分析，插入自动/手动时钟门控（ICG）并对比动态与静态漏电功耗",
+      "output": "各子模块功耗分布剖析图、时钟门控节能百分比及 RTL 级快速功耗估计与门级签核的误差"
+    },
+    "researchStyle": [
+      {
+        "label": "EDA 综合与功耗仿真",
+        "percentage": 45
+      },
+      {
+        "label": "低功耗 RTL 架构优化",
+        "percentage": 35
+      },
+      {
+        "label": "功耗统计与误差分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Accurate dynamic power estimation for CMOS combinational logic circuits with real gate delay model (2015)",
+        "url": "https://openalex.org/W1977697609",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clock gating",
+        "url": "https://en.wikipedia.org/wiki/Clock_gating",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "CMOS 动态/静态功耗公式（αCV²f）",
+        "Verilog 综合与时钟门控概念",
+        "开源 Yosys/OpenSTA 或 Vivado Power"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "借助免费开源 EDA（OpenROAD/Yosys/OpenSTA）或 Vivado 功耗工具在普通 Linux PC 即可完成",
+      "topVenues": [
+        "DAC",
+        "ICCAD",
+        "ISLPED",
+        "IEEE TVLSI"
+      ]
+    }
+  },
+  "eie-12-1-2": {
+    "nodeId": "eie-12-1-2",
+    "title": "工艺波动分析",
+    "englishTitle": "PVT Process Variation and Monte Carlo Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "集成电路与封装",
+      "芯片设计"
+    ],
+    "analogy": "在纳米级光刻机下，哪怕同一张设计图印出来的上百万颗晶体管，也会像手工擀出的饺子皮一样有细微厚薄差异，再加上供电电压抖动和芯片发烫（PVT 波动），导致电路延时忽快忽慢；蒙特卡洛分析通过上千次随机抽签，提前算出芯片的量产良率会不会崩盘。",
+    "workflow": {
+      "input": "反相器链/SRAM 单元/关键路径电路 SPICE 网表、含阈值电压与沟道长度随机分布的 PDK 模型",
+      "action": "运行多组 PVT 工艺角仿真与数千次蒙特卡洛随机抽样（并对比拉丁超立方/重要性采样加速），统计延时直方图、3σ/6σ 尾分布与良率",
+      "output": "路径延时概率密度分布图、传统最坏工艺角（Corner）与统计分析（SSTA）的悲观度对比"
+    },
+    "researchStyle": [
+      {
+        "label": "蒙特卡洛与统计仿真",
+        "percentage": 50
+      },
+      {
+        "label": "半导体器件与变异建模",
+        "percentage": 30
+      },
+      {
+        "label": "加速采样与良率优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Topological failure mode taxonomy and variation-aware design space exploration of carbon nanotube field-effect transistor flip-flops under process-induced geometric perturbations (2026)",
+        "url": "https://openalex.org/W7167215125",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Process variation (semiconductor)",
+        "url": "https://en.wikipedia.org/wiki/Process_variation_(semiconductor)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "MOSFET 阈值电压与 CMOS 延时基础",
+        "概率论（正态/对数正态分布、σ 良率）",
+        "ngspice/LTspice 与 Python 并行脚本"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 ngspice 配合免费 Sky130/PTM 晶体管模型在普通多核 CPU 上即可批量运行蒙特卡洛仿真",
+      "topVenues": [
+        "DAC",
+        "ICCAD",
+        "IEEE TCAD",
+        "IEEE JSSC"
+      ]
+    }
+  },
+  "eie-12-2-1": {
+    "nodeId": "eie-12-2-1",
+    "title": "高速互连质量",
+    "englishTitle": "High-Speed Interconnect Eye Diagram Analysis",
+    "breadcrumb": [
+      "电子信息工程",
+      "集成电路与封装",
+      "互连可靠性"
+    ],
+    "analogy": "把高速芯片之间传过的几万个 0 和 1 波形叠在同一张图上，会形成一只像眼睛一样的图案（眼图）：如果通道阻抗不连续、损耗大或有抖动，这只“眼睛”就会眯缝甚至闭上，接收端根本分不清 0 和 1。工程师通过优化过孔和加均衡器把眼睛重新撑大。",
+    "workflow": {
+      "input": "高速差分信道 S 参数模型（含过孔、连接器与封装引脚）、PRBS 随机比特流与目标速率（如 10–56 Gbps）",
+      "action": "在通道仿真器中注入阻抗突变（残桩 Stub）与趋肤损耗，绘制原始眼图，并对比发送端预加重（FFE）与接收端 CTLE/DFE 均衡效果",
+      "output": "均衡前后眼高/眼宽/误码率浴盆曲线（Bathtub Curve）及阻抗连续性优化设计参数"
+    },
+    "researchStyle": [
+      {
+        "label": "信道与眼图仿真分析",
+        "percentage": 50
+      },
+      {
+        "label": "均衡算法与信号处理",
+        "percentage": 30
+      },
+      {
+        "label": "传输线与封装建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An End-to-End Design and Simulation Methodology for Evaluating Package-Induced Signal Integrity Degradation in PCIe Channels (2026)",
+        "url": "https://openalex.org/W7127887080",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Eye pattern",
+        "url": "https://en.wikipedia.org/wiki/Eye_pattern",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高速传输线、反射与差分对概念",
+        "S 参数（插入/回波损耗）与码间干扰",
+        "ADS/PyBERT（开源）或 MATLAB SerDes"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 Python 工具 PyBERT 或 MATLAB SerDes 配合 IEEE 公开标准信道即可在 PC 完整仿真",
+      "topVenues": [
+        "IEEE TCPMT",
+        "IEEE TMTT",
+        "IEEE JSSC",
+        "DesignCon"
+      ]
+    }
+  },
+  "eie-12-2-2": {
+    "nodeId": "eie-12-2-2",
+    "title": "封装散热比较",
+    "englishTitle": "IC Package Thermal Resistance and Dissipation",
+    "breadcrumb": [
+      "电子信息工程",
+      "集成电路与封装",
+      "互连可靠性"
+    ],
+    "analogy": "高算力芯片工作时像块烧红的微型炭块，哪怕芯片本身算得再快，如果外面的塑料外壳和导热胶把热量捂在里面，核心温度（结温）一超标就会被迫降频甚至烧毁；封装散热用“热阻”类比电阻，对比不同外壳材质、散热焊盘和风冷结构下的排热效率。",
+    "workflow": {
+      "input": "不同封装形态（QFN/BGA/倒装 Flip-Chip）、芯片功耗与热点分布、导热界面材料（TIM）导热率",
+      "action": "建立等效热阻网络（Rjc/Rja）或有限元稳态/瞬态热仿真（COMSOL/ANSYS/FreeCAD），扫描过孔阵列密度、铜箔厚度与风速对结温的影响",
+      "output": "三维结温分布云图、各封装方案热阻与热点降幅对比表及低成本 PCB 散热增强指南"
+    },
+    "researchStyle": [
+      {
+        "label": "有限元热仿真与建模",
+        "percentage": 50
+      },
+      {
+        "label": "热阻网络与传热分析",
+        "percentage": 30
+      },
+      {
+        "label": "红外热像仪实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Review of Multiscale Thermal Modeling in Heterogeneous 3-D ICs (2026)",
+        "url": "https://arxiv.org/abs/2604.03290",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thermal management (electronics)",
+        "url": "https://en.wikipedia.org/wiki/Thermal_management_(electronics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础（导热/对流与热阻类比）",
+        "常见芯片封装结构（QFN/BGA/Flip-Chip）",
+        "ANSYS/COMSOL 或开源 Elmer/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "三维有限元热仿真建议 ≥16GB 内存多核 PC；等效 RC 热阻网络在普通笔记本即可快速求解",
+      "topVenues": [
+        "IEEE TCPMT",
+        "ITHERM",
+        "IEEE TCAD",
+        "Applied Thermal Engineering"
+      ]
+    }
+  }
+}

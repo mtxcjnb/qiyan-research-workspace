@@ -1,0 +1,2834 @@
+{
+  "oe-1-1-1": {
+    "nodeId": "oe-1-1-1",
+    "title": "孔径衍射模拟",
+    "englishTitle": "Aperture Diffraction Simulation",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "物理光学",
+      "波动光学"
+    ],
+    "analogy": "光穿过小孔并不像撒一把沙子那样直挺挺砸出锐利影子，更像水波涌过防波堤缺口后向四周绕开并互相叠出明暗波纹。用数值积分算清不同距离的衍射斑，相当于在电脑里提前“看见”任意形状光阑后的光场分布。",
+    "workflow": {
+      "input": "入射光波长、孔径二维透过率掩模（圆孔、矩形或光栅）、采样网格与传播距离",
+      "action": "采用单次 FFT 菲涅耳近似、角谱法或 Rayleigh-Sommerfeld 积分计算衍射复振幅",
+      "output": "不同菲涅耳数下的二维光强/相位分布图、近远场演化剖面及采样混叠边界"
+    },
+    "researchStyle": [
+      {
+        "label": "数值波动仿真",
+        "percentage": 55
+      },
+      {
+        "label": "傅里叶光学理论",
+        "percentage": 30
+      },
+      {
+        "label": "采样误差与算法加速",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Numerical Investigation of Diffraction Patterns of Small Size Apertures Using Light Sources From Xuv to The Visible Region: Simulation for The Small Size Structures (2023)",
+        "url": "https://openalex.org/W4382644921",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fresnel diffraction",
+        "url": "https://en.wikipedia.org/wiki/Fresnel_diffraction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（惠更斯-菲涅耳原理）",
+        "傅里叶变换与 FFT",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成二维 FFT 衍射模拟，超大规模三维网格可用单卡 GPU",
+      "topVenues": [
+        "Applied Optics",
+        "JOSA A",
+        "Optics Express",
+        "Optics Letters"
+      ]
+    }
+  },
+  "oe-1-1-2": {
+    "nodeId": "oe-1-1-2",
+    "title": "干涉条纹对比",
+    "englishTitle": "Interference Fringe Visibility & Coherence",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "物理光学",
+      "波动光学"
+    ],
+    "analogy": "两列步调完全一致的方阵交汇时，能排出现明的疏密条纹；如果队伍前后节奏自己就在飘移（光源光谱太宽），稍微错开几步就乱成均匀人群。干涉条纹对比度随光程差衰减的速度，直接暴露了光源的相干长度有多长。",
+    "workflow": {
+      "input": "光源功率谱分布（激光、SLD 或 LED）、两臂光程差扫描序列及干涉仪分光比",
+      "action": "基于维纳-辛钦定理计算复时间相干度，仿真或实测不同光程差与光强比下的干涉条纹",
+      "output": "条纹可见度（对比度）随光程差衰减包络、相干长度提取值及光源谱宽反演结果"
+    },
+    "researchStyle": [
+      {
+        "label": "相干光学理论分析",
+        "percentage": 40
+      },
+      {
+        "label": "数值仿真与光谱拟合",
+        "percentage": 35
+      },
+      {
+        "label": "干涉仪平台实验测量",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Estimation of longitudinal resolution in optical coherence imaging (2002)",
+        "url": "https://openalex.org/W2132720078",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Coherence length",
+        "url": "https://en.wikipedia.org/wiki/Coherence_length",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（干涉与相干性）",
+        "傅里叶变换基础",
+        "大学物理实验（迈克尔逊干涉）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论仿真零门槛；实验验证仅需本科光学实验室常见迈克尔逊干涉仪与相机",
+      "topVenues": [
+        "JOSA A",
+        "Applied Optics",
+        "Optics Express",
+        "Optics Communications"
+      ]
+    }
+  },
+  "oe-1-2-1": {
+    "nodeId": "oe-1-2-1",
+    "title": "偏振态重构",
+    "englishTitle": "Stokes Polarimetry & Polarization Reconstruction",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "物理光学",
+      "偏振光学"
+    ],
+    "analogy": "普通相机只记录光“有多亮”，却丢失了电场振动方向这层隐形信息。偏振态重构就像让光依次透过几个不同角度的偏光墨镜和波片，记下每次变暗了多少，再解一组线性方程把四个斯托克斯参量完整拼回原貌。",
+    "workflow": {
+      "input": "多组偏振分析器方位角、波片相位延迟及探测器记录的含噪光强向量",
+      "action": "构造仪器测量矩阵（PSA），优化其条件数并用最小二乘或正则化求逆反演斯托克斯矢量",
+      "output": "邦加球上的偏振态轨迹、偏振度/偏振角图像及噪声放大误差（EWV）评估"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵建模与误差优化",
+        "percentage": 40
+      },
+      {
+        "label": "光学标定与成像实验",
+        "percentage": 35
+      },
+      {
+        "label": "反演算法与去噪仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Polarization and the Stokes Parameters (1954)",
+        "url": "https://openalex.org/W1966497517",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stokes parameters",
+        "url": "https://en.wikipedia.org/wiki/Stokes_parameters",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（偏振与斯托克斯/穆勒矩阵）",
+        "线性代数（矩阵条件数与伪逆）",
+        "MATLAB 或 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法与条件数优化电脑即可；实验只需线偏振片、四分之一波片与工业相机",
+      "topVenues": [
+        "Optics Express",
+        "Applied Optics",
+        "JOSA A",
+        "Optics Letters"
+      ]
+    }
+  },
+  "oe-1-2-2": {
+    "nodeId": "oe-1-2-2",
+    "title": "双折射测定",
+    "englishTitle": "Birefringence & Phase Retardation Measurement",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "物理光学",
+      "偏振光学"
+    ],
+    "analogy": "双折射晶体像一条分成“快慢双道”的跑道，光沿着两个互相垂直的方向分别跑，出赛道时一个领先、一个落后，汇合后偏振形状就从直线拧成了椭圆。反过来量出这个椭圆的胖瘦和倾角，就能揪出材料内部的应力与折射率差。",
+    "workflow": {
+      "input": "待测晶体或受力透明件、旋转检偏器/波片角度序列下的透射光强与入射波长",
+      "action": "利用琼斯矩阵或穆勒矩阵拟合偏振椭圆参数，结合多波长或相移法解包裹相位延迟量",
+      "output": "快慢轴方位角、相位延迟分布图、双折射率 Δn 及对应内部应力定量结果"
+    },
+    "researchStyle": [
+      {
+        "label": "光学测量与标定实验",
+        "percentage": 40
+      },
+      {
+        "label": "偏振矩阵反演建模",
+        "percentage": 35
+      },
+      {
+        "label": "误差与相位解包裹分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Tomographic measurement of dielectric tensors at optical frequency (2022)",
+        "url": "https://openalex.org/W4214878066",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Birefringence",
+        "url": "https://en.wikipedia.org/wiki/Birefringence",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（晶体双折射与偏振）",
+        "线性代数（复矩阵运算）",
+        "基础误差分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需电脑；实测可在普通光学面包板上用激光器、波片与功率计搭建",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "Review of Scientific Instruments",
+        "Optics Letters"
+      ]
+    }
+  },
+  "oe-2-1-1": {
+    "nodeId": "oe-2-1-1",
+    "title": "镜头像差平衡",
+    "englishTitle": "Lens Aberration Balancing & Optical Design",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光学设计",
+      "成像系统"
+    ],
+    "analogy": "设计多片式相机镜头好比在高低不平的跷跷板上调平衡：压平了画面中心的球差，边缘的彗差和色散又冒了出来。光学设计师不断微调每片玻璃的曲率、厚度和材质，让不同镜片的像差正负抵消，在全画面都拍得锐利。",
+    "workflow": {
+      "input": "焦距、F 数、全视场角、工作波段及初始镜片结构参数（玻璃库、曲率与间距）",
+      "action": "在光线追迹软件中设定评价函数，用阻尼最小二乘法迭代优化并分析初级/高级像差贡献",
+      "output": "优化后的镜头光路图、点列图、赛德尔像差图、MTF 曲线及加工公差灵敏度表"
+    },
+    "researchStyle": [
+      {
+        "label": "几何光学仿真与优化",
+        "percentage": 55
+      },
+      {
+        "label": "像差理论与结构选型",
+        "percentage": 30
+      },
+      {
+        "label": "公差与装调可行性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "XVII. On the aberrations of compound lenses and object-glasses (1821)",
+        "url": "https://openalex.org/W2019252111",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical aberration",
+        "url": "https://en.wikipedia.org/wiki/Optical_aberration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "应用光学（几何光学与像差理论）",
+        "最优化基础（最小二乘）",
+        "Zemax/CODE V 等设计软件"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规镜头优化普通电脑即可，全局多结构搜索与蒙特卡洛公差分析受益于多核 CPU",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "Optical Engineering",
+        "IODC"
+      ]
+    }
+  },
+  "oe-2-1-2": {
+    "nodeId": "oe-2-1-2",
+    "title": "变焦成像质量",
+    "englishTitle": "Zoom Lens Imaging Quality & MTF Analysis",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光学设计",
+      "成像系统"
+    ],
+    "analogy": "定焦镜头只需照顾好一张照片尺寸；变焦镜头则要一边前后滑动镜组改变放大倍率，一边把像面纹丝不动地钉在传感器上，还要保证广角不糊边、长焦不虚焦。就像边跑步边端稳一碗满水，还要全程保持清晰锐度。",
+    "workflow": {
+      "input": "变倍比、焦段范围、各组元光焦度分配、总长限制及传感器像元奈奎斯特频率",
+      "action": "求解机械补偿凸轮曲线，在多组态下联合优化像差并追踪全焦段各视场的 MTF 退化",
+      "output": "变倍/补偿组凸轮轨迹、全焦段 MTF 对比曲线、像面漂移量及相对照度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "多组态光学优化设计",
+        "percentage": 55
+      },
+      {
+        "label": "高斯光学与凸轮推导",
+        "percentage": 25
+      },
+      {
+        "label": "成像质量与公差评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A 3D vectorial optical transfer function suitable for arbitrary pupil functions (2002)",
+        "url": "https://openalex.org/W2062628668",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical transfer function",
+        "url": "https://en.wikipedia.org/wiki/Optical_transfer_function",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "应用光学（理想光学系统与变焦）",
+        "像差与 MTF 评价概念",
+        "Zemax/CODE V 多重结构操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "个人电脑可完成主流变焦系统设计，多组态并发优化建议多核处理器",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "Optical Engineering",
+        "SPIE Photonics West"
+      ]
+    }
+  },
+  "oe-2-2-1": {
+    "nodeId": "oe-2-2-1",
+    "title": "照明均匀化",
+    "englishTitle": "Freeform Optics for Uniform Illumination",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光学设计",
+      "非成像系统"
+    ],
+    "analogy": "裸露的 LED 灯珠像在桌面正中央打了一盏刺眼聚光灯，四周却黑漆漆。自由曲面透镜好比经过精密雕刻的导流滑梯，把原本挤在正中间的每一束光线温柔地拐弯分配到角落，让整张桌面或整段马路亮得均匀又不晃眼。",
+    "workflow": {
+      "input": "LED/激光光源发光配光曲线与尺寸、目标照明面形状及所需照度均匀度指标",
+      "action": "基于能量守恒建立射线映射或 Monge-Ampère 方程求解自由曲面点云，用非序列追迹验证",
+      "output": "三维自由曲面 CAD 模型、目标面伪彩照度分布图、能量利用率与均匀度（CV/最小最大比）"
+    },
+    "researchStyle": [
+      {
+        "label": "非序列光线追迹仿真",
+        "percentage": 45
+      },
+      {
+        "label": "微分几何与曲面求解",
+        "percentage": 35
+      },
+      {
+        "label": "扩展光源反馈迭代优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nonimaging metaoptics (2020)",
+        "url": "https://openalex.org/W4240213017",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Nonimaging optics",
+        "url": "https://en.wikipedia.org/wiki/Nonimaging_optics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "几何光学（折射定律与辐射度学）",
+        "微积分与偏微分方程基础",
+        "LightTools/TracePro 或 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "百万至千万级非序列蒙特卡洛光线追迹在多核电脑上即可高效运行",
+      "topVenues": [
+        "Optics Express",
+        "Applied Optics",
+        "JOSA A",
+        "Light: Science & Applications"
+      ]
+    }
+  },
+  "oe-2-2-2": {
+    "nodeId": "oe-2-2-2",
+    "title": "光纤耦合优化",
+    "englishTitle": "Fiber-Optic Coupling Efficiency Optimization",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光学设计",
+      "非成像系统"
+    ],
+    "analogy": "把激光束塞进纤芯只有几微米的单模光纤，比蒙着眼往一根细针眼里穿线还要挑剔。不仅光斑得刚好对准圆心、不偏不斜，光束聚焦后的张角和波前弧度也必须与光纤导模严丝合缝，稍有失配能量就会白白漏掉。",
+    "workflow": {
+      "input": "光源光束参数（束腰、发散角、M²）、光纤模场直径与数值孔径及耦合透镜参数",
+      "action": "计算入射场与光纤基模的复重叠积分，扫描横向偏移、轴向离焦与倾斜失准带来的损耗",
+      "output": "最优透镜焦距匹配方案、最大耦合效率及六自由度对准公差衰减曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "模式重叠与物理光学仿真",
+        "percentage": 50
+      },
+      {
+        "label": "公差敏感度与装调分析",
+        "percentage": 30
+      },
+      {
+        "label": "实验耦合对准验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Beam-shaping design for multi-wavelength diode laser stack system coupled into optical fiber for biomedical applications (2021)",
+        "url": "https://openalex.org/W3201988823",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Numerical aperture",
+        "url": "https://en.wikipedia.org/wiki/Numerical_aperture",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤光学基础（导模与数值孔径）",
+        "物理光学（高斯光束）",
+        "MATLAB/Python 或 Zemax"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实验验证需激光器、多维微动调节架与光功率计",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "JLT",
+        "IEEE PTL"
+      ]
+    }
+  },
+  "oe-3-1-1": {
+    "nodeId": "oe-3-1-1",
+    "title": "光束模式分析",
+    "englishTitle": "Laser Cavity Beam Mode Analysis",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "激光技术",
+      "谐振腔"
+    ],
+    "analogy": "吉他弦拨动后只保留少数几个悦耳的驻波形态；光在两面反射镜间来回反弹成千上万次后，也会筛选出稳定的横向轮廓。最常见的高斯光束就像中心最亮、向外平滑淡出的光柱，用 2×2 的 ABCD 矩阵就能一路追踪它的粗细变化。",
+    "workflow": {
+      "input": "谐振腔镜面曲率半径、腔长、内插透镜位置及工作激光波长",
+      "action": "构造往返 ABCD 传输矩阵求解自再现 q 参数，并结合 Fox-Li 迭代仿真高阶模与衍射损耗",
+      "output": "腔内光斑半径演化曲线、束腰位置与大小、远场发散角及高阶厄米-高斯模分布"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵光学与解析推导",
+        "percentage": 45
+      },
+      {
+        "label": "谐振腔数值迭代仿真",
+        "percentage": 40
+      },
+      {
+        "label": "光束质量 M² 实测对照",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ABCD transfer matrix model of Gaussian beam propagation in plano-concave optical microresonators (2023)",
+        "url": "https://openalex.org/W4366982881",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Gaussian beam",
+        "url": "https://en.wikipedia.org/wiki/Gaussian_beam",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "激光原理（高斯光束与谐振腔）",
+        "线性代数（2×2 矩阵运算）",
+        "物理光学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "ABCD 矩阵与 Fox-Li 迭代在普通笔记本即可快速跑通",
+      "topVenues": [
+        "Optics Express",
+        "IEEE JQE",
+        "Applied Optics",
+        "CLEO"
+      ]
+    }
+  },
+  "oe-3-1-2": {
+    "nodeId": "oe-3-1-2",
+    "title": "腔体稳定性",
+    "englishTitle": "Optical Resonator Stability Analysis",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "激光技术",
+      "谐振腔"
+    ],
+    "analogy": "在两张面对面的球面镜之间打乒乓球，如果镜面弧度搭得好，球会一直被乖乖束缚在中央来回弹跳；弧度稍微配歪，球反弹几次就会飞出桌外。激光腔稳定区图正是标出“能把光子留住”与“光子会逃跑”的精确安全边界。",
+    "workflow": {
+      "input": "各反射镜曲率半径、折叠腔臂长、热透镜焦距变化范围及失调倾角扰动",
+      "action": "计算 g 参数与往返矩阵迹 |A+D|≤2 判据，扫描泵浦功率与失调下腔体穿越稳区边缘的动态",
+      "output": "二维稳定性图、动态热稳区宽度、增益介质处模体积变化及失调灵敏度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "解析判据与参数扫描",
+        "percentage": 50
+      },
+      {
+        "label": "热效应耦合仿真",
+        "percentage": 35
+      },
+      {
+        "label": "腔型结构优化设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Resonant Modes in a Maser Interferometer (1961)",
+        "url": "https://openalex.org/W2005588994",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical cavity",
+        "url": "https://en.wikipedia.org/wiki/Optical_cavity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "激光原理（光学谐振腔稳定性）",
+        "线性代数与矩阵特征值",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完成复杂多镜折叠腔的稳区扫描与热透镜灵敏度分析",
+      "topVenues": [
+        "IEEE JQE",
+        "Applied Optics",
+        "Optics Express",
+        "Optics Communications"
+      ]
+    }
+  },
+  "oe-3-2-1": {
+    "nodeId": "oe-3-2-1",
+    "title": "脉冲宽度测量",
+    "englishTitle": "Ultrashort Laser Pulse Width Measurement",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "激光技术",
+      "激光特性"
+    ],
+    "analogy": "飞秒激光脉冲短到只有千万亿分之一秒，世界上没有任何电子秒表和相机快门跟得上它。科学家只好用“自己量自己”的绝招：把脉冲劈成两半，让它们在非线性晶体里擦肩而过，看重合时产生多少倍频光，就能反推出脉冲有多短。",
+    "workflow": {
+      "input": "强度/干涉自相关仪扫描延迟轨迹、激光光谱仪测得光谱（或 FROG 二维迹）",
+      "action": "结合假定脉冲包络去卷积计算脉宽，或用 FROG/SPIDER 迭代算法完整反演时域振幅与啁啾",
+      "output": "半高全宽（FWHM）脉宽、时间带宽积（TBP）、时域相位曲线及与傅里叶变换极限的差距"
+    },
+    "researchStyle": [
+      {
+        "label": "超快光学实验测量",
+        "percentage": 40
+      },
+      {
+        "label": "信号反演与去卷积算法",
+        "percentage": 35
+      },
+      {
+        "label": "非线性光学建模仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Reconstruction of an ultrashort laser pulse from flexibly shaped FROG traces via ptychography algorithm (2020)",
+        "url": "https://openalex.org/W3104067232",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical autocorrelation",
+        "url": "https://en.wikipedia.org/wiki/Optical_autocorrelation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "激光原理与非线性光学基础",
+        "傅里叶变换",
+        "Python 或 MATLAB 信号处理"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "反演算法仿真仅需电脑；实验实测需超快飞秒激光器、自相关仪及精密延迟线",
+      "topVenues": [
+        "Optics Letters",
+        "Optics Express",
+        "Optica",
+        "CLEO"
+      ]
+    }
+  },
+  "oe-3-2-2": {
+    "nodeId": "oe-3-2-2",
+    "title": "输出漂移建模",
+    "englishTitle": "Laser Output Drift & Thermal Lensing Modeling",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "激光技术",
+      "激光特性"
+    ],
+    "analogy": "高功率激光晶体工作时像一块发热的玻璃棒，中心最烫、边缘贴着冷却水最凉，温差让折射率不再均匀，晶体自己活生生变成了一枚随温度变形的“隐形凸透镜”，不仅拉歪光束焦距，还会让输出功率和光斑位置缓缓漂移。",
+    "workflow": {
+      "input": "泵浦功率分布、晶体热导率与热光系数 dn/dT、冷却边界条件及长期功率监测序列",
+      "action": "求解稳态/瞬态热传导方程提取等效热透镜焦距，并联合腔模与时间序列分析量化功率漂移",
+      "output": "晶体三维温度场、热焦距随泵浦变化曲线、艾伦方差（Allan deviation）与功率稳定度"
+    },
+    "researchStyle": [
+      {
+        "label": "热-光多物理场仿真",
+        "percentage": 45
+      },
+      {
+        "label": "漂移统计与建模分析",
+        "percentage": 30
+      },
+      {
+        "label": "长期稳功率实验监测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fully vectorial laser resonator modeling of continuous-wave solid-state lasers including rate equations, thermal lensing and stress-induced birefringence (2015)",
+        "url": "https://openalex.org/W1463856472",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thermal blooming",
+        "url": "https://en.wikipedia.org/wiki/Thermal_blooming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础（热传导方程）",
+        "激光原理（固体激光与谐振腔）",
+        "有限元软件（如 COMSOL）基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "热-光耦合仿真需多核电脑与有限元工具；实测需高功率固体激光器与光斑分析仪",
+      "topVenues": [
+        "Optics Express",
+        "IEEE JSTQE",
+        "IEEE JQE",
+        "Applied Optics"
+      ]
+    }
+  },
+  "oe-4-1-1": {
+    "nodeId": "oe-4-1-1",
+    "title": "微光响应评价",
+    "englishTitle": "Low-Light Photodetector Performance Evaluation",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电探测",
+      "探测器性能"
+    ],
+    "analogy": "在漆黑山谷里听远处一声微弱虫鸣，耳朵本身如果嗡嗡耳鸣得厉害就什么也听不清。光电探测器在没光照时也会因热激发冒出“暗电流”底噪，噪声等效功率（NEP）衡量的正是“信号微弱到刚好被自身底噪淹没”的最低门槛。",
+    "workflow": {
+      "input": "不同温度与偏压下的暗电流、光电流-光功率曲线、器件响应度与噪声功率谱密度",
+      "action": "分离散粒噪声、热噪声与 1/f 噪声成分，计算响应度、NEP、比探测率 D* 与线性动态范围",
+      "output": "D* 光谱与温度特性曲线、各噪声源占比图及微光探测信噪比下限评价表"
+    },
+    "researchStyle": [
+      {
+        "label": "器件噪声与物理建模",
+        "percentage": 40
+      },
+      {
+        "label": "光电特性测试与数据分析",
+        "percentage": 40
+      },
+      {
+        "label": "弱信号读出与滤波评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Design and Optimization of a High-Performance Self-Powered MXene–Perovskite Type-II Heterojunction Photodetector (2026)",
+        "url": "https://openalex.org/W7214625506",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Noise-equivalent power",
+        "url": "https://en.wikipedia.org/wiki/Noise-equivalent_power",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光电探测技术基础",
+        "半导体物理初步",
+        "信号噪声与统计分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "基于公开器件手册或实测数据建模只需电脑；自测需暗箱、单色仪与源表/锁相放大器",
+      "topVenues": [
+        "IEEE TED",
+        "IEEE JQE",
+        "Applied Optics",
+        "ACS Photonics"
+      ]
+    }
+  },
+  "oe-4-1-2": {
+    "nodeId": "oe-4-1-2",
+    "title": "高速响应建模",
+    "englishTitle": "High-Speed Photodetector Frequency Response",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电探测",
+      "探测器性能"
+    ],
+    "analogy": "要看清每秒闪动几百亿次的光通信信号，光电二极管像一个高速接球手，必须同时解决两个瓶颈：一是光生载流子跑过吸收区的“渡越时间”，二是器件自身结电容像海绵一样充放电的“RC 拖尾”，两者互有拉扯，必须找准折中厚度。",
+    "workflow": {
+      "input": "探测器吸收层厚度、光敏面面积、载流子饱和漂移速度、负载电阻与寄生电感参数",
+      "action": "建立小信号等效电路与渡越时间传递函数，联合求解 3 dB 带宽、上升时间与量子效率权衡",
+      "output": "S21 频率响应曲线、阶跃脉冲上升时间及带宽-效率乘积最优器件尺寸区间"
+    },
+    "researchStyle": [
+      {
+        "label": "等效电路与载流子建模",
+        "percentage": 45
+      },
+      {
+        "label": "带宽-效率折中仿真",
+        "percentage": 35
+      },
+      {
+        "label": "高频 S 参数拟合验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Planar-junction, top-illuminated GainAs/InP pin photodiode with bandwidth of 25 GHz (1989)",
+        "url": "https://openalex.org/W1970190236",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photodiode",
+        "url": "https://en.wikipedia.org/wiki/Photodiode",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体器件物理（PN/PIN 结）",
+        "电路分析（RC 暂态与频响）",
+        "光电子学基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "解析与等效电路仿真仅需个人电脑；实测高频 S21 需矢量网络分析仪与探针台",
+      "topVenues": [
+        "JLT",
+        "IEEE TED",
+        "IEEE PTL",
+        "IEEE JSTQE"
+      ]
+    }
+  },
+  "oe-4-2-1": {
+    "nodeId": "oe-4-2-1",
+    "title": "像元不均匀校正",
+    "englishTitle": "Non-Uniformity Correction (NUC) for Sensor Arrays",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电探测",
+      "阵列读出"
+    ],
+    "analogy": "一张红外或科学相机芯片上挤着上百万个微小像元，就像上百万把出厂刻度略有差异的尺子，哪怕对着一整块绝对均匀的黑板拍照，画面也会出现脏兮兮的网格条纹。平场标定正是逐个给每把尺子记下零点和倍率偏差并现场拉齐。",
+    "workflow": {
+      "input": "多组均匀参考目标（如不同温度黑体或积分球）标定帧及含固定图样噪声的原始图像",
+      "action": "实施两点/多点定标法提取增益与偏置矩阵，并对比基于场景的神经网络或卡尔曼自适应校正",
+      "output": "校正前后残余不均匀度（NU）、信噪比（PSNR）、去鬼影效果及坏元掩模"
+    },
+    "researchStyle": [
+      {
+        "label": "图像处理与校正算法",
+        "percentage": 50
+      },
+      {
+        "label": "相机标定与实验采集",
+        "percentage": 30
+      },
+      {
+        "label": "实时嵌入式映射",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Characterizing the spatial non-uniformity and temporal stability of QWIP and T2SL cooled infrared detector focal plane arrays (2025)",
+        "url": "https://openalex.org/W7106508258",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Flat-field correction",
+        "url": "https://en.wikipedia.org/wiki/Flat-field_correction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理基础",
+        "线性代数与最小二乘拟合",
+        "光电成像原理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开红外/RAW 图像数据集在电脑研发；标定实验需工业/红外相机与均匀光源",
+      "topVenues": [
+        "Infrared Physics & Technology",
+        "Applied Optics",
+        "IEEE TIP",
+        "Optics Express"
+      ]
+    }
+  },
+  "oe-4-2-2": {
+    "nodeId": "oe-4-2-2",
+    "title": "动态范围扩展",
+    "englishTitle": "High Dynamic Range (HDR) Sensor Readout",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电探测",
+      "阵列读出"
+    ],
+    "analogy": "每个像元势阱像一只装光电子的小水桶：拍逆光隧道口时，曝光久了桶装满溢出，窗外一片死白；曝光短了水太少，洞内细节全埋进底噪。多次曝光或双转换增益就像同时摆大小两只水桶接水，再把各自最清晰的片段无缝拼合。",
+    "workflow": {
+      "input": "不同曝光时间或高低增益下的多帧 RAW 图像、满阱容量与读出噪声参数",
+      "action": "标定相机响应曲线，按信噪比权重融合多曝光帧并处理运动鬼影与融合交界处的信噪比跌落",
+      "output": "HDR 扩展后的动态范围（dB）、全照度信噪比曲线及无鬼影重建高动态图像"
+    },
+    "researchStyle": [
+      {
+        "label": "多帧融合与算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "传感器噪声与 SNR 建模",
+        "percentage": 35
+      },
+      {
+        "label": "成像采集与主观评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-exposure HDR capture",
+        "url": "https://en.wikipedia.org/wiki/Multi-exposure_HDR_capture",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：高动态范围成像",
+        "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E5%8A%A8%E6%80%81%E8%8C%83%E5%9B%B4%E6%88%90%E5%83%8F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理",
+        "CMOS/CCD 传感器基本原理",
+        "Python/OpenCV 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "用公开 HDR 数据集或手机/单反 RAW 连拍即可在个人电脑开展完整研究",
+      "topVenues": [
+        "IEEE TCI",
+        "IEEE TIP",
+        "IEEE Sensors Journal",
+        "CVPR"
+      ]
+    }
+  },
+  "oe-5-1-1": {
+    "nodeId": "oe-5-1-1",
+    "title": "发光效率变化",
+    "englishTitle": "Photoluminescence Quantum Yield Analysis",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电材料",
+      "发光材料"
+    ],
+    "analogy": "发光材料吸收激发光子后像一个存钱罐，每投进 100 个光子，有的顺利变成荧光吐出来，有的却顺着晶格缺陷漏成废热。光致发光量子产率（PLQY）算的就是“吐出的好光子占投进去的几成”，温度一高或浓度太挤往往会急剧掉秤。",
+    "workflow": {
+      "input": "不同温度、掺杂浓度或激发功率下的积分球光致发光（PL）光谱与荧光衰减寿命曲线",
+      "action": "计算绝对量子产率，分离辐射与非辐射复合速率并拟合浓度猝灭及俄歇复合动力学模型",
+      "output": "PLQY 随温度/浓度演化曲线、辐射寿命参数及发光效率滚降主导机制诊断"
+    },
+    "researchStyle": [
+      {
+        "label": "光谱表征与实验测试",
+        "percentage": 45
+      },
+      {
+        "label": "复合动力学拟合建模",
+        "percentage": 35
+      },
+      {
+        "label": "材料配方与文献对照",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Determination of Fluorescence Quantum Yields in Scattering Media (2020)",
+        "url": "https://openalex.org/W3043368963",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Quantum yield",
+        "url": "https://en.wikipedia.org/wiki/Quantum_yield",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "固体物理/半导体发光基础",
+        "物理化学（动力学速率方程）",
+        "光谱数据处理（Python/Origin）"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "动力学拟合可用公开光谱数据完成；自主测 PLQY 需荧光光谱仪与积分球",
+      "topVenues": [
+        "Advanced Materials",
+        "Light: Science & Applications",
+        "ACS Photonics",
+        "Optics Letters"
+      ]
+    }
+  },
+  "oe-5-1-2": {
+    "nodeId": "oe-5-1-2",
+    "title": "谱线热漂移",
+    "englishTitle": "Thermal Shift & Broadening of Emission Spectra",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电材料",
+      "发光材料"
+    ],
+    "analogy": "半导体发光芯片一发热，晶格就像受热膨胀且剧烈抖动的弹簧床，带隙被悄悄拉窄。于是原本纯正的红光峰位往更长波长滑去，谱线半高宽也跟着变胖发糊，让高精度激光器和广色域屏幕出现偏色与漂频。",
+    "workflow": {
+      "input": "变温平台采集的系列发射光谱（温度、波长、归一化强度）与材料晶格常数参考",
+      "action": "用高斯/洛伦兹函数提取各温度下的峰位与半高宽，利用 Varshni 及玻色-爱因斯坦公式拟合",
+      "output": "峰位温度系数（nm/K）、激子-声子耦合强度参数及热色偏补偿查找表"
+    },
+    "researchStyle": [
+      {
+        "label": "光谱拟合与物理建模",
+        "percentage": 45
+      },
+      {
+        "label": "变温光学测试实验",
+        "percentage": 35
+      },
+      {
+        "label": "器件热稳定性评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Negative Thermal Quenching of Photoluminescence: An Evaluation from the Macroscopic Viewpoint (2024)",
+        "url": "https://openalex.org/W4391219313",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photoluminescence",
+        "url": "https://en.wikipedia.org/wiki/Photoluminescence",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体物理（能带与声子）",
+        "非线性曲线拟合",
+        "光谱学基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开变温 PL/EL 数据集在电脑拟合；自测需变温冷热台与光纤光谱仪",
+      "topVenues": [
+        "Applied Physics Letters",
+        "Journal of Applied Physics",
+        "ACS Photonics",
+        "Optics Express"
+      ]
+    }
+  },
+  "oe-5-2-1": {
+    "nodeId": "oe-5-2-1",
+    "title": "减反膜带宽",
+    "englishTitle": "Broadband Anti-Reflection Coating Design",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电材料",
+      "光学薄膜"
+    ],
+    "analogy": "单层减反膜像一块只对单一音调起作用的隔音板，靠膜前后两面反射光刚好差半个波长互相抵消，只消得掉某一种颜色的反光。要让镜头在整片可见光乃至红外波段都“透明隐身”，就得把不同折射率的薄膜叠成精密阶梯。",
+    "workflow": {
+      "input": "基底与备选高低折射率材料色散曲线、目标工作波段、入射角范围及最大膜层数",
+      "action": "基于特征传输矩阵法计算反射率光谱，采用针法（Needle）或梯度优化迭代调整每层厚度",
+      "output": "最优多层膜系厚度配方、宽波段与大角度反射率光谱及总物理厚度对比"
+    },
+    "researchStyle": [
+      {
+        "label": "传输矩阵仿真与优化",
+        "percentage": 55
+      },
+      {
+        "label": "薄膜干涉理论分析",
+        "percentage": 25
+      },
+      {
+        "label": "工艺可镀制性评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Anti-reflective coatings: A critical, in-depth review (2011)",
+        "url": "https://openalex.org/W2124224737",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Anti-reflective coating",
+        "url": "https://en.wikipedia.org/wiki/Anti-reflective_coating",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（薄膜干涉与菲涅耳公式）",
+        "线性代数（2×2 复矩阵）",
+        "Python/MATLAB 或 TFCalc"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传输矩阵与多层膜优化算法在普通笔记本即可毫秒级运行",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "Optics Letters",
+        "OIC"
+      ]
+    }
+  },
+  "oe-5-2-2": {
+    "nodeId": "oe-5-2-2",
+    "title": "多层膜容差",
+    "englishTitle": "Multilayer Optical Coating Tolerance Analysis",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光电材料",
+      "光学薄膜"
+    ],
+    "analogy": "纸上设计的 40 层窄带滤光片曲线完美得像刀切，但真进真空镀膜机，每层厚度总有几纳米的随机手抖，折射率也会随气压微漂。容差分析就像在真正投产前先让电脑模拟上万次“手抖”，提前揪出哪几层最娇气并优化得更抗造。",
+    "workflow": {
+      "input": "名义多层膜系配方、各层厚度随机误差/系统漂移分布、折射率误差与成品光谱合格线",
+      "action": "开展单层灵敏度求导与蒙特卡洛批量扰动仿真，并引入鲁棒优化或光学监控误差补偿模型",
+      "output": "各层灵敏度排序柱状图、透射光谱误差包络带、预计镀膜良品率及公差分配表"
+    },
+    "researchStyle": [
+      {
+        "label": "蒙特卡洛统计仿真",
+        "percentage": 50
+      },
+      {
+        "label": "鲁棒优化与灵敏度分析",
+        "percentage": 35
+      },
+      {
+        "label": "镀膜监控与工艺建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Thin-film spatial filters (2005)",
+        "url": "https://openalex.org/W2059344314",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thin-film optics",
+        "url": "https://en.wikipedia.org/wiki/Thin-film_optics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光学薄膜传输矩阵法",
+        "概率统计（蒙特卡洛方法）",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "万次级蒙特卡洛扰动在个人电脑即可几秒内跑完",
+      "topVenues": [
+        "Applied Optics",
+        "Optics Express",
+        "Surface & Coatings Technology",
+        "OIC"
+      ]
+    }
+  },
+  "oe-6-1-1": {
+    "nodeId": "oe-6-1-1",
+    "title": "弯曲损耗模拟",
+    "englishTitle": "Waveguide Bending Loss Simulation",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "集成光子学",
+      "波导器件"
+    ],
+    "analogy": "光在芯片波导里拐急弯，就像高速赛车过发卡弯：弯道半径够大时轮胎稳稳抓地，一旦拐得太急，外侧光场就被“离心力”甩出纤芯变成辐射损耗。模拟弯曲损耗正是算出最小转弯半径，甚至改用欧拉缓和曲线让芯片面积更紧凑。",
+    "workflow": {
+      "input": "波导截面尺寸、芯层与包层折射率（如 SOI/SiN）、工作波长、偏振态及弯曲半径范围",
+      "action": "通过保角变换本征模求解（FDE）与 3D FDTD 仿真，提取辐射损耗与直弯接口模式失配损耗",
+      "output": "单 90° 弯道损耗随半径变化曲线、偏移量/欧拉弯优化方案及复有效折射率分布"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁场数值仿真",
+        "percentage": 60
+      },
+      {
+        "label": "光波导模式理论",
+        "percentage": 25
+      },
+      {
+        "label": "几何轮廓与版图优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ultra-low loss waveguide platform and its integration with silicon photonics (2014)",
+        "url": "https://openalex.org/W2166257841",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Waveguide (optics)",
+        "url": "https://en.wikipedia.org/wiki/Waveguide_(optics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场与光波导理论",
+        "集成光学基础",
+        "Lumerical MODE/FDTD 或 Meep"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维弯曲模式求解笔记本即可；大规模三维 FDTD 需大内存多核工作站",
+      "topVenues": [
+        "Optics Express",
+        "JLT",
+        "Optics Letters",
+        "OFC"
+      ]
+    }
+  },
+  "oe-6-1-2": {
+    "nodeId": "oe-6-1-2",
+    "title": "分束比控制",
+    "englishTitle": "Directional Coupler Splitting Ratio Control",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "集成光子学",
+      "波导器件"
+    ],
+    "analogy": "把两条光波导凑得极近并排走一段路，光能量会像两个用细弹簧相连的钟摆一样，在左右两条波导间有节奏地来回搬家。只要精准掐好它们并肩行走的长度与间距，就能按 50:50 或 90:10 等任意比例把光稳稳切分出去。",
+    "workflow": {
+      "input": "波导宽度、耦合间隙、工作波段及目标分光比（含工艺线宽误差范围）",
+      "action": "求解奇偶超模有效折射率差计算拍长，用 3D FDTD 验证并设计非对称或弯曲宽带容差结构",
+      "output": "交叉耦合长度、波长依赖分光比曲线及工艺宽度偏差（±10 nm）下的分光漂移评估"
+    },
+    "researchStyle": [
+      {
+        "label": "超模与 FDTD 仿真",
+        "percentage": 55
+      },
+      {
+        "label": "耦合模理论分析",
+        "percentage": 25
+      },
+      {
+        "label": "宽带与工艺容差优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ultra-Small and Fabrication-Tolerant Silicon Polarization Beam Splitter Using Sharp Bent Directional Coupler (2018)",
+        "url": "https://openalex.org/W2895148651",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power dividers and directional couplers",
+        "url": "https://en.wikipedia.org/wiki/Power_dividers_and_directional_couplers",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光波导理论（耦合模与超模）",
+        "集成光子学基础",
+        "Meep/Lumerical/Tidy3D 工具"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维超模分析电脑即可；宽带三维全波验证建议多核 CPU 或云端仿真资源",
+      "topVenues": [
+        "Optics Express",
+        "IEEE PTL",
+        "JLT",
+        "Optics Letters"
+      ]
+    }
+  },
+  "oe-6-2-1": {
+    "nodeId": "oe-6-2-1",
+    "title": "微环滤波选择性",
+    "englishTitle": "Microring Resonator Filter Selectivity",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "集成光子学",
+      "谐振器"
+    ],
+    "analogy": "芯片上的微环谐振器就像一座微型回音壁：只有周长恰好是波长整数倍的光，绕一圈回来才能同相叠加留下来，其余波长全直接溜走。高品质因数（Q）让回音壁“挑食”到只放行极窄一道色光，是片上波分复用的核心筛子。",
+    "workflow": {
+      "input": "微环半径、有效折射率与群折射率、直波导耦合系数、环内传输损耗及级联阶数",
+      "action": "建立传输矩阵模型分析临界耦合、欠耦合与过耦合状态，仿真高阶串并联微环平顶滤波",
+      "output": "自由光谱范围（FSR）、Q 值、消光比（ER）、3 dB 带宽及形状因子透射谱"
+    },
+    "researchStyle": [
+      {
+        "label": "解析与传输矩阵仿真",
+        "percentage": 50
+      },
+      {
+        "label": "耦合器件版图设计",
+        "percentage": 30
+      },
+      {
+        "label": "片上光谱测试分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Tunable silicon microring resonator with wide free spectral range (2006)",
+        "url": "https://openalex.org/W2087696644",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical ring resonators",
+        "url": "https://en.wikipedia.org/wiki/Optical_ring_resonators",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "集成光学（微环谐振与干涉）",
+        "复变函数与信号频响概念",
+        "MATLAB 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传输矩阵与耦合模仿真零门槛；三维全波仿真高 Q 微环才需高性能工作站",
+      "topVenues": [
+        "Optics Express",
+        "JLT",
+        "Optica",
+        "IEEE PTL"
+      ]
+    }
+  },
+  "oe-6-2-2": {
+    "nodeId": "oe-6-2-2",
+    "title": "热光调谐效率",
+    "englishTitle": "Thermo-Optic Tuning Efficiency & Crosstalk",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "集成光子学",
+      "谐振器"
+    ],
+    "analogy": "在硅波导上方架一根微型金属电阻丝，通电加热就能改变硅的折射率，像给微环装上精准的调音旋钮。可要是芯片上挤了几十个旋钮，不做好“隔热槽”，拧热一个时热量顺着基底漫开，隔壁微环也会跟着集体跑调。",
+    "workflow": {
+      "input": "金属加热器几何、包层厚度、热隔离沟槽结构、材料热导率及热光系数 dn/dT",
+      "action": "开展电-热-光多物理场有限元仿真，求解稳态温度场、π 相移功耗（Pπ）与瞬态响应时间",
+      "output": "调谐效率（nm/mW 或 Pπ）、10%-90% 开关时间及相邻波导热串扰随间距衰减曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "电-热-光多物理场仿真",
+        "percentage": 55
+      },
+      {
+        "label": "微结构散热与隔离优化",
+        "percentage": 30
+      },
+      {
+        "label": "功耗与速度权衡分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Large-Scale Crosstalk-Corrected Thermo-Optic Phase Shifter Arrays in Silicon Photonics (2022)",
+        "url": "https://arxiv.org/abs/2206.04525",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Silicon photonics",
+        "url": "https://en.wikipedia.org/wiki/Silicon_photonics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础",
+        "集成光子学（热光效应）",
+        "COMSOL 或 Lumerical HEAT"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维截面稳态/瞬态热仿真在笔记本即可完成，三维阵列串扰需多核 CPU",
+      "topVenues": [
+        "Optics Express",
+        "JLT",
+        "IEEE JSTQE",
+        "Photonics Research"
+      ]
+    }
+  },
+  "oe-7-1-1": {
+    "nodeId": "oe-7-1-1",
+    "title": "温度应变解耦",
+    "englishTitle": "FBG Temperature-Strain Discrimination",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光纤传感",
+      "光栅传感"
+    ],
+    "analogy": "光纤布拉格光栅（FBG）同时对温度和拉力敏感：波长往右漂了，你分不清是桥梁被压弯了，还是中午太阳把桥晒热了。解耦就像拿两把对冷热反应不同、对拉伸反应也不同的尺子一起量，列出二元一次方程就能同时算出真实温度和应变。",
+    "workflow": {
+      "input": "双光栅/混合传感器的多峰布拉格波长漂移量、标定温度与应变灵敏度系数及解调仪噪声",
+      "action": "构造 2×2 灵敏度矩阵，评估矩阵行列式与条件数，对比直接求逆与最小二乘/机器学习解耦误差",
+      "output": "解耦后的温度与应变时间序列、交叉敏感误差及噪声传递导致的测量分辨率下限"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵反演与误差分析",
+        "percentage": 40
+      },
+      {
+        "label": "传感结构设计与仿真",
+        "percentage": 30
+      },
+      {
+        "label": "温-拉联合标定实验",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Decoupling of Vibration and Temperature Signals of Fiber Bragg Grating Sensor (2022)",
+        "url": "https://openalex.org/W4311040531",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fiber Bragg grating",
+        "url": "https://en.wikipedia.org/wiki/Fiber_Bragg_grating",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤传感基础（FBG 原理）",
+        "线性代数（矩阵条件数与求逆）",
+        "误差理论与数据处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "误差与算法仿真仅需电脑；标定实验需 FBG 传感器、解调仪、温箱与拉伸台",
+      "topVenues": [
+        "JLT",
+        "IEEE Sensors Journal",
+        "Optics Express",
+        "OFS"
+      ]
+    }
+  },
+  "oe-7-1-2": {
+    "nodeId": "oe-7-1-2",
+    "title": "封装应变传递",
+    "englishTitle": "Strain Transfer in Packaged Fiber Sensors",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光纤传感",
+      "光栅传感"
+    ],
+    "analogy": "娇嫩的玻璃光纤不能裸着埋进混凝土或贴在钢梁上，必须穿一层胶水和金属护甲。可胶水太软太厚就像在拉扯时垫了块海绵，钢梁拉长了 10 微米，护甲里的光纤可能只感受到 7 微米，还可能在卸载后因为胶体蠕变回不去原位。",
+    "workflow": {
+      "input": "基体、胶粘层、涂覆层与纤芯的弹性模量、厚度、粘接长度及循环加载历史",
+      "action": "基于剪滞理论建立解析传递模型并做三维有限元验证，分析端部滞后区与胶层蠕变松弛",
+      "output": "轴向应变传递率分布曲线、平均应变传递系数、有效最小粘接长度及滞后误差修正因子"
+    },
+    "researchStyle": [
+      {
+        "label": "剪滞力学解析与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "封装材料与尺寸优化",
+        "percentage": 30
+      },
+      {
+        "label": "循环拉伸标定对照",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Short-Term Creep Effect on Strain Transfer from Fiber-Reinforced Polymer Strips to Fiber Bragg Grating-Optical Fiber Sensors (2023)",
+        "url": "https://openalex.org/W4319037070",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Multi-Wavelength Ultra-Weak Fiber Bragg Grating Arrays for Long-Distance Quasi-Distributed Sensing (2021)",
+        "url": "https://openalex.org/W3178374607",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学（剪切与轴向应变）",
+        "光纤传感基础",
+        "ANSYS/COMSOL 有限元初步"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "解析与有限元建模普通电脑即可；实测验证需万能试验机与光纤解调仪",
+      "topVenues": [
+        "JLT",
+        "Smart Materials and Structures",
+        "IEEE Sensors Journal",
+        "Measurement"
+      ]
+    }
+  },
+  "oe-7-2-1": {
+    "nodeId": "oe-7-2-1",
+    "title": "光纤温度反演",
+    "englishTitle": "Raman Distributed Temperature Sensing Inversion",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光纤传感",
+      "分布测量"
+    ],
+    "analogy": "往几十公里长的隧道光纤里打一束激光脉冲，沿途每个玻璃分子都会弹回极微弱的斯托克斯光和反斯托克斯光。前者像定海神针几乎不怕冷热，后者随温度升高急剧变亮；把两者一除，整根光纤就化身成上万个紧挨着的分布式温度计。",
+    "workflow": {
+      "input": "双通道拉曼后向散射时域曲线、参考恒温段读数、双波长光纤衰减差及累计平均次数",
+      "action": "校正差分衰减并建立比值解调方程，结合小波/非局部去噪与脉冲去卷积抑制空间模糊",
+      "output": "沿纤分布式温度剖面图、测温均方根误差（℃）、空间分辨率及传感距离极限"
+    },
+    "researchStyle": [
+      {
+        "label": "信号去噪与反演算法",
+        "percentage": 50
+      },
+      {
+        "label": "散射链路建模仿真",
+        "percentage": 30
+      },
+      {
+        "label": "双端/单端标定实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Temperature and Crack Measurement Using Distributed Optic-Fiber Sensor Based on Raman Loop Configuration and Fiber Loss (2019)",
+        "url": "https://openalex.org/W2965294963",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Distributed temperature sensing",
+        "url": "https://en.wikipedia.org/wiki/Distributed_temperature_sensing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤传感（拉曼散射与 OTDR）",
+        "数字信号处理（滤波与去噪）",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "反演与去噪算法可用仿真或公开采集迹在电脑完成；搭建系统需脉冲激光器与 APD",
+      "topVenues": [
+        "JLT",
+        "Optics Express",
+        "IEEE Sensors Journal",
+        "IEEE PTL"
+      ]
+    }
+  },
+  "oe-7-2-2": {
+    "nodeId": "oe-7-2-2",
+    "title": "事件位置估计",
+    "englishTitle": "OTDR Event Detection & Localization",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光纤传感",
+      "分布测量"
+    ],
+    "analogy": "光时域反射仪（OTDR）就像光纤里的“声呐雷达”：发出一声短促光脉冲，一路听着瑞利散射回波。遇到熔接头回波会突然掉个台阶，遇到断裂或连接器会竖起一根尖刺；根据回波飞回来的时间，就能把几十公里外的故障点定在几米之内。",
+    "workflow": {
+      "input": "含强噪声的 OTDR 后向散射轨迹、脉冲宽度、光纤群折射率及采样率参数",
+      "action": "应用匹配滤波、小波变换或 Gabor/深度学习检测器定位反射与非反射事件并估计插损",
+      "output": "事件精确距离坐标、损耗与回波反射系数、盲区宽度及检测虚警率/漏检率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "事件检测与估计算法",
+        "percentage": 55
+      },
+      {
+        "label": "回波轨迹仿真与加噪",
+        "percentage": 25
+      },
+      {
+        "label": "实测故障迹基准评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Detection and Characterization of Multiple Discontinuities in Cables with Time-Domain Reflectometry and Convolutional Neural Networks (2021)",
+        "url": "https://openalex.org/W3217254057",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical time-domain reflectometer",
+        "url": "https://en.wikipedia.org/wiki/Optical_time-domain_reflectometer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理（匹配滤波/小波）",
+        "光纤通信与 OTDR 原理",
+        "Python 编程与统计检测"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用公开 OTDR 数据集与合成轨迹在个人电脑完成算法研发与评测",
+      "topVenues": [
+        "JLT",
+        "IEEE TIM",
+        "Optics Express",
+        "IEEE PTL"
+      ]
+    }
+  },
+  "oe-8-1-1": {
+    "nodeId": "oe-8-1-1",
+    "title": "电光调制效率",
+    "englishTitle": "Electro-Optic Modulator Efficiency (VπL)",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光通信器件",
+      "光调制器"
+    ],
+    "analogy": "马赫-曾德尔调制器像一扇由电压推拉的超高速“光闸门”。半波电压（Vπ）衡量把闸门从全开推到全关需要使多大劲：驱动电压越低、电极越短，芯片就越省电且能跑得越快，就像给百米赛跑闸门换上轻巧灵敏的液压推杆。",
+    "workflow": {
+      "input": "薄膜铌酸锂/硅基调制器截面、行波电极尺寸、光模与射频电场分布及电极损耗",
+      "action": "仿真光-电重叠积分计算调制效率 Vπ·L，并求解微波折射率与光群折射率失配下的电光带宽",
+      "output": "Vπ·L 乘积、静态/动态消光比、S21 电光 3 dB 带宽及单位比特调制能耗"
+    },
+    "researchStyle": [
+      {
+        "label": "光电-微波联合仿真",
+        "percentage": 55
+      },
+      {
+        "label": "行波电极与器件设计",
+        "percentage": 30
+      },
+      {
+        "label": "高频测试数据拟合",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://arxiv.org/abs/2411.15037",
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "Ultra-High-Efficiency Dual-Band Thin-Film Lithium Niobate Modulator Incorporating Low-k Underfill with 220 GHz Extrapolated Bandwidth for 390 Gbit/s PAM8 Transmission (2024)"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electro-optic modulator",
+        "url": "https://en.wikipedia.org/wiki/Electro-optic_modulator",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光电子学（泡克耳斯效应）",
+        "电磁场与微波传输线基础",
+        "COMSOL/HFSS/Lumerical 工具"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维截面与行波传输线模型可在工作站完成；实测需高频探针台与光波元器件分析仪",
+      "topVenues": [
+        "Optica",
+        "Nature Photonics",
+        "JLT",
+        "Optics Express"
+      ]
+    }
+  },
+  "oe-8-1-2": {
+    "nodeId": "oe-8-1-2",
+    "title": "直接调制啁啾",
+    "englishTitle": "Direct Modulation Laser Frequency Chirp",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光通信器件",
+      "光调制器"
+    ],
+    "analogy": "直接开关激光器注入电流来发 0 和 1 便宜又简单，但有个恼人的副作用：就像大声吼叫时嗓音会不自觉拔高变调，电流剧烈跳动改变载流子浓度，会让激光瞬时颜色跟着漂移。这种“啁啾”一进色散光纤，脉冲就会迅速发胖糊成一团。",
+    "workflow": {
+      "input": "激光器速率方程参数（线宽增强因子 α、绝热啁啾系数、偏置与调制电流波形）及光纤色散",
+      "action": "数值求解耦合载流子-光子-相位速率方程，分离瞬态啁啾与绝热啁啾并接入色散链路仿真",
+      "output": "瞬时频率啁啾波形、调制光谱展宽、不同传输距离下的色散代价（dB）与眼图劣化"
+    },
+    "researchStyle": [
+      {
+        "label": "速率方程数值仿真",
+        "percentage": 55
+      },
+      {
+        "label": "半导体激光物理分析",
+        "percentage": 25
+      },
+      {
+        "label": "传输色散代价评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Chirp Removal from Directly Modulated Laser Signals by Two-Stage Fiber Cross-Phase Modulation (2012)",
+        "url": "https://openalex.org/W2086406237",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chirp",
+        "url": "https://en.wikipedia.org/wiki/Chirp",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体激光器速率方程",
+        "光纤色散与傅里叶变换",
+        "常微分方程数值解（Runge-Kutta）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "速率方程求解与分步光纤传输在普通笔记本即可快速完成",
+      "topVenues": [
+        "JLT",
+        "IEEE JSTQE",
+        "IEEE PTL",
+        "OFC"
+      ]
+    }
+  },
+  "oe-8-2-1": {
+    "nodeId": "oe-8-2-1",
+    "title": "相干相位恢复",
+    "englishTitle": "Coherent Optical Carrier Phase Recovery",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光通信器件",
+      "光接收"
+    ],
+    "analogy": "激光器发射的光波并非绝对精准的节拍器，相位像在微风里随机漫步的醉汉一样缓缓飘移。相干光接收机用盲相位搜索或 Viterbi-Viterbi 算法在每个符号窗口里“回头看几步”，把随机漂移的指针实时拉回零刻度，才能读出 64-QAM 上的每个星点。",
+    "workflow": {
+      "input": "含激光器洛伦兹线宽相位噪声、频偏与 ASE 加性噪声的高阶 QAM 相干接收符号流",
+      "action": "实现 Viterbi-Viterbi、盲相位搜索（BPS）或卡尔曼/导频辅助相位估计，扫描块长与测试相位数",
+      "output": "相位估计误差、线宽符号周期乘积（Δν·Ts）容忍度、周跳概率及信噪比代价曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "数字信号处理算法仿真",
+        "percentage": 55
+      },
+      {
+        "label": "维纳相位噪声建模",
+        "percentage": 25
+      },
+      {
+        "label": "硬件并行复杂度评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase noise tolerance study in coherent optical circular QAM transmissions with Viterbi-Viterbi carrier phase estimation (2014)",
+        "url": "https://openalex.org/W2044481875",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Linewidth tolerance of digital coherent receiver using Viterbi & Viterbi RF carrier recovery for radio-over-fibre links (2009)",
+        "url": "https://openalex.org/W2152469854",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字通信（高阶 QAM）",
+        "相干光通信基础",
+        "数字信号处理与概率统计"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通数十万符号的 BPS/VV 相位恢复与周跳统计仿真",
+      "topVenues": [
+        "JLT",
+        "Optics Express",
+        "IEEE PTL",
+        "OFC"
+      ]
+    }
+  },
+  "oe-8-2-2": {
+    "nodeId": "oe-8-2-2",
+    "title": "接收灵敏度比较",
+    "englishTitle": "Optical Receiver Sensitivity & Quantum Limit",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光通信器件",
+      "光接收"
+    ],
+    "analogy": "同样是辨认微弱光信号，PIN 管容易被后级电路热噪声淹没；APD 靠内部雪崩把微弱信号先放大一轮，却自带倍增抖动；相干接收则请来一束强悍的本地激光当“合唱搭档”，把信号托举到散粒噪声主导的量子极限附近，每比特只需几个光子。",
+    "workflow": {
+      "input": "比特率、目标误码率、调制格式及 PIN/APD/EDFA 预放/零差与外差相干接收机参数",
+      "action": "建模热噪声、散粒噪声、过剩噪声因子与 ASE 拍频噪声，推导各体制下每比特所需光子数",
+      "output": "不同接收体制的灵敏度（dBm 与 photons/bit）对比图及各类噪声主导区边界"
+    },
+    "researchStyle": [
+      {
+        "label": "噪声解析与理论推导",
+        "percentage": 45
+      },
+      {
+        "label": "链路级误码率仿真",
+        "percentage": 40
+      },
+      {
+        "label": "体制复杂度与成本权衡",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Shot noise in mesoscopic conductors (2000)",
+        "url": "https://arxiv.org/abs/cond-mat/9910158",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Shot noise",
+        "url": "https://en.wikipedia.org/wiki/Shot_noise",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光纤通信系统原理",
+        "光电探测器噪声基础",
+        "概率论（高斯与泊松分布）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "全部理论对比与蒙特卡洛 BER 仿真在个人电脑即可完成",
+      "topVenues": [
+        "JLT",
+        "IEEE/Optica JOCN",
+        "IEEE TCOM",
+        "OFC"
+      ]
+    }
+  },
+  "oe-9-1-1": {
+    "nodeId": "oe-9-1-1",
+    "title": "无透镜成像",
+    "englishTitle": "Lensless Imaging & Coded Aperture Reconstruction",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "计算成像",
+      "图像重构"
+    ],
+    "analogy": "把相机厚重的玻璃镜头彻底拆掉，只在传感器前贴一片带随机纹路的超薄塑料片或掩模。拍出来的原图肉眼看像一团打翻的糊状墨水，但因为每个点光源都在上面留下了独一无二的“斑点指纹”，算法解开逆问题就能还原出清晰照片甚至景深。",
+    "workflow": {
+      "input": "标定得到的系统点扩散函数（PSF）、传感器采集的原始复用散斑图与先验正则化参数",
+      "action": "采用维纳滤波、ADMM（结合全变分正则）或物理展开深度网络求解大型卷积逆问题",
+      "output": "重建的二维彩色/三维重聚焦图像、PSNR/SSIM 指标及单帧重建推理耗时"
+    },
+    "researchStyle": [
+      {
+        "label": "逆问题优化与深度学习",
+        "percentage": 50
+      },
+      {
+        "label": "正向成像建模仿真",
+        "percentage": 25
+      },
+      {
+        "label": "低成本相机原型实拍",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FlatCam: Thin, Lensless Cameras Using Coded Aperture and Computation (2016)",
+        "url": "https://arxiv.org/abs/1509.00116",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Coded aperture",
+        "url": "https://en.wikipedia.org/wiki/Coded_aperture",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "傅里叶光学与卷积",
+        "线性代数与凸优化（ADMM/TV）",
+        "Python/PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开 DiffuserCam 数据集与单卡 GPU 研究；百元树莓派相机+胶带即可自制原型",
+      "topVenues": [
+        "Optica",
+        "IEEE TCI",
+        "CVPR",
+        "ICCP"
+      ]
+    }
+  },
+  "oe-9-1-2": {
+    "nodeId": "oe-9-1-2",
+    "title": "相位恢复",
+    "englishTitle": "Phase Retrieval from Intensity Measurements",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "计算成像",
+      "图像重构"
+    ],
+    "analogy": "普通传感器像只记下乐曲每个音符的音量大小、却抹掉了所有节拍顺序的录音笔。相位恢复就是只凭一张或几张衍射光强照片，让算法在空域与频域之间反复“来回投影”，每次都把已知的亮度强行塞回去，一步步把丢失的波前相位拼凑出来。",
+    "workflow": {
+      "input": "单帧或多距离/编码掩模衍射强度图、物面支撑域先验或非负约束条件",
+      "action": "运行 Gerchberg-Saxton、混合输入输出（HIO）或 Wirtinger Flow 算法并对比收敛停滞现象",
+      "output": "重建的复振幅与包裹/解包裹相位图、重建误差随迭代收敛曲线及抗噪极限"
+    },
+    "researchStyle": [
+      {
+        "label": "迭代优化与反演算法",
+        "percentage": 55
+      },
+      {
+        "label": "傅里叶衍射正向仿真",
+        "percentage": 25
+      },
+      {
+        "label": "非凸收敛与唯一性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Gerchberg-Saxton Phase Retrieval Algorithm and Related Variations (2019)",
+        "url": "https://openalex.org/W2982201536",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Phase retrieval",
+        "url": "https://en.wikipedia.org/wiki/Phase_retrieval",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "傅里叶光学（FFT）",
+        "线性代数与最优化基础",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "二维 FFT 迭代在普通笔记本即可快速运行；大规模叠层成像建议单卡 GPU",
+      "topVenues": [
+        "IEEE TCI",
+        "Optica",
+        "IEEE TSP",
+        "Optics Express"
+      ]
+    }
+  },
+  "oe-9-2-1": {
+    "nodeId": "oe-9-2-1",
+    "title": "结构光重建",
+    "englishTitle": "Structured Light 3D Reconstruction & Phase Unwrapping",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "计算成像",
+      "三维成像"
+    ],
+    "analogy": "往一块白石膏像上投射一排笔直的黑白斑马条纹，从侧面看，条纹会随着鼻梁和眼窝的起伏被拧得歪歪扭扭。先用相移法量出每条纹的微小偏移（包裹相位），再用格雷码或多频法数清这是“第几根条纹”，就能还原出亚毫米级三维点云。",
+    "workflow": {
+      "input": "投影仪投射的多步相移正弦条纹与格雷码图像、相机-投影仪双目标定矩阵",
+      "action": "提取包裹相位，执行时间或空间相位展开消除 2π 跳变，再经三角测量映射为三维坐标",
+      "output": "绝对相位图、三维稠密点云模型、平面/标准球拟合深度均方根误差及孤立跳变处理效果"
+    },
+    "researchStyle": [
+      {
+        "label": "相位算法与三维重建",
+        "percentage": 50
+      },
+      {
+        "label": "系统标定与实拍实验",
+        "percentage": 30
+      },
+      {
+        "label": "误差与 Gamma 非线性补偿",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Temporal Phase Unwrapping for Digital Fringe Projection Systems (2018)",
+        "url": "https://openalex.org/W2961314152",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Structured-light 3D scanner",
+        "url": "https://en.wikipedia.org/wiki/Structured-light_3D_scanner",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理",
+        "计算机视觉基础（相机标定/三角测量）",
+        "Python/OpenCV 或 MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真与公开数据集仅需电脑；搭建桌面原型只需普通工业相机与微型投影仪",
+      "topVenues": [
+        "Optics Express",
+        "Optics and Lasers in Engineering",
+        "Applied Optics",
+        "IEEE TPAMI"
+      ]
+    }
+  },
+  "oe-9-2-2": {
+    "nodeId": "oe-9-2-2",
+    "title": "全息数值再现",
+    "englishTitle": "Digital Holography Numerical Reconstruction",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "计算成像",
+      "三维成像"
+    ],
+    "analogy": "数字全息省去了冲洗胶片和激光再照的步骤，直接用相机拍下物光与参考光的干涉图，再在电脑里用角谱法把光波“倒放”回物体所在平面。不过同轴全息就像照镜子时总带着一个甩不掉的倒影“孪生像”，必须靠离轴滤波或迭代把它擦干净。",
+    "workflow": {
+      "input": "离轴或同轴数字全息干涉图、激光波长、像元尺寸及待重建轴向距离范围",
+      "action": "通过频谱带通滤波（离轴）或压缩感知/相移抑制零级项与孪生像，用角谱法数值传播并自动对焦",
+      "output": "任意深度的聚焦振幅图与定量相位图（QPI）、孪生像抑制比及焦面清晰度评价曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "数值衍射与重建算法",
+        "percentage": 50
+      },
+      {
+        "label": "全息图仿真与去噪",
+        "percentage": 25
+      },
+      {
+        "label": "干涉光路采集验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase Reconstruction with Automatic Angular-Spectrum Filtering in Dual-Wavelength Digital Holography (2014)",
+        "url": "https://openalex.org/W2138196460",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Digital holography",
+        "url": "https://en.wikipedia.org/wiki/Digital_holography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（干涉与全息）",
+        "傅里叶变换（角谱传播）",
+        "MATLAB 或 Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法研发与公开生物细胞全息图测试仅需电脑；实拍需激光器、分束镜与 CMOS 相机",
+      "topVenues": [
+        "Optics Express",
+        "Applied Optics",
+        "Light: Science & Applications",
+        "Optica"
+      ]
+    }
+  },
+  "oe-10-1-1": {
+    "nodeId": "oe-10-1-1",
+    "title": "光栅分辨能力",
+    "englishTitle": "Diffraction Grating Spectrometer Resolution",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光谱技术",
+      "光谱仪器"
+    ],
+    "analogy": "光谱仪像一把把混合白光按颜色排队的细齿梳：入射狭缝开得越窄，梳齿越细，能把贴得极近的双黄线分得清清楚楚，可进来的光太少，画面又暗得全是雪花。在狭缝宽度、光栅刻线密度与信噪比之间拿捏，就是仪器设计的核心权衡。",
+    "workflow": {
+      "input": "光栅刻线密度、衍射级次、准直/聚焦焦距、入射狭缝宽度与探测器像元尺寸",
+      "action": "计算色散率与卷积后的仪器线型函数（ILS），仿真狭缝宽度对相邻双峰瑞利判据与 SNR 的影响",
+      "output": "光谱分辨率（FWHM/nm）、线型展宽曲线及分辨率-光通量（信噪比）帕累托前沿"
+    },
+    "researchStyle": [
+      {
+        "label": "光学建模与卷积仿真",
+        "percentage": 50
+      },
+      {
+        "label": "光谱仪标定与实测",
+        "percentage": 30
+      },
+      {
+        "label": "超分辨反卷积算法",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nomenclature, symbols, units and their usage in spectrochemical analysis-IX. Instrumentation for the spectral dispersion and isolation of optical radiation (IUPAC Recommendations 1995) (1995)",
+        "url": "https://openalex.org/W2017519268",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical spectrometer",
+        "url": "https://en.wikipedia.org/wiki/Optical_spectrometer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（光栅衍射方程）",
+        "信号与系统（卷积与线型函数）",
+        "基础误差分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "线型仿真与反卷积仅需电脑；实验验证可用教学级光栅光谱仪与汞氩灯/钠灯",
+      "topVenues": [
+        "Applied Optics",
+        "Applied Spectroscopy",
+        "Optics Express",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "oe-10-1-2": {
+    "nodeId": "oe-10-1-2",
+    "title": "波长标定精度",
+    "englishTitle": "Spectrometer Wavelength Calibration Accuracy",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光谱技术",
+      "光谱仪器"
+    ],
+    "analogy": "新出厂的光谱仪只知道“第 512 号像素亮了”，并不知道它对应多少纳米。波长标定就像拿汞氩灯这种自带精确刻度的“原子音叉”照一下，把几根已知波长的标准谱线精确对准像素亚像素中心，再连成一条严丝合缝的转换刻度尺。",
+    "workflow": {
+      "input": "汞氩/氖校准灯或标准参考谱线原始像素光谱、NIST 标准波长表及环境温度记录",
+      "action": "用高斯/Voigt 拟合提取亚像素峰心，对比不同阶次多项式或物理光栅方程的回归拟合与外推残差",
+      "output": "像素-波长映射函数、各谱线拟合残差（pm 级）及温度漂移引起的标定漂移评估"
+    },
+    "researchStyle": [
+      {
+        "label": "峰值拟合与回归建模",
+        "percentage": 50
+      },
+      {
+        "label": "仪器标定与漂移测试",
+        "percentage": 30
+      },
+      {
+        "label": "不确定度与残差分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modeling Flare Continuum Emission Observed by Hinode/EIS: Instrument Calibration and Element Composition Results (2026)",
+        "url": "https://arxiv.org/abs/2605.04223",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数值分析（多项式拟合与最小二乘）",
+        "光谱学基础",
+        "Python/MATLAB 数据处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开标定灯谱线在电脑分析；自主采集需便携光纤光谱仪与汞氩校准灯",
+      "topVenues": [
+        "Applied Spectroscopy",
+        "Applied Optics",
+        "Metrologia",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "oe-10-2-1": {
+    "nodeId": "oe-10-2-1",
+    "title": "混合光谱分离",
+    "englishTitle": "Spectral Unmixing & Endmember Extraction",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光谱技术",
+      "光谱分析"
+    ],
+    "analogy": "卫星遥感拍下的一个地面像素里同时混着草坪、沥青路和屋顶，拉曼探头照到的药片也混着多种成分，测出的是一条“鸡尾酒光谱”。光谱解混就是把这杯调好的鸡尾酒在数学上拆开，反推出里面有哪几种纯原料（端元）以及各自占几毫升。",
+    "workflow": {
+      "input": "高光谱立方体或化学混合样本矩阵、噪声水平估计与物理约束（非负与丰度和为一）",
+      "action": "先用 VCA/N-FINDR 提取纯端元，再通过非负矩阵分解（NMF）或稀疏解混迭代求解端元与丰度",
+      "output": "分离出的纯端元光谱（与参考库光谱角 SAD 对比）及各组分空间丰度分布图"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵分解与优化算法",
+        "percentage": 55
+      },
+      {
+        "label": "合成与公开数据集评测",
+        "percentage": 30
+      },
+      {
+        "label": "非线性混合物理建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Endmember Dissimilarity Constrained Non-Negative Matrix Factorization Method for Hyperspectral Unmixing (2013)",
+        "url": "https://openalex.org/W2089298795",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hyperspectral imaging",
+        "url": "https://en.wikipedia.org/wiki/Hyperspectral_imaging",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵分解",
+        "凸优化初步（非负约束）",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "公开高光谱基准集（如 Jasper Ridge/Samson）与合成数据在笔记本即可运行",
+      "topVenues": [
+        "IEEE TGRS",
+        "IEEE TSP",
+        "Analytical Chemistry",
+        "Chemometrics and Intelligent Laboratory Systems"
+      ]
+    }
+  },
+  "oe-10-2-2": {
+    "nodeId": "oe-10-2-2",
+    "title": "光谱基线扣除",
+    "englishTitle": "Spectroscopic Baseline Correction",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "光谱技术",
+      "光谱分析"
+    ],
+    "analogy": "测生物样品的拉曼光谱时，真正有价值的窄分子特征峰往往“骑”在一座宽大起伏的荧光背景大山坡上。基线扣除就像沿着山谷底部铺一条紧贴地面、却绝不往上蹭山峰的柔性绷带，把这座歪斜的山坡平滑削掉，让真实的峰高和峰面积露出来。",
+    "workflow": {
+      "input": "叠加荧光漂移与随机噪声的原始拉曼/红外/LIBS 光谱（含已知峰面积的合成对照谱）",
+      "action": "对比多项式迭代、非对称最小二乘（AsLS）、airPLS 及形态学/小波方法自动拟合平滑基线",
+      "output": "扣除基线后的净光谱、特征峰面积与峰位相对误差及对超参数的敏感度分析"
+    },
+    "researchStyle": [
+      {
+        "label": "信号平滑与数值优化",
+        "percentage": 55
+      },
+      {
+        "label": "基准合成与实测评测",
+        "percentage": 30
+      },
+      {
+        "label": "下游定量/分类影响分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "url": "https://github.com/derb12/pybaselines",
+        "type": "demo",
+        "tag": "开源仓库",
+        "title": "GitHub：derb12/pybaselines（光谱基线扣除 Python 算法库）"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Raman spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Raman_spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（稀疏带状方程）",
+        "信号处理与曲线拟合",
+        "Python（pybaselines）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可对数千条公开拉曼/红外光谱完成批量算法评测",
+      "topVenues": [
+        "Analytical Chemistry",
+        "Applied Spectroscopy",
+        "Analyst",
+        "Chemometrics and Intelligent Laboratory Systems"
+      ]
+    }
+  },
+  "oe-11-1-1": {
+    "nodeId": "oe-11-1-1",
+    "title": "像素色差补偿",
+    "englishTitle": "Display Pixel Color Uniformity Compensation (Demura)",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "显示技术",
+      "显示器件"
+    ],
+    "analogy": "一块 OLED 屏幕上有几百万颗微米级自发光灯泡，制造工艺总有微小偏差，且蓝灯比红灯老得快，用久了满屏白底就会显出斑驳发黄的色块。逐像素补偿（Demura）像给每颗灯泡建立专属体检表，发信号前先按偏差微调亮度，让整块屏匀净如纸。",
+    "workflow": {
+      "input": "成像色度计采集的多灰阶 RGB 屏幕亮度与 CIE 色度坐标图、目标白点与色域标准",
+      "action": "构建单像素光电响应查找表（LUT）或 3×3 色彩校正矩阵，最小化 CIEDE2000 色差与亮度 Mura",
+      "output": "补偿前后的全屏 ΔE2000 分布热图、亮度均匀度提升比例及片上 LUT 存储压缩开销"
+    },
+    "researchStyle": [
+      {
+        "label": "色彩科学与补偿算法",
+        "percentage": 50
+      },
+      {
+        "label": "数据压缩与查找表优化",
+        "percentage": 25
+      },
+      {
+        "label": "光学采集与主观评估",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comprehensive color solutions: CAM16, CAT16, and CAM16‐UCS (2017)",
+        "url": "https://openalex.org/W2622193995",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Color difference",
+        "url": "https://en.wikipedia.org/wiki/Color_difference",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "色度学基础（CIE XYZ/Lab 色空间）",
+        "线性代数与插值算法",
+        "Python 或 MATLAB 图像处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法开发可用公开/合成屏面均匀性数据在电脑完成；实测需成像色度计与测试屏",
+      "topVenues": [
+        "Journal of the SID",
+        "Optics Express",
+        "Applied Optics",
+        "SID Display Week"
+      ]
+    }
+  },
+  "oe-11-1-2": {
+    "nodeId": "oe-11-1-2",
+    "title": "背光分区控制",
+    "englishTitle": "Mini-LED Local Dimming & Halo Suppression",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "显示技术",
+      "显示器件"
+    ],
+    "analogy": "传统液晶屏后面只有一块常亮大灯板，演星空夜景时全屏都泛着灰。Mini-LED 把大灯板切成上千个独立小格子，亮星后面开灯、黑夜后面熄灯。但如果一个格子的光透过扩散膜溢出到旁边黑区，星星周围就会泛起一圈尴尬的白色“光晕”。",
+    "workflow": {
+      "input": "高动态范围测试图像/视频帧、背光分区网格数与单颗 LED 灯珠光学扩散函数（PSF）",
+      "action": "结合背光亮度提取、PSF 卷积扩散建模与液晶像素透射率补偿，抑制亮暗边缘光晕与剪切失真",
+      "output": "模拟显示图像、动态对比度、光晕可见度指标、PSNR/SSIM 失真及整屏背光节能比例"
+    },
+    "researchStyle": [
+      {
+        "label": "背光优化与图像处理",
+        "percentage": 50
+      },
+      {
+        "label": "扩散光学卷积仿真",
+        "percentage": 30
+      },
+      {
+        "label": "功耗与视觉感知权衡",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impacts of Local Dimming Algorithms on the Halo Effect in LCD With Local Dimming Mini-LED Backlight (2024)",
+        "url": "https://openalex.org/W4391130280",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Backlight",
+        "url": "https://en.wikipedia.org/wiki/Backlight",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理（卷积与滤波）",
+        "显示光学基础",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑即可完整仿真不同分区数与 PSF 下的局部调光与光晕抑制效果",
+      "topVenues": [
+        "Optics Express",
+        "Journal of the SID",
+        "IEEE TCSVT",
+        "SID Display Week"
+      ]
+    }
+  },
+  "oe-11-2-1": {
+    "nodeId": "oe-11-2-1",
+    "title": "视场扩展",
+    "englishTitle": "AR Waveguide Eyebox & FOV Expansion",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "显示技术",
+      "近眼显示"
+    ],
+    "analogy": "戴着 AR 眼镜稍微歪一下头，如果画面立刻消失，体验会瞬间崩塌。波导光栅通过“出瞳复制”像在镜片里装了一排半透半反的分流口，让微投影射入的一细束光一边全反射前进、一边均匀复制出几十束射进人眼，既放大了可视窗口又保住了大视场。",
+    "workflow": {
+      "input": "高折射率波导玻璃参数、RGB 波长、光栅周期与占空比分布及目标视场角（FOV）",
+      "action": "利用 k 空间矢量图规划耦合与二维扩瞳边界，结合 RCWA 与非序列追迹优化渐进衍射效率",
+      "output": "k 空间视场覆盖图、眼盒（Eyebox）内光效分布、亮度/色彩均匀性及鬼像抑制比"
+    },
+    "researchStyle": [
+      {
+        "label": "k 空间与衍射光学设计",
+        "percentage": 50
+      },
+      {
+        "label": "非序列光线追迹仿真",
+        "percentage": 35
+      },
+      {
+        "label": "纳米光栅工艺容差评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Prism-free fabrication of multiplexed holographic waveguide couplers for full-color near-eye displays (2024)",
+        "url": "https://openalex.org/W4405937489",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optical see-through head-mounted display",
+        "url": "https://en.wikipedia.org/wiki/Optical_see-through_head-mounted_display",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（光栅衍射与全反射）",
+        "应用光学（视场与出瞳）",
+        "RCWA/Zemax/LightTools 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "k 空间与单光栅 RCWA 计算普通电脑即可；整片二维扩瞳非序列追迹建议多核 CPU",
+      "topVenues": [
+        "Optics Express",
+        "Light: Science & Applications",
+        "Journal of the SID",
+        "SPIE AR|VR|MR"
+      ]
+    }
+  },
+  "oe-11-2-2": {
+    "nodeId": "oe-11-2-2",
+    "title": "虚像畸变校正",
+    "englishTitle": "Near-Eye Display Pre-Distortion Calibration",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "显示技术",
+      "近眼显示"
+    ],
+    "analogy": "VR 头显里的超薄 Pancake 或菲涅耳透镜为了换取超大视场，会把屏幕上的正方形拉扯成胖乎乎的枕头，还带出红蓝彩色镶边。预畸变校正就像提前在显卡里把画面反向捏成“小桶”，再把红绿蓝三色微调错开，让它穿过透镜后恰好负负得正、笔直清晰。",
+    "workflow": {
+      "input": "镜片光学模型或眼盒多位置相机拍摄的棋盘格/网格标定图（分 RGB 三通道）",
+      "action": "拟合径向/切向多项式或视点相关的三维查找表，实施实时 GPU 反向重采样与倍率色差补偿",
+      "output": "重投影残差（像素/角分）、不同眼动位置下的泳动效应（pupil swim）及残留色差分布"
+    },
+    "researchStyle": [
+      {
+        "label": "几何标定与映射建模",
+        "percentage": 45
+      },
+      {
+        "label": "光学仿真与实拍评测",
+        "percentage": 35
+      },
+      {
+        "label": "低延迟实时渲染实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Stray Light Detection Model for VR Head-Mounted Display Based on Visual Perception (2022)",
+        "url": "https://openalex.org/W4283271944",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Distortion (optics)",
+        "url": "https://en.wikipedia.org/wiki/Distortion_(optics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "几何光学（畸变与色差）",
+        "计算机视觉（图像插值与标定）",
+        "Python/OpenCV 或 GLSL"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于 Zemax 网格数据或公开标定图在电脑即可研究；实测需 VR 模组与针孔相机",
+      "topVenues": [
+        "Optics Express",
+        "IEEE TVCG",
+        "Journal of the SID",
+        "IEEE VR"
+      ]
+    }
+  },
+  "oe-12-1-1": {
+    "nodeId": "oe-12-1-1",
+    "title": "超表面聚焦",
+    "englishTitle": "Metalens Focusing & Phase Profile Design",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "微纳与量子光学",
+      "微纳光场"
+    ],
+    "analogy": "传统玻璃凸透镜靠中间厚、边缘薄来拖慢中心光线实现聚焦，笨重又占地方。超表面透镜把整块玻璃压成比头发丝还薄几百倍的平面，上面密密麻麻排着形状各异的纳米小柱子，每根柱子像微型延时器，各自把穿过它的光精准拖慢一点，合起来也能把光聚成锋利一点。",
+    "workflow": {
+      "input": "工作波长、纳米柱材料（如 TiO₂/Si）与晶格周期、数值孔径（NA）及目标焦距",
+      "action": "先用 FDTD/RCWA 扫描建立“几何尺寸-相位-透过率”单元库，再按双曲相位分布排布整面阵列",
+      "output": "单元库相位覆盖图（0–2π）、焦面光斑半高宽（FWHM）、聚焦效率及色差/斜入射像差"
+    },
+    "researchStyle": [
+      {
+        "label": "纳米电磁场全波仿真",
+        "percentage": 55
+      },
+      {
+        "label": "相位调控与逆向设计",
+        "percentage": 30
+      },
+      {
+        "label": "衍射光学与像差分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A broadband achromatic metalens for focusing and imaging in the visible (2018)",
+        "url": "https://arxiv.org/abs/1711.09343",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electromagnetic metasurface",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_metasurface",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（相位与衍射）",
+        "电磁场理论（麦克斯韦方程）",
+        "FDTD/RCWA 仿真工具"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "单元扫描可在多核电脑完成；大口径三维整面金属透镜全波仿真需大内存工作站或 GPU",
+      "topVenues": [
+        "Nano Letters",
+        "ACS Photonics",
+        "Light: Science & Applications",
+        "Optica"
+      ]
+    }
+  },
+  "oe-12-1-2": {
+    "nodeId": "oe-12-1-2",
+    "title": "纳米结构共振",
+    "englishTitle": "Nanophotonic Resonance & Local Field Enhancement",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "微纳与量子光学",
+      "微纳光场"
+    ],
+    "analogy": "比光波长还小的金属或高折射率介质纳米颗粒，碰到特定颜色的光时会像被精准敲响的音叉一样剧烈共振，把大范围的光能死死“吸”进颗粒表面几纳米的缝隙里，让局部电场强度暴涨成百上千倍，成为超灵敏分子检测的光学放大镜。",
+    "workflow": {
+      "input": "纳米颗粒/超表面几何（如二聚体、圆盘）、金属/介质色散参数（Drude-Lorentz）及入射偏振",
+      "action": "用时域有限差分（FDTD）计算散射与吸收截面，并结合多极展开分解电偶极、磁偶极或 BIC 模式",
+      "output": "共振消光/透射光谱、品质因数 Q、热点近场增强因子 |E/E₀|² 及折射率传感灵敏度"
+    },
+    "researchStyle": [
+      {
+        "label": "FDTD/FEM 全波仿真",
+        "percentage": 55
+      },
+      {
+        "label": "多极展开与物理分析",
+        "percentage": 30
+      },
+      {
+        "label": "结构参数与灵敏度优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Giant localized electromagnetic field of highly doped silicon plasmonic nanoantennas (2023)",
+        "url": "https://openalex.org/W4362716484",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Finite-difference time-domain method",
+        "url": "https://en.wikipedia.org/wiki/Finite-difference_time-domain_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动力学/电磁场理论",
+        "物理光学基础",
+        "Lumerical FDTD/COMSOL/Meep"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纳米缝隙需极细网格，三维仿真建议配置 32GB 以上内存与多核 CPU 或 GPU 加速",
+      "topVenues": [
+        "ACS Photonics",
+        "Nano Letters",
+        "Optics Express",
+        "Laser & Photonics Reviews"
+      ]
+    }
+  },
+  "oe-12-2-1": {
+    "nodeId": "oe-12-2-1",
+    "title": "单光子统计",
+    "englishTitle": "Single-Photon Statistics & Antibunching",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "微纳与量子光学",
+      "量子光学"
+    ],
+    "analogy": "普通灯光里的光子像下班涌出地铁的人群，经常扎堆结伴出门；真正理想的单光子源像严守规矩的旋转门，一次绝不同时放行两个。把光一分为二送到两个探测器上统计“同时敲门”的次数，如果零延迟处深陷成零（g²(0)<0.5），就证明它确实在逐个吐光子。",
+    "workflow": {
+      "input": "Hanbury Brown-Twiss（HBT）双通道光子到达时间戳序列、探测器死时间与暗计数率",
+      "action": "构建延迟符合直方图计算归一化二阶关联函数 g²(τ)，并分离背景噪声与时间抖动卷积",
+      "output": "g²(τ) 关联曲线、单光子纯度指标 g²(0)、发光体激发态寿命拟合及多光子抑制比"
+    },
+    "researchStyle": [
+      {
+        "label": "量子光学统计分析",
+        "percentage": 40
+      },
+      {
+        "label": "时间相关单光子仿真/处理",
+        "percentage": 35
+      },
+      {
+        "label": "微纳单光子源表征实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bright On-Demand Source of Antibunched Microwave Photons Based on Inelastic Cooper Pair Tunneling (2019)",
+        "url": "https://arxiv.org/abs/1804.10596",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photon antibunching",
+        "url": "https://en.wikipedia.org/wiki/Photon_antibunching",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学与量子光学基础",
+        "概率统计（泊松与亚泊松分布）",
+        "Python 时间序列与拟合"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "时间戳关联算法可用仿真或公开数据在电脑完成；实测需低温恒温器、单光子探测器与 TCSPC",
+      "topVenues": [
+        "Physical Review Letters",
+        "Optica",
+        "Nature Photonics",
+        "ACS Photonics"
+      ]
+    }
+  },
+  "oe-12-2-2": {
+    "nodeId": "oe-12-2-2",
+    "title": "双光子干涉",
+    "englishTitle": "Hong-Ou-Mandel Two-Photon Interference",
+    "breadcrumb": [
+      "光电信息科学与工程",
+      "微纳与量子光学",
+      "量子光学"
+    ],
+    "analogy": "把两颗长得一模一样（波长、偏振、抵达时间全一致）的光子分别从 50:50 分束镜两侧同时送进去，按常识它们有半数机会各走各的出口；但量子干涉的奇妙之处在于，两种“分道扬镳”的路径恰好相互抵消，两颗光子总是粘在一起从同一个出口携手离开。",
+    "workflow": {
+      "input": "两路光子波包频谱宽度、相对到达时间延迟扫描、分束比与双通道符合计数记录",
+      "action": "基于量子分束器变换与玻色子算符计算符合概率，拟合 Hong-Ou-Mandel（HOM）干涉凹陷",
+      "output": "HOM 符合计数凹陷曲线、干涉可见度（不可分辨性）及偏振/频谱失配导致的退化分析"
+    },
+    "researchStyle": [
+      {
+        "label": "量子光学理论与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "符合计数实验与标定",
+        "percentage": 35
+      },
+      {
+        "label": "退相干与误差源拟合",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fully Quantum Description of the Two-Photon States in the Hong-Ou-Mandel Interference (2024)",
+        "url": "https://openalex.org/W4396941785",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hong–Ou–Mandel effect",
+        "url": "https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "量子力学（玻色子与产生湮灭算符）",
+        "物理光学（分束与相干）",
+        "Python 数值计算"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "干涉凹陷建模与数据拟合仅需电脑；实验需纠缠/单光子源（如 SPDC）、延迟线与符合计数仪",
+      "topVenues": [
+        "Physical Review Letters",
+        "Physical Review A",
+        "Optica",
+        "npj Quantum Information"
+      ]
+    }
+  }
+}

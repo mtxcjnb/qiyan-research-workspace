@@ -1,0 +1,474 @@
+{
+  "pharm-1-1-1": {
+    "nodeId": "pharm-1-1-1",
+    "title": "基于结构的药物设计",
+    "englishTitle": "Structure-Based Drug Design (SBDD)",
+    "breadcrumb": [
+      "药学",
+      "药物化学与 AI 药物设计",
+      "靶向小分子与新型药物模式"
+    ],
+    "analogy": "致病蛋白的活性口袋就像一把精密异形锁，早期找药靠盲目试几百万把现成钥匙。基于结构的药物设计先用冷冻电镜看清锁芯里的每一道齿纹，再像锁匠一样逐个原子精雕细琢出严丝合缝的“专属钥匙”，甚至绕开耐药突变。",
+    "workflow": {
+      "input": "靶点蛋白三维晶体/冷冻电镜结构、苗头化合物骨架及已知耐药突变位点",
+      "action": "分析蛋白-配体氢键与疏水作用，在通风橱开展系列衍生物合成与构效关系（SAR）优化，并测定酶活与细胞抑制率",
+      "output": "高亲和力、高选择性、能克服耐药突变且具备良好类药性的先导小分子、共价抑制剂或 PROTAC"
+    },
+    "researchStyle": [
+      {
+        "label": "先导化合物有机合成",
+        "percentage": 50
+      },
+      {
+        "label": "结构分析与 SAR 优化",
+        "percentage": 30
+      },
+      {
+        "label": "体外酶活与细胞筛选",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Research progress on covalent inhibitors targeting alkaline amino acids (2025)",
+        "url": "https://openalex.org/W4412652574",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Drug design",
+        "url": "https://en.wikipedia.org/wiki/Drug_design",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药物化学与有机化学",
+        "生物化学与结构生物学基础",
+        "分子可视化与核磁谱图解析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖有机合成通风橱、核磁/质谱鉴定平台及常规酶活/细胞微孔板检测设备",
+      "topVenues": [
+        "Journal of Medicinal Chemistry",
+        "Nature Reviews Drug Discovery",
+        "Angewandte Chemie",
+        "European Journal of Medicinal Chemistry"
+      ]
+    }
+  },
+  "pharm-1-1-2": {
+    "nodeId": "pharm-1-1-2",
+    "title": "计算化学与 AI 制药",
+    "englishTitle": "Computational Chemistry and AI-Driven Drug Discovery",
+    "breadcrumb": [
+      "药学",
+      "药物化学与 AI 药物设计",
+      "靶向小分子与新型药物模式"
+    ],
+    "analogy": "潜在的药物分子宇宙超过 10⁶⁰ 个，比全宇宙沙粒还多，全靠试管合成根本不可能。AI 制药像先在电脑里开了一场“十亿分子海选赛”，用生成模型从零画出新分子，再用自由能计算和毒性预测淘汰掉九成九的次品，只把精英交给湿实验。",
+    "workflow": {
+      "input": "靶点三维口袋结构、亿级虚拟化合物库（如 ZINC/Enamine）及公开生物活性/ADMET 数据集",
+      "action": "运行分子对接、自由能微扰（FEP）与分子动力学，或训练图神经网络/扩散大模型从头生成并筛选高潜力分子",
+      "output": "高命中率的候选分子推荐清单、开源 AI 分子生成/性质预测算法，以及湿实验验证的活性发现"
+    },
+    "researchStyle": [
+      {
+        "label": "AI 模型与计算算法开发",
+        "percentage": 45
+      },
+      {
+        "label": "虚拟筛选与 FEP 模拟",
+        "percentage": 35
+      },
+      {
+        "label": "湿实验协作验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Generative AI in structure-based drug discovery (2026)",
+        "url": "https://openalex.org/W7139979077",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Virtual screening",
+        "url": "https://en.wikipedia.org/wiki/Virtual_screening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 PyTorch 机器学习",
+        "基础药物化学与计算化学（RDKit）",
+        "Linux 命令行操作"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纯干实验，对接与轻模型单卡可跑；FEP 与大规模 3D 分子生成模型需多卡 GPU 服务器",
+      "topVenues": [
+        "Journal of Chemical Information and Modeling",
+        "Nature Machine Intelligence",
+        "Nature Biotechnology",
+        "Journal of Medicinal Chemistry"
+      ]
+    }
+  },
+  "pharm-2-1-1": {
+    "nodeId": "pharm-2-1-1",
+    "title": "新靶点发现与验证",
+    "englishTitle": "Novel Drug Target Discovery and Validation",
+    "breadcrumb": [
+      "药学",
+      "药理学与毒理学",
+      "作用机制与药效评价"
+    ],
+    "analogy": "造一颗导弹不难，难的是先锁定敌方真正的“总电闸”。如果打错了无关紧要的蛋白，再完美的药也会在临床试验里全军覆没。药理学家通过基因敲除筛选和信号通路追踪，精准验证关掉哪个开关既能治病又不伤及无辜。",
+    "workflow": {
+      "input": "疾病多组学数据、CRISPR 筛选文库、天然产物活性成分或 GPCR 配体及动物疾病模型",
+      "action": "利用基因编辑、热蛋白组分析（TPP）或偏向性信号检测锁定直接作用靶点，在细胞与动物体内验证药效与机制",
+      "output": "经严格因果验证的新型“首创（First-in-Class）”药物靶点，或阐明活性分子作用通路的药理证据"
+    },
+    "researchStyle": [
+      {
+        "label": "细胞与分子药理实验",
+        "percentage": 45
+      },
+      {
+        "label": "动物疾病模型药效评价",
+        "percentage": 35
+      },
+      {
+        "label": "组学与筛选数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "G protein-coupled receptors (GPCRs): advances in structures, mechanisms and drug discovery (2024)",
+        "url": "https://openalex.org/W4394623467",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：G protein-coupled receptor",
+        "url": "https://en.wikipedia.org/wiki/G_protein-coupled_receptor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药理学与生理学",
+        "分子细胞生物学与免疫基础",
+        "实验动物操作与医学统计"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖分子细胞实验室、流式/共聚焦/酶标仪共享平台及 SPF 级动物实验中心",
+      "topVenues": [
+        "Nature Reviews Drug Discovery",
+        "British Journal of Pharmacology",
+        "Science Translational Medicine",
+        "Acta Pharmaceutica Sinica B"
+      ]
+    }
+  },
+  "pharm-2-2-1": {
+    "nodeId": "pharm-2-2-1",
+    "title": "药代动力学与毒理",
+    "englishTitle": "Pharmacokinetics and Toxicology",
+    "breadcrumb": [
+      "药学",
+      "药理学与毒理学",
+      "药物代谢与安全评价"
+    ],
+    "analogy": "药片吃进肚子后要经历一场“人体大冒险”：能不能吸收进血液、会不会半路被肝脏拆解、在病灶待多久、会不会顺手毒伤肝肾或跟别的药打架？药代与毒理用数学模型和“器官芯片”提前推演这场旅程，守住新药上市前的安全底线。",
+    "workflow": {
+      "input": "候选药物的体外微粒体代谢数据、动物给药后血药浓度-时间曲线、联合用药信息或肝肾器官芯片",
+      "action": "建立生理药代动力学（PBPK）模型预测人体剂量与药物相互作用（DDI），结合器官芯片与病理切片评估毒理窗口",
+      "output": "首次人体临床试验安全起始剂量预测、DDI 警示依据及替代部分动物实验的体外毒理评估平台"
+    },
+    "researchStyle": [
+      {
+        "label": "体内外代谢与毒理实验",
+        "percentage": 45
+      },
+      {
+        "label": "PBPK/PKPD 数学建模",
+        "percentage": 35
+      },
+      {
+        "label": "LC-MS 生物样品定量",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Using physiologically-based pharmacokinetic-guided “body-on-a-chip” systems to predict mammalian response to drug and chemical exposure (2014)",
+        "url": "https://openalex.org/W2125828967",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pharmacokinetics",
+        "url": "https://en.wikipedia.org/wiki/Pharmacokinetics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药代动力学与毒理学",
+        "生理学与生物化学",
+        "微积分/常微分方程（PBPK 建模）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "建模可在普通电脑用 PK-Sim/R 完成；湿实验依赖 LC-MS/MS、动物房及微流控器官芯片平台",
+      "topVenues": [
+        "Drug Metabolism and Disposition",
+        "Clinical Pharmacology & Therapeutics",
+        "Toxicological Sciences",
+        "Journal of Controlled Release"
+      ]
+    }
+  },
+  "pharm-3-1-1": {
+    "nodeId": "pharm-3-1-1",
+    "title": "核酸与蛋白递送",
+    "englishTitle": "Nucleic Acid and Protein Drug Delivery",
+    "breadcrumb": [
+      "药学",
+      "药剂学与新型递药系统",
+      "纳米与智能递送载体"
+    ],
+    "analogy": "mRNA 和基因编辑蛋白像极其娇贵的易碎快递，直接打进血管几分钟就会被体内的酶撕得粉碎，还钻不进细胞膜。递药系统就是为它们定制“隐形纳米装甲车”（如脂质纳米粒 LNP），躲过免疫拦截并精准开进肺、脾或肿瘤内部卸货。",
+    "workflow": {
+      "input": "可电离脂质/外泌体/高分子载体材料、mRNA/siRNA/蛋白载荷以及微流控混合芯片",
+      "action": "高通量合成并筛选载体配方，表征粒径电位与包封率，在体内外评估器官靶向分布、溶酶体逃逸效率与免疫原性",
+      "output": "突破肝脏富集限制的肝外靶向 LNP、仿生外泌体或无痛微针经皮递送系统"
+    },
+    "researchStyle": [
+      {
+        "label": "纳米制剂制备与表征",
+        "percentage": 40
+      },
+      {
+        "label": "载体筛选与细胞验证",
+        "percentage": 30
+      },
+      {
+        "label": "小动物靶向与药效实验",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Preparation of selective organ-targeting (SORT) lipid nanoparticles (LNPs) using multiple technical methods for tissue-specific mRNA delivery (2022)",
+        "url": "https://openalex.org/W4307715647",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lipid-based nanoparticle",
+        "url": "https://en.wikipedia.org/wiki/Lipid-based_nanoparticle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药剂学与物理化学（胶体界面）",
+        "分子生物学与细胞培养",
+        "有机/高分子基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖微流控纳米制备仪、动态光散射（DLS）、冷冻电镜及小动物活体成像（IVIS）平台",
+      "topVenues": [
+        "Nature Nanotechnology",
+        "Nature Materials",
+        "Journal of Controlled Release",
+        "Science Advances"
+      ]
+    }
+  },
+  "pharm-3-1-2": {
+    "nodeId": "pharm-3-1-2",
+    "title": "控释与靶向制剂",
+    "englishTitle": "Controlled-Release and Targeted Formulations",
+    "breadcrumb": [
+      "药学",
+      "药剂学与新型递药系统",
+      "纳米与智能递送载体"
+    ],
+    "analogy": "普通药片吞下去像开闸放水，血药浓度先飙高产生副作用、很快又跌低失去疗效；很多好药还像石头一样难溶于水。控释与靶向制剂通过无定形增溶和智能响应水凝胶，让药物像“滴灌系统”一样只在肿瘤偏酸环境里按需匀速释放。",
+    "workflow": {
+      "input": "难溶性原料药或化疗药、智能响应高分子（pH/ROS/酶敏感）与药用辅料",
+      "action": "通过热熔挤出、喷雾干燥或自组装制备制剂，测定体外释放曲线与结晶稳定性，并在动物模型验证滞留与减毒增效",
+      "output": "生物利用度显著提高的口服固体分散体，或长效缓释/微环境响应型局部注射水凝胶制剂"
+    },
+    "researchStyle": [
+      {
+        "label": "处方工艺与体外释放",
+        "percentage": 45
+      },
+      {
+        "label": "理化稳定性表征",
+        "percentage": 30
+      },
+      {
+        "label": "体内药动与药效验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Research on the application of biomaterial-based responsive hydrogels in the tumor microenvironment (2025)",
+        "url": "https://openalex.org/W4412101704",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Targeted drug delivery",
+        "url": "https://en.wikipedia.org/wiki/Targeted_drug_delivery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药剂学与工业药剂学",
+        "物理化学与高分子材料基础",
+        "HPLC 含量测定与溶出分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖溶出仪、热熔挤出/喷雾干燥机、DSC/XRD/流变仪及 HPLC/动物实验平台",
+      "topVenues": [
+        "Journal of Controlled Release",
+        "Advanced Drug Delivery Reviews",
+        "Biomaterials",
+        "Molecular Pharmaceutics"
+      ]
+    }
+  },
+  "pharm-4-1-1": {
+    "nodeId": "pharm-4-1-1",
+    "title": "现代药物分析",
+    "englishTitle": "Modern Pharmaceutical Analysis",
+    "breadcrumb": [
+      "药学",
+      "药物分析、临床药学与药事管理",
+      "药物质量控制与体内分析"
+    ],
+    "analogy": "一粒药片里哪怕混进百万分之一的致癌杂质，或者单抗药物的糖基化修饰差了一丝一毫，都可能危及患者安全。现代药物分析就像药品界的“法医与质检官”，用超高灵敏度质谱与色谱给药品做全身体检，也帮住院病人实时监测血药浓度。",
+    "workflow": {
+      "input": "化药原料/制剂、单抗或 ADC 生物大分子药物、痕量杂质对照品或临床患者血浆样本",
+      "action": "建立并按 ICH/药典指南验证色谱-质谱（LC-MS/MS）或毛细管电泳分析方法，评估线性、精密度与基质效应",
+      "output": "高灵敏度杂质谱与生物药关键质量属性（CQA）表征方法，或临床治疗药物监测（TDM）标准流程"
+    },
+    "researchStyle": [
+      {
+        "label": "仪器分析方法开发",
+        "percentage": 45
+      },
+      {
+        "label": "方法学验证与质量标准",
+        "percentage": 35
+      },
+      {
+        "label": "复杂谱图与化学计量",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Determination of plasma concentration of Belimumab by LC-MS/MS: Method development, validation, and clinical application (2023)",
+        "url": "https://openalex.org/W4386813180",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Therapeutic drug monitoring",
+        "url": "https://en.wikipedia.org/wiki/Therapeutic_drug_monitoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "药物分析与仪器分析",
+        "分析化学与药典质量标准",
+        "色谱/质谱基础与数据处理"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "高度依赖三重四极杆液质联用仪（LC-MS/MS）、高分辨质谱、HPLC 及毛细管电泳仪",
+      "topVenues": [
+        "Analytical Chemistry",
+        "Journal of Pharmaceutical Analysis",
+        "Journal of Chromatography A",
+        "JPBA"
+      ]
+    }
+  },
+  "pharm-4-2-1": {
+    "nodeId": "pharm-4-2-1",
+    "title": "合理用药与医保政策",
+    "englishTitle": "Rational Drug Use and Pharmacoeconomics",
+    "breadcrumb": [
+      "药学",
+      "药物分析、临床药学与药事管理",
+      "临床药学与药物经济学"
+    ],
+    "analogy": "同样吃一颗药，有人药到病除、有人严重过敏，背后往往是基因代谢快慢不同；一款百万抗癌新药该不该进国家医保，也不能光凭直觉拍板。这个方向用药物基因组学指导个体化用药，并用药物经济学精算每一分医保资金换来的健康寿命。",
+    "workflow": {
+      "input": "医院真实世界处方数据、患者基因检测结果、不良反应数据库（如 FAERS）及创新药价格与临床疗效参数",
+      "action": "构建 Markov 或分区生存模型计算增量成本-效果比（ICER），并开展真实世界用药安全性与医保谈判政策评估",
+      "output": "支撑国家医保准入的药物经济学评价报告、基因导向精准给药方案或上市后药品安全警戒信号"
+    },
+    "researchStyle": [
+      {
+        "label": "药物经济学与决策建模",
+        "percentage": 40
+      },
+      {
+        "label": "真实世界大数据分析",
+        "percentage": 40
+      },
+      {
+        "label": "药事政策与循证评价",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pharmacogenomics",
+        "url": "https://en.wikipedia.org/wiki/Pharmacogenomics",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pharmacoeconomics",
+        "url": "https://en.wikipedia.org/wiki/Pharmacoeconomics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "临床药理学与药事管理学",
+        "卫生经济学与药物经济学基础",
+        "R / TreeAge Pro / Stata 建模"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯干实验，普通电脑配合统计建模软件及公开不良反应/医保政策数据即可开展研究",
+      "topVenues": [
+        "PharmacoEconomics",
+        "Value in Health",
+        "Clinical Pharmacology & Therapeutics",
+        "BMJ"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2834 @@
+{
+  "ve-1-1-1": {
+    "nodeId": "ve-1-1-1",
+    "title": "整车质量分配",
+    "englishTitle": "Vehicle Mass Distribution and CG Height",
+    "breadcrumb": [
+      "车辆工程",
+      "整车设计",
+      "总体布置"
+    ],
+    "analogy": "背着一大袋书跑步，书包贴紧腰背跑得稳如不倒翁，顶在头顶或全挂在胸前就一转弯就栽跟头；整车布置就像在底盘里摆积木，把发动机、电池包和油箱压低摆匀，直接决定前后轴荷比、转向灵不灵以及过弯会不会侧翻。",
+    "workflow": {
+      "input": "各总成质量、质心三维坐标与转动惯量、轴距、轮距及空/满载工况",
+      "action": "计算静态前后轴荷分配、质心高度与静态稳定因子（SSF），分析加速/制动/过弯时的动态轴荷转移并优化电池与乘员包络布置",
+      "output": "空载与满载轴荷比报表、三维质心坐标、侧翻阈值与总成布局灵敏度"
+    },
+    "researchStyle": [
+      {
+        "label": "总布置与参数化建模",
+        "percentage": 45
+      },
+      {
+        "label": "动力学指标仿真",
+        "percentage": 35
+      },
+      {
+        "label": "称重与举升法实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Changing the Position of the Vehicle's Center of Gravity from Different Load Distribution (2024)",
+        "url": "https://openalex.org/W4403493006",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Weight distribution",
+        "url": "https://en.wikipedia.org/wiki/Weight_distribution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车构造与汽车设计",
+        "理论力学（静力学）",
+        "CATIA/Excel/MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "参数化计算普通电脑即可；质心高度实测需举升机与四轮轴重仪",
+      "topVenues": [
+        "SAE Int. J. Passeng. Cars",
+        "Proc. IMechE Part D",
+        "Vehicle System Dynamics",
+        "Int. J. Automot. Technol."
+      ]
+    }
+  },
+  "ve-1-1-2": {
+    "nodeId": "ve-1-1-2",
+    "title": "乘员空间评价",
+    "englishTitle": "Occupant Packaging and Ergonomics Evaluation",
+    "breadcrumb": [
+      "车辆工程",
+      "整车设计",
+      "总体布置"
+    ],
+    "analogy": "设计驾驶舱不能只照着设计师自己的身高画——得让 1 米 5 的小个子踩得着刹车看得见车头，也让 1 米 9 的大高个不顶头不顶膝；这方向用 5% 到 95% 百分位数字人模在虚拟座舱里反复伸手、转头和踩踏板，量出视野与可达域。",
+    "workflow": {
+      "input": "目标人群人体测量百分位数据、座舱 CAD 模型、踏板/方向盘与 H 点位置",
+      "action": "依据 SAE J1100/J826 放置二维/三维数字人模，校核头部/膝部净空、眼椭圆盲区、手伸及界面（可达域）及关节点舒适角度",
+      "output": "人机布置校核清单、眼椭圆视野遮挡图、可达包络面与座椅调节行程"
+    },
+    "researchStyle": [
+      {
+        "label": "数字人机仿真（RAMSIS）",
+        "percentage": 45
+      },
+      {
+        "label": "统计人体工学分析",
+        "percentage": 30
+      },
+      {
+        "label": "座椅台架主观评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effects of target location, stature and hand grip type on in-vehicle reach discomfort (Ergonomics, 2011)",
+        "url": "https://openalex.org/W2071783088",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：人因工程学",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%9B%A0%E5%B7%A5%E7%A8%8B%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "人机工程学基础",
+        "汽车总布置（SAE 标准）",
+        "CATIA Human Builder/Jack"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "三维数字人模仿真需 16GB 内存与独立显卡电脑；台架评测需坐姿模拟台",
+      "topVenues": [
+        "Applied Ergonomics",
+        "Ergonomics",
+        "Int. J. Ind. Ergon.",
+        "SAE Technical Papers"
+      ]
+    }
+  },
+  "ve-1-2-1": {
+    "nodeId": "ve-1-2-1",
+    "title": "加速性能仿真",
+    "englishTitle": "Vehicle Acceleration Performance Simulation",
+    "breadcrumb": [
+      "车辆工程",
+      "整车设计",
+      "性能匹配"
+    ],
+    "analogy": "骑变速自行车爬坡和冲刺，挡位选太重起步蹬不动，选太轻腿抡冒烟了也跑不快；加速性能仿真把发动机/电机的外特性曲线乘上各挡传动比，和空气阻力、滚动阻力画在同一张图上，一眼看出每个速度下还剩多少“余力”用来推背。",
+    "workflow": {
+      "input": "动力源外特性转矩曲线、各挡速比与传动效率、整备质量、风阻系数与轮胎半径",
+      "action": "计算驱动力-行驶阻力平衡图与动力因数，积分倒数加速度曲线求取 0–100 km/h 加速时间、最高车速与最大爬坡度，并校核附着极限",
+      "output": "驱动力-阻力平衡图、加速度倒数曲线、各挡换挡点与百公里加速时间"
+    },
+    "researchStyle": [
+      {
+        "label": "纵向动力学建模",
+        "percentage": 45
+      },
+      {
+        "label": "传动比参数匹配",
+        "percentage": 40
+      },
+      {
+        "label": "转鼓/跑道对标测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Parameters of acceleration of electric vehicle depending on transmission gear ratio (2019)",
+        "url": "https://openalex.org/W2947947441",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Gear train",
+        "url": "https://en.wikipedia.org/wiki/Gear_train",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论（动力性）",
+        "微积分与数值积分",
+        "MATLAB/Simulink 或 CRUISE"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑毫秒级完成动力性计算与速比多方案寻优",
+      "topVenues": [
+        "Proc. IMechE Part D",
+        "Int. J. Automot. Technol.",
+        "IEEE TVT",
+        "SAE Int. J. Engines"
+      ]
+    }
+  },
+  "ve-1-2-2": {
+    "nodeId": "ve-1-2-2",
+    "title": "续驶里程估计",
+    "englishTitle": "Driving Range Estimation under Drive Cycles",
+    "breadcrumb": [
+      "车辆工程",
+      "整车设计",
+      "性能匹配"
+    ],
+    "analogy": "同一辆电动车市区慢走能跑 600 公里，上高速狂飙可能只剩 400——因为风阻功率跟车速三次方飙升。续驶里程估计把车放进 CLTC/WLTC 等标准速度剧本里，逐秒结算滚阻、风阻和附件耗电。",
+    "workflow": {
+      "input": "标准行驶循环车速谱（WLTC/CLTC）、滑行阻力系数、动力电池电量与电驱效率图",
+      "action": "搭建前向或后向整车能耗仿真模型，逐秒核算车轮需求功率、电驱/电池充放电损耗、制动能量回收与低压附件功耗，积分至电池截止电压",
+      "output": "百公里电耗（kWh/100km）、各阻力能量占比桑基图与续驶里程预测值"
+    },
+    "researchStyle": [
+      {
+        "label": "整车能耗仿真建模",
+        "percentage": 45
+      },
+      {
+        "label": "滑行数据与工况分析",
+        "percentage": 35
+      },
+      {
+        "label": "转鼓/实车续航标定",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A data-driven framework for estimating remaining driving range in cargo electric vehicles (2026)",
+        "url": "https://openalex.org/W7123340047",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Driving cycle",
+        "url": "https://en.wikipedia.org/wiki/Driving_cycle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论（经济性）",
+        "电驱与电池基础",
+        "MATLAB/Simulink/GT-SUITE"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可跑完多套标准循环仿真与风阻/滚阻灵敏度分析",
+      "topVenues": [
+        "Applied Energy",
+        "IEEE TVT",
+        "IEEE TTE",
+        "Energy"
+      ]
+    }
+  },
+  "ve-2-1-1": {
+    "nodeId": "ve-2-1-1",
+    "title": "转向响应建模",
+    "englishTitle": "Vehicle Steering Response Modeling (2-DOF)",
+    "breadcrumb": [
+      "车辆工程",
+      "车辆动力学",
+      "操纵稳定"
+    ],
+    "analogy": "把四轮汽车左右合并成一辆只有前后两只轮子的“抽象自行车”，就得到了车辆动力学最经典的二自由度模型；它能用寥寥两行微分方程揭示车速越高为啥越“发飘”，以及不足转向（稳妥推头）和过多转向（惊险甩尾）的生死分界线。",
+    "workflow": {
+      "input": "整车质量、横摆转动惯量、前后轴距、前后轮等效侧偏刚度与车速",
+      "action": "推导线性二自由度状态空间方程，计算横摆角速度增益、稳定性因数 K 与特征车速，仿真方向盘角阶跃与正弦扫频下的时频响应",
+      "output": "横摆角速度/质心侧偏角响应曲线、转向稳态增益图与相位滞后波特图"
+    },
+    "researchStyle": [
+      {
+        "label": "动力学解析推导",
+        "percentage": 45
+      },
+      {
+        "label": "时频域仿真对比",
+        "percentage": 40
+      },
+      {
+        "label": "CarSim/实车蛇形对标",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Lateral stability regulation of intelligent electric vehicle based on MPC (2021)",
+        "url": "https://openalex.org/W3208157673",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Understeer and oversteer",
+        "url": "https://en.wikipedia.org/wiki/Understeer_and_oversteer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论（操纵稳定性）",
+        "现代控制/状态空间",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可运行 2-DOF 与 CarSim/Simulink 联合对比仿真",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "IEEE TVT",
+        "IEEE TCST",
+        "Proc. IMechE Part D"
+      ]
+    }
+  },
+  "ve-2-1-2": {
+    "nodeId": "ve-2-1-2",
+    "title": "轮胎侧偏分析",
+    "englishTitle": "Tire Slip and Magic Formula Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "车辆动力学",
+      "操纵稳定"
+    ],
+    "analogy": "整辆车重达两吨，唯一和大地打交道的只有四个巴掌大的橡胶胎印；转弯时轮胎会像踩扁的橡皮泥一样拧着朝侧面斜走，这叫“侧偏”。Pacejka 魔术公式用一串精妙的反正切正弦嵌套，把小角度抓地到极限打滑的整条非线性曲线严丝合缝地拟合出来。",
+    "workflow": {
+      "input": "轮胎六分力试验台（如 FSAE TTC）测得的垂向载荷、侧偏角、外倾角与侧向力数据",
+      "action": "采用非线性最小二乘/遗传算法辨识魔术公式（MF-Tyre）B/C/D/E 系数，提取纯侧偏与联合纵侧滑移下的摩擦椭圆及回正力矩特性",
+      "output": "魔术公式拟合参数集、侧偏刚度-载荷非线性曲线与轮胎摩擦椭圆图"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性参数辨识",
+        "percentage": 45
+      },
+      {
+        "label": "轮胎力学建模分析",
+        "percentage": 35
+      },
+      {
+        "label": "转鼓/平板试验数据",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Determining Tire-Road Friction Using a Modification of the Magic Formula (Sensors, 2018)",
+        "url": "https://openalex.org/W2790630577",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Slip angle",
+        "url": "https://en.wikipedia.org/wiki/Slip_angle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "车辆动力学与轮胎力学",
+        "非线性最小二乘优化",
+        "MATLAB/Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用公开轮胎测试数据在普通电脑完成全套魔术公式系数拟合",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "Tire Science and Technology",
+        "IEEE TVT",
+        "Meccanica"
+      ]
+    }
+  },
+  "ve-2-2-1": {
+    "nodeId": "ve-2-2-1",
+    "title": "路面激励响应",
+    "englishTitle": "Road Excitation Response and Ride Comfort",
+    "breadcrumb": [
+      "车辆工程",
+      "车辆动力学",
+      "平顺性"
+    ],
+    "analogy": "把一辆车切成一只轮子顶着一块车身的“四分之一车模型”，下方接上高低起伏的随机沥青路；因为人的内脏对 4–8 赫兹的竖直颠簸最敏感、最容易晕车恶心，评估平顺性时要把车身加速度按 ISO 2631 的人体敏感权重曲线加权再算均方根值。",
+    "workflow": {
+      "input": "ISO 8608 各等级路面功率谱密度、车速、簧上/簧下质量与悬架/轮胎刚度阻尼",
+      "action": "通过滤波白噪声生成时域随机路面，求解二自由度模型频响函数，结合人体频率加权函数计算车身加权加速度均方根、动挠度与动载荷",
+      "output": "三项平顺性评价指标曲线、加速度功率谱密度与舒适-接地性冲突图"
+    },
+    "researchStyle": [
+      {
+        "label": "随机振动与频域分析",
+        "percentage": 45
+      },
+      {
+        "label": "Simulink 时域仿真",
+        "percentage": 40
+      },
+      {
+        "label": "实车加速度计路试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "One-Quarter-Car Active Suspension Model Verification (ITM Web of Conferences, 2017)",
+        "url": "https://openalex.org/W2571495852",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Ride quality",
+        "url": "https://en.wikipedia.org/wiki/Ride_quality",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论（平顺性）",
+        "机械振动与随机过程",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可高速完成随机路面激励谱与全参数平顺性仿真",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "Journal of Sound and Vibration",
+        "Proc. IMechE Part D",
+        "Applied Ergonomics"
+      ]
+    }
+  },
+  "ve-2-2-2": {
+    "nodeId": "ve-2-2-2",
+    "title": "座椅隔振评价",
+    "englishTitle": "Seat Vibration Isolation Evaluation",
+    "breadcrumb": [
+      "车辆工程",
+      "车辆动力学",
+      "平顺性"
+    ],
+    "analogy": "汽车座椅是路面颠簸传入乘客腰椎前的最后一道“保安”；如果座椅泡沫太软或空气弹簧调得不好，它的共振频率刚好落在地板抖动的频段里，坐上去反而比直接蹲地板还晃（传递率大于 1）。好的座椅要把高频剧烈抖动拦在坐垫以下。",
+    "workflow": {
+      "input": "地板与坐垫表面同步加速度信号、假人/人体质量块及座椅刚度阻尼特性",
+      "action": "搭建人体-座椅多自由度集中参数模型，计算复频响传递率（SEAT 值）与共振频率，并在振动台上对比被动泡沫、空气悬置与准零刚度机构",
+      "output": "座椅加速度传递率曲线、SEAT 隔振效率指标与共振放大倍数对比"
+    },
+    "researchStyle": [
+      {
+        "label": "振动建模与隔振设计",
+        "percentage": 40
+      },
+      {
+        "label": "六自由度振动台实验",
+        "percentage": 35
+      },
+      {
+        "label": "信号处理与舒适性评估",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Evolution of Vehicle Pneumatic Vibration Isolation: A Systematic Review (2023)",
+        "url": "https://openalex.org/W4387166013",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Vibration isolation",
+        "url": "https://en.wikipedia.org/wiki/Vibration_isolation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动基础",
+        "信号处理（PSD/传递函数）",
+        "MATLAB/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实测需坐垫三轴加速度片与单轴/多轴振动台",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Applied Ergonomics",
+        "Mechanical Systems and Signal Processing",
+        "Int. J. Ind. Ergon."
+      ]
+    }
+  },
+  "ve-3-1-1": {
+    "nodeId": "ve-3-1-1",
+    "title": "轮位参数变化",
+    "englishTitle": "Suspension K&C and Wheel Alignment Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "底盘系统",
+      "悬架设计"
+    ],
+    "analogy": "车轮压过减速带上下跳动或高速过弯侧向吃劲时，它并不是死板地垂直升降，而是会像跳舞一样微微歪斜（外倾角）和内八/外八（前束角）；调好双叉臂或多连杆的硬点坐标，让外侧车轮过弯时自动往里撇一点，就能在抓地力和防偏磨之间拿到完美平衡。",
+    "workflow": {
+      "input": "悬架各控制臂硬点三维坐标、橡胶衬套刚度矩阵及轮胎接地点载荷",
+      "action": "在 ADAMS/Car 建立运动学与弹性运动学（K&C）多体模型，开展同向跳动、反向跳动与侧向力工况仿真，灵敏度优化硬点坐标与衬套刚度",
+      "output": "前束/外倾/主销后倾随轮跳变化曲线、侧倾中心高度与不足转向趋势"
+    },
+    "researchStyle": [
+      {
+        "label": "多体动力学仿真（K&C）",
+        "percentage": 50
+      },
+      {
+        "label": "硬点灵敏度与优化",
+        "percentage": 35
+      },
+      {
+        "label": "K&C 试验台对标",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Computational model for analyzing kinematics and compliance of a front suspension system (IJAT, 2012)",
+        "url": "https://openalex.org/W2072346685",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Car suspension",
+        "url": "https://en.wikipedia.org/wiki/Car_suspension",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车构造（悬架）",
+        "多体系统动力学",
+        "ADAMS/Car 或 MotionSolve"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "ADAMS/Car 悬架模型在 16GB 内存带独显电脑上可流畅建模与优化",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "Proc. IMechE Part D",
+        "Mechanism and Machine Theory",
+        "Int. J. Veh. Des."
+      ]
+    }
+  },
+  "ve-3-1-2": {
+    "nodeId": "ve-3-1-2",
+    "title": "阻尼匹配优化",
+    "englishTitle": "Suspension Damping Matching and Optimization",
+    "breadcrumb": [
+      "车辆工程",
+      "底盘系统",
+      "悬架设计"
+    ],
+    "analogy": "悬架减振器太硬像坐木板车，路面每颗小石子都直冲尾椎；太软又像坐摇摇船，过个起伏路晃个不停还容易磕到限位块（悬架动行程打底）。阻尼匹配还要区分压缩软、复原硬的非对称特性，甚至用天棚半主动控制随时切换软硬。",
+    "workflow": {
+      "input": "整车/四分之一车参数、减振器示功/速度特性曲线及典型颠簸/减速带路面",
+      "action": "以车身加速度、悬架动行程与轮胎动载荷最小化构建多目标优化，或设计天棚/地棚半主动阻尼控制律，评估不同压缩-复原阻尼比的表现",
+      "output": "最优阻尼-速度特性曲线、三指标帕累托权衡前沿与撞击限位块频次"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真与多目标优化",
+        "percentage": 45
+      },
+      {
+        "label": "半主动控制策略设计",
+        "percentage": 35
+      },
+      {
+        "label": "减振器示功/台架测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Passive Skyhook Suspension Reduction for Improvement of Ride Comfort (IEEE Access, 2019)",
+        "url": "https://openalex.org/W2979307385",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Shock absorber",
+        "url": "https://en.wikipedia.org/wiki/Shock_absorber",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论与机械振动",
+        "最优/半主动控制基础",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "被动匹配与半主动控制仿真在普通电脑即可；实测需四立柱或 MTS 试验台",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "IEEE/ASME TMECH",
+        "IEEE TVT",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "ve-3-2-1": {
+    "nodeId": "ve-3-2-1",
+    "title": "助力特性仿真",
+    "englishTitle": "EPS Assist Characteristics Simulation",
+    "breadcrumb": [
+      "车辆工程",
+      "底盘系统",
+      "转向与制动"
+    ],
+    "analogy": "在停车场揉库时你希望方向盘轻得一根手指就能转，可一上高速你又希望它沉稳厚重、手稍微一抖车也不会乱窜，松手后还能利落回正；电动助力转向（EPS）的助力 MAP 图就是随车速和手力变化的隐形帮手，既省力又得保留清晰“路感”。",
+    "workflow": {
+      "input": "转向管柱/齿条-小齿轮动力学参数、助力电机特性、轮胎回正力矩与车速",
+      "action": "搭建 EPS 与整车耦合模型，设计直线/折线/曲线型助力特性曲线及主动阻尼/回正补偿，仿真原地转向、移线与低速撒手回正工况",
+      "output": "多车速助力 MAP 曲线、方向盘手力-转角迟滞环与回正残余角/超调量"
+    },
+    "researchStyle": [
+      {
+        "label": "机电-整车联合仿真",
+        "percentage": 45
+      },
+      {
+        "label": "助力与补偿控制设计",
+        "percentage": 35
+      },
+      {
+        "label": "转向 HIL 台架验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Active Return-to-Center Control Based on Torque and Angle Sensors for EPS Systems (Sensors, 2018)",
+        "url": "https://openalex.org/W2793764531",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：动力辅助转向 (EPS)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8B%95%E5%8A%9B%E8%BC%94%E5%8A%A9%E8%BD%89%E5%90%91",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车构造（转向系）",
+        "自动控制原理",
+        "MATLAB/Simulink 与 CarSim"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在普通电脑即可；转向手感评估需硬件在环（HIL）或驾驶模拟器",
+      "topVenues": [
+        "Vehicle System Dynamics",
+        "IEEE/ASME TMECH",
+        "Proc. IMechE Part D",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "ve-3-2-2": {
+    "nodeId": "ve-3-2-2",
+    "title": "制动力分配建模",
+    "englishTitle": "Brake Force Distribution Modeling",
+    "breadcrumb": [
+      "车辆工程",
+      "底盘系统",
+      "转向与制动"
+    ],
+    "analogy": "一脚急刹车车头猛往下“点头”，重量瞬间全压到前轮、后轮变得轻飘飘；如果前后刹车还按静止时的力气分配，后轮先抱死就会像拉手刹漂移一样剧烈甩尾失控。理想的 I 曲线与 ECE 法规线就是紧盯轴荷转移，榨干地面附着力又绝不让后轮抢先抱死。",
+    "workflow": {
+      "input": "整车质心位置与轴距、空/满载质量、路面附着系数范围与制动踏板减速度",
+      "action": "推导理想前后制动力分配 I 曲线、固定比例 β 线及 ECE R13 法规边界，结合 ABS 门限与电制动叠加绘制附着系数利用率和制动效率曲线",
+      "output": "前后制动力分配图、同步附着系数、附着效率曲线与最先抱死顺序判别"
+    },
+    "researchStyle": [
+      {
+        "label": "制动动力学解析建模",
+        "percentage": 45
+      },
+      {
+        "label": "机电复合制动仿真",
+        "percentage": 40
+      },
+      {
+        "label": "低附/高附路面验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Electronic Brake Force Distribution Control - A Sophisticated Addition to ABS (SAE, 1992)",
+        "url": "https://openalex.org/W1500266803",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：电子制动力分配系统 (EBD)",
+        "url": "https://zh.wikipedia.org/wiki/%E9%9B%BB%E5%AD%90%E5%88%B6%E5%8B%95%E5%8A%9B%E5%88%86%E9%85%8D%E7%B3%BB%E7%B5%B1",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车理论（制动性）",
+        "法规基础（ECE R13）",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成全部动力学曲线绘制与滑移率闭环仿真",
+      "topVenues": [
+        "Proc. IMechE Part D",
+        "IEEE TVT",
+        "Vehicle System Dynamics",
+        "Int. J. Automot. Technol."
+      ]
+    }
+  },
+  "ve-4-1-1": {
+    "nodeId": "ve-4-1-1",
+    "title": "白车身刚度",
+    "englishTitle": "Body-in-White (BIW) Stiffness Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "车身工程",
+      "车身结构"
+    ],
+    "analogy": "“白车身”是还没装车门玻璃和座椅的裸金属车架骨架。拧麻花一样的扭转刚度和踩压中间的弯曲刚度，就是车迷常说的“底盘整不整”：骨架太软一压井盖就会咯吱异响、车门关不严；通过优化焊点、封闭传力环路和接头截面，能用最省的钢材把它拧得纹丝不动。",
+    "workflow": {
+      "input": "白车身钣金壳单元有限元模型、数千个焊点/胶粘连接及悬架塔顶约束",
+      "action": "施加标准弯曲（轴间垂直加载）与扭转（前塔顶反向力偶）静力工况，结合自由模态分析识别薄弱接头与应变能集中区并迭代加强",
+      "output": "静扭转刚度（N·m/deg）、弯曲刚度（N/mm）、变形云图与应变能排序"
+    },
+    "researchStyle": [
+      {
+        "label": "大型有限元前处理/求解",
+        "percentage": 55
+      },
+      {
+        "label": "传力路径与灵敏度分析",
+        "percentage": 30
+      },
+      {
+        "label": "白车身静刚度台架测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimization Design of Automotive Body Stiffness Using a Boundary Hybrid Genetic Algorithm (Machines, 2022)",
+        "url": "https://openalex.org/W4311717110",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Body in white (BIW)",
+        "url": "https://en.wikipedia.org/wiki/Body_in_white",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车车身结构与设计",
+        "有限元法（壳单元）",
+        "HyperMesh/OptiStruct/Nastran"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "百万级单元白车身模型需要 32GB–64GB 内存与多核工作站",
+      "topVenues": [
+        "Thin-Walled Structures",
+        "Structural and Multidisciplinary Optimization",
+        "Proc. IMechE Part D",
+        "Int. J. Crashworthiness"
+      ]
+    }
+  },
+  "ve-4-1-2": {
+    "nodeId": "ve-4-1-2",
+    "title": "轻量化选材",
+    "englishTitle": "Multi-Material Lightweight Body Design",
+    "breadcrumb": [
+      "车辆工程",
+      "车身工程",
+      "车身结构"
+    ],
+    "analogy": "给汽车减肥不能傻傻地全换成昂贵的碳纤维，而是讲究“好钢用在刀刃上”：需要硬抗撞击的 B 柱用热成型钢，大片机盖和防撞梁换铝合金或镁合金，关键承载件用复合材料。多材料选材就是在比刚度、比强度、成本、碳排放和异种连接工艺之间做全局精算。",
+    "workflow": {
+      "input": "候选钢/铝/镁/CFRP 材料库（密度/模量/屈服/单价/碳足迹）及部件性能约束",
+      "action": "绘制 Ashby 材料性能指数图完成初筛，结合离散变量多目标优化（NSGA-II）在刚度、模态与成本上限下同步优化各零件材质与料厚",
+      "output": "多材料车身分配方案图、单公斤减重成本（元/kg）与全生命周期碳减排"
+    },
+    "researchStyle": [
+      {
+        "label": "多目标优化与选材",
+        "percentage": 45
+      },
+      {
+        "label": "多材料有限元校核",
+        "percentage": 35
+      },
+      {
+        "label": "成本与生命周期评价",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modelling and integrating environmental performances in concept design: automotive lightweighting (2018)",
+        "url": "https://openalex.org/W2781625059",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Research Progress of Carbon Fiber Composite Materials in Automobile Body Lightweight (2025)",
+        "url": "https://openalex.org/W4412641916",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程材料学",
+        "汽车车身轻量化",
+        "Python/MATLAB 与有限元基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "选材优化普通电脑极快；多材料整车有限元复核需中高配工作站",
+      "topVenues": [
+        "Materials & Design",
+        "Structural and Multidisciplinary Optimization",
+        "Thin-Walled Structures",
+        "J. Cleaner Prod."
+      ]
+    }
+  },
+  "ve-4-2-1": {
+    "nodeId": "ve-4-2-1",
+    "title": "碰撞吸能仿真",
+    "englishTitle": "Crashworthiness and Energy Absorption Simulation",
+    "breadcrumb": [
+      "车辆工程",
+      "车身工程",
+      "被动安全"
+    ],
+    "analogy": "并不是车头撞上去越硬越安全——如果撞墙像砖头一样纹丝不动，乘客内脏会承受几十个 G 的致命减速；理想的前纵梁吸能盒要像手风琴一样逐级稳健褶皱压溃，用短短半米空间吃掉绝大部分动能，同时把后面坚硬的乘员舱死死护住不变形。",
+    "workflow": {
+      "input": "薄壁吸能管/前纵梁 CAD 模型、材料应变率本构（Cowper-Symonds）与撞击初速",
+      "action": "在 LS-DYNA 中搭建显式动力学碰撞模型，对比多胞截面、诱导槽与梯度壁厚，监测叠缩压溃模式、沙漏能占比、峰值力与比吸能（SEA）",
+      "output": "载荷-位移吸能曲线、压溃变形序列、峰值碰撞力与比吸能优化结果"
+    },
+    "researchStyle": [
+      {
+        "label": "显式动力学碰撞仿真",
+        "percentage": 50
+      },
+      {
+        "label": "薄壁结构多目标优化",
+        "percentage": 30
+      },
+      {
+        "label": "准静态压溃/落锤实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Crashworthiness Performance Evaluation of Thin-Walled Tubes Filled with Lattice Structures (2025)",
+        "url": "https://openalex.org/W4413930940",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Crashworthiness",
+        "url": "https://en.wikipedia.org/wiki/Crashworthiness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "冲击动力学基础",
+        "塑性力学与有限元",
+        "LS-DYNA/ABAQUS Explicit"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "部件级压溃仿真需多核电脑；整车正面/偏置碰撞需高性能集群",
+      "topVenues": [
+        "Thin-Walled Structures",
+        "Int. J. Impact Eng.",
+        "Int. J. Crashworthiness",
+        "Int. J. Mech. Sci."
+      ]
+    }
+  },
+  "ve-4-2-2": {
+    "nodeId": "ve-4-2-2",
+    "title": "乘员响应分析",
+    "englishTitle": "Occupant Injury Response Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "车身工程",
+      "被动安全"
+    ],
+    "analogy": "碰撞发生的短短 100 毫秒里，安全带预紧限力和气囊点火必须像交响乐团一样毫秒不差地配合：既拉住人防撞方向盘，又不勒断肋骨；用假人测出头部 HIC 和胸部压缩量，直接决定安全评级。",
+    "workflow": {
+      "input": "实车/整车碰撞 B 柱加速度波形、Hybrid III/THOR 假人模型与气囊/安全带参数",
+      "action": "在 MADYMO 或 LS-DYNA 中搭建约束系统台车模型，滤波处理假人头部三向加速度、颈部力矩与胸部压溃量，优化限力值与点火延迟",
+      "output": "HIC15、胸部压缩量与大腿力等损伤指标、WIC 综合得分及安全带匹配方案"
+    },
+    "researchStyle": [
+      {
+        "label": "约束系统与假人仿真",
+        "percentage": 50
+      },
+      {
+        "label": "损伤生物力学评价",
+        "percentage": 30
+      },
+      {
+        "label": "滑台试验对标校准",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effects of Curtain Airbag on Occupant Kinematics and Injury Index in Rollover Crash (2018)",
+        "url": "https://openalex.org/W2793221505",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：碰撞测试假人",
+        "url": "https://zh.wikipedia.org/wiki/%E7%A2%B0%E6%92%9E%E6%B5%8B%E8%AF%95%E5%81%87%E4%BA%BA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车被动安全与法规",
+        "冲击生物力学入门",
+        "MADYMO/LS-DYNA"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "MADYMO 多刚体假人极快；精细有限元人体模型（THUMS）需工作站或集群",
+      "topVenues": [
+        "Accident Analysis & Prevention",
+        "Traffic Injury Prevention",
+        "Int. J. Crashworthiness",
+        "Stapp Car Crash Journal"
+      ]
+    }
+  },
+  "ve-5-1-1": {
+    "nodeId": "ve-5-1-1",
+    "title": "燃油消耗建模",
+    "englishTitle": "Engine Fuel Consumption Modeling",
+    "breadcrumb": [
+      "车辆工程",
+      "传统动力与传动",
+      "发动机性能"
+    ],
+    "analogy": "发动机万有特性图就像一张登山等高线图，最深的“盆地”是最省油的高效甜点区；燃油消耗建模追踪车辆在行驶循环里把工况点撒在哪儿，好通过换挡或混动策略把它们尽量赶进省油盆地。",
+    "workflow": {
+      "input": "发动机台架测得的转速-转矩-比油耗（BSFC）离散数据与车速循环需求",
+      "action": "用插值样条、多项式回归或 Willans 物理线拟合全工况油耗 MAP，叠加冷启动与瞬态加浓修正，统计循环工况点在高效区的落点分布",
+      "output": "BSFC 等值线万有特性图、百公里油耗预测值与工况点散点热力图"
+    },
+    "researchStyle": [
+      {
+        "label": "经验/半物理建模",
+        "percentage": 45
+      },
+      {
+        "label": "工况点与经济性仿真",
+        "percentage": 35
+      },
+      {
+        "label": "测功机台架数据标定",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Model-based estimation of light-duty vehicle fuel economy at high altitude (2019)",
+        "url": "https://openalex.org/W2985446830",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Brake-specific fuel consumption (BSFC)",
+        "url": "https://en.wikipedia.org/wiki/Brake-specific_fuel_consumption",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内燃机原理",
+        "汽车理论",
+        "MATLAB/Python 曲面拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成 MAP 拟合与循环油耗仿真；采数需发动机测功机",
+      "topVenues": [
+        "Applied Energy",
+        "Fuel",
+        "Energy Conversion and Management",
+        "Int. J. Engine Res."
+      ]
+    }
+  },
+  "ve-5-1-2": {
+    "nodeId": "ve-5-1-2",
+    "title": "进气效率分析",
+    "englishTitle": "Engine Volumetric Efficiency Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "传统动力与传动",
+      "发动机性能"
+    ],
+    "analogy": "发动机吸进的空气越多才能烧掉更多油爆发更大马力；可进气门每秒开关几十次，进气管里的空气像弹簧波一样来回震荡。巧妙设计进气歧管长度和气门正时（VVT），就能在进气门快关上的瞬间刚好迎来一股正压波峰，免费把更多新鲜空气“怼”进气缸。",
+    "workflow": {
+      "input": "缸径冲程、进排气歧管长度/直径、气门升程曲线与环境温压边界",
+      "action": "在 GT-POWER 或 AVL BOOST 中建立一维非定常可压缩气体流动模型，扫掠转速与进气门晚关角（IVC），分析压力波相位与充气效率",
+      "output": "全转速容积效率曲线、进气门前瞬态压力波图与可变进气歧管切换转速"
+    },
+    "researchStyle": [
+      {
+        "label": "一维热流体仿真",
+        "percentage": 50
+      },
+      {
+        "label": "波动效应与配气优化",
+        "percentage": 30
+      },
+      {
+        "label": "三维 CFD/台架校核",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comprehensive Review of Innovation in Piston Engine and Low Temperature Combustion (2024)",
+        "url": "https://openalex.org/W4398170354",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：容积效率",
+        "url": "https://zh.wikipedia.org/wiki/%E5%AE%B9%E7%A9%8D%E6%95%88%E7%8E%87",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内燃机原理",
+        "工程热力学与流体力学",
+        "GT-POWER/AVL BOOST"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维气体动力学仿真普通电脑很快；若耦合三维缸内 CFD 需多核工作站",
+      "topVenues": [
+        "Int. J. Engine Res.",
+        "Applied Thermal Engineering",
+        "SAE Int. J. Engines",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "ve-5-2-1": {
+    "nodeId": "ve-5-2-1",
+    "title": "换挡平顺性",
+    "englishTitle": "Transmission Shift Quality and Smoothness",
+    "breadcrumb": [
+      "车辆工程",
+      "传统动力与传动",
+      "变速系统"
+    ],
+    "analogy": "自动挡汽车换挡就像短跑接力赛交接棒：旧离合器松太早、新离合器抓太晚，车会瞬间“失速空转”；两个同时抓死又会互相别劲“憋闷一顿”。换挡控制要让转矩相交接丝毫不差，再在惯性相柔顺拉齐转速，把乘客感受到的纵向冲击度（Jerk）压到几乎察觉不到。",
+    "workflow": {
+      "input": "动力源-双离合/行星排-半轴-整车集中参数模型、油压执行滞后与目标挡位",
+      "action": "分阶段建模转矩相与惯性相，协调发动机降扭与结合/分离离合器正压力轨迹，以冲击度峰值、滑摩功与换挡总时长三目标寻优",
+      "output": "离合器压紧力/转速同步曲线、最大冲击度（m/s³）与累计滑摩功对比"
+    },
+    "researchStyle": [
+      {
+        "label": "传动链动力学建模",
+        "percentage": 40
+      },
+      {
+        "label": "协调控制与仿真优化",
+        "percentage": 40
+      },
+      {
+        "label": "变速箱台架/实车标定",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Automatic Calibration Strategy Based on ANNs for Shift Control of Automatic Transmission (2026)",
+        "url": "https://openalex.org/W7160110086",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：自动变速器",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E5%8A%A8%E5%8F%98%E9%80%9F%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车构造（变速器）",
+        "自动控制原理",
+        "MATLAB/Simulink/AMESim"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维机电液换挡仿真普通电脑即可；实测需变速箱台架或标定实车",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TVT",
+        "Control Engineering Practice",
+        "Mechanism and Machine Theory"
+      ]
+    }
+  },
+  "ve-5-2-2": {
+    "nodeId": "ve-5-2-2",
+    "title": "传动效率估计",
+    "englishTitle": "Transmission Efficiency and Loss Estimation",
+    "breadcrumb": [
+      "车辆工程",
+      "传统动力与传动",
+      "变速系统"
+    ],
+    "analogy": "变速箱和电驱减速器不是零损耗的管道，能量在里面有两条路悄悄变成热量：一类是扛着扭矩传力时齿面和轴承搓出来的负载损耗，另一类是哪怕空转不出力也会把黏稠齿轮油搅起浪花的空载搅油损耗——冬天油温低黏度高时，这部分阻力尤其惊人。",
+    "workflow": {
+      "input": "齿轮几何与粗糙度、轴承型号、油液浸油深度与温粘曲线、输入转速/扭矩",
+      "action": "基于 ISO/TR 14179 等半经验模型分别核算啮合、轴承、油封与搅油损耗，结合润滑油热平衡或 MPS 粒子法分析不同油温与转速下的效率分布",
+      "output": "三维传动效率 MAP 图、各分项功率损耗占比柱状图与油温敏感度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "损耗机理与热网络建模",
+        "percentage": 40
+      },
+      {
+        "label": "搅油 CFD/粒子法仿真",
+        "percentage": 35
+      },
+      {
+        "label": "高精度扭矩仪台架测试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Novel Prediction Model for Churning Power Loss of Spur Gear (Lubrication Science, 2024)",
+        "url": "https://openalex.org/W4402117686",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：变速器",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8F%98%E9%80%9F%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械设计（齿轮/轴承）",
+        "摩擦学与流体力学",
+        "MATLAB/Romax/Particleworks"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "半经验模型普通电脑秒算；三维搅油粒子法仿真需较高配 GPU 或多核",
+      "topVenues": [
+        "Tribology International",
+        "Mechanism and Machine Theory",
+        "Proc. IMechE Part D",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "ve-6-1-1": {
+    "nodeId": "ve-6-1-1",
+    "title": "高效区匹配",
+    "englishTitle": "Traction Motor High-Efficiency Matching",
+    "breadcrumb": [
+      "车辆工程",
+      "电驱动系统",
+      "驱动电机"
+    ],
+    "analogy": "电动车的驱动电机虽然比汽油机高效得多，但它的 95%“双高效区”也是个椭圆岛屿，起步大扭矩和极低负荷巡航时效率照样会掉；挑好单级减速比（或者评估值不值得加两挡变速箱），就像把日常城郊最常跑的车速刚好挪进这座岛屿的正中央。",
+    "workflow": {
+      "input": "永磁/异步电机效率 MAP、逆变器损耗、整车动力性约束与 CLTC/WLTC 循环",
+      "action": "在满足爬坡与最高车速的减速比可行域内扫掠单级与两挡速比，统计循环工况点的综合电驱平均效率与“双 85/双 90”高效区占比",
+      "output": "最优减速比与换挡规律、电机高效区工况散点图及百公里电耗降幅"
+    },
+    "researchStyle": [
+      {
+        "label": "系统匹配与循环仿真",
+        "percentage": 50
+      },
+      {
+        "label": "参数寻优与敏感分析",
+        "percentage": 35
+      },
+      {
+        "label": "成本-重量-效率权衡",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Design and optimisation of energy-efficient PM-assisted synchronous reluctance machines for EVs (IET, 2023)",
+        "url": "https://openalex.org/W4321499834",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Traction motor",
+        "url": "https://en.wikipedia.org/wiki/Traction_motor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动汽车原理",
+        "电机学基础",
+        "MATLAB/Python 仿真优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成全套速比匹配与多挡位经济性对比仿真",
+      "topVenues": [
+        "IEEE TTE",
+        "IEEE TVT",
+        "Applied Energy",
+        "Energy"
+      ]
+    }
+  },
+  "ve-6-1-2": {
+    "nodeId": "ve-6-1-2",
+    "title": "高速区性能",
+    "englishTitle": "High-Speed Flux-Weakening Performance",
+    "breadcrumb": [
+      "车辆工程",
+      "电驱动系统",
+      "驱动电机"
+    ],
+    "analogy": "永磁电机越转越快时，自身产生的反电动势也会水涨船高；一旦顶到电池母线电压的天花板，电流就再也推不进去了。弱磁控制就像故意在直轴打入一股反向去磁电流，悄悄削弱永磁体磁场来腾出电压空间，牺牲一点扭矩换取电机继续狂飙到两万转。",
+    "workflow": {
+      "input": "电机直交轴电感 Ld/Lq、永磁磁链、定子电阻、最大电流与直流母线电压",
+      "action": "绘制电流极限圆与随转速收缩的电压极限椭圆，联立 MTPA、弱磁与 MTPV 轨迹规划 id/iq 指令，在母线电压波动下测试动态抗饱和表现",
+      "output": "全转速外特性转矩/功率曲线、id-iq 最优电流轨迹图与高速抗失控边界"
+    },
+    "researchStyle": [
+      {
+        "label": "电机控制理论与推导",
+        "percentage": 45
+      },
+      {
+        "label": "FOC 闭环仿真验证",
+        "percentage": 35
+      },
+      {
+        "label": "对拖测功机台架实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improved Voltage Flux-Weakening Strategy of PMSM in High-Speed Operation (Energies, 2021)",
+        "url": "https://openalex.org/W3212049450",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Permanent magnet motor",
+        "url": "https://en.wikipedia.org/wiki/Permanent_magnet_motor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电机拖动与电力电子",
+        "矢量控制（FOC/dq 变换）",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法仿真仅需普通电脑；高速弱磁实测需实验室电机对拖与 DSP 平台",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TPE",
+        "IEEE TTE",
+        "IEEE TIA"
+      ]
+    }
+  },
+  "ve-6-2-1": {
+    "nodeId": "ve-6-2-1",
+    "title": "前后轴转矩分配",
+    "englishTitle": "Front-Rear Axle Torque Allocation",
+    "breadcrumb": [
+      "车辆工程",
+      "电驱动系统",
+      "多电机驱动"
+    ],
+    "analogy": "双电机四驱车平时温柔巡航时，如果前后两个电机各出一半力，两个都在低负荷低效区干耗铁损，反而不如让一个停机“摸鱼”、另一个专心顶进高效甜点区；可一旦踩地板油或碰上冰雪路面，又得在几毫秒内按附着力重新把扭矩分配给最抓地的车轮。",
+    "workflow": {
+      "input": "前后异步/永磁电机综合损耗 MAP、总需求转矩、车速与路面附着系数估计",
+      "action": "构建以瞬时总电功率最小为目标的带约束优化问题，叠加防滑附着上限与前驱/四驱切换迟滞防抖，求解全工况最优分配系数",
+      "output": "二维转矩分配系数 MAP、CLTC 循环节电率及冰雪路面打滑抑制表现"
+    },
+    "researchStyle": [
+      {
+        "label": "优化控制与策略设计",
+        "percentage": 45
+      },
+      {
+        "label": "整车联合仿真评测",
+        "percentage": 40
+      },
+      {
+        "label": "HIL 或实车验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Regenerative Braking Torque Allocation Strategy for Dual-Rotor In-Wheel Motor EV (2026)",
+        "url": "https://openalex.org/W7118741483",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Torque vectoring",
+        "url": "https://en.wikipedia.org/wiki/Torque_vectoring",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动汽车动力性经济性",
+        "最优化基础",
+        "MATLAB/Simulink 与 CarSim"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成动态规划基准与在线查表/实时优化策略仿真",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE TTE",
+        "Applied Energy",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "ve-6-2-2": {
+    "nodeId": "ve-6-2-2",
+    "title": "轮端响应协调",
+    "englishTitle": "Multi-Motor Wheel-End Response Coordination",
+    "breadcrumb": [
+      "车辆工程",
+      "电驱动系统",
+      "多电机驱动"
+    ],
+    "analogy": "四轮轮毂/轮边电机虽然响应只要几毫秒，但如果前后轴或左右轮的指令通信延迟差了几十毫秒，或者各自半轴刚度、减速器间隙不一致，急加速或急松油门时四个轮子就会像拔河没喊齐口号一样互相扯动，让整车产生讨厌的纵向窜动（Shuffle）或跑偏。",
+    "workflow": {
+      "input": "各轮电驱一阶惯性/纯延迟模型、半轴扭转刚度间隙、总需求扭矩与轮速",
+      "action": "设计时滞补偿/动态滤波协调器与主动阻尼（防抖振）控制器，对齐前后轴瞬态扭矩上升沿，并在 Tip-in/Tip-out 急变工况下抑制车身纵向冲击",
+      "output": "轮端扭矩同步误差曲线、车身纵向加速度振荡幅值与最大冲击度对比"
+    },
+    "researchStyle": [
+      {
+        "label": "协调控制算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "含间隙/延迟传动仿真",
+        "percentage": 40
+      },
+      {
+        "label": "多电机台架/实车测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Vibration Control for Electric Vehicles With In-Wheel Switched Reluctance Motor Drive (IEEE Access, 2020)",
+        "url": "https://openalex.org/W2999255685",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：轮毂马达",
+        "url": "https://zh.wikipedia.org/wiki/%E8%BC%AA%E8%BD%82%E9%A6%AC%E9%81%94",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "车辆动力学与传动",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实验需分布式驱动缩比小车或课题组多电机台架",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE/ASME TMECH",
+        "IEEE TTE",
+        "Vehicle System Dynamics"
+      ]
+    }
+  },
+  "ve-7-1-1": {
+    "nodeId": "ve-7-1-1",
+    "title": "行驶工况电量估计",
+    "englishTitle": "Battery SOC Estimation under Driving Cycles",
+    "breadcrumb": [
+      "车辆工程",
+      "动力电池",
+      "状态评估"
+    ],
+    "analogy": "电池里没有能直接看液面的浮标：单靠累加进出电流（安时积分）像记流水账，初值错一点或传感器漂一点就会越算越偏；扩展卡尔曼滤波把等效电路模型算出的电压和实测端电压实时对账，把跑偏的电量估得稳准狠。",
+    "workflow": {
+      "input": "动态行驶工况（DST/FUDS）电流、端电压、温度采样及 OCV-SOC 标定曲线",
+      "action": "搭建二阶 RC 等效电路模型并用遗忘因子最小二乘在线辨识内阻极化参数，结合 EKF/UKF/AEKF 闭环校正安时积分累积误差",
+      "output": "全工况 SOC 估计轨迹、MAE/RMSE 误差、初值偏差收敛时间与鲁棒性对比"
+    },
+    "researchStyle": [
+      {
+        "label": "等效电路与滤波算法",
+        "percentage": 50
+      },
+      {
+        "label": "公开电池数据集评测",
+        "percentage": 35
+      },
+      {
+        "label": "充放电测试台标定",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Review and recent advances in battery health monitoring and prognostics for EVs (J. Power Sources, 2014)",
+        "url": "https://openalex.org/W2034758150",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: State of charge (SOC)",
+        "url": "https://en.wikipedia.org/wiki/State_of_charge",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路原理与锂电池基础",
+        "卡尔曼滤波与状态估计",
+        "MATLAB/Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用 CALCE/NASA/LG 公开动态数据集在普通电脑完成全套开发",
+      "topVenues": [
+        "Journal of Power Sources",
+        "Applied Energy",
+        "IEEE TIE",
+        "Journal of Energy Storage"
+      ]
+    }
+  },
+  "ve-7-1-2": {
+    "nodeId": "ve-7-1-2",
+    "title": "衰减差异分析",
+    "englishTitle": "Battery Degradation Heterogeneity Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "动力电池",
+      "状态评估"
+    ],
+    "analogy": "同生产线出来的两块一模一样的电池，三年后一块还剩九成容量，另一块已经跌到七成还突然“跳水”；从日常局部充电电压曲线里抠出增量容量（IC/dQ-dV）峰位漂移和松弛电压特征，就能不用满充满放也诊断出各自是锂存量损失还是活性材料老化。",
+    "workflow": {
+      "input": "多电芯全生命周期实测/实车充电电压-电流片段及基准容量保持率（SOH）",
+      "action": "提取 IC/DV 峰值、恒压充电时长与温度直方图等健康因子，结合相关性筛选与高斯过程回归/迁移学习预测容量保持率与跳水拐点",
+      "output": "IC 曲线峰位演变图、SOH 估计误差分布及不同老化路径的机理聚类"
+    },
+    "researchStyle": [
+      {
+        "label": "数据挖掘与健康特征",
+        "percentage": 45
+      },
+      {
+        "label": "机器学习/退化建模",
+        "percentage": 35
+      },
+      {
+        "label": "电化学老化机理解释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Cycle aging of commercial NMC/graphite pouch cells at different temperatures (Applied Energy, 2015)",
+        "url": "https://openalex.org/W1843648135",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Electric vehicle battery",
+        "url": "https://en.wikipedia.org/wiki/Electric_vehicle_battery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与机器学习",
+        "锂离子电池退化常识",
+        "Python/MATLAB 数据分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "MIT-Stanford/Oxford/Severson 等公开数据集普通电脑即可跑通",
+      "topVenues": [
+        "Nature Energy",
+        "Joule",
+        "Journal of Power Sources",
+        "Applied Energy"
+      ]
+    }
+  },
+  "ve-7-2-1": {
+    "nodeId": "ve-7-2-1",
+    "title": "单体一致性评价",
+    "englishTitle": "Battery Cell-to-Cell Consistency Evaluation",
+    "breadcrumb": [
+      "车辆工程",
+      "动力电池",
+      "电池系统"
+    ],
+    "analogy": "一百节串联的电芯像一支百人绑腿跑队伍：只要有一节最先放干电量，整车就必须强制停机；只要有一节最先充满，充电桩就得赶紧掐断。木桶短板效应让单体间的电压离散度和内阻差异在多年服役里像滚雪球一样放大，甚至演变成析锂与微短路隐患。",
+    "workflow": {
+      "input": "整车 BMS 实采百余节串联单体电压、温度时间序列及充放电末端快照",
+      "action": "计算电压标准差、香农熵、相关系数与离散系数等一致性指标，分离容量差异与内阻差异分量，并结合聚类/异常检测揪出提前掉队的劣质单体",
+      "output": "单体电压/内阻分布箱线图、异常电芯预警时间提前量与均衡收益评估"
+    },
+    "researchStyle": [
+      {
+        "label": "统计分析与异常检测",
+        "percentage": 45
+      },
+      {
+        "label": "实车 BMS 大数据处理",
+        "percentage": 35
+      },
+      {
+        "label": "主被动均衡策略仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Understanding Discharge Voltage Inconsistency in Lithium-Ion Cells via Statistical Analysis (IEEE Access, 2020)",
+        "url": "https://openalex.org/W3021474343",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：电池均衡",
+        "url": "https://zh.wikipedia.org/wiki/%E9%9B%BB%E6%B1%A0%E5%9D%87%E8%A1%A1",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与信息熵",
+        "动力电池成组原理",
+        "Python (Pandas/Scikit-learn)"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "海量实车 BMS 时序数据清洗建议 16GB–32GB 内存电脑",
+      "topVenues": [
+        "Journal of Power Sources",
+        "eTransportation",
+        "Journal of Energy Storage",
+        "IEEE TTE"
+      ]
+    }
+  },
+  "ve-7-2-2": {
+    "nodeId": "ve-7-2-2",
+    "title": "电池包热分布",
+    "englishTitle": "Battery Pack Thermal Distribution and Cooling",
+    "breadcrumb": [
+      "车辆工程",
+      "动力电池",
+      "电池系统"
+    ],
+    "analogy": "动力电池包就像挤在一起上自习的几十个电热宝，快充时不仅不能整体中暑（最高温），更怕靠门口的吹冷风、最里面的憋出高烧（最大温差超 5℃）导致老化不齐；给液冷板设计蛇形或仿生微通道，就是既把最热的那颗压下去，又别让水泵为了推水费太多电。",
+    "workflow": {
+      "input": "电芯生热率（Bernardi 方程）、冷板流道几何、冷却液物性、入口流速与环境温度",
+      "action": "在 Fluent/STAR-CCM+ 中建立流-固-热耦合共轭传热模型，对比蛇形、并联与分叉流道及进出口布置，权衡最高温、最大温差与流道压降",
+      "output": "三维电芯温度云图、冷板压降-温差帕累托前沿与泵功能耗优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "共轭传热 CFD 仿真",
+        "percentage": 55
+      },
+      {
+        "label": "流道拓扑与参数优化",
+        "percentage": 25
+      },
+      {
+        "label": "电芯/模组测温验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Thermal Performance Enhancement of Serpentine Cooling Design for Lithium-Ion Batteries (2024)",
+        "url": "https://openalex.org/W4405847825",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：电池管理系统 (BMS)",
+        "url": "https://zh.wikipedia.org/wiki/%E7%94%B5%E6%B1%A0%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与流体力学",
+        "CFD 基础（网格与湍流）",
+        "ANSYS Fluent/STAR-CCM+"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "整包级三维共轭传热网格达千万级，需多核工作站或超算节点",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Int. J. Heat Mass Transfer",
+        "Applied Energy",
+        "Journal of Energy Storage"
+      ]
+    }
+  },
+  "ve-8-1-1": {
+    "nodeId": "ve-8-1-1",
+    "title": "空调负荷预测",
+    "englishTitle": "Cabin HVAC Cooling Load Prediction",
+    "breadcrumb": [
+      "车辆工程",
+      "整车热管理",
+      "座舱热环境"
+    ],
+    "analogy": "大夏天晒透的车厢像只大玻璃温室：烈日透过玻璃直射、中控台烤热放热、热风渗入加上乘客散热。提前算准动态冷负荷与人体热舒适（PMV），就能在清爽和省电间拿捏平衡。",
+    "workflow": {
+      "input": "环境温湿度、太阳辐射强度与入射角、车速、玻璃透射率、新风比与乘员数",
+      "action": "搭建座舱多节点集总热网络模型（空气/玻璃/内饰/车体），结合辐射角系数与 PMV 热舒适指标仿真暴晒降温（Pull-down）动态过程",
+      "output": "座舱温度降温曲线、各分项热负荷占比饼图与 PMV/PPD 舒适度评估"
+    },
+    "researchStyle": [
+      {
+        "label": "热网络/1D 系统仿真",
+        "percentage": 45
+      },
+      {
+        "label": "热舒适与预测建模",
+        "percentage": 30
+      },
+      {
+        "label": "环境舱/CFD 验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Methodology for Evaluating Energy Efficiency Measures on Cabin Thermal Comfort of EVs (Energies, 2020)",
+        "url": "https://openalex.org/W3045689287",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：汽车空调",
+        "url": "https://zh.wikipedia.org/wiki/%E6%B1%BD%E8%BD%A6%E7%A9%BA%E8%B0%83",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（导热/对流/辐射）",
+        "工程热力学",
+        "AMESim/GT-SUITE/MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维多节点座舱热网络普通电脑极快；三维太阳辐射 CFD 需工作站",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Building and Environment",
+        "Energy and Buildings",
+        "Int. J. Refrig."
+      ]
+    }
+  },
+  "ve-8-1-2": {
+    "nodeId": "ve-8-1-2",
+    "title": "热泵能耗分析",
+    "englishTitle": "Heat Pump Energy Consumption Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "整车热管理",
+      "座舱热环境"
+    ],
+    "analogy": "PTC 加热丝像烧水棒，花 1 度电最多换 1 度热；热泵则是反向工作的“热量搬运工”，花 1 度电能从冷空气搬进 2–3 度热。但极寒下效率骤降且易结霜，需靠补气增焓或 CO₂ 等新方案接力。",
+    "workflow": {
+      "input": "制冷剂物性（R134a/R1234yf/R744）、压缩机/膨胀阀/换热器特性与环境温度",
+      "action": "基于 CoolProp 或 AMESim 搭建蒸汽压缩热泵循环模型，绘出压焓图并扫掠环境温度（-20℃ 至 15℃），评估补气增焓与结霜对制热量和 COP 的影响",
+      "output": "不同环温下 COP 与制热量对比曲线、压焓（P-h）循环图及对比 PTC 节电率"
+    },
+    "researchStyle": [
+      {
+        "label": "热力循环仿真建模",
+        "percentage": 50
+      },
+      {
+        "label": "控制与制冷剂对比分析",
+        "percentage": 30
+      },
+      {
+        "label": "焓差/环模台架验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multi-Objective Optimisation-Based Design of an EV Cabin Heating Control System (Energies, 2021)",
+        "url": "https://openalex.org/W3133472961",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Heat pump",
+        "url": "https://en.wikipedia.org/wiki/Heat_pump",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（制冷循环）",
+        "传热学",
+        "AMESim/Python (CoolProp)"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "稳态/准稳态热泵仿真普通电脑即可；动态两相流仿真推荐 16GB+ 内存",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Int. J. Refrig.",
+        "Applied Energy",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "ve-8-2-1": {
+    "nodeId": "ve-8-2-1",
+    "title": "废热回收潜力",
+    "englishTitle": "Integrated Waste Heat Recovery Potential",
+    "breadcrumb": [
+      "车辆工程",
+      "整车热管理",
+      "集成热系统"
+    ],
+    "analogy": "电动车冬天一边耗电给座舱供暖，一边把电机、电控和电池的废热排到冷风里。集成热管理用多通阀把水路串成一张网，但因余热温度偏低，必须精算能回收多少、值不值得多花泵功。",
+    "workflow": {
+      "input": "各工况下电机/电控/电池散热量与水温、热泵蒸发器工况与换热器效能",
+      "action": "建立热力学第一/第二定律（㶲分析）与多回路耦合仿真模型，评估直接换热与间接水冷热泵提温模式下不同工况的余热回收率与 COP 增益",
+      "output": "全工况废热品位分布图、净节能量、㶲效率与多通阀模式切换逻辑"
+    },
+    "researchStyle": [
+      {
+        "label": "系统集成热力学仿真",
+        "percentage": 45
+      },
+      {
+        "label": "㶲分析与潜力评估",
+        "percentage": 35
+      },
+      {
+        "label": "多模式阀控优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Waste Heat Recovery of the Thermal Management System of Electric Vehicle (WEVJ, 2025)",
+        "url": "https://openalex.org/W4410818372",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Waste heat recovery unit",
+        "url": "https://en.wikipedia.org/wiki/Waste_heat_recovery_unit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（㶲/换热器）",
+        "电动汽车热管理",
+        "AMESim/GT-SUITE/Dymola"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维整车集成热管理仿真在普通中高配电脑上即可流畅运行",
+      "topVenues": [
+        "Applied Energy",
+        "Applied Thermal Engineering",
+        "Energy Conversion and Management",
+        "eTransportation"
+      ]
+    }
+  },
+  "ve-8-2-2": {
+    "nodeId": "ve-8-2-2",
+    "title": "低温续航影响",
+    "englishTitle": "Low-Temperature Range Degradation and Preheating",
+    "breadcrumb": [
+      "车辆工程",
+      "整车热管理",
+      "集成热系统"
+    ],
+    "analogy": "电动车冬天续航“打骨折”是三重夹击的结果：低温下电池内阻翻倍、可用容量缩水，空气更稠密风阻变大，还要养活高耗电的座舱暖风和电池加热；如果提前把电池加热，又得算清“加热花掉的电”到底能不能靠“升温后省下的内阻损耗和可回收的再生制动”赚回来。",
+    "workflow": {
+      "input": "低温下电池容量/内阻-温度曲面、行驶里程/车速谱、环境温度与加热功率",
+      "action": "搭建电-热-车耦合整车仿真模型，对比不加热、插枪预热、行车余热加热与脉冲自加热策略在不同短途/长途里程下的净续航与能耗",
+      "output": "低温续航衰减归因瀑布图、最佳预热目标温度与净收益临界里程"
+    },
+    "researchStyle": [
+      {
+        "label": "电-热-车耦合仿真",
+        "percentage": 50
+      },
+      {
+        "label": "热管理策略优化",
+        "percentage": 35
+      },
+      {
+        "label": "冬季高寒/转鼓测试",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Preheating method of lithium-ion batteries in an electric vehicle (2015)",
+        "url": "https://openalex.org/W1996376057",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Analysis and Improvement Measures of Driving Range Attenuation of EVs in Winter (WEVJ, 2021)",
+        "url": "https://openalex.org/W3213857595",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电动汽车原理",
+        "锂电池电热特性",
+        "MATLAB/Simulink/AMESim"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "一维耦合仿真与动态规划/MPC 预热策略在普通电脑即可完成",
+      "topVenues": [
+        "Applied Energy",
+        "eTransportation",
+        "Journal of Power Sources",
+        "IEEE TTE"
+      ]
+    }
+  },
+  "ve-9-1-1": {
+    "nodeId": "ve-9-1-1",
+    "title": "功率分流分析",
+    "englishTitle": "Power-Split Hybrid Architecture Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "混动与能量管理",
+      "混动构型"
+    ],
+    "analogy": "丰田 THS 的行星齿轮排像一根杠杆：一端挂小电机、中间挂发动机、另一端挂大电机和车轮。靠调节小电机转速就能把发动机和车速解耦，但部分车速段会出现功率在电路里打转的“功率循环”损耗。",
+    "workflow": {
+      "input": "单排/双排行星齿轮特征参数（齿圈/太阳轮齿数比）、发动机与双电机效率图",
+      "action": "推导 Willis 转速方程与扭矩平衡关系，利用杠杆法求解机械支路与电功率支路的分流比例，识别出现功率循环的低效车速-负荷区",
+      "output": "机电功率分流比分布图、功率循环临界速比与综合传动效率对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "行星排运动/动力学分析",
+        "percentage": 45
+      },
+      {
+        "label": "构型效率仿真与对比",
+        "percentage": 40
+      },
+      {
+        "label": "多模式构型拓扑枚举",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Specifications and Design of a PM Electric Variable Transmission for Toyota Prius II (IEEE TVT, 2011)",
+        "url": "https://openalex.org/W2054799739",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：丰田混合动力系统",
+        "url": "https://zh.wikipedia.org/wiki/%E8%B1%90%E7%94%B0%E6%B7%B7%E5%90%88%E5%8B%95%E5%8A%9B%E7%B3%BB%E7%B5%B1",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械原理（行星轮系）",
+        "混合动力汽车原理",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "杠杆法解析与多排行星排构型拓扑自动枚举普通电脑即可高速完成",
+      "topVenues": [
+        "IEEE TVT",
+        "Applied Energy",
+        "IEEE TTE",
+        "Mechanism and Machine Theory"
+      ]
+    }
+  },
+  "ve-9-1-2": {
+    "nodeId": "ve-9-1-2",
+    "title": "串并联模式比较",
+    "englishTitle": "Series-Parallel Hybrid Mode Comparison",
+    "breadcrumb": [
+      "车辆工程",
+      "混动与能量管理",
+      "混动构型"
+    ],
+    "analogy": "增程串联让发动机全程待在最省油转速，但要交两道机电转换过路费；高速并联直驱省下过路费，转速却被车速牵着走。多模式混动像精明的物流总监，按车速和坡度随时挑总损耗最低的路径。",
+    "workflow": {
+      "input": "发动机 BSFC、发电机/驱动电机与电池充放电效率、单/多挡直驱速比与循环",
+      "action": "构建纯电（EV）、串联（Series）、并联（Parallel）与直驱四模式统一方程，在全车速-转矩平面逐点核算等效综合油耗并画出最优模式切换地图",
+      "output": "全工况最优工作模式分区图、城市/高速循环油耗对比与迟滞防频繁切换律"
+    },
+    "researchStyle": [
+      {
+        "label": "功率流建模与对比",
+        "percentage": 45
+      },
+      {
+        "label": "全局/规则切换仿真",
+        "percentage": 40
+      },
+      {
+        "label": "多工况敏感度分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Designing Hybrid Vehicle Architectures: Automatic Generation and Optimization (IEEE VTM, 2021)",
+        "url": "https://openalex.org/W3136901904",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Hybrid vehicle drivetrain",
+        "url": "https://en.wikipedia.org/wiki/Hybrid_vehicle_drivetrain",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "混合动力汽车技术",
+        "汽车理论",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成全工况网格扫描与多构型能耗对比",
+      "topVenues": [
+        "Applied Energy",
+        "Energy",
+        "IEEE TVT",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "ve-9-2-1": {
+    "nodeId": "ve-9-2-1",
+    "title": "油电分配优化",
+    "englishTitle": "Hybrid Energy Management Strategy (DP/ECMS)",
+    "breadcrumb": [
+      "车辆工程",
+      "混动与能量管理",
+      "能量优化"
+    ],
+    "analogy": "什么时候烧油、什么时候用电？动态规划（DP）像开了上帝视角，提前知道全路况倒推出理论最省油满分答案；ECMS 则给电池每度电动态标一个“等价油价”，让没开挂的实车也能实时逼近满分。",
+    "workflow": {
+      "input": "整车动力学与动力总成效率模型、行驶工况车速谱及 SOC 始末电量维持约束",
+      "action": "先用离散动态规划（DP）求解全局最优基准，再基于庞特里亚金极小值原理设计 ECMS 及自适应等效因子（A-ECMS）策略，对比油耗与启停次数",
+      "output": "SOC 维持轨迹、发动机工况点对比图、A-ECMS 相对 DP 的油耗差距（%）"
+    },
+    "researchStyle": [
+      {
+        "label": "最优控制与算法设计",
+        "percentage": 50
+      },
+      {
+        "label": "前向/后向循环仿真",
+        "percentage": 35
+      },
+      {
+        "label": "实时性与 HIL 验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dual Heuristic Dynamic Programming Based Energy Management Control for HEVs (Energies, 2022)",
+        "url": "https://openalex.org/W4225140287",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Hybrid electric vehicle",
+        "url": "https://en.wikipedia.org/wiki/Hybrid_electric_vehicle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "最优控制（DP/PMP）",
+        "混动汽车能量管理",
+        "MATLAB/Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单状态（SOC）DP 普通电脑数秒跑完；双状态或多车队列需较高配置",
+      "topVenues": [
+        "IEEE TCST",
+        "Applied Energy",
+        "IEEE TVT",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "ve-9-2-2": {
+    "nodeId": "ve-9-2-2",
+    "title": "再生能量估计",
+    "englishTitle": "Regenerative Braking Energy Estimation",
+    "breadcrumb": [
+      "车辆工程",
+      "混动与能量管理",
+      "能量优化"
+    ],
+    "analogy": "踩刹车时电动车把电机反过来当发电机存回动能，但附着极限、电池低温充电上限和电机功率都会扣掉一截；研究的就是串联解耦与并联叠加方案在减速工况下究竟能多捞回多少续航。",
+    "workflow": {
+      "input": "城市/郊区减速工况谱、电机发电特性、电池充电功率限值（SOP）与 ECE 制动线",
+      "action": "对比并联式与串联式机电复合制动分配策略，在安全附着约束与电池/电机功率瓶颈下逐秒核算实际回充能量与机械摩擦损耗",
+      "output": "单次制动与整循环能量回收率、各环节损失占比及续航延长百分比"
+    },
+    "researchStyle": [
+      {
+        "label": "复合制动建模与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "分配策略与约束优化",
+        "percentage": 35
+      },
+      {
+        "label": "转鼓/实车制动测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Braking Energy Recovery Control Strategy Based on Dynamic Weight Optimization (Machines, 2025)",
+        "url": "https://openalex.org/W4417502990",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：再生制动",
+        "url": "https://zh.wikipedia.org/wiki/%E5%86%8D%E7%94%9F%E5%88%B6%E5%8B%95",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车制动动力学",
+        "电动汽车原理",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成多循环、多低温 SOP 条件下的回收潜力仿真",
+      "topVenues": [
+        "Applied Energy",
+        "IEEE TVT",
+        "Energy",
+        "Proc. IMechE Part D"
+      ]
+    }
+  },
+  "ve-10-1-1": {
+    "nodeId": "ve-10-1-1",
+    "title": "车道边界识别",
+    "englishTitle": "Lane Boundary Detection and Curve Fitting",
+    "breadcrumb": [
+      "车辆工程",
+      "智能车辆",
+      "环境感知"
+    ],
+    "analogy": "大晴天看清笔直的白线很容易，可一旦遇上前车挡住一半、树影斑驳、暴雨反光或标线磨得只剩断断续续几个点，传统边缘检测就会当场抓瞎；现代车道线感知先用深度学习或逆透视投影把路面像素抽出来，再结合三次多项式和历史帧滤波稳稳拼出光滑的车辆参考中线。",
+    "workflow": {
+      "input": "前视单目相机图像序列（如 CULane/TuSimple）、相机内外参标定矩阵",
+      "action": "对比语义分割、行锚点分类等网络输出，经逆透视变换（IPM）映射至鸟瞰图后用 RANSAC 与加权最小二乘拟合三次多项式并做时序平滑",
+      "output": "F1-score 与误检率、车道曲率/横向偏移估计误差及单帧推理耗时（FPS）"
+    },
+    "researchStyle": [
+      {
+        "label": "深度学习与视觉算法",
+        "percentage": 45
+      },
+      {
+        "label": "几何拟合与后处理",
+        "percentage": 30
+      },
+      {
+        "label": "公开基准数据集评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "LLDNet: A Lightweight Lane Detection Approach for Autonomous Cars Using Deep Learning (Sensors, 2022)",
+        "url": "https://openalex.org/W4288053443",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：车道偏离警示",
+        "url": "https://zh.wikipedia.org/wiki/%E8%BB%8A%E9%81%93%E5%81%8F%E9%9B%A2%E8%AD%A6%E7%A4%BA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机视觉与相机标定",
+        "PyTorch 深度学习基础",
+        "Python/OpenCV"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "训练语义分割/行锚点网络需单张消费级 GPU（如 RTX 3060/4060 以上）",
+      "topVenues": [
+        "IEEE TITS",
+        "IEEE TIV",
+        "CVPR",
+        "ICCV"
+      ]
+    }
+  },
+  "ve-10-1-2": {
+    "nodeId": "ve-10-1-2",
+    "title": "交通参与者跟踪",
+    "englishTitle": "Multi-Object Tracking of Road Users",
+    "breadcrumb": [
+      "车辆工程",
+      "智能车辆",
+      "环境感知"
+    ],
+    "analogy": "单帧检测只知道“画面里有三辆车”，却不知道下一帧谁是谁；多目标跟踪融合视觉、雷达与激光雷达，用匈牙利算法把跨帧框一一配对，哪怕目标被大卡车短暂遮挡也能稳稳续上 ID。",
+    "workflow": {
+      "input": "激光雷达/毫米波/相机同步 3D 检测框序列（如 nuScenes/KITTI）与自车位姿",
+      "action": "采用马氏距离/3D IoU 构建代价矩阵，经匈牙利算法完成数据关联，配合卡尔曼滤波（CV/CTRA 模型）与生命周期管理维持目标航迹与速度估计",
+      "output": "AMOTA/AMOTP 跟踪精度、ID 切换次数（IDS）与连续平滑三维轨迹"
+    },
+    "researchStyle": [
+      {
+        "label": "多目标跟踪与融合算法",
+        "percentage": 45
+      },
+      {
+        "label": "滤波与数据关联实现",
+        "percentage": 30
+      },
+      {
+        "label": "自动驾驶数据集评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust 3D Multi-Object Tracking via 4D mmWave Radar-Camera Fusion (Sensors, 2026)",
+        "url": "https://openalex.org/W7141497683",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Sensor Model-Based Object Existence Probability for Automotive Track-to-Track Fusion (IEEE OJVT, 2026)",
+        "url": "https://openalex.org/W7161172037",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "卡尔曼滤波与概率基础",
+        "线性代数与 3D 几何",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于现成 3D 检测结果的跟踪器在普通 CPU 上即可跑完 nuScenes 评测",
+      "topVenues": [
+        "IEEE TITS",
+        "IEEE TIV",
+        "CVPR",
+        "ICRA"
+      ]
+    }
+  },
+  "ve-10-2-1": {
+    "nodeId": "ve-10-2-1",
+    "title": "跟驰模型校准",
+    "englishTitle": "Car-Following Model Calibration",
+    "breadcrumb": [
+      "车辆工程",
+      "智能车辆",
+      "驾驶仿真"
+    ],
+    "analogy": "高速上为什么没出事故也会冒出“幽灵堵车”？秘密藏在每辆车紧盯前车间距和速度差的微小反应延迟里。用航拍真实轨迹（highD/NGSIM）校准跟驰模型，才能让虚拟测试里的背景车开得像真人。",
+    "workflow": {
+      "input": "高精自然驾驶跟驰轨迹（highD/NGSIM）及含期望车头时距、加减速的 IDM 模型",
+      "action": "分别采用局部（开环单步）与全局（闭环仿真）校准目标，利用遗传算法或贝叶斯推断辨识人类驾驶员参数分布，并检验队列弦稳定性",
+      "output": "校准后参数概率分布、闭环车间间距 RMSE 与幽灵堵车速度波衰减特性"
+    },
+    "researchStyle": [
+      {
+        "label": "交通流建模与优化校准",
+        "percentage": 45
+      },
+      {
+        "label": "大规模轨迹数据挖掘",
+        "percentage": 35
+      },
+      {
+        "label": "微观仿真验证（SUMO）",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Congested traffic states in empirical observations and microscopic simulations (Phys. Rev. E, 2000)",
+        "url": "https://arxiv.org/abs/cond-mat/0002177",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Intelligent driver model (IDM)",
+        "url": "https://en.wikipedia.org/wiki/Intelligent_driver_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "交通流理论基础",
+        "数值优化与统计",
+        "Python/MATLAB 与 SUMO"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑使用 NGSIM/highD 公开航拍轨迹集即可完成全套校准",
+      "topVenues": [
+        "Transportation Research Part C",
+        "Transportation Research Part B",
+        "IEEE TITS",
+        "IEEE TIV"
+      ]
+    }
+  },
+  "ve-10-2-2": {
+    "nodeId": "ve-10-2-2",
+    "title": "换道意图预测",
+    "englishTitle": "Lane Change Intention Prediction",
+    "breadcrumb": [
+      "车辆工程",
+      "智能车辆",
+      "驾驶仿真"
+    ],
+    "analogy": "老司机往往在旁边那辆车还没打转向灯、车轮刚要贴近白线的那一秒，就敏锐地感觉“他要加塞了”并提前松油门；换道意图预测通过捕捉邻车微妙的横向速度漂移、与前车缩小的间隙和周边空当，比真正压线提前 1–3 秒给出左变道、保持或右变道的概率预警。",
+    "workflow": {
+      "input": "目标车及周围六辆交互车的历史位置、速度、航向角与车道线相对距离序列",
+      "action": "构建平衡采样与滑窗提前量（1s/2s/3s）标注，对比 HMM、XGBoost、LSTM 与图注意力网络，在误报率与平均预测提前时间之间权衡评估",
+      "output": "不同提前量下的精确率/召回率/AUC 曲线、预测提前时间直方图与混淆矩阵"
+    },
+    "researchStyle": [
+      {
+        "label": "时序/图神经网络建模",
+        "percentage": 45
+      },
+      {
+        "label": "轨迹数据切分与特征",
+        "percentage": 35
+      },
+      {
+        "label": "提前量与安全评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "LC-LLM: Explainable lane-change intention and trajectory predictions with LLMs (2025)",
+        "url": "https://arxiv.org/abs/2403.18344",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Driving Intention Prediction and State Recognition on Highway (IEEE MED, 2021)",
+        "url": "https://openalex.org/W3186927920",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与深度学习",
+        "时间序列分析",
+        "Python (PyTorch/Scikit-learn)"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "highD 等轨迹数据集特征维度小，入门级 GPU 或多核 CPU 即可高效训练",
+      "topVenues": [
+        "IEEE TITS",
+        "IEEE TIV",
+        "Transportation Research Part C",
+        "Accident Analysis & Prevention"
+      ]
+    }
+  },
+  "ve-11-1-1": {
+    "nodeId": "ve-11-1-1",
+    "title": "报文时延评估",
+    "englishTitle": "In-Vehicle CAN Message Delay Evaluation",
+    "breadcrumb": [
+      "车辆工程",
+      "车载电子",
+      "车内网络"
+    ],
+    "analogy": "几十个 ECU 共用 CAN 总线聊天，ID 越小优先级越高，刹车永远排在空调前面。可总线负载飙升时低优先级消息会被不断插队；最坏响应时间分析就是证明哪怕最拥挤时，关键指令也绝不迟到。",
+    "workflow": {
+      "input": "DBC 报文矩阵（ID 优先级、周期、DLC 字节长度、截止期）与总线波特率",
+      "action": "采用经典响应时间分析（RTA）解析最坏排队与阻塞延迟，并在 CANoe 或 OMNeT++ 中模拟高负载（30%–80%）与突发错误帧下的 CAN/CAN-FD 时延分布",
+      "output": "各报文 WCRT 相比截止期的可调度性表、总线负载率-延迟曲线与打包优化"
+    },
+    "researchStyle": [
+      {
+        "label": "实时调度与解析分析",
+        "percentage": 45
+      },
+      {
+        "label": "总线仿真（CANoe/OMNeT++）",
+        "percentage": 35
+      },
+      {
+        "label": "实车/台架抓包验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Controller Area Network (CAN) schedulability analysis: Refuted, revisited and revised (Real-Time Systems, 2007)",
+        "url": "https://openalex.org/W2119167559",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：控制器区域网络 (CAN)",
+        "url": "https://zh.wikipedia.org/wiki/%E6%8E%A7%E5%88%B6%E5%99%A8%E5%8D%80%E5%9F%9F%E7%B6%B2%E8%B7%AF",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽车电子与 CAN 协议",
+        "实时系统调度理论",
+        "Python/C++ 或 CANoe"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "RTA 解析与软件仿真普通电脑即可；实测需低成本 USB-CAN 接口卡",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE TII",
+        "Real-Time Systems",
+        "IEEE TITS"
+      ]
+    }
+  },
+  "ve-11-1-2": {
+    "nodeId": "ve-11-1-2",
+    "title": "传感数据同步",
+    "englishTitle": "In-Vehicle Sensor Data Synchronization",
+    "breadcrumb": [
+      "车辆工程",
+      "车载电子",
+      "车内网络"
+    ],
+    "analogy": "时速 120 公里时，仅 30 毫秒时钟没对齐车就蹿出整整 1 米，雷达和相机融合就会重影错位。车载以太网的 gPTP 像广播微秒级主时钟，抵消链路延迟，把全车传感器的表校准到亚微秒级。",
+    "workflow": {
+      "input": "域控制器与多传感器车载以太网拓扑、链路延迟、晶振频偏与 PPS 脉冲信号",
+      "action": "建模或仿真 gPTP 同步报文（Sync/Pdelay）交互过程，分析同步周期、温度晶振漂移与交换机驻留时间对主从时钟偏差的影响，并联合标定软件/硬件时间戳偏移",
+      "output": "主从时钟偏差（Offset）时间历程、最大亚微秒抖动边界与融合投影对齐误差"
+    },
+    "researchStyle": [
+      {
+        "label": "时钟同步协议与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "嵌入式/Linux PTP 配置",
+        "percentage": 35
+      },
+      {
+        "label": "示波器/多传感器实测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Composite CAN XL-Ethernet Networks for Next-Gen Automotive Systems (IEEE WFCS, 2023)",
+        "url": "https://arxiv.org/abs/2306.09498",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Precision Time Protocol (PTP)",
+        "url": "https://en.wikipedia.org/wiki/Precision_Time_Protocol",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与车载以太网",
+        "时钟同步（PTP/gPTP）基础",
+        "Linux/C++ 或 OMNeT++"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "协议仿真普通电脑即可；纳秒级实测需支持硬件时间戳的网卡与示波器",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE TII",
+        "IEEE TITS",
+        "IEEE Communications Standards Magazine"
+      ]
+    }
+  },
+  "ve-11-2-1": {
+    "nodeId": "ve-11-2-1",
+    "title": "仪表信息层级",
+    "englishTitle": "Instrument Cluster Information Hierarchy",
+    "breadcrumb": [
+      "车辆工程",
+      "车载电子",
+      "人机交互"
+    ],
+    "analogy": "高速开车时低头看一眼超过两秒，车就盲开了六十多米；如今智能座舱动辄塞进三块大屏，如果把紧急预警、车速、智驾状态和歌单图标堆成一锅粥，司机的眼睛就会迷路。信息层级研究靠眼动仪追踪注视轨迹，把最要命的信号摆在第一眼、最不急的藏进二级菜单。",
+    "workflow": {
+      "input": "多套数字仪表/HUD 界面原型、驾驶任务场景与眼动仪/驾驶模拟器受试者数据",
+      "action": "设计双任务模拟驾驶实验，采集首次注视时间、单次平均注视时长（<2s 准则）、视觉搜索路径与任务正确率，结合 NASA-TLX 主观负荷做方差分析",
+      "output": "眼动热力图与扫视路径、各信息层级视觉分心指标对比及界面排版设计规范"
+    },
+    "researchStyle": [
+      {
+        "label": "人因实验设计与执行",
+        "percentage": 40
+      },
+      {
+        "label": "眼动与统计数据分析",
+        "percentage": 35
+      },
+      {
+        "label": "HMI 原型迭代设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Perceived Visual Complexity and Visual Search Performance of Automotive Instrument Cluster (IJHCI, 2015)",
+        "url": "https://openalex.org/W2177155182",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Dashboard",
+        "url": "https://en.wikipedia.org/wiki/Dashboard",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "人机交互与人因工程",
+        "实验心理学与统计（ANOVA）",
+        "Figma/CARLA/SPSS/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "原型与数据分析普通电脑即可；人因采数需驾驶模拟器与桌面/眼镜式眼动仪",
+      "topVenues": [
+        "Applied Ergonomics",
+        "Int. J. Hum.-Comput. Stud.",
+        "Transportation Research Part F",
+        "ACM AutomotiveUI"
+      ]
+    }
+  },
+  "ve-11-2-2": {
+    "nodeId": "ve-11-2-2",
+    "title": "语音交互负担",
+    "englishTitle": "In-Vehicle Voice Interaction Cognitive Load",
+    "breadcrumb": [
+      "车辆工程",
+      "车载电子",
+      "人机交互"
+    ],
+    "analogy": "很多人以为语音助手绝对安全，其实不然——系统听错反复纠正或一口气播报长菜单时，眼睛虽盯着路面，大脑却被严重占用。这方向量化对话轮数和响应延迟对驾驶反应时间的隐形拖累。",
+    "workflow": {
+      "input": "多级复杂度语音交互脚本（含误识别/延迟）、驾驶模拟器车辆轨迹与主观量表",
+      "action": "招募被试在主驾驶任务下并行完成语音操作，同步记录任务完成率、车道保持标准差（SDLP）、周边检测反应时（DRT）及 NASA-TLX/SUS 评分",
+      "output": "认知负荷统计对比箱线图、安全反应时延迟量与低负担对话轮次上限建议"
+    },
+    "researchStyle": [
+      {
+        "label": "模拟器人因受试者实验",
+        "percentage": 45
+      },
+      {
+        "label": "认知指标与统计检验",
+        "percentage": 35
+      },
+      {
+        "label": "对话策略与交互优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scenario-Based Dual-Layer Risk Evaluation for In-Vehicle LLM Voice Assistant Responses (IEEE Access, 2026)",
+        "url": "https://openalex.org/W7221865791",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: NASA-TLX",
+        "url": "https://en.wikipedia.org/wiki/NASA-TLX",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "人因工程与认知负荷理论",
+        "数理统计（非参数/方差检验）",
+        "Python/R/SPSS"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可基于方向盘套件与开源仿真器（CARLA）搭建低成本语音分心实验台",
+      "topVenues": [
+        "Transportation Research Part F",
+        "Accident Analysis & Prevention",
+        "Human Factors",
+        "ACM AutomotiveUI"
+      ]
+    }
+  },
+  "ve-12-1-1": {
+    "nodeId": "ve-12-1-1",
+    "title": "车内异响定位",
+    "englishTitle": "Interior Noise Localization and TPA",
+    "breadcrumb": [
+      "车辆工程",
+      "整车试验与评价",
+      "振动噪声"
+    ],
+    "analogy": "电动车没了发动机轰鸣，一点嗡嗡声就格外刺耳；声音经悬置和副车架七拐八绕才传到人耳。传递路径分析像查案画流向图，先用阶次跟踪锁定转速，再算清哪条路径贡献了最多噪声分贝。",
+    "workflow": {
+      "input": "升速工况车内双耳麦克风声压、悬置主被动端三向加速度及测得的声学传递函数（NTF）",
+      "action": "用矩阵求逆法或工况传递路径分析（OTPA）反求各悬置接口载荷，乘以对应 NTF 分解出每条路径的幅值与相位矢量贡献，绘制彩图与合成验证",
+      "output": "阶次跟踪切片图、各传递路径贡献量矢量图及悬置降噪优先整改排序"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与 TPA 算法",
+        "percentage": 40
+      },
+      {
+        "label": "NVH 台架/实车测试",
+        "percentage": 35
+      },
+      {
+        "label": "声学/结构贡献诊断",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Order Tracking for Automotive NVH Analysis: Methods and a Numerical Comparison (2026)",
+        "url": "https://openalex.org/W7249432849",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：噪音、振动及声振粗糙度 (NVH)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%99%AA%E9%9F%B3%E3%80%81%E6%8C%AF%E5%8B%95%E5%8F%8A%E8%81%B2%E6%8C%AF%E7%B2%97%E7%B3%99%E5%BA%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动与声学基础",
+        "数字信号处理（阶次/FFT）",
+        "MATLAB/LMS Test.Lab/HEAD"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "TPA 算法开发普通电脑即可；实测需多通道数采仪、加速度计与人工头",
+      "topVenues": [
+        "Applied Acoustics",
+        "Mechanical Systems and Signal Processing",
+        "Journal of Sound and Vibration",
+        "Noise Control Engineering Journal"
+      ]
+    }
+  },
+  "ve-12-1-2": {
+    "nodeId": "ve-12-1-2",
+    "title": "风噪来源分析",
+    "englishTitle": "Automotive Aeroacoustic Wind Noise Analysis",
+    "breadcrumb": [
+      "车辆工程",
+      "整车试验与评价",
+      "振动噪声"
+    ],
+    "analogy": "时速破百后，气流撞过 A 柱和后视镜卷起的“小龙卷风”持续拍打前侧窗玻璃，把轰鸣透进耳朵。需把表面压力拆成流体动力对流和声学脉动，才能找准修型后视镜降噪的发力点。",
+    "workflow": {
+      "input": "整车/简化模型（DrivAer）外部 CAD、高速来流风速与侧偏角、侧窗表面网格",
+      "action": "采用大涡模拟（LES）或分离涡模拟（DES）瞬态 CFD 捕捉 A 柱与后视镜尾涡，经波数-频率分解分离流体动力与声学压力脉动并耦合计算车内声压级",
+      "output": "涡结构（Q 准则）可视化、侧窗表面压力声谱云图与风噪降噪外形改进"
+    },
+    "researchStyle": [
+      {
+        "label": "瞬态气动声学 CFD",
+        "percentage": 55
+      },
+      {
+        "label": "波数-频率声谱分析",
+        "percentage": 25
+      },
+      {
+        "label": "气动声学风洞对标",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Wind Noise Caused by the Side-Mirror and A-Pillar of a Generic Vehicle Model (AIAA/CEAS, 2012)",
+        "url": "https://openalex.org/W2325819417",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Aeroacoustics",
+        "url": "https://en.wikipedia.org/wiki/Aeroacoustics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学与气动声学",
+        "CFD（LES/DES 瞬态模拟）",
+        "STAR-CCM+/Fluent/PowerFLOW"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "整车级 LES/DES 气动声学网格常超五千万，需依托高性能超算集群",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Applied Acoustics",
+        "J. Wind Eng. Ind. Aerodyn.",
+        "Physics of Fluids"
+      ]
+    }
+  },
+  "ve-12-2-1": {
+    "nodeId": "ve-12-2-1",
+    "title": "道路载荷谱压缩",
+    "englishTitle": "Road Load Data (RLDA) Compression",
+    "breadcrumb": [
+      "车辆工程",
+      "整车试验与评价",
+      "耐久与能耗"
+    ],
+    "analogy": "验证一辆车跑 30 万公里会不会散架，真去路试得花好几年；其实日常路面超八成都是几乎不伤筋骨的小颠簸。按等伪损伤原则剪掉平淡段、保留大坑冲击循环，就能把几年路试浓缩进几周台架。",
+    "workflow": {
+      "input": "多通道六分力轮心载荷谱（RLDA）原始时域信号、参考 S-N 斜率与目标损伤保留率",
+      "action": "去除毛刺与零漂，滑窗分段计算各通道雨流计数伪损伤与同步贡献，剔除低于损伤阈值的冗余小幅段并用相位对齐平滑拼接，校验多通道相关性",
+      "output": "压缩前后时间缩短率、各通道伪损伤保留比（如 ≥95%）与 PSD 谱对比"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与雨流损伤",
+        "percentage": 45
+      },
+      {
+        "label": "多通道压缩算法开发",
+        "percentage": 35
+      },
+      {
+        "label": "台架加速迭代验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Load Analysis and Test Bench Load Spectrum Generation for Electric Drive Systems (WEVJ, 2025)",
+        "url": "https://openalex.org/W4413480863",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Fatigue (material)",
+        "url": "https://en.wikipedia.org/wiki/Fatigue_(material)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械疲劳与雨流计数",
+        "数字信号处理（滤波/PSD）",
+        "MATLAB/Python 或 nCode"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数十通道 GB 级载荷谱处理普通 16GB–32GB 内存电脑即可高效完成",
+      "topVenues": [
+        "Int. J. Fatigue",
+        "Proc. IMechE Part D",
+        "Mechanical Systems and Signal Processing",
+        "Fatigue Fract. Eng. Mater. Struct."
+      ]
+    }
+  },
+  "ve-12-2-2": {
+    "nodeId": "ve-12-2-2",
+    "title": "实际能耗偏差",
+    "englishTitle": "Real-World vs. Type-Approval Energy Consumption Gap",
+    "breadcrumb": [
+      "车辆工程",
+      "整车试验与评价",
+      "耐久与能耗"
+    ],
+    "analogy": "官方贴窗油耗电耗往往光鲜亮丽，车主实际开却常高出两三成——因为实验室没有激进脚法、空调、顶风坡道和寒冬堵车。用大规模网联车轨迹做统计归因，能把每一分真实偏差算得明明白白。",
+    "workflow": {
+      "input": "大规模真实道路行程数据（车速/坡度/SOC/环境温度/空调）与 WLTC/CLTC 标称值",
+      "action": "剔除异常行程并提取相对正加速度（RPA）等驾驶风格特征，构建物理修正模型或 XGBoost+SHAP 归因框架量化温度、拥堵、坡度与脚法的独立贡献",
+      "output": "实测与官方能耗偏差率分布、各影响因素定量贡献瀑布图与个性化能耗预测"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模行车数据分析",
+        "percentage": 45
+      },
+      {
+        "label": "统计回归与可解释 ML",
+        "percentage": 35
+      },
+      {
+        "label": "工况构建与实车对标",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analysis of the main factors influencing the energy consumption of electric vehicles (IEEE IEMDC, 2013)",
+        "url": "https://openalex.org/W2101070889",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Assessing the Energy Consumption and Driving Range of the QUIET Project Demonstrator Vehicle (Energies, 2022)",
+        "url": "https://openalex.org/W4211216266",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与回归分析",
+        "汽车经济性基础",
+        "Python (Pandas/XGBoost/SHAP)"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "百万级行程统计与 XGBoost 训练在 16GB–32GB 内存电脑上即可完成",
+      "topVenues": [
+        "Applied Energy",
+        "Transportation Research Part D",
+        "Energy Policy",
+        "Nature Energy"
+      ]
+    }
+  }
+}

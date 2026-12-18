@@ -1,0 +1,474 @@
+{
+  "tcm-1-1-1": {
+    "nodeId": "tcm-1-1-1",
+    "title": "藏象与证候生物学基础",
+    "englishTitle": "Biological Basis of Zang-Xiang Theory and TCM Syndromes",
+    "breadcrumb": [
+      "中医学",
+      "中医基础理论与文献",
+      "经典理论与证候本质"
+    ],
+    "analogy": "中医说的“脾虚”“肾虚”“血瘀”不是指某个解剖器官坏了，而是身体整体运行偏离平衡的“状态标签”。研究者像跨语言翻译官，用代谢组、转录组和肠道菌群把这些千年经典证候翻译成现代生命科学看得懂的分子指纹图谱。",
+    "workflow": {
+      "input": "经专家规范辨证的患者队列（如脾虚/血瘀证）、对应病证结合动物模型及血液/尿液多组学样本",
+      "action": "采集代谢组、蛋白组与免疫指标，利用机器学习与生物信息学对比不同证候的差异通路，并观察经典方剂干预回调",
+      "output": "客观可量化的中医证候生物标志物组合、病证结合模型评价标准，以及体质与慢病易感性的分子解释"
+    },
+    "researchStyle": [
+      {
+        "label": "多组学与生信分析",
+        "percentage": 40
+      },
+      {
+        "label": "病证结合临床/动物实验",
+        "percentage": 40
+      },
+      {
+        "label": "中医经典理论梳理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multi-omics approaches for deciphering the complexity of traditional Chinese medicine syndromes in stroke: A systematic review (2022)",
+        "url": "https://openalex.org/W4294739484",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：臟腑",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%9F%E8%85%91",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中医基础理论与中医诊断学",
+        "分子生物学与生物化学基础",
+        "R / Python 多组学统计入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖医院临床辨证队列、质谱代谢组/测序共享平台及病证结合动物实验室",
+      "topVenues": [
+        "Phytomedicine",
+        "Journal of Ethnopharmacology",
+        "Chinese Medicine",
+        "中医杂志"
+      ]
+    }
+  },
+  "tcm-1-2-1": {
+    "nodeId": "tcm-1-2-1",
+    "title": "古籍整理与知识图谱",
+    "englishTitle": "TCM Classical Text Curation and Knowledge Graphs",
+    "breadcrumb": [
+      "中医学",
+      "中医基础理论与文献",
+      "中医医史文献与名老中医传承"
+    ],
+    "analogy": "数千年来留存的本草典籍和名老中医手写医案像一座没有目录的巨大藏书楼，珍贵经验散落在浩瀚文言文里。这个方向一边做严谨的文献校勘，一边用文本挖掘、关联规则和知识图谱，把“老中医脑子里的配伍隐性经验”织成可检索的智慧网。",
+    "workflow": {
+      "input": "历代中医古籍刻本/善本、现代名老中医真实临床医案与方剂本草典籍数据库",
+      "action": "完成古籍点校与术语标准化，运用 Apriori 关联规则、复杂网络聚类或命名实体识别构建“证-法-方-药”知识图谱",
+      "output": "校勘精良的中医古籍整理成果、结构化名老中医诊疗知识图谱与高频核心药对规律"
+    },
+    "researchStyle": [
+      {
+        "label": "文献校勘与医案标注",
+        "percentage": 45
+      },
+      {
+        "label": "数据挖掘与图谱构建",
+        "percentage": 35
+      },
+      {
+        "label": "学术思想考据与提炼",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TCMKD: From ancient wisdom to modern insights-A comprehensive platform for traditional Chinese medicine knowledge discovery (2025)",
+        "url": "https://openalex.org/W4409323707",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：本草纲目",
+        "url": "https://zh.wikipedia.org/wiki/%E6%9C%AC%E8%8D%89%E7%BA%B2%E7%9B%AE",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "医古文与中医医史文献",
+        "中医方剂学与中药学",
+        "Python / Neo4j 或中医传承计算平台"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、古籍/医案数据库权限及轻量数据挖掘工具，人文与数据结合度高",
+      "topVenues": [
+        "中医杂志",
+        "中华医史杂志",
+        "中国中医基础医学杂志",
+        "Journal of Traditional Chinese Medical Sciences"
+      ]
+    }
+  },
+  "tcm-2-1-1": {
+    "nodeId": "tcm-2-1-1",
+    "title": "循证中医药研究",
+    "englishTitle": "Evidence-Based Traditional Chinese Medicine Research",
+    "breadcrumb": [
+      "中医学",
+      "中医临床与辨证论治",
+      "优势病种临床评价"
+    ],
+    "analogy": "“中医到底有没有效、对哪类病人最有效？”不能只靠零散的个案故事回答。循证中医药用国际公认的随机双盲对照试验（RCT）和真实世界大队列，把中医药在心脑血管、肿瘤放化疗减毒等优势病种上的真实疗效和安全性摆在阳光下检验。",
+    "workflow": {
+      "input": "多中心医院入组患者、中药复方/中成药与安慰剂对照方案、临床结局指标及国际试验注册库文献",
+      "action": "遵循 CONSORT-CHM 标准实施随机对照试验或真实世界研究（RWS），严格盲法与质控，并开展系统评价与 Meta 分析",
+      "output": "可被国际权威指南采纳的高等级临床疗效证据、不良反应安全谱与优势病种诊疗共识"
+    },
+    "researchStyle": [
+      {
+        "label": "临床试验设计与执行",
+        "percentage": 45
+      },
+      {
+        "label": "医学统计与偏倚控制",
+        "percentage": 35
+      },
+      {
+        "label": "循证综述与指南制定",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "维基百科：循证医学",
+        "url": "https://zh.wikipedia.org/wiki/%E5%BE%AA%E8%AF%81%E5%8C%BB%E5%AD%A6",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Randomized controlled trial",
+        "url": "https://en.wikipedia.org/wiki/Randomized_controlled_trial",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中医内科学与临床辨证",
+        "临床流行病学与循证医学",
+        "R / SAS / Stata 统计分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "系统评价与数据库分析普通电脑即可；多中心 RCT 依赖中医院临床研究网络与监查体系",
+      "topVenues": [
+        "JAMA",
+        "Annals of Internal Medicine",
+        "BMJ",
+        "中医杂志"
+      ]
+    }
+  },
+  "tcm-2-1-2": {
+    "nodeId": "tcm-2-1-2",
+    "title": "治未病与康复调理",
+    "englishTitle": "Preventive Medicine (Zhiweibing) and TCM Rehabilitation",
+    "breadcrumb": [
+      "中医学",
+      "中医临床与辨证论治",
+      "优势病种临床评价"
+    ],
+    "analogy": "《黄帝内经》讲“不治已病治未病”，就像不等房子着火才找消防车，而是在体检指标刚亮黄灯、整天容易疲劳失眠的亚健康阶段，先辨清你的体质偏颇，再用食疗药膳、八段锦功法和中药综合调理把身体拉回正轨。",
+    "workflow": {
+      "input": "社区体检与亚健康人群中医体质辨识量表、代谢综合征生化指标、传统功法及综合调理干预方案",
+      "action": "开展前瞻性健康管理队列或社区随机对照试验，对比不同体质人群在功法、食疗与中药调理前后的代谢与生活质量变化",
+      "output": "面向不同体质的标准化“治未病”干预处方、慢病康复评估体系及可推广的社区健康管理模式"
+    },
+    "researchStyle": [
+      {
+        "label": "社区队列与干预随访",
+        "percentage": 45
+      },
+      {
+        "label": "体质与生活方式评估",
+        "percentage": 35
+      },
+      {
+        "label": "生理指标与统计分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Clinical research linking Traditional Chinese Medicine constitution types with diseases: a literature review of 1639 observational studies (2020)",
+        "url": "https://openalex.org/W3048118229",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：黄帝内经",
+        "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B8%9D%E5%86%85%E7%BB%8F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中医养生康复学与体质学说",
+        "预防医学与健康管理基础",
+        "问卷调查与医学统计学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "数据分析仅需普通电脑，依托中医院治未病中心或社区卫生服务中心即可开展人群随访",
+      "topVenues": [
+        "Journal of Traditional Chinese Medicine",
+        "Complementary Therapies in Medicine",
+        "中华中医药杂志",
+        "北京中医药大学学报"
+      ]
+    }
+  },
+  "tcm-3-1-1": {
+    "nodeId": "tcm-3-1-1",
+    "title": "经络穴位与神经免疫",
+    "englishTitle": "Meridians, Acupoints, and Neuroimmune Mechanisms",
+    "breadcrumb": [
+      "中医学",
+      "针灸推拿与外治法",
+      "针灸作用机制研究"
+    ],
+    "analogy": "往小腿上的“足三里”扎一根细针，为什么能缓解全身的剧烈炎症或远处的疼痛？现代神经科学发现，针刺其实精准拨动了特定皮肤筋膜下的感觉神经末梢，一路沿着脊髓和迷走神经触发大脑释放镇痛与抗炎指令。",
+    "workflow": {
+      "input": "疼痛/脓毒症/抑郁动物模型或健康/患病受试者、电针刺激参数、功能磁共振（fMRI）及神经示踪工具",
+      "action": "在动物上结合光/化学遗传学操控特定神经元验证电针通路，在人体上用 fMRI 观测针刺真假穴位时的脑区激活差异",
+      "output": "揭示针刺镇痛与调节免疫的精确外周-中枢神经环路机制，解答穴位特异性与刺激强度的科学原理"
+    },
+    "researchStyle": [
+      {
+        "label": "神经生物与动物实验",
+        "percentage": 45
+      },
+      {
+        "label": "人体脑影像与生理记录",
+        "percentage": 30
+      },
+      {
+        "label": "电针参数与机制分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A neuroanatomical basis for electroacupuncture to drive the vagal–adrenal axis (2021)",
+        "url": "https://openalex.org/W3205496902",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：针灸",
+        "url": "https://zh.wikipedia.org/wiki/%E9%92%88%E7%81%B8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "经络腧穴学与实验针灸学",
+        "神经生物学与免疫学基础",
+        "动物实验或 fMRI 数据分析基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖 SPF 动物房、电针仪、光遗传/钙成像或医院 3.0T fMRI 脑成像平台",
+      "topVenues": [
+        "Nature",
+        "Neuron",
+        "Acupuncture in Medicine",
+        "针刺研究"
+      ]
+    }
+  },
+  "tcm-3-1-2": {
+    "nodeId": "tcm-3-1-2",
+    "title": "针灸临床规范化",
+    "englishTitle": "Clinical Standardization of Acupuncture and Tuina",
+    "breadcrumb": [
+      "中医学",
+      "针灸推拿与外治法",
+      "针灸作用机制研究"
+    ],
+    "analogy": "老师傅扎针讲求“手下得气”，推拿讲究“持久有力柔和”，但如果不把进针深度、留针时间、按压力度和频率量清楚，不同医生做出来的效果就差一大截。这个方向用临床试验和力学传感器，把名师的“手感”变成人人可复制的标准操作。",
+    "workflow": {
+      "input": "失眠/面瘫/中风后遗症患者队列、不同选穴配伍与针刺手法方案，以及柔性压力/三维动作捕捉数据",
+      "action": "设计多臂或假针刺对照临床试验优化处方参数，并借助测力平台量化推拿滚法/按揉法的力学波形特征",
+      "output": "循证优化的针灸优势病种诊疗规范、选穴配伍共识及推拿手法生物力学教学与考核标准"
+    },
+    "researchStyle": [
+      {
+        "label": "针灸临床对照试验",
+        "percentage": 45
+      },
+      {
+        "label": "手法生物力学量化",
+        "percentage": 30
+      },
+      {
+        "label": "文献标准与统计分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Acupuncture for post-stroke depression: a systematic review and network meta-analysis (2023)",
+        "url": "https://openalex.org/W4368364151",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：推拿",
+        "url": "https://zh.wikipedia.org/wiki/%E6%8E%A8%E6%8B%BF",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "针灸治疗学与推拿学",
+        "临床研究设计（STRICTA 规范）",
+        "医学统计学与基础信号处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "临床试验依托针灸推拿科室；手法量化需便携式压力传感器阵列或测力台",
+      "topVenues": [
+        "Annals of Internal Medicine",
+        "JAMA Internal Medicine",
+        "Acupuncture in Medicine",
+        "中国针灸"
+      ]
+    }
+  },
+  "tcm-4-1-1": {
+    "nodeId": "tcm-4-1-1",
+    "title": "复方药效物质基础",
+    "englishTitle": "Pharmacodynamic Material Basis of TCM Formulas",
+    "breadcrumb": [
+      "中医学",
+      "方剂现代化与智慧中医",
+      "中药方剂配伍与网络药理学"
+    ],
+    "analogy": "一碗中药汤剂里混着几百上千种化学分子，但真正起效的往往是其中一部分被吸收入血、或经肠道菌群“二次加工”后的活性成分。研究者先像侦探一样筛出入血分子，再拆解“君臣佐使”配伍如何联手增效、互相解毒。",
+    "workflow": {
+      "input": "经典名方水煎液、给药后动物含药血清/组织样本、肠道菌群培养液及疾病靶点网络",
+      "action": "用高分辨液质联用（UPLC-Q-TOF-MS）鉴定入血原型与代谢成分，结合网络药理学预测与单体/组分敲除实验验证配伍机制",
+      "output": "明确的复方核心药效物质清单、配伍减毒增效分子机制及支撑中药创新药研发的质量标志物（Q-marker）"
+    },
+    "researchStyle": [
+      {
+        "label": "成分分离与质谱鉴定",
+        "percentage": 40
+      },
+      {
+        "label": "药理活性与机制验证",
+        "percentage": 40
+      },
+      {
+        "label": "网络药理与菌群分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Network Pharmacology Databases for Traditional Chinese Medicine: Review and Assessment (2019)",
+        "url": "https://openalex.org/W2917075888",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：方剂学",
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%89%82%E5%AD%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中药化学与方剂学",
+        "分析化学与药理学基础",
+        "生信/网络药理与质谱解析基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖高分辨液质联用仪（LC-MS）、制备液相及配套细胞/动物药理验证实验室",
+      "topVenues": [
+        "Journal of Ethnopharmacology",
+        "Phytomedicine",
+        "Acta Pharmaceutica Sinica B",
+        "中草药"
+      ]
+    }
+  },
+  "tcm-4-2-1": {
+    "nodeId": "tcm-4-2-1",
+    "title": "中医智能装备",
+    "englishTitle": "Intelligent TCM Diagnostic Equipment and AI",
+    "breadcrumb": [
+      "中医学",
+      "方剂现代化与智慧中医",
+      "中医四诊客观化与 AI 辅诊"
+    ],
+    "analogy": "传统“望闻问切”高度依赖医生的双眼、耳朵和指尖，换个灯光或换位医生，对“舌苔厚腻”“脉象弦滑”的判断就可能出现偏差。中医智能装备把高清舌面相机、柔性阵列脉诊传感器和医疗大模型连起来，让四诊信息变得像心电图一样客观可测。",
+    "workflow": {
+      "input": "标准光源采集的舌象/面象图像、多通道压力脉象波形、语音与问诊文本及名医标注的证候标签",
+      "action": "设计色彩校正与信号去噪管线，训练计算机视觉、时序分类或中医大语言模型，并在独立临床人群上评估辨证一致性",
+      "output": "便携式四诊客观化采集样机、高准确率舌脉特征识别算法及可解释的中医辅助辨证决策系统"
+    },
+    "researchStyle": [
+      {
+        "label": "视觉/信号与 AI 建模",
+        "percentage": 45
+      },
+      {
+        "label": "临床采集与专家标注",
+        "percentage": 35
+      },
+      {
+        "label": "传感器与装备原型研发",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TCM-KLLaMA: Intelligent generation model for Traditional Chinese Medicine Prescriptions based on knowledge graph and large language model (2025)",
+        "url": "https://openalex.org/W4408250731",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：舌诊",
+        "url": "https://zh.wikipedia.org/wiki/%E8%88%8C%E8%AF%8A",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中医诊断学基础",
+        "Python 与深度学习/信号处理",
+        "基础传感器或医学图像采集常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖标准舌诊仪/脉诊仪硬件、医院多中心四诊标注数据集及单/多卡 GPU 训练服务器",
+      "topVenues": [
+        "Computers in Biology and Medicine",
+        "Artificial Intelligence in Medicine",
+        "IEEE JBHI",
+        "世界科学技术-中医药现代化"
+      ]
+    }
+  }
+}

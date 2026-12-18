@@ -1,0 +1,474 @@
+{
+  "acct-1-1-1": {
+    "nodeId": "acct-1-1-1",
+    "title": "财务报告与资本市场",
+    "englishTitle": "Financial Reporting and Capital Markets",
+    "breadcrumb": [
+      "会计学",
+      "财务会计与信息披露",
+      "会计准则与盈余质量"
+    ],
+    "analogy": "财务报表是上市公司递给投资者的“体检报告”，但有些业绩不好看的老板会动歪脑筋：提前把明年的收入算到今年，甚至直接砍掉研发费用来美化利润（盈余管理）。财务会计研究专门像“读心术和验钞机”，检验新会计准则的真实后果，并用模型在暴雷前揪出财务造假。",
+    "workflow": {
+      "input": "CSMAR/Compustat 上市公司资产负债表/利润表/现金流量表、股价收益及证监会财务舞弊处罚公告",
+      "action": "测算修正琼斯模型（应计盈余管理）与真实盈余管理指标，结合新准则实施做双重差分，或训练机器学习模型预警舞弊",
+      "output": "揭示会计准则变更经济后果、资本市场信息定价效率或高精度财务舞弊识别的实证会计论文"
+    },
+    "researchStyle": [
+      {
+        "label": "大样本档案计量实证",
+        "percentage": 55
+      },
+      {
+        "label": "会计准则与制度推导",
+        "percentage": 25
+      },
+      {
+        "label": "财务舞弊/指标构建",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The effect of IFRS 15 mandatory adoption on earnings management: Evidence from firms listed on the STOXX Europe 600 Index (2025)",
+        "url": "https://openalex.org/W4412640363",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Earnings management",
+        "url": "https://en.wikipedia.org/wiki/Earnings_management",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中高级财务会计",
+        "计量经济学与实证会计基础",
+        "Stata / Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 CSMAR、Wind、CNRDS 等上市公司财务数据库权限",
+      "topVenues": [
+        "Journal of Accounting Research",
+        "Journal of Accounting and Economics",
+        "The Accounting Review",
+        "会计研究"
+      ]
+    }
+  },
+  "acct-1-2-1": {
+    "nodeId": "acct-1-2-1",
+    "title": "年报文本挖掘",
+    "englishTitle": "Textual Analysis of Corporate Disclosures",
+    "breadcrumb": [
+      "会计学",
+      "财务会计与信息披露",
+      "非财务信息与文本分析"
+    ],
+    "analogy": "一份动辄两百页的上市公司年报里，超过八成篇幅不是冰冷的数字，而是密密麻麻的文字。当公司业绩走下坡路时，管理层往往悄悄把报告写得更长、更晦涩、多用积极套话来“雾里看花”。年报文本挖掘用自然语言处理和大模型逐字扫描，听出字里行间的弦外之音与隐藏风险。",
+    "workflow": {
+      "input": "上市公司历年年报（MD&A）、关键审计事项（KAM）、招股书、业绩说明会问答及交易所问询函全文",
+      "action": "运用 Python 进行文本解析清洗、中文情感词典（如 Loughran-McDonald 本土化）或大模型抽取语调/可读性/相似度，再做计量检验",
+      "output": "衡量信息披露质量、管理层前瞻性语调或关键审计事项信息含量的新型文本指标与资本市场实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "NLP 文本解析与指标构建",
+        "percentage": 45
+      },
+      {
+        "label": "面板计量与市场检验",
+        "percentage": 35
+      },
+      {
+        "label": "披露语境与样本核验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ISA 701: Key Audit Matters - An exploration of the rationale and possible unintended consequences in a South African (2017)",
+        "url": "https://openalex.org/W2790506059",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Financial statement analysis",
+        "url": "https://en.wikipedia.org/wiki/Financial_statement_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "财务会计与财务报告分析",
+        "Python 文本处理与基础 NLP",
+        "Stata 面板回归与因果推断"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "词典法与 TF-IDF 普通电脑即可；若对全市场数万份年报做大模型微调或推理需单卡 GPU",
+      "topVenues": [
+        "Journal of Accounting Research",
+        "The Accounting Review",
+        "Journal of Finance",
+        "会计研究"
+      ]
+    }
+  },
+  "acct-2-1-1": {
+    "nodeId": "acct-2-1-1",
+    "title": "独立审计实证",
+    "englishTitle": "Empirical Auditing and Audit Quality",
+    "breadcrumb": [
+      "会计学",
+      "审计学与内部控制",
+      "审计质量与事务所治理"
+    ],
+    "analogy": "外部审计师是资本市场的“看门人”，负责核查上市公司报表的真伪。但现实中存在一个天然悖论：审计师的工资是由被检查的公司自己掏钱付的！审计实证研究盯着签字会计师的个人背景、异常高的审计费用和换所行为，检验“看门人”何时尽职尽责、何时会向金主妥协。",
+    "workflow": {
+      "input": "上市公司审计报告意见、审计收费、会计师事务所及签字注册会计师个人履历、财务重述与监管处罚数据",
+      "action": "构建审计师行业专长、异常审计费用与关系网络变量，利用固定效应与准自然实验（如轮换制、监管约谈）检验审计质量",
+      "output": "揭示审计师个人特征、事务所治理结构或监管威慑对审计独立性与质量影响的实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "审计档案计量实证",
+        "percentage": 55
+      },
+      {
+        "label": "监管制度与机制分析",
+        "percentage": 25
+      },
+      {
+        "label": "签字师与事务所数据整理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Audit Quality, Institutional Environments, and Earnings Management: An Empirical Analysis of New Listings (2023)",
+        "url": "https://openalex.org/W4380628749",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Financial audit",
+        "url": "https://en.wikipedia.org/wiki/Financial_audit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "审计学原理与财务会计",
+        "计量经济学与实证研究方法",
+        "Stata / Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 CSMAR/Audit Analytics 等公开审计数据库权限",
+      "topVenues": [
+        "The Accounting Review",
+        "Contemporary Accounting Research",
+        "Auditing: A Journal of Practice & Theory",
+        "审计研究"
+      ]
+    }
+  },
+  "acct-2-2-1": {
+    "nodeId": "acct-2-2-1",
+    "title": "内控有效性",
+    "englishTitle": "Internal Control Effectiveness and Continuous Auditing",
+    "breadcrumb": [
+      "会计学",
+      "审计学与内部控制",
+      "内部控制与风险管理"
+    ],
+    "analogy": "如果把外部审计比作年底一次的“大扫除体检”，内部控制就是企业平时天天运转的“免疫系统”——谁能批大额转账、公章怎么双人保管、采购怎么防回扣。研究者检验一旦公司自曝“内控重大缺陷”市场会怎么惩罚它，也探索如何用大数据持续审计实现 24 小时实时抓异常。",
+    "workflow": {
+      "input": "企业内部控制评价报告、内控缺陷披露详情、迪博内控指数、风险管理案例及持续审计模拟交易日志",
+      "action": "通过事件研究法与面板回归检验内控缺陷的治理与市场后果，并结合大数据异常检测/流程挖掘设计持续审计框架",
+      "output": "评估内部控制建设对抑制舞弊与降低融资成本的实证证据，或面向数智化企业的持续审计预警方案"
+    },
+    "researchStyle": [
+      {
+        "label": "内控实证与面板回归",
+        "percentage": 45
+      },
+      {
+        "label": "风险管理与案例分析",
+        "percentage": 30
+      },
+      {
+        "label": "大数据持续审计设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Internet Related Technologies in the auditing profession: A WOS bibliometric review of the past three decades and conceptual structure mapping (2022)",
+        "url": "https://openalex.org/W4283755085",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Internal control",
+        "url": "https://en.wikipedia.org/wiki/Internal_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内部控制与风险管理",
+        "审计学与公司治理",
+        "Stata / Python 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、迪博/CSMAR 内控数据库及公开上市公司风控披露文件",
+      "topVenues": [
+        "The Accounting Review",
+        "Accounting Horizons",
+        "会计研究",
+        "审计研究"
+      ]
+    }
+  },
+  "acct-3-1-1": {
+    "nodeId": "acct-3-1-1",
+    "title": "企业内部决策",
+    "englishTitle": "Management Accounting and Internal Decision-Making",
+    "breadcrumb": [
+      "会计学",
+      "管理会计与公司治理",
+      "成本管理与绩效评价"
+    ],
+    "analogy": "财务会计是写给外面投资人看的，管理会计则是给公司 CEO 掌舵用的“仪表盘”。为什么销量暴涨 10% 时成本跟着涨 9%，销量暴跌 10% 时成本却只降 5%（成本粘性）？怎么设计高管股权激励才能让他专心搞十年研发、而不是只顾着刷高本季度利润？这正是管理会计的魅力所在。",
+    "workflow": {
+      "input": "上市公司成本费用与研发投入面板、高管薪酬与股权激励方案、企业预算实地调研数据或行为经济学实验样本",
+      "action": "运用 Anderson 成本粘性回归模型、面板计量、深度实地案例或受控实验，检验绩效考核与预算制度对管理者行为的激励效果",
+      "output": "揭示成本粘性成因、最优股权激励契约设计或“业财融合”落地路径的实证/案例/实验论文"
+    },
+    "researchStyle": [
+      {
+        "label": "档案实证与计量分析",
+        "percentage": 45
+      },
+      {
+        "label": "实地案例调研与访谈",
+        "percentage": 30
+      },
+      {
+        "label": "行为实验与激励建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Political uncertainty and cost stickiness: evidence from prefecture-city official turnover in China (2022)",
+        "url": "https://openalex.org/W3209131919",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Management accounting",
+        "url": "https://en.wikipedia.org/wiki/Management_accounting",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "管理会计与成本会计",
+        "微观经济学与计量经济学",
+        "Stata / R 或质性案例分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、上市公司数据库或合作企业实地访谈调研渠道",
+      "topVenues": [
+        "Accounting, Organizations and Society",
+        "Journal of Management Accounting Research",
+        "Management Science",
+        "会计研究"
+      ]
+    }
+  },
+  "acct-3-2-1": {
+    "nodeId": "acct-3-2-1",
+    "title": "税收筹划与政策效应",
+    "englishTitle": "Tax Planning and Tax Policy Effects",
+    "breadcrumb": [
+      "会计学",
+      "管理会计与公司治理",
+      "税务会计与财税政策"
+    ],
+    "analogy": "国家出台“研发费用加计扣除”帮企业少交税，企业拿到省下的钱是真的拿去攻克核心技术了，还是顺手把普通办公费包装成研发费骗补贴？当税务局上线“金税四期”用大数据盯住每一张发票后，企业的激进避税空间缩小了多少？税务会计研究专门追踪政策与企业之间的精明博弈。",
+    "workflow": {
+      "input": "上市公司实际税率（ETR）、会税差异（BTD）、研发支出与发明专利质量数据，以及“金税工程”分省上线与税改名单",
+      "action": "以税收优惠扩围或金税三/四期试点为准自然实验，运行交错双重差分与三重差分（DDD）识别实质性创新与避税抑制效应",
+      "output": "评估减税降费激励真伪、税收征管数字化治理效能及企业合规税收筹划边界的实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "税改准实验因果计量",
+        "percentage": 55
+      },
+      {
+        "label": "会税差异与避税指标",
+        "percentage": 25
+      },
+      {
+        "label": "税法条款与制度剖析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Does advancing tax incentives enhance innovation efficiency? Evidence from China (2026)",
+        "url": "https://openalex.org/W7222794087",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tax avoidance",
+        "url": "https://en.wikipedia.org/wiki/Tax_avoidance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "税法与税务会计",
+        "财政学与计量经济学",
+        "Stata / Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及上市公司财报数据库、国家专利库与公开财税法规文件",
+      "topVenues": [
+        "Journal of the American Taxation Association",
+        "National Tax Journal",
+        "Journal of Accounting Research",
+        "会计研究"
+      ]
+    }
+  },
+  "acct-4-1-1": {
+    "nodeId": "acct-4-1-1",
+    "title": "前沿会计核算",
+    "englishTitle": "ESG Reporting and Data Asset Accounting",
+    "breadcrumb": [
+      "会计学",
+      "ESG 报告与智能财务",
+      "可持续发展与数据资产入表"
+    ],
+    "analogy": "几百年来资产负债表只认厂房、机器和现金，如今互联网大厂最值钱的海量数据和企业承诺的“碳中和”却在账面上长期隐身。随着“数据资产入表”新规和国际 ISSB 可持续披露准则落地，会计学者正忙着解决两大世纪难题：数据怎么确权估值进账本？ESG 报告怎么防注水、谁来鉴证？",
+    "workflow": {
+      "input": "财政部数据资源暂行规定、ISSB/S1/S2 准则草案、首批“数据资产入表”上市公司财报及 ESG 第三方鉴证报告",
+      "action": "开展规范会计理论推演、跨国准则比较、典型入表企业深度案例剖析，并结合早期入表样本检验资本市场估值反应",
+      "output": "数据资源确认/计量/摊销会计处理方案、ESG 披露质量与鉴证标准建议及前沿准则经济后果实证"
+    },
+    "researchStyle": [
+      {
+        "label": "准则规范与概念框架分析",
+        "percentage": 40
+      },
+      {
+        "label": "典型入表与 ESG 案例",
+        "percentage": 35
+      },
+      {
+        "label": "市场反应早期实证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sustainability reporting",
+        "url": "https://en.wikipedia.org/wiki/Sustainability_reporting",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：International Sustainability Standards Board",
+        "url": "https://en.wikipedia.org/wiki/International_Sustainability_Standards_Board",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中高级财务会计与资产评估",
+        "国际会计准则与 ESG 基础",
+        "基础案例研究与计量方法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、ISSB/财政部公开准则文件及上市公司最新季报/年报与 ESG 报告",
+      "topVenues": [
+        "Journal of Accounting Research",
+        "Review of Accounting Studies",
+        "会计研究",
+        "南开管理评论"
+      ]
+    }
+  },
+  "acct-4-2-1": {
+    "nodeId": "acct-4-2-1",
+    "title": "数智化转型",
+    "englishTitle": "Intelligent Finance and Accounting Digitalization",
+    "breadcrumb": [
+      "会计学",
+      "ESG 报告与智能财务",
+      "智能财务与会计数字化"
+    ],
+    "analogy": "过去会计每天忙着贴发票、录凭证、对账单，像在手工算盘时代重复劳动；现在财务机器人（RPA）、大语言模型和区块链电子发票接管了这些繁琐活儿，让财务共享中心（FSSC）秒级完成全球对账。研究者关注这套数智系统怎么落地不踩坑、能省多少成本，以及新一代会计师该怎么转型升级。",
+    "workflow": {
+      "input": "大型集团财务共享中心实地调研资料、上市公司数字化/RPA 部署披露、电子发票区块链案例与财务运营效率指标",
+      "action": "采用多案例研究或准自然实验检验财务共享与 AI 部署对核算周期、内控与成本的影响，并设计智能财务流程原型",
+      "output": "可复制的财务共享中心数智化转型路径、大模型/区块链赋能财务的合规框架与绩效实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "企业案例与流程调研",
+        "percentage": 40
+      },
+      {
+        "label": "转型绩效计量实证",
+        "percentage": 35
+      },
+      {
+        "label": "RPA/AI 技术原型设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impact of Artificial Intelligence on Traditional Accounting - An Overview of Opportunities and Challenges (2025)",
+        "url": "https://openalex.org/W4412009264",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Robotic process automation",
+        "url": "https://en.wikipedia.org/wiki/Robotic_process_automation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "会计信息系统与财务管理",
+        "Python / SQL / RPA 工具入门",
+        "案例研究或实证计量基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、UiPath/影刀等轻量 RPA 工具及上市公司或合作企业调研资料",
+      "topVenues": [
+        "Journal of Information Systems",
+        "International Journal of Accounting Information Systems",
+        "会计研究",
+        "管理案例研究与评论"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2834 @@
+{
+  "epe-1-1-1": {
+    "nodeId": "epe-1-1-1",
+    "title": "蒸汽循环效率",
+    "englishTitle": "Steam Rankine Cycle Thermal Efficiency",
+    "breadcrumb": [
+      "能源与动力工程",
+      "工程热力学",
+      "循环分析"
+    ],
+    "analogy": "烧开水顶开壶盖就像火电厂发电，但把冰凉冷水直接倒进沸锅太浪费煤。如果从汽轮机半道抽点温热蒸汽，顺手把冷水一级级预热好再进锅炉，就能用更少的燃料烧出同样多的电，蒸汽循环效率就是算清这套“抽汽预热”到底划算到第几级。",
+    "workflow": {
+      "input": "锅炉主蒸汽压力温度、凝汽器背压、各级回热抽汽压力及水蒸气热物性表（IAPWS-95）",
+      "action": "搭建含再热与多级抽汽回热的朗肯循环热平衡模型，基于等焓升法或非线性优化求解最优抽汽分配",
+      "output": "不同回热级数下的循环热效率、汽耗率曲线及收益递减临界点评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "热力循环建模与仿真",
+        "percentage": 55
+      },
+      {
+        "label": "参数敏感性与优化",
+        "percentage": 30
+      },
+      {
+        "label": "电厂实测数据校核",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Steam turbine cycles and cycle design optimization: the Rankine cycle, thermal power cycles, and integrated gasification-combined cycle power plants (2022)",
+        "url": "https://openalex.org/W4286599289",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rankine cycle",
+        "url": "https://en.wikipedia.org/wiki/Rankine_cycle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（蒸汽动力循环）",
+        "Python（CoolProp）或 MATLAB",
+        "最优化基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本调用开源物性库 CoolProp 或 Aspen/EBSILON 即可完成全工况循环计算",
+      "topVenues": [
+        "Energy",
+        "Applied Energy",
+        "Energy Conversion and Management",
+        "ASME JERT"
+      ]
+    }
+  },
+  "epe-1-1-2": {
+    "nodeId": "epe-1-1-2",
+    "title": "燃气循环性能",
+    "englishTitle": "Gas Turbine Brayton Cycle Performance",
+    "breadcrumb": [
+      "能源与动力工程",
+      "工程热力学",
+      "循环分析"
+    ],
+    "analogy": "燃气轮机先拼命把空气压紧、再点火猛烧、最后冲转涡轮。压得越紧省油越多，但压气机自己吃掉的功也飙升，一旦压过头，烧完剩下的净出力反而掉头往下。燃气循环性能就是在“最省油”和“劲最大”之间找出最佳压比与回热方案。",
+    "workflow": {
+      "input": "环境温湿度、压气机压比、透平进口最高耐温（TIT）及部件等熵效率曲线",
+      "action": "建立考虑变比热、冷气抽吸与压力损失的布雷顿循环模型，对比简单、回热、间冷与联合循环",
+      "output": "比功与热效率随压比变化的特性包络图、最佳压比解析解及环境高温降出力评估"
+    },
+    "researchStyle": [
+      {
+        "label": "热力学解析与循环编程",
+        "percentage": 55
+      },
+      {
+        "label": "变工况与回热方案对比",
+        "percentage": 30
+      },
+      {
+        "label": "部件特性图谱拟合",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Exergy Analysis and Second Law Efficiency of a Regenerative Brayton Cycle with Isothermal Heat Addition (2005)",
+        "url": "https://openalex.org/W2105668523",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Brayton cycle",
+        "url": "https://en.wikipedia.org/wiki/Brayton_cycle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（气体动力循环）",
+        "变比热气体物性",
+        "Python / MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯热力计算可在普通电脑完成，结合公开燃机样本参数即可验证模型精度",
+      "topVenues": [
+        "ASME J. Eng. Gas Turbines Power",
+        "Applied Energy",
+        "Energy",
+        "ASME Turbo Expo"
+      ]
+    }
+  },
+  "epe-1-2-1": {
+    "nodeId": "epe-1-2-1",
+    "title": "换热不可逆性",
+    "englishTitle": "Heat Exchanger Irreversibility & Entropy Generation",
+    "breadcrumb": [
+      "能源与动力工程",
+      "工程热力学",
+      "能质分析"
+    ],
+    "analogy": "把 90 度开水兑进 20 度凉水得到温水，总热量一焦耳没丢，可你再也没法用它泡茶或发电——能量“贬值”了。换热器里温差太大造成传热贬值，流速太快又造成摩擦贬值；换热不可逆性靠熵产最小化，把这两笔隐形浪费同时压到最低。",
+    "workflow": {
+      "input": "冷热流体进出口温度、质量流量、换热器流道几何尺寸、阻力系数与传热关联式",
+      "action": "推导并分解温差传热熵产与流动压降熵产，计算火用损与贝扬数（Bejan number）并优化管径/流速",
+      "output": "换热器熵产最小化设计区间、局部火用损分布图及强化传热改造的真实节能判定"
+    },
+    "researchStyle": [
+      {
+        "label": "熵产与火用理论推导",
+        "percentage": 50
+      },
+      {
+        "label": "传热-阻力多目标优化",
+        "percentage": 35
+      },
+      {
+        "label": "换热器实验数据验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Evaluation of the Efficiency of Heat Exchanger Channels with Different Flow Turbulence Methods Using the Entropy Generation Minimization Criterion (2024)",
+        "url": "https://openalex.org/W4405944344",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Exergy",
+        "url": "https://en.wikipedia.org/wiki/Exergy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（热力学第二定律与火用）",
+        "传热学（换热器计算）",
+        "微积分与优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论分析与参数优化只需普通电脑，实测校核可借助教学级套管/板式换热器实验台",
+      "topVenues": [
+        "International Journal of Heat and Mass Transfer",
+        "Energy",
+        "International Journal of Exergy",
+        "Entropy"
+      ]
+    }
+  },
+  "epe-1-2-2": {
+    "nodeId": "epe-1-2-2",
+    "title": "多联供评价",
+    "englishTitle": "CCHP Trigeneration Exergy & Grade Evaluation",
+    "breadcrumb": [
+      "能源与动力工程",
+      "工程热力学",
+      "能质分析"
+    ],
+    "analogy": "拿 1 度电和 1 度热水当“等量能源”直接相加，就像把 1 克黄金和 1 克铁混在一起称重，看似总效率 80% 却遮住了品位高低。多联供评价引入“火用效率”和温度品位系数，公平衡量一套冷热电三联供系统是否真正做到“高能高用、低能低用”。",
+    "workflow": {
+      "input": "天然气/燃料输入量、系统输出的电、供暖热水与制冷量及其对应温度与环境基准温度",
+      "action": "建立热电联产/CCHP 能量平衡与火用平衡模型，对比传统分产系统计算一次能源节约率与火用效率",
+      "output": "多品位能源桑基图/格拉斯曼火用流图、各设备火用损排序及不同电热比下的运行评价指标"
+    },
+    "researchStyle": [
+      {
+        "label": "系统能质与火用分析",
+        "percentage": 50
+      },
+      {
+        "label": "分产对比与经济性核算",
+        "percentage": 30
+      },
+      {
+        "label": "典型园区案例建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Exergoeconomic Research on Low-Carbon-Emission Combined Cooling, Heating, and Power System Based on Heat Pump Technology (2025)",
+        "url": "https://openalex.org/W7155700575",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cogeneration",
+        "url": "https://en.wikipedia.org/wiki/Cogeneration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（火用分析）",
+        "暖通与能源系统基础",
+        "Python / Excel / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与公开医院/校园冷热电负荷数据集即可开展系统建模与指标对比",
+      "topVenues": [
+        "Applied Energy",
+        "Energy Conversion and Management",
+        "Energy",
+        "Energy and Buildings"
+      ]
+    }
+  },
+  "epe-2-1-1": {
+    "nodeId": "epe-2-1-1",
+    "title": "复合壁热阻",
+    "englishTitle": "Composite Wall & Thermal Contact Resistance",
+    "breadcrumb": [
+      "能源与动力工程",
+      "传热学",
+      "导热与对流"
+    ],
+    "analogy": "把两块看似镜面光滑的金属散热片紧贴在一起，放大到微米级其实只有几个山尖碰着，中间全是不导热的空气缝——这就是 CPU 必须涂硅脂的原因。复合壁热阻把每一层材料和缝隙都画成串联电阻，算出热量到底卡在哪一道看不见的关卡里。",
+    "workflow": {
+      "input": "多层材料厚度与导热系数、界面表面粗糙度、紧固接触压力及导热界面材料（TIM）参数",
+      "action": "构建串联/并联一维与二维热阻网络，结合稳态热流法实验或 Cooper-Mikic-Yovanovich 模型分离接触热阻",
+      "output": "总传热系数、界面温度阶跃分布、接触热阻占比清单及界面压紧/涂脂减阻优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "导热实验与界面测温",
+        "percentage": 45
+      },
+      {
+        "label": "热阻网络与接触力学建模",
+        "percentage": 35
+      },
+      {
+        "label": "有限元稳态导热仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Recent Developments in Contact Conductance Heat Transfer (1988)",
+        "url": "https://openalex.org/W2095290808",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thermal contact conductance",
+        "url": "https://en.wikipedia.org/wiki/Thermal_contact_conductance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（稳态导热与热阻）",
+        "误差分析与数据处理",
+        "ANSYS / COMSOL 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "理论与仿真可在电脑完成；接触热阻实测需标准热流计/护热板稳态装置及加载机构",
+      "topVenues": [
+        "International Journal of Heat and Mass Transfer",
+        "Applied Thermal Engineering",
+        "ASME J. Heat Mass Transfer",
+        "IEEE TCPMT"
+      ]
+    }
+  },
+  "epe-2-1-2": {
+    "nodeId": "epe-2-1-2",
+    "title": "管内换热关联",
+    "englishTitle": "Internal Pipe Convective Heat Transfer Correlations",
+    "breadcrumb": [
+      "能源与动力工程",
+      "传热学",
+      "导热与对流"
+    ],
+    "analogy": "热水流过细管时贴壁那层水拖着步子走，最耽误散热；流速快了掀起湍流才能把热量搅出来。工程师不可能每次都从头算偏微分方程，于是把流速、管径和液体粘性打包成雷诺数与普朗特数，凝练成一条“努塞尔数”经验公式，几秒估算换热本事。",
+    "workflow": {
+      "input": "不同管径、流体工质与雷诺数/普朗特数区间下的管壁温、流体进出口温及加热功率数据",
+      "action": "整理无量纲准则数（Re, Pr, Nu），校验 Dittus-Boelter/Gnielinski 经典关联式并对新工况做非线性回归",
+      "output": "带明确适用范围与 ±10% 偏差带的 Nusselt 关联式及入口段/物性变化修正因子"
+    },
+    "researchStyle": [
+      {
+        "label": "无量纲数据分析与回归",
+        "percentage": 45
+      },
+      {
+        "label": "管内强迫对流实验",
+        "percentage": 35
+      },
+      {
+        "label": "量纲分析与物性修正",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Where did the Dittus and Boelter equation come from? (1998)",
+        "url": "https://openalex.org/W2088321266",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Nusselt number",
+        "url": "https://en.wikipedia.org/wiki/Nusselt_number",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（对流换热与相似理论）",
+        "流体力学基础",
+        "Python / MATLAB 曲线拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托文献汇总公开实验数据库即可开展关联式评测与修正；实测需电加热管式循环台",
+      "topVenues": [
+        "International Journal of Heat and Mass Transfer",
+        "International Journal of Thermal Sciences",
+        "Experimental Thermal and Fluid Science",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-2-2-1": {
+    "nodeId": "epe-2-2-1",
+    "title": "表面辐射换热",
+    "englishTitle": "Thermal Radiation Exchange & View Factor Modeling",
+    "breadcrumb": [
+      "能源与动力工程",
+      "传热学",
+      "辐射与相变"
+    ],
+    "analogy": "围在篝火旁烤手，就算周围空气很冷，手心依然烫得很快——而且你把巴掌张开正对火堆，比侧着手暖和得多。这个“正对多少视野”就是角系数，表面深浅粗糙则是发射率。表面辐射换热算出封闭腔体里各面互相“照来照去”的净热流。",
+    "workflow": {
+      "input": "封闭腔体或航天器表面三维几何网格、各表面光谱发射率/吸收率及给定温度或热流边界",
+      "action": "用蒙特卡洛光线追踪或数值积分计算角系数矩阵，建立净辐射法（有效辐射）线性方程组求解",
+      "output": "各表面净辐射热流、稳态平衡温度分布以及加装遮热板或低发射率涂层的隔热效果"
+    },
+    "researchStyle": [
+      {
+        "label": "角系数与光线追踪计算",
+        "percentage": 50
+      },
+      {
+        "label": "辐射网络矩阵建模",
+        "percentage": 30
+      },
+      {
+        "label": "发射率标定与真空验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：High temperature steady-state experiment for computational radiative heat transfer validation using COMSOL and ANSYS (2022)",
+        "url": "https://openalex.org/W4210540983",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：View factor",
+        "url": "https://en.wikipedia.org/wiki/View_factor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（热辐射）",
+        "线性代数与计算几何",
+        "Python / MATLAB / C++"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "光线追踪与辐射网络求解在普通电脑或单张 GPU 即可运行；实测需真空舱或发射率仪",
+      "topVenues": [
+        "Journal of Quantitative Spectroscopy & Radiative Transfer",
+        "International Journal of Heat and Mass Transfer",
+        "ASME J. Heat Mass Transfer",
+        "Journal of Thermophysics and Heat Transfer"
+      ]
+    }
+  },
+  "epe-2-2-2": {
+    "nodeId": "epe-2-2-2",
+    "title": "相变储热速率",
+    "englishTitle": "Phase Change Thermal Storage & Melting Dynamics",
+    "breadcrumb": [
+      "能源与动力工程",
+      "传热学",
+      "辐射与相变"
+    ],
+    "analogy": "石蜡或冰块在融化时温度纹丝不动却能吞下海量热量，是绝佳的“热电池”；可惜石蜡像棉被一样导热极慢，靠边化了里面还硬邦邦。相变储热速率研究用金属翅片或泡沫铜插进石蜡里当“热高速路”，并用焓法追踪融化边界一步步推进的速度。",
+    "workflow": {
+      "input": "相变材料（PCM）熔点、潜热、固液导热系数、储热单元翅片/泡沫金属几何及传热流体入口参数",
+      "action": "基于固定网格焓-孔隙率法求解固液相变与液相自然对流耦合方程，对比不同翅片拓扑的熔化时间",
+      "output": "液相分数随时间演化曲线、相界面移动云图、储/放热平均功率及最优翅片布局方案"
+    },
+    "researchStyle": [
+      {
+        "label": "相变 CFD 数值仿真",
+        "percentage": 50
+      },
+      {
+        "label": "可视化熔化实验测试",
+        "percentage": 30
+      },
+      {
+        "label": "翅片/多孔强化结构优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Review on thermal energy storage with phase change materials and applications (2008)",
+        "url": "https://openalex.org/W2151080396",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Phase-change material",
+        "url": "https://en.wikipedia.org/wiki/Phase-change_material",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与流体力学",
+        "CFD 基础（Fluent / OpenFOAM）",
+        "数值传热学入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维轴对称熔化仿真可在普通电脑完成；可视化实测可用有机玻璃盒、石蜡与恒温水浴",
+      "topVenues": [
+        "Journal of Energy Storage",
+        "Applied Energy",
+        "Applied Thermal Engineering",
+        "International Journal of Heat and Mass Transfer"
+      ]
+    }
+  },
+  "epe-3-1-1": {
+    "nodeId": "epe-3-1-1",
+    "title": "弯管压降估计",
+    "englishTitle": "Pipe Bend Pressure Drop & Secondary Flow",
+    "breadcrumb": [
+      "能源与动力工程",
+      "流体力学",
+      "内部流动"
+    ],
+    "analogy": "汽车急转弯时乘客会被甩向车门外侧，水流冲过 90 度弯头也一样：外侧水压飙升、内侧偏低，逼得横截面里搅起一对像麻花一样打转的“迪恩涡”（二次流）。弯管压降估计专门算清这团打转漩涡额外吃掉多少水泵能量，以及多大的弯头半径最省电。",
+    "workflow": {
+      "input": "管道内径、曲率半径比（R/D）、弯角、壁面粗糙度及流体雷诺数（迪恩数 De）",
+      "action": "建立弯管 CFD 模型或搭建压差测试段，提取下游充分发展前后的总压损失与二次流涡旋强度",
+      "output": "不同曲率比下的局部阻力系数曲线、二次流衰减所需下游直管段长度及弯头减阻导流方案"
+    },
+    "researchStyle": [
+      {
+        "label": "CFD 流场仿真与压降提取",
+        "percentage": 50
+      },
+      {
+        "label": "经典阻力关联式对比",
+        "percentage": 30
+      },
+      {
+        "label": "水力环路压差实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：LXXII.The stream-line motion of fluid in a curved pipe(Second paper) (1928)",
+        "url": "https://openalex.org/W2017013327",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dean number",
+        "url": "https://en.wikipedia.org/wiki/Dean_number",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程流体力学（管流阻力）",
+        "CFD 网格与湍流基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规弯管稳态 CFD 仿真普通多核电脑即可运行；实测可用教学流体力学局部阻力实验台",
+      "topVenues": [
+        "Journal of Fluids Engineering",
+        "International Journal of Heat and Fluid Flow",
+        "Experimental Thermal and Fluid Science",
+        "Physics of Fluids"
+      ]
+    }
+  },
+  "epe-3-1-2": {
+    "nodeId": "epe-3-1-2",
+    "title": "管网流量平衡",
+    "englishTitle": "Pipe Network Hydraulic Balancing & Flow Solver",
+    "breadcrumb": [
+      "能源与动力工程",
+      "流体力学",
+      "内部流动"
+    ],
+    "analogy": "冬天小区集中供暖，靠近锅炉房的楼热得开窗，最远一栋却冰凉，因为水流天生挑阻力小的近路钻。管网流量平衡就像解一张庞大的非线性“水力电路图”：确保每个路口进水等于出水、每条环路压降归零，再算出阀门该拧到几分才能家家同温。",
+    "workflow": {
+      "input": "供热/输水管网拓扑连接矩阵、各管段长度管径粗糙度、水泵扬程特性曲线及末端需水量",
+      "action": "联立节点连续性方程与环路压降方程，采用哈代-克罗斯法或全局牛顿-拉夫逊梯度法迭代求解",
+      "output": "全网节点水压图、各支路实际分配流量、水力失调度评估及平衡阀最优开度整定表"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性管网数值求解",
+        "percentage": 55
+      },
+      {
+        "label": "拓扑优化与水力调控",
+        "percentage": 30
+      },
+      {
+        "label": "实际管网案例校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Short Overview of Early Developments of the Hardy Cross Type Methods for Computation of Flow Distribution in Pipe Networks (2019)",
+        "url": "https://arxiv.org/abs/1904.08488",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hardy Cross method",
+        "url": "https://en.wikipedia.org/wiki/Hardy_Cross_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学（沿程与局部阻力）",
+        "数值分析（非线性方程组）",
+        "图论与 Python / EPANET"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑使用 Python（如 pandapipes / WNTR）或 EPANET 即可完成上千节点管网求解",
+      "topVenues": [
+        "Energy",
+        "Applied Energy",
+        "Journal of Hydraulic Engineering",
+        "Building and Environment"
+      ]
+    }
+  },
+  "epe-3-2-1": {
+    "nodeId": "epe-3-2-1",
+    "title": "湍流模型比较",
+    "englishTitle": "RANS Turbulence Models & Wall Function Benchmarking",
+    "breadcrumb": [
+      "能源与动力工程",
+      "流体力学",
+      "计算流体"
+    ],
+    "analogy": "湍流里大大小小的漩涡成千上万，直接全部算清楚连超算也吃不消；于是科学家发明了多种“偷懒近似法”（如 k-ε、k-ω SST），有的擅长直管却算不准分离回流，有的贴近壁面极准但吃网格。湍流模型比较就是给这些近似法安排同一场基准考，摸清谁该派去哪儿。",
+    "workflow": {
+      "input": "典型流动基准算例（后台阶、周期山、翼型失速）及 NASA/ERCOFTAC 高精度实验或 DNS 真值",
+      "action": "在统一网格与 y+ 策略下对比 k-ε、RNG、Realizable、SST k-ω 等模型，检验再附着长度与速度剖面",
+      "output": "各湍流模型与壁面函数在不同流动特征下的误差雷达图、计算耗时对比及工程选型指南"
+    },
+    "researchStyle": [
+      {
+        "label": "CFD 基准仿真与对比",
+        "percentage": 55
+      },
+      {
+        "label": "湍流封闭理论分析",
+        "percentage": 25
+      },
+      {
+        "label": "流场后处理与误差统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Evaluation of turbulence models for flow with shock waves in a transonic diffuser (2026)",
+        "url": "https://openalex.org/W7224161798",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reynolds-averaged Navier–Stokes equations",
+        "url": "https://en.wikipedia.org/wiki/Reynolds-averaged_Navier%E2%80%93Stokes_equations",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学与边界层理论",
+        "OpenFOAM 或 ANSYS Fluent",
+        "Linux 基础与 Python 绘图"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维及中等三维 RANS 基准算例可在普通多核工作站或笔记本上数小时内跑完",
+      "topVenues": [
+        "Computers & Fluids",
+        "International Journal of Heat and Fluid Flow",
+        "AIAA Journal",
+        "Physics of Fluids"
+      ]
+    }
+  },
+  "epe-3-2-2": {
+    "nodeId": "epe-3-2-2",
+    "title": "数值误差评定",
+    "englishTitle": "CFD Verification, Grid Independence & GCI",
+    "breadcrumb": [
+      "能源与动力工程",
+      "流体力学",
+      "计算流体"
+    ],
+    "analogy": "做完 CFD 仿真出了一张五颜六色的彩图，怎么证明它是真实物理而不是画格子太粗凑出来的假象？数值误差评定就像用低、中、高三种分辨率把同一张画重画三遍，用理查森外推算出“无限精细”的理论值，给仿真结论贴上严谨的网格误差标签。",
+    "workflow": {
+      "input": "至少三套按恒定加密比系统细化的计算网格，以及一阶迎风、二阶迎风与 QUICK 等离散格式",
+      "action": "提取关键工程量（压降、升力、Nu），计算观测收敛阶并按 ASME 规范求解网格收敛指数（GCI）",
+      "output": "渐近收敛性校验结果、数值离散不确定度区间及兼顾精度与算力的最优网格尺度"
+    },
+    "researchStyle": [
+      {
+        "label": "网格加密与验证计算",
+        "percentage": 50
+      },
+      {
+        "label": "离散误差与收敛阶分析",
+        "percentage": 35
+      },
+      {
+        "label": "基准解对比与报告撰写",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Grid Refinement Study with a UHCA Wing-Body Configuration Using Richardson Extrapolation and Grid Convergence Index GCI (2002)",
+        "url": "https://openalex.org/W2106609726"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Richardson extrapolation",
+        "url": "https://en.wikipedia.org/wiki/Richardson_extrapolation"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算流体力学（有限体积法）",
+        "数值分析（截断误差与外推）",
+        "OpenFOAM / Fluent"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多套网格加密在普通多核 CPU 工作站即可完成，细网格算例可借助高校计算节点",
+      "topVenues": [
+        "Journal of Computational Physics",
+        "Journal of Fluids Engineering",
+        "Computers & Fluids",
+        "International Journal for Numerical Methods in Fluids"
+      ]
+    }
+  },
+  "epe-4-1-1": {
+    "nodeId": "epe-4-1-1",
+    "title": "火焰传播建模",
+    "englishTitle": "Laminar Flame Speed & Propagation Modeling",
+    "breadcrumb": [
+      "能源与动力工程",
+      "燃烧与排放",
+      "燃烧理论"
+    ],
+    "analogy": "导火索燃烧时，前面那段未燃火药必须靠身后传来的热量和活性分子点燃，火苗才能稳步向前爬；爬得快慢取决于燃料配方、浓稀比和热扩散快慢。火焰传播建模用一维化学反应动力学算清这团火苗的爬行速度，是防回火和防熄火的根本依据。",
+    "workflow": {
+      "input": "燃料-氧化剂化学反应机理文件（如 GRI-Mech 3.0）、当量比、初始温度与压力及输运参数",
+      "action": "调用 Cantera / Chemkin 求解一维自由传播预混火焰方程，做反应速率灵敏度分析与机理对比",
+      "output": "不同当量比下的层流火焰速度曲线、火焰厚度、关键基元反应排序及组分温度剖面"
+    },
+    "researchStyle": [
+      {
+        "label": "化学动力学数值模拟",
+        "percentage": 55
+      },
+      {
+        "label": "灵敏度与反应路径分析",
+        "percentage": 30
+      },
+      {
+        "label": "公开实验文献数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Laminar Flame Characteristics of Premixed Methanol–Water–Air Mixture (2020)",
+        "url": "https://openalex.org/W3110679668",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Laminar flame speed",
+        "url": "https://en.wikipedia.org/wiki/Laminar_flame_speed",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "燃烧学与化学动力学基础",
+        "热力学与传质基础",
+        "Python（Cantera 开源库）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "一维预混火焰计算在普通笔记本用开源 Cantera 数秒至数分钟即可完成，无需明火实验",
+      "topVenues": [
+        "Combustion and Flame",
+        "Proceedings of the Combustion Institute",
+        "Fuel",
+        "Energy & Fuels"
+      ]
+    }
+  },
+  "epe-4-1-2": {
+    "nodeId": "epe-4-1-2",
+    "title": "燃烧稳定性分析",
+    "englishTitle": "Thermoacoustic Combustion Instability Analysis",
+    "breadcrumb": [
+      "能源与动力工程",
+      "燃烧与排放",
+      "燃烧理论"
+    ],
+    "analogy": "对着空酒瓶口吹气会嗡嗡鸣叫；燃气轮机或火箭燃烧室里，如果火焰放热的忽大忽小恰好和腔体里的声波“同频共振”，就会爆发震碎金属的剧烈轰鸣（热声振荡）。燃烧稳定性分析通过聆听压力频谱和相位差，提前揪出即将失控的预警前兆。",
+    "workflow": {
+      "input": "公开燃烧室高频动态压力传感器与火焰 CH* 化学发光同步时间序列数据",
+      "action": "计算功率谱密度（PSD）、相空间重构、瑞利指数及赫斯特指数，识别从平稳到间歇再到极限环的跃迁",
+      "output": "主振荡频率与模态分布、瑞利耦合强度评估及可用于提前预警的早期失稳特征指标"
+    },
+    "researchStyle": [
+      {
+        "label": "时频分析与非线性动力学",
+        "percentage": 55
+      },
+      {
+        "label": "热声耦合机理诊断",
+        "percentage": 25
+      },
+      {
+        "label": "预警指标与机器学习",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：3D convolutional selective autoencoder for instability detection in combustion systems (2021)",
+        "url": "https://arxiv.org/abs/2101.01877",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：On the impact of fuel injection angle in Euler–Lagrange large eddy simulations of swirling spray flames exhibiting thermoacoustic instabilities (2021)",
+        "url": "https://zenodo.org/record/6683668",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号处理（FFT/小波/希尔伯特）",
+        "燃烧学与声学基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于高校公开热声不稳定基准数据集（如旋流/Rijke 管数据）即可在电脑完成安全分析",
+      "topVenues": [
+        "Combustion and Flame",
+        "Proceedings of the Combustion Institute",
+        "Journal of Fluid Mechanics",
+        "ASME J. Eng. Gas Turbines Power"
+      ]
+    }
+  },
+  "epe-4-2-1": {
+    "nodeId": "epe-4-2-1",
+    "title": "氮氧化物趋势",
+    "englishTitle": "NOx Formation Kinetics & Trend Modeling",
+    "breadcrumb": [
+      "能源与动力工程",
+      "燃烧与排放",
+      "排放表征"
+    ],
+    "analogy": "空气里本就安分守己的氮气，一旦在燃烧室超过 1500 度的高温区多待了几毫秒，就会和氧气强行结合变成污染环境的氮氧化物（NOx）。就像爆炒时油温太高或翻锅太慢会糊锅，氮氧化物趋势研究通过缩短高温停留时间或压低峰值火温，从源头掐断排放。",
+    "workflow": {
+      "input": "燃烧室温度-时间历程、氧浓度、当量比、燃料含氮量及化学反应器网络（CRN）拓扑",
+      "action": "在 Cantera 中构建搅拌/平推流反应器网络，分解热力型（Zeldovich）、快速型与 N2O 路径的生成贡献",
+      "output": "NOx 排放随当量比/预热温度/停留时间的变化趋势图及低氮分级燃烧减排潜力评估"
+    },
+    "researchStyle": [
+      {
+        "label": "反应器网络动力学仿真",
+        "percentage": 55
+      },
+      {
+        "label": "生成路径拆解与参数扫掠",
+        "percentage": 30
+      },
+      {
+        "label": "排放实测数据对比",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：NOx emissions from low-temperature combustion of biodiesel made of various feedstocks and blends (2015)",
+        "url": "https://openalex.org/W1632291283",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：NOx",
+        "url": "https://en.wikipedia.org/wiki/NOx",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "燃烧学（污染物生成机理）",
+        "化学反应工程基础",
+        "Python（Cantera）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "化学反应器网络仿真仅需普通电脑；实验校核可参考公开锅炉/燃机烟气排放监测数据",
+      "topVenues": [
+        "Combustion and Flame",
+        "Fuel",
+        "Applied Energy",
+        "Environmental Science & Technology"
+      ]
+    }
+  },
+  "epe-4-2-2": {
+    "nodeId": "epe-4-2-2",
+    "title": "颗粒排放统计",
+    "englishTitle": "Particulate Matter Size Distribution & Emission Factors",
+    "breadcrumb": [
+      "能源与动力工程",
+      "燃烧与排放",
+      "排放表征"
+    ],
+    "analogy": "称一克烟灰，既可能是一颗大炭渣，也可能是上万亿颗能钻进肺泡的纳米超细颗粒；只看总质量（PM2.5）会漏掉最危险的“隐形数量大军”。颗粒排放统计把不同大小的颗粒按粒径分档画成分布曲线，算出每烧一公斤油或煤究竟吐出多少颗粒。",
+    "workflow": {
+      "input": "公开机动车/锅炉测试的粒径谱（SMPS/EEPS）数据、燃料消耗率、运行工况与稀释比参数",
+      "action": "拟合对数正态多模态分布分离核模态与积聚模态，换算质量与数量排放因子（EF）并做不确定度分析",
+      "output": "不同燃料与负荷下的颗粒粒径分布特征、PN/PM 排放因子清单及后处理捕集效率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "排放统计与分布拟合",
+        "percentage": 55
+      },
+      {
+        "label": "工况关联与排放因子核算",
+        "percentage": 30
+      },
+      {
+        "label": "采样稀释与误差修正",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Soot Particle Size Distribution, Regulated and Unregulated Emissions of a Diesel Engine Fueled with Palm Oil Biodiesel Blends (2020)",
+        "url": "https://openalex.org/W3095182959",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Particulate matter",
+        "url": "https://en.wikipedia.org/wiki/Particulate_matter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计（对数正态分布）",
+        "燃烧排放与环保法规常识",
+        "Python / R 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 EPA、EMEP 或期刊公开的台架与实际道路 PEMS 颗粒物数据集即可在电脑完成研究",
+      "topVenues": [
+        "Environmental Science & Technology",
+        "Atmospheric Environment",
+        "Journal of Aerosol Science",
+        "Fuel"
+      ]
+    }
+  },
+  "epe-5-1-1": {
+    "nodeId": "epe-5-1-1",
+    "title": "压气机级性能",
+    "englishTitle": "Axial Compressor Stage Performance & Velocity Triangles",
+    "breadcrumb": [
+      "能源与动力工程",
+      "叶轮机械",
+      "压缩机械"
+    ],
+    "analogy": "高速旋转的压气机叶片就像一群挥拍的羽毛球手，把迎面而来的空气狠狠“逆坡拍高”增压。空气冲上叶片的角度必须刚刚好：太斜就会在叶背脱流失速，引发整台发动机喘振。压气机级性能靠速度三角形和损失模型，画出压气机既高效又安全的工作地图。",
+    "workflow": {
+      "input": "转子/静子叶片进出口几何安装角、转速、流量、展弦比及 NASA Rotor 37 等基准算例",
+      "action": "绘制中径速度三角形并耦合欧拉方程与攻角损失模型，或用三维 CFD 扫描从堵塞到近失速全特性线",
+      "output": "单级总压比与等熵效率随折合流量的特性曲线、失速裕度评估及叶片攻角分布"
+    },
+    "researchStyle": [
+      {
+        "label": "叶轮一维/三维气动仿真",
+        "percentage": 55
+      },
+      {
+        "label": "速度三角形与损失建模",
+        "percentage": 30
+      },
+      {
+        "label": "公开基准算例验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Surge and Rotating Stall in Axial Flow Compressors—Part I: Theoretical Compression System Model (1976)",
+        "url": "https://openalex.org/W2004333647",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Axial compressor",
+        "url": "https://en.wikipedia.org/wiki/Axial_compressor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "叶轮机械原理",
+        "气体动力学（可压缩流）",
+        "Python / MATLAB 或 CFD 软件"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维中径性能程序仅需普通电脑；单通道三维 CFD 仿真需多核工作站或集群",
+      "topVenues": [
+        "ASME Journal of Turbomachinery",
+        "Journal of Propulsion and Power",
+        "Aerospace Science and Technology",
+        "ASME Turbo Expo"
+      ]
+    }
+  },
+  "epe-5-1-2": {
+    "nodeId": "epe-5-1-2",
+    "title": "风机噪声估计",
+    "englishTitle": "Fan Aeroacoustic Noise Prediction & BPF",
+    "breadcrumb": [
+      "能源与动力工程",
+      "叶轮机械",
+      "压缩机械"
+    ],
+    "analogy": "吹风机和电脑风扇的吵声分两种：一种是每片扇叶定时劈开空气或扫过支架发出的尖锐“嗡嗡”单音（叶频噪声），另一种是叶尖乱流嘶嘶作响的宽频沙沙声。风机噪声估计捕捉叶片表面的压力脉动，靠不等距叶片或锯齿后缘把刺耳噪声悄悄“削平”。",
+    "workflow": {
+      "input": "风机叶片数、转速、三维叶型、蜗壳蜗舌间隙及非定常流场（URANS/LES）壁面压力脉动",
+      "action": "提取叶片表面脉动声源，基于 FW-H 声类比方程或 Amiet 宽频理论计算远场频谱与叶频（BPF）峰值",
+      "output": "不同方位角的 A 计权声压级频谱图、离散音与宽频噪声占比及不等距/锯齿降噪方案"
+    },
+    "researchStyle": [
+      {
+        "label": "气动声学混合仿真",
+        "percentage": 50
+      },
+      {
+        "label": "声源频谱与脉动分析",
+        "percentage": 30
+      },
+      {
+        "label": "消声室麦克风测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Prediction and reduction of internal blade-passing frequency noise of the centrifugal fan in a refrigerator (2010)",
+        "url": "https://openalex.org/W2068482565",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Study of the Tonal Casing Noise of a Centrifugal Fan at the Blade Passing Frequency. Part I. Aeroacoustics (2010)",
+        "url": "https://openalex.org/W4246740456",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "流体力学与声学基础",
+        "信号处理（声压级与 FFT）",
+        "CFD 气动声学入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "半经验噪声估计可在电脑完成；非定常 URANS/LES+FW-H 需多核工作站，实测需消声室",
+      "topVenues": [
+        "Journal of Sound and Vibration",
+        "Applied Acoustics",
+        "AIAA Journal",
+        "Physics of Fluids"
+      ]
+    }
+  },
+  "epe-5-2-1": {
+    "nodeId": "epe-5-2-1",
+    "title": "叶栅流动损失",
+    "englishTitle": "Turbine Cascade Flow Loss & Wake Mixing",
+    "breadcrumb": [
+      "能源与动力工程",
+      "叶轮机械",
+      "透平机械"
+    ],
+    "analogy": "高温燃气穿过一排弯曲的透平叶片，就像急流绕过一排桥墩：叶片表面摩擦拖慢水流、尾缘后面拖出打转的尾迹、叶根叶顶还会卷起通道涡。叶栅流动损失把这些“偷走动能的暗礁”逐一量化，通过微调叶片厚度与弯掠造型让气流顺滑滑过。",
+    "workflow": {
+      "input": "二维/三维平面叶栅几何坐标、来流马赫数、雷诺数、攻角及下游尾迹总压扫描数据",
+      "action": "执行平面叶栅 CFD 或风洞吹风计算，拆分叶型损失、尾缘损失、端壁二次流与叶顶泄漏损失占比",
+      "output": "不同攻角下的总压损失系数“铲形”曲线、下游尾迹速度亏损剖面及端壁造型减损效果"
+    },
+    "researchStyle": [
+      {
+        "label": "叶栅 CFD 与损失拆解",
+        "percentage": 55
+      },
+      {
+        "label": "流场拓扑与涡系分析",
+        "percentage": 25
+      },
+      {
+        "label": "叶型微调与优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：The Influence of Different Wake Profiles on Losses in a Low Pressure Turbine Cascade (2018)",
+        "url": "https://openalex.org/W2784153346",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Turbine",
+        "url": "https://en.wikipedia.org/wiki/Turbine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "叶轮机械原理",
+        "粘性流体力学（边界层）",
+        "CFD 仿真与后处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维叶栅（如 T106/LS89 基准）可在普通电脑快速跑完；三维带端壁仿真需多核工作站",
+      "topVenues": [
+        "ASME Journal of Turbomachinery",
+        "International Journal of Heat and Fluid Flow",
+        "Energy",
+        "ASME Turbo Expo"
+      ]
+    }
+  },
+  "epe-5-2-2": {
+    "nodeId": "epe-5-2-2",
+    "title": "级间匹配分析",
+    "englishTitle": "Multistage Turbomachinery Matching & Reaction",
+    "breadcrumb": [
+      "能源与动力工程",
+      "叶轮机械",
+      "透平机械"
+    ],
+    "analogy": "十个人排成一队接力传水桶，每个人的步频和接水节奏必须严丝合缝；要是前一个人突然慢下来（低转速变工况），前排堵成一团、后排却干等着接空桶。级间匹配分析协调多级压气机或透平的流量系数与反动度，让整串叶片在不同负荷下都步调一致。",
+    "workflow": {
+      "input": "多级透平/压气机各级的单级特性曲线、通流面积分布、反动度及可变静叶（IGV）角度",
+      "action": "采用逐级叠加法（Stage Stacking）联立质量与能量守恒方程，追踪变转速下各级工作点漂移",
+      "output": "各级流量系数与载荷系数偏移轨迹、率先失速或堵塞的瓶颈级识别及可调静叶联动规律"
+    },
+    "researchStyle": [
+      {
+        "label": "逐级叠加建模与编程",
+        "percentage": 55
+      },
+      {
+        "label": "变工况匹配与调控策略",
+        "percentage": 30
+      },
+      {
+        "label": "Smith 图与性能评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Numerical Investigation on the Stage Matching in a Multi-Stage Centrifugal Compressor (2014)",
+        "url": "https://openalex.org/W2318959357",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Degree of reaction",
+        "url": "https://en.wikipedia.org/wiki/Degree_of_reaction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "叶轮机械原理",
+        "工程热力学与气体动力学",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "逐级叠加一维/准三维通流程序在普通电脑即可秒级求解，适合开展多工况扫掠研究",
+      "topVenues": [
+        "ASME Journal of Turbomachinery",
+        "ASME J. Eng. Gas Turbines Power",
+        "Applied Thermal Engineering",
+        "Energy"
+      ]
+    }
+  },
+  "epe-6-1-1": {
+    "nodeId": "epe-6-1-1",
+    "title": "排烟热损失",
+    "englishTitle": "Boiler Flue Gas Heat Loss & Excess Air Optimization",
+    "breadcrumb": [
+      "能源与动力工程",
+      "热力发电",
+      "锅炉系统"
+    ],
+    "analogy": "往火炉里鼓风，风太小煤烧不透冒黑烟，风太大又像大冬天敞开窗户——多余的冷空气被烧热后直接从烟囱白白溜走，占掉锅炉所有热损失的大半。排烟热损失分析按反平衡法算清这笔账，找出让“未燃尽”和“烟囱散热”之和最小的黄金过量空气系数。",
+    "workflow": {
+      "input": "入炉煤元素分析、排烟温度、省煤器后氧量/CO 浓度、空气预热器漏风率及飞灰含碳量",
+      "action": "依据 ASME PTC 4 或 GB 10184 反平衡公式计算各项热损失，做风煤比与过量空气系数敏感性分析",
+      "output": "不同负荷下的锅炉热效率、排烟热损失占比曲线及最优运行氧量控制目标表"
+    },
+    "researchStyle": [
+      {
+        "label": "热平衡建模与参数敏感性",
+        "percentage": 50
+      },
+      {
+        "label": "电厂 SIS 运行数据分析",
+        "percentage": 35
+      },
+      {
+        "label": "燃烧氧量优化策略",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Field-Test-Based Heat-Loss and Resolved Exergy-Loss Assessment of a 660 MW Ultra-Supercritical Boiler Under Variable Load (2026)",
+        "url": "https://openalex.org/W7214680473",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Boiler",
+        "url": "https://en.wikipedia.org/wiki/Boiler",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "锅炉原理与燃烧计算",
+        "工程热力学",
+        "Python / Excel 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及锅炉设计参数或公开运行历史数据即可完成反平衡核算与优化",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Energy",
+        "Fuel",
+        "Applied Energy"
+      ]
+    }
+  },
+  "epe-6-1-2": {
+    "nodeId": "epe-6-1-2",
+    "title": "受热面积灰影响",
+    "englishTitle": "Boiler Heating Surface Fouling & Heat Transfer Decay",
+    "breadcrumb": [
+      "能源与动力工程",
+      "热力发电",
+      "锅炉系统"
+    ],
+    "analogy": "烧水壶用久了底面结一层厚水垢，开火半天水还不滚，壶底反倒容易烧红损坏。锅炉省煤器和过热器管壁沾满煤灰也一样，像给铁管披上棉袄挡住热量。积灰影响研究通过监测温度变化实时估算“灰层厚度”，既不让煤白烧，也避免吹灰太勤吹破钢管。",
+    "workflow": {
+      "input": "受热面进出口烟气与蒸汽温度、流量、压力时序记录以及历史吹灰器动作日志",
+      "action": "通过热平衡反算实际传热系数与清洁因子（CF），提取两次吹灰之间的污垢热阻渐近增长曲线",
+      "output": "受热面实时积灰状态监测指标、额外煤耗量化估算及经济最优的按需智能吹灰周期"
+    },
+    "researchStyle": [
+      {
+        "label": "传热反演与清洁因子建模",
+        "percentage": 50
+      },
+      {
+        "label": "吹灰周期经济性优化",
+        "percentage": 30
+      },
+      {
+        "label": "时序滤波与异常检测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Modeling of the boiler economizer (2018)",
+        "url": "https://openalex.org/W2902768455",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fouling",
+        "url": "https://en.wikipedia.org/wiki/Fouling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（换热器与污垢热阻）",
+        "锅炉原理",
+        "Python / MATLAB 时序处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托仿真或电厂脱敏历史运行 DCS 数据即可在普通电脑开展积灰监测与吹灰优化",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Energy",
+        "Fuel Processing Technology",
+        "Heat Transfer Engineering"
+      ]
+    }
+  },
+  "epe-6-2-1": {
+    "nodeId": "epe-6-2-1",
+    "title": "冷端性能分析",
+    "englishTitle": "Steam Turbine Cold-End & Condenser Optimization",
+    "breadcrumb": [
+      "能源与动力工程",
+      "热力发电",
+      "汽轮机系统"
+    ],
+    "analogy": "汽轮机像瀑布发电，出口凝汽器真空越低，瀑布落差越大、发电越多。但想把真空抽得更低，就得把循环水泵开足马力猛抽冷水——电是靠水泵多花的。冷端性能分析在夏热冬冷的四季水温变化中，找准“汽轮机多发的电减去水泵多耗的电”最大的甜蜜点。",
+    "workflow": {
+      "input": "不同季节冷却水入口温度、排汽量、凝汽器端差/清洁度及循环水泵变频功耗特性",
+      "action": "耦合凝汽器 HEI 传热模型、汽轮机微增出力曲线与水泵耗功模型，求解净出力最大时的最优背压",
+      "output": "全工况最佳凝汽器背压图谱、循环水泵最优台数/频率调度表及冷端节能潜力报告"
+    },
+    "researchStyle": [
+      {
+        "label": "冷端耦合建模与寻优",
+        "percentage": 55
+      },
+      {
+        "label": "变水温/变负荷仿真",
+        "percentage": 30
+      },
+      {
+        "label": "端差与真空严密性诊断",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Data-Driven Air-Cooled Condenser Performance Assessment: Model and Input Variable Selection Comparison (2020)",
+        "url": "https://openalex.org/W3094599776",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Surface condenser",
+        "url": "https://en.wikipedia.org/wiki/Surface_condenser",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽轮机原理",
+        "传热学与泵的相似定律",
+        "Python / MATLAB 优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯热力-水力耦合计算仅需普通电脑，结合公开 300/600MW 机组参数即可开展验证",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Energy",
+        "Energy Conversion and Management",
+        "Applied Energy"
+      ]
+    }
+  },
+  "epe-6-2-2": {
+    "nodeId": "epe-6-2-2",
+    "title": "变负荷经济性",
+    "englishTitle": "Part-Load Steam Turbine Economics & Sliding Pressure",
+    "breadcrumb": [
+      "能源与动力工程",
+      "热力发电",
+      "汽轮机系统"
+    ],
+    "analogy": "为了给风电光伏让路，如今的火电机组常要像市区堵车的汽车一样一会儿半油门、一会儿慢爬。降出力时，如果硬用阀门把高压蒸汽憋小（定压），憋掉的压力全是白费；改让锅炉同步降低气压（滑压）则更省煤。变负荷经济性就是给机组画出最省煤的“滑压跑线”。",
+    "workflow": {
+      "input": "30%–100% 宽负荷段汽轮机热力特性、调节阀流量-压损曲线、弗留格尔公式参数与给水泵功耗",
+      "action": "建立全机组变负荷热力仿真模型，对比纯定压、纯滑压及复合滑压曲线下的供电热耗率",
+      "output": "最优复合滑压运行曲线、不同负荷段阀门节流损失拆解及深度调峰供电煤耗增量评估"
+    },
+    "researchStyle": [
+      {
+        "label": "变工况热力系统仿真",
+        "percentage": 55
+      },
+      {
+        "label": "滑压曲线寻优与对比",
+        "percentage": 30
+      },
+      {
+        "label": "调峰灵活性经济核算",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Sliding Pressure Optimization Method for Steam Turbine with Main Steam Flow Rate as Independent Variable (2016)",
+        "url": "https://openalex.org/W4244805190"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Steam turbine",
+        "url": "https://en.wikipedia.org/wiki/Steam_turbine"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "汽轮机原理（弗留格尔公式）",
+        "工程热力学",
+        "Python / MATLAB / EBSILON"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与热力平衡仿真软件，无需现场试验即可完成全负荷段曲线优化",
+      "topVenues": [
+        "Energy",
+        "Applied Energy",
+        "Applied Thermal Engineering",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "epe-7-1-1": {
+    "nodeId": "epe-7-1-1",
+    "title": "缸压曲线分析",
+    "englishTitle": "In-Cylinder Pressure & Heat Release Analysis",
+    "breadcrumb": [
+      "能源与动力工程",
+      "内燃动力",
+      "工作过程"
+    ],
+    "analogy": "医生靠心电图听出心脏跳得有没有劲，内燃机工程师靠缸压传感器画出的示功图“听诊”气缸。压力尖峰来早了会敲缸爆震，来晚了推力泄气；把压力和容积曲线围出的面积算出来，还能倒推出每一度曲轴转角里燃油烧了多少（放热率）。",
+    "workflow": {
+      "input": "按 0.1°–0.5° 曲轴转角采样的多循环气缸压力曲线、缸径/冲程/连杆比及压电信号偏置",
+      "action": "执行缸压通道平齐、上止点（TDC）相位校正与零线 pegged 漂移修正，基于热力学第一定律积分求放热率",
+      "output": "平均指示压力（IMEP）、循环变动率（COV）、CA10/CA50 燃烧相位及表观放热率曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "示功图滤波与热力反演",
+        "percentage": 50
+      },
+      {
+        "label": "燃烧相位与爆震诊断",
+        "percentage": 30
+      },
+      {
+        "label": "台架缸压数据采集",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Experimental study on the factors influencing performance and emissions of hydrogen internal combustion engines (2024)",
+        "url": "https://openalex.org/W4396697948",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Indicator diagram",
+        "url": "https://en.wikipedia.org/wiki/Indicator_diagram",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内燃机原理",
+        "工程热力学（开口/闭口系）",
+        "Python / MATLAB 信号处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "依托桑迪亚 ECN 等公开缸压数据集即可在电脑完成分析；实测需发动机测功机台架",
+      "topVenues": [
+        "International Journal of Engine Research",
+        "Applied Energy",
+        "Fuel",
+        "SAE Int. J. Engines"
+      ]
+    }
+  },
+  "epe-7-1-2": {
+    "nodeId": "epe-7-1-2",
+    "title": "换气损失估计",
+    "englishTitle": "Engine Gas Exchange & Pumping Loss Estimation",
+    "breadcrumb": [
+      "能源与动力工程",
+      "内燃动力",
+      "工作过程"
+    ],
+    "analogy": "试着捏住半个鼻孔跑步，还没跑累，光喘气就耗掉一大半力气。汽油机低速轻载时靠关小节气门限流，活塞吸气时费劲巴拉地对抗真空，这段白费的力气叫“泵气损失”。换气损失估计量化气门正时与节气门对呼吸效率的影响，让发动机吸得更轻松。",
+    "workflow": {
+      "input": "进排气歧管压力、低载荷示功图换气环（PMEP）、气门升程正时及气缸实际充量系数",
+      "action": "积分计算换气环负功，结合一维气体流动模型评估可变气门正时（VVT）与废气再循环（EGR）的降损效果",
+      "output": "不同转速负荷下的泵气平均有效压力图谱、充量系数曲线及气门重叠角优化建议"
+    },
+    "researchStyle": [
+      {
+        "label": "示功图分析与一维仿真",
+        "percentage": 55
+      },
+      {
+        "label": "换气策略参数对比",
+        "percentage": 30
+      },
+      {
+        "label": "台架换气实验验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Development of a Mathematical Model for Predicting Energy Losses in Internal Combustion Engines During Thermomechanical Conversion Processes (2026)",
+        "url": "https://openalex.org/W7225063401",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Internal combustion engine",
+        "url": "https://en.wikipedia.org/wiki/Internal_combustion_engine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "内燃机原理（换气过程）",
+        "气体动力学基础",
+        "Python / MATLAB 或 GT-POWER"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法分析与一维仿真仅需电脑与高校软件许可；实测依赖实验室发动机台架",
+      "topVenues": [
+        "International Journal of Engine Research",
+        "Applied Thermal Engineering",
+        "Energy",
+        "SAE Technical Papers"
+      ]
+    }
+  },
+  "epe-7-2-1": {
+    "nodeId": "epe-7-2-1",
+    "title": "排气余热回收",
+    "englishTitle": "Exhaust Waste Heat Recovery via Organic Rankine Cycle",
+    "breadcrumb": [
+      "能源与动力工程",
+      "内燃动力",
+      "余热利用"
+    ],
+    "analogy": "汽车加一箱油，只有三四成变成车轮动力，另外三成多像滚烫的尾气直接排进大气。因为尾气温度还不足以高效烧水蒸气，工程师改用沸点更低的有机液体搭建“迷你蒸汽机”（有机朗肯循环 ORC），把废热捡回来额外发电或帮曲轴推一把。",
+    "workflow": {
+      "input": "内燃机或工业窑炉排气温度、质量流量脉动特性、候选有机工质（R245fa/R1233zd 等）及环保指标",
+      "action": "建立蒸发器夹点温差约束下的 ORC 热力模型，对比不同工质、干湿特性与蒸发压力下的净输出功",
+      "output": "最优工质筛选矩阵、净回收功率与热效率提升幅度、背压反噬惩罚及体积/成本权衡"
+    },
+    "researchStyle": [
+      {
+        "label": "ORC 循环建模与工质筛选",
+        "percentage": 55
+      },
+      {
+        "label": "夹点换热与多目标优化",
+        "percentage": 30
+      },
+      {
+        "label": "变工况动态响应分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Thermoeconomic Analysis of Different Exhaust Waste-Heat Recovery Systems for Natural Gas Engine Based on ORC (2019)",
+        "url": "https://openalex.org/W2976324044",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Organic Rankine cycle",
+        "url": "https://en.wikipedia.org/wiki/Organic_Rankine_cycle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学",
+        "传热学（换热器夹点）",
+        "Python（CoolProp）与优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "工质筛选与循环优化在普通电脑调用 CoolProp 即可完成；小功率 ORC 样机实验需课题组台架",
+      "topVenues": [
+        "Applied Energy",
+        "Energy Conversion and Management",
+        "Energy",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-7-2-2": {
+    "nodeId": "epe-7-2-2",
+    "title": "冷却能耗分配",
+    "englishTitle": "Powertrain Cooling Energy Allocation & Thermal Control",
+    "breadcrumb": [
+      "能源与动力工程",
+      "内燃动力",
+      "余热利用"
+    ],
+    "analogy": "给发烧的发动机或电池降温，既可以开大电子水泵加快水流，也可以开大散热风扇猛吹风；传统汽车不管冷热都让水泵风扇傻转，白白吃掉不少燃油和电量。冷却能耗分配就像聪明的管家，根据实时发热量把水泵、风扇和比例阀的功耗搭配到最省电的状态。",
+    "workflow": {
+      "input": "发动机/电机散热量曲线、散热器风侧/水侧传热特性、电子水泵与风扇功耗映射及环境温度",
+      "action": "搭建集总参数热管理网络，以冷却液目标温度为约束求解水泵转速与风扇占空比的最小总功耗分配",
+      "output": "水泵-风扇最优协同控制 Map、不同驾驶循环下的附件节油/节电率及防过热安全裕度"
+    },
+    "researchStyle": [
+      {
+        "label": "热管理系统建模与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "能耗寻优与控制策略",
+        "percentage": 35
+      },
+      {
+        "label": "部件特性与循环验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Combustion and Performance Characteristics of a Low Heat Rejection Engine (1993)",
+        "url": "https://openalex.org/W1556646934",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Internal combustion engine cooling",
+        "url": "https://en.wikipedia.org/wiki/Internal_combustion_engine_cooling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与流体机械基础",
+        "自动控制原理",
+        "MATLAB / Simulink 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于一维热管理模型（Simulink / Amesim）与公开 WLTC 驾驶循环即可在电脑完成仿真",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Energy",
+        "IEEE TVT",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "epe-8-1-1": {
+    "nodeId": "epe-8-1-1",
+    "title": "工质性能比较",
+    "englishTitle": "Refrigerant Cycle Performance & COP Benchmarking",
+    "breadcrumb": [
+      "能源与动力工程",
+      "制冷与低温",
+      "制冷循环"
+    ],
+    "analogy": "空调里的制冷剂就像搬运热量的“快递员”，有的力气大、跑一趟搬得多（制冷系数 COP 高），却因为温室效应太强（GWP 高）即将被全球淘汰；有的环保便宜，却易燃或压力太高。工质性能比较在压焓图上给各位环保新选手打分，挑出既省电又安全的替代品。",
+    "workflow": {
+      "input": "蒸发温度、冷凝温度、过冷/过热度、压缩机等熵效率及候选制冷剂（如 R32/R290/R1234yf/CO2）物性",
+      "action": "调用 CoolProp/REFPROP 绘制压焓（lg p-h）循环图，计算 COP、单位容积制冷量、排气温度及 GWP",
+      "output": "多维度环保替代制冷剂性能雷达图、压比与安全等级评估及直接灌注（Drop-in）可行性结论"
+    },
+    "researchStyle": [
+      {
+        "label": "压焓循环计算与物性对比",
+        "percentage": 55
+      },
+      {
+        "label": "能效-环保多指标评估",
+        "percentage": 30
+      },
+      {
+        "label": "空调/热泵台架实测",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Experimental comparison between R134a/R744 and R438A/R744 (drop‐in) cascade refrigeration systems based on energy consumption and greenhouse gases emissions (2021)",
+        "url": "https://openalex.org/W3204959403",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Vapor-compression refrigeration",
+        "url": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "制冷原理与设备",
+        "工程热力学（压焓图）",
+        "Python（CoolProp）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论循环筛选仅需普通电脑；实际替代测试需借助实验室焓差法或小型热泵实验台",
+      "topVenues": [
+        "International Journal of Refrigeration",
+        "Applied Thermal Engineering",
+        "Energy",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "epe-8-1-2": {
+    "nodeId": "epe-8-1-2",
+    "title": "部分负荷效率",
+    "englishTitle": "Part-Load Refrigeration & Seasonal Efficiency (SEER)",
+    "breadcrumb": [
+      "能源与动力工程",
+      "制冷与低温",
+      "制冷循环"
+    ],
+    "analogy": "买空调时铭牌上标的往往是 35 度酷暑满负荷的能效，但一年里九成时间房间并不需要开到最大档。老式定频空调靠频繁“猛开-全停”控温，像不断急刹起步；变频空调改用慢速匀速巡航，换热面积反而显得更富余。部分负荷效率专门算清它一整个夏天的真实省电水平。",
+    "workflow": {
+      "input": "全年室外气温分 Bin 时长、建筑逐时冷/热负荷及变频压缩机不同频率下的 COP 与启停损失",
+      "action": "建立部分负荷率（PLR）性能修正模型，对比定频与变频机组并按标准加权积分求解 SEER / IPLV",
+      "output": "不同室外温度下的部分负荷能效曲线、季节能效比（SEER/APF）及最低变频频率经济拐点"
+    },
+    "researchStyle": [
+      {
+        "label": "季节逐时建模与能效核算",
+        "percentage": 55
+      },
+      {
+        "label": "变频调控策略对比",
+        "percentage": 25
+      },
+      {
+        "label": "气象与运行数据实证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Experimental determination of the energy efficiency of an air-cooled chiller under part load conditions (2004)",
+        "url": "https://openalex.org/W2007734928",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Seasonal energy efficiency ratio",
+        "url": "https://en.wikipedia.org/wiki/Seasonal_energy_efficiency_ratio",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "制冷与热泵原理",
+        "建筑气象数据处理",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托公开典型气象年（TMY）数据与厂商样本部分负荷曲线即可在普通电脑完成评估",
+      "topVenues": [
+        "International Journal of Refrigeration",
+        "Energy and Buildings",
+        "Applied Energy",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-8-2-1": {
+    "nodeId": "epe-8-2-1",
+    "title": "绝热结构漏热",
+    "englishTitle": "Cryogenic Multilayer Insulation Heat Leak Modeling",
+    "breadcrumb": [
+      "能源与动力工程",
+      "制冷与低温",
+      "低温技术"
+    ],
+    "analogy": "火箭里的液氢冷到零下 253 度，哪怕漏进一丁点热量都会沸腾挥发。工程师给储罐裹上几十层像太空毯一样的镀铝薄膜并抽成高真空（多层绝热 MLI）：层数太少挡不住辐射，裹得太紧薄膜压在一起又会靠固体接触导热。绝热漏热研究就是算清最佳的“蓬松层密度”。",
+    "workflow": {
+      "input": "多层绝热总层数、层密度、镀铝膜发射率、间隔物导热系数、冷热边界温度及残余气体真空度",
+      "action": "运行逐层模型（Layer-by-Layer）或改进 Lockheed 公式，拆解辐射、固体接触导热与残余气体导热三项热流",
+      "output": "总漏热热流密度（W/m²）、液氢/液氮日蒸发率、三项传热占比及最优变密度排布方案"
+    },
+    "researchStyle": [
+      {
+        "label": "低温传热机理建模",
+        "percentage": 55
+      },
+      {
+        "label": "变密度层排布优化",
+        "percentage": 25
+      },
+      {
+        "label": "蒸发量热法实验验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Influence of vacuum level on insulation thermal performance for LNG cryogenic road tankers (2018)",
+        "url": "https://openalex.org/W2902515075",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-layer insulation",
+        "url": "https://en.wikipedia.org/wiki/Multi-layer_insulation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（辐射与导热）",
+        "低温物理与真空技术常识",
+        "Python / MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "逐层传热仿真与优化在普通电脑即可完成；实测需高真空液氮蒸发量热计专业装置",
+      "topVenues": [
+        "Cryogenics",
+        "International Journal of Hydrogen Energy",
+        "Applied Thermal Engineering",
+        "IOP Conf. Ser.: Mater. Sci. Eng. (CEC)"
+      ]
+    }
+  },
+  "epe-8-2-2": {
+    "nodeId": "epe-8-2-2",
+    "title": "气体液化能耗",
+    "englishTitle": "Gas Liquefaction Specific Energy Consumption",
+    "breadcrumb": [
+      "能源与动力工程",
+      "制冷与低温",
+      "低温技术"
+    ],
+    "analogy": "把天然气或氢气压成液体方便跨洋运输，是一场极其费电的“深度降温长跑”——液化一公斤氢气耗掉的电，几乎相当于它自身携带能量的三分之一。利用回热器让没液化的冰冷尾气顺路给刚进来的热气降温，并引入膨胀机做功，是压低每公斤比功耗的关键。",
+    "workflow": {
+      "input": "原料气（LNG/H2/N2）压力组分、预冷温度、回热器最小夹点温差及压缩机/膨胀机效率",
+      "action": "搭建林德-汉普逊、克劳德或混合制冷剂液化流程，结合复合曲线匹配（夹点分析）降低换热温差损失",
+      "output": "单位质量液化比功耗（kWh/kg）、火用效率、冷热复合曲线图及与理想最小功的差距分解"
+    },
+    "researchStyle": [
+      {
+        "label": "低温流程模拟与夹点匹配",
+        "percentage": 55
+      },
+      {
+        "label": "火用损分析与参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "制冷剂配比寻优",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：THERMODYNAMIC PERFORMANCE ANALYSIS OF GAS LIQUEFACTION CYCLES FOR CRYOGENIC APPLICATIONS (2018)",
+        "url": "https://openalex.org/W2909228962",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Liquefaction of gases",
+        "url": "https://en.wikipedia.org/wiki/Liquefaction_of_gases",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学与低温原理",
+        "真实气体节流（焦耳-汤姆逊效应）",
+        "Aspen HYSYS 或 Python/CoolProp"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "全流程模拟与复合曲线优化均在普通电脑完成，无需低温高压液化实验设备",
+      "topVenues": [
+        "International Journal of Hydrogen Energy",
+        "Energy",
+        "Energy Conversion and Management",
+        "Cryogenics"
+      ]
+    }
+  },
+  "epe-9-1-1": {
+    "nodeId": "epe-9-1-1",
+    "title": "风轮功率估算",
+    "englishTitle": "Wind Turbine Rotor Power & BEM Modeling",
+    "breadcrumb": [
+      "能源与动力工程",
+      "可再生能源",
+      "风力与水力"
+    ],
+    "analogy": "风力发电机不能把吹来的风 100% 拦停，否则后面的风堵住进不来，最多只能捕走 59.3%（贝茨极限）。叶素动量法把百米长叶片像切香肠一样切成几十段小翼型，逐段算清升力推力再汇总，就能预测不同风速和转速下风机能发多少电。",
+    "workflow": {
+      "input": "叶片径向弦长与扭角分布、翼型升阻力极曲线、来流风速、转速及桨距角",
+      "action": "迭代求解加入 Prandtl 叶尖损失修正的叶素动量（BEM）方程，沿展向积分转矩与轴向推力",
+      "output": "风能利用系数 Cp-尖速比（TSR）特性曲线、整机功率曲线及叶根弯矩载荷分布"
+    },
+    "researchStyle": [
+      {
+        "label": "气动 BEM 编程与修正",
+        "percentage": 55
+      },
+      {
+        "label": "翼型与桨距角参数扫掠",
+        "percentage": 30
+      },
+      {
+        "label": "NREL 基准风机验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Theoretical and computational investigations of the optimal tip-speed ratio of horizontal-axis wind turbines (2018)",
+        "url": "https://openalex.org/W2887281507",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Blade element momentum theory",
+        "url": "https://en.wikipedia.org/wiki/Blade_element_momentum_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "空气动力学与翼型基础",
+        "数值迭代求解",
+        "Python / MATLAB 或 OpenFAST"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 NREL 5MW 等公开风机几何与开源 OpenFAST，在普通电脑即可完成气动估算",
+      "topVenues": [
+        "Wind Energy",
+        "Renewable Energy",
+        "Applied Energy",
+        "Journal of Wind Engineering and Industrial Aerodynamics"
+      ]
+    }
+  },
+  "epe-9-1-2": {
+    "nodeId": "epe-9-1-2",
+    "title": "水轮机效率图谱",
+    "englishTitle": "Hydraulic Turbine Hill Chart & Characteristics",
+    "breadcrumb": [
+      "能源与动力工程",
+      "可再生能源",
+      "风力与水力"
+    ],
+    "analogy": "水轮机运转效率画在“转速-流量”平面上，就像一张起伏的地形等高线图，正中央那座山峰是效率超 93% 的最佳区，山脚下则藏着剧烈震动的空化区和尾水管涡带。把几十米巨型机组按相似定律缩成单位转速与单位流量，实验室小模型就能画出真机的全套山峰图。",
+    "workflow": {
+      "input": "不同水头、导叶开度与流量下的模型水轮机转速、出力、效率及空化系数（σ）试验点",
+      "action": "换算为单位转速 n11 与单位流量 Q11，应用薄板样条或神经网络插值重构综合特性曲线并做真机效率修正",
+      "output": "完整水轮机综合效率等高线（Hill Chart）、空化限制线及电站多机避振经济调度区"
+    },
+    "researchStyle": [
+      {
+        "label": "特性曲线拟合与插值",
+        "percentage": 50
+      },
+      {
+        "label": "水力相似换算与修正",
+        "percentage": 25
+      },
+      {
+        "label": "CFD / 振动区诊断",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Characteristic analysis of the efficiency hill chart of Francis turbine for different water heads (2017)",
+        "url": "https://openalex.org/W2586196725"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Francis turbine",
+        "url": "https://en.wikipedia.org/wiki/Francis_turbine"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "水力机械与相似理论",
+        "曲面插值与数据分析",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 Francis-99 等公开水轮机基准数据集或模型试验表即可在普通电脑开展建模",
+      "topVenues": [
+        "Renewable Energy",
+        "Energy",
+        "Journal of Hydraulic Research",
+        "IOP Conf. Ser.: Earth Environ. Sci. (IAHR)"
+      ]
+    }
+  },
+  "epe-9-2-1": {
+    "nodeId": "epe-9-2-1",
+    "title": "集热器热效率",
+    "englishTitle": "Solar Collector Thermal Efficiency & Heat Loss",
+    "breadcrumb": [
+      "能源与动力工程",
+      "可再生能源",
+      "太阳能"
+    ],
+    "analogy": "屋顶太阳能热水器像一个敞口接雨的桶，底下还破了小洞：阳光越强进水越快，但桶里水温烧得越高、外面北风越冷，从玻璃盖板散出去的热量就越多。集热器热效率测试不同水温差下的得热比率，用一条微微下弯的直线标出它的吸热本领和保温功底。",
+    "workflow": {
+      "input": "太阳法向/总辐照度、环境气温、风速、集热器工质进出口温度及质量流量稳态测试序列",
+      "action": "依据 ISO 9806 准动态或稳态模型，以 (Tm-Ta)/G 为横轴拟合光学效率截距与一/二次总热损系数",
+      "output": "平板/真空管/槽式集热器效率特性曲线、入射角修正因子（IAM）及高寒地区防冻选型建议"
+    },
+    "researchStyle": [
+      {
+        "label": "光热能量平衡建模",
+        "percentage": 45
+      },
+      {
+        "label": "回归拟合与热损拆解",
+        "percentage": 35
+      },
+      {
+        "label": "户外太阳模拟器/实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：An evaluation on thermal performance of CPC solar collector (2007)",
+        "url": "https://openalex.org/W2018064932",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Solar thermal collector",
+        "url": "https://en.wikipedia.org/wiki/Solar_thermal_collector",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（辐射与对流）",
+        "太阳能热利用基础",
+        "Python / MATLAB 线性回归"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论传热模型与标准认证数据拟合仅需电脑；户外实测需小型集热板、流量计与辐射表",
+      "topVenues": [
+        "Solar Energy",
+        "Renewable Energy",
+        "Applied Energy",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-9-2-2": {
+    "nodeId": "epe-9-2-2",
+    "title": "光热储能匹配",
+    "englishTitle": "CSP Solar Field & Thermal Energy Storage Sizing",
+    "breadcrumb": [
+      "能源与动力工程",
+      "可再生能源",
+      "太阳能"
+    ],
+    "analogy": "光热电站白天把阳光聚成 560 度的高温熔盐存进大保温罐，晚上没太阳照样烧蒸汽发电。镜场建太大而罐子太小，大中午只能白白“弃光”；罐子造太大又常年装不满、花冤枉钱。光热储能匹配在全年逐时天气和电价里，算出镜场面积与储热小时数的最省钱组合。",
+    "workflow": {
+      "input": "全年 8760 小时直射辐照（DNI）气象序列、定日镜场效率矩阵、熔盐罐热损与设备投资造价",
+      "action": "调用 NREL SAM 或自编逐时调度模型，扫描太阳倍数（SM）与储热时长（TES）二维空间最小化 LCOE",
+      "output": "度电成本（LCOE）等高线图、年容量因子与弃光率曲线以及最优镜场-储能-汽机配比"
+    },
+    "researchStyle": [
+      {
+        "label": "全年逐时能量仿真",
+        "percentage": 50
+      },
+      {
+        "label": "技术经济优化（LCOE）",
+        "percentage": 35
+      },
+      {
+        "label": "气象序列与电价分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Thermal energy storage behaviour of 3D ceramic/molten salt structures under real concentrated solar radiation (2024)",
+        "url": "https://openalex.org/W4403242929",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Concentrated solar power",
+        "url": "https://en.wikipedia.org/wiki/Concentrated_solar_power",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学与太阳能基础",
+        "工程经济学（LCOE/NPV）",
+        "Python 或 NREL SAM 软件"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用开源免费 NREL SAM 与 NSRDB 公开太阳辐射数据即可在普通电脑完成全站级优化",
+      "topVenues": [
+        "Solar Energy",
+        "Applied Energy",
+        "Renewable Energy",
+        "Energy"
+      ]
+    }
+  },
+  "epe-10-1-1": {
+    "nodeId": "epe-10-1-1",
+    "title": "热源分布与导热",
+    "englishTitle": "Nuclear Fuel Rod Heat Generation & Radial Conduction",
+    "breadcrumb": [
+      "能源与动力工程",
+      "核能热工",
+      "热工基础"
+    ],
+    "analogy": "核反应堆里一根细细的二氧化铀燃料芯块像根从里到外自己发热的电热棒，表面靠 300 度的水拼命冷却，可芯块导热很差，中心温度能飙到 1000 多度。热源分布与导热算出径向从芯块中心、氦气间隙到锆合金包壳的每一级温差，严防芯块中心过热熔化。",
+    "workflow": {
+      "input": "燃料棒线功率密度分布、径向边缘效应内热源曲线、二氧化铀随温度/燃耗变化的导热系数与间隙换热",
+      "action": "求解一维/二维圆柱坐标含内热源非线性导热方程（Kirchhoff 变换或有限差分），叠加轴向冷却水温升",
+      "output": "燃料棒中心与包壳表面温度分布、最大线功率安全裕度及间隙闭塞/裂变气体稀释的敏感性曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性导热数值求解",
+        "percentage": 55
+      },
+      {
+        "label": "物性与燃耗退化建模",
+        "percentage": 25
+      },
+      {
+        "label": "安全限值与敏感性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Analysis and comparison of computer programs to analyze the irradiation performance of Uranium Molybdenum monolithic fuel plates and Uranium dioxide cylindrical fuel rods in power reactors. (2021)",
+        "url": "https://openalex.org/W3144411161",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Nuclear fuel",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fuel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（圆柱导热与内热源）",
+        "核反应堆热工分析基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯物理建模与有限差分计算，普通电脑即可完成全部数值推导与基准算例验证",
+      "topVenues": [
+        "Nuclear Engineering and Design",
+        "Annals of Nuclear Energy",
+        "Progress in Nuclear Energy",
+        "Nuclear Science and Engineering"
+      ]
+    }
+  },
+  "epe-10-1-2": {
+    "nodeId": "epe-10-1-2",
+    "title": "两相流换热分析",
+    "englishTitle": "Two-Phase Boiling Flow Regimes & Heat Transfer",
+    "breadcrumb": [
+      "能源与动力工程",
+      "核能热工",
+      "热工基础"
+    ],
+    "analogy": "水在加热管里向上流并不断沸腾，会一路变身：先是零星小气泡（泡状流），再挤成子弹头大气泡（弹状流），最后中心是高速蒸汽、管壁贴着薄水膜（环状流）。一旦水膜烧干或气泡连成一片隔热气膜，壁温会瞬间蹿升烧毁——两相流分析就是画准流型图，守住临界热流密度红线。",
+    "workflow": {
+      "input": "通道压力、质量流速、入口过冷度、壁面热流密度及热力学平衡含气率（x）沿程分布",
+      "action": "在 Taitel-Dukler 或 Hewitt-Roberts 流型图上判定流态，耦合 Chen 关联式与 CHF 查询表评估换热与 DNBR",
+      "output": "沿程空泡份额、两相摩擦压降、壁面温度曲线及偏离泡核沸腾比（DNBR）最小安全位置"
+    },
+    "researchStyle": [
+      {
+        "label": "两相流关联式与子通道计算",
+        "percentage": 55
+      },
+      {
+        "label": "流型判别与安全裕度分析",
+        "percentage": 30
+      },
+      {
+        "label": "公开沸腾数据库对比",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Local heat transfer analysis for boiling of hydrocarbons in complex geometries: A new approach for heat transfer prediction in staggered tube bundle (2011)",
+        "url": "https://openalex.org/W2051592540",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Two-phase flow",
+        "url": "https://en.wikipedia.org/wiki/Two-phase_flow",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（沸腾换热）",
+        "多相流体力学基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托公开 Groeneveld 2006 CHF 查表与 PSBT 等国际基准数据即可在普通电脑开展分析",
+      "topVenues": [
+        "International Journal of Multiphase Flow",
+        "Nuclear Engineering and Design",
+        "International Journal of Heat and Mass Transfer",
+        "Annals of Nuclear Energy"
+      ]
+    }
+  },
+  "epe-10-2-1": {
+    "nodeId": "epe-10-2-1",
+    "title": "二回路热经济性",
+    "englishTitle": "Nuclear Secondary Loop Thermal Economics",
+    "breadcrumb": [
+      "能源与动力工程",
+      "核能热工",
+      "动力循环"
+    ],
+    "analogy": "受制于反应堆安全温度，压水堆核电站烧出的不是火电那种 600 度超高温干蒸汽，而是约 280 度湿漉漉的饱和蒸汽。水滴砸在高速旋转的叶片上像子弹打蚀一样伤机，二回路专门加装“汽水分离再热器（MSR）”把蒸汽甩干烤热，以此在低温限制下榨出最高发电效率。",
+    "workflow": {
+      "input": "蒸汽发生器出口饱和蒸汽压力、一/二级再热抽汽参数、各级回热给水温度及凝汽器背压",
+      "action": "构建压水堆二回路含 MSR 的完整热平衡与等效焓降模型，量化各部件压损与湿度损失对效率的拖拽",
+      "output": "二回路绝对热效率、汽轮机排汽湿度、各回热加热器最优抽汽压力及核电联供抽汽改造潜力"
+    },
+    "researchStyle": [
+      {
+        "label": "核电热力系统建模",
+        "percentage": 55
+      },
+      {
+        "label": "等效焓降与火用分析",
+        "percentage": 30
+      },
+      {
+        "label": "参数敏感性与改造评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Reduced-Order Model of a Nuclear Power Plant with Thermal Power Dispatch (2024)",
+        "url": "https://openalex.org/W4401959737",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pressurized water reactor",
+        "url": "https://en.wikipedia.org/wiki/Pressurized_water_reactor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学与汽轮机原理",
+        "核电站二回路系统常识",
+        "Python（CoolProp）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开 AP1000 / 华龙一号等典型热平衡参数，用普通电脑即可完成全部循环仿真",
+      "topVenues": [
+        "Nuclear Engineering and Design",
+        "Annals of Nuclear Energy",
+        "Energy",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-10-2-2": {
+    "nodeId": "epe-10-2-2",
+    "title": "冷源季节影响",
+    "englishTitle": "Seasonal Heat Sink & Cold-End Impact on Nuclear Plants",
+    "breadcrumb": [
+      "能源与动力工程",
+      "核能热工",
+      "动力循环"
+    ],
+    "analogy": "核电站和火电厂一样需要大海或冷却塔带走约三分之二的废热；因为核电蒸汽初温本就偏低，它对冷端海水温度格外敏感。盛夏海水热浪或水母淤堵一旦让进水升上几度，或者海温逼近环保排放红线，百万千瓦机组就得主动“降功率避暑”。",
+    "workflow": {
+      "input": "全年逐日海水/河流温度或湿球气温序列、凝汽器传热特性、冷却水流量及温排水法规上限",
+      "action": "耦合冷却塔/直流冷源换热与二回路背压-出力模型，模拟极端热浪情景下的出力衰减与年发电量损失",
+      "output": "不同季节及气候变化情景下的电功率波动曲线、全年冷端损失电量与温排水合规调度策略"
+    },
+    "researchStyle": [
+      {
+        "label": "气候-冷源-热力耦合仿真",
+        "percentage": 50
+      },
+      {
+        "label": "极端天气情景敏感性分析",
+        "percentage": 30
+      },
+      {
+        "label": "气象与海温数据统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Influence of cooling water temperature on the efficiency of a pressurized-water reactor nuclear-power plant (2006)",
+        "url": "https://openalex.org/W2144256028"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Cooling tower",
+        "url": "https://en.wikipedia.org/wiki/Cooling_tower"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学与传热学",
+        "冷却塔/凝汽器基础",
+        "Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "结合 NOAA/ERA5 公开海温与气象再分析数据集即可在普通电脑完成多年尺度的仿真评估",
+      "topVenues": [
+        "Applied Energy",
+        "Energy",
+        "Nuclear Engineering and Design",
+        "Nature Energy"
+      ]
+    }
+  },
+  "epe-11-1-1": {
+    "nodeId": "epe-11-1-1",
+    "title": "蓄热罐分层",
+    "englishTitle": "Thermocline Thermal Energy Storage Stratification",
+    "breadcrumb": [
+      "能源与动力工程",
+      "储能技术",
+      "热储能"
+    ],
+    "analogy": "把热水轻轻倒在冷水上面，因为热水轻、冷水重，一个大罐子里能同时稳稳装下“上面滚烫、下面冰凉”两层水，中间只隔着一条薄薄的过渡带（斜温层）——省掉一半建罐钱！蓄热罐分层研究如何设计温和的布水器，避免进水冲劲太大把两层水搅成不冷不热的温吞水。",
+    "workflow": {
+      "input": "蓄热罐高径比、充放热流速、冷热温差、布水器孔口几何及随高度分布的轴向温度序列",
+      "action": "建立一维多节点或三维 CFD 浮力流模型，计算斜温层厚度、MIX 数、理查森数与火用分层效率",
+      "output": "不同进水流速与布水器结构下的温度剖面演化、斜温层退化速率及罐体高径比最优设计区间"
+    },
+    "researchStyle": [
+      {
+        "label": "CFD / 一维分层仿真",
+        "percentage": 50
+      },
+      {
+        "label": "布水器结构与参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "分层指标统计与实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Single-tank thermal energy storage systems for concentrated solar power: Flow distribution optimization for thermocline evolution management (2020)",
+        "url": "https://openalex.org/W3049088620",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thermal energy storage",
+        "url": "https://en.wikipedia.org/wiki/Thermal_energy_storage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与流体力学（浮力流）",
+        "热力学火用分析",
+        "Fluent / OpenFOAM 或 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维多节点与二维轴对称仿真在普通电脑即可完成；桌面实验仅需透明亚克力水桶与热电偶串",
+      "topVenues": [
+        "Journal of Energy Storage",
+        "Applied Energy",
+        "Solar Energy",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "epe-11-1-2": {
+    "nodeId": "epe-11-1-2",
+    "title": "蓄冷负荷转移",
+    "englishTitle": "Thermal Cold Storage & Peak Load Shifting",
+    "breadcrumb": [
+      "能源与动力工程",
+      "储能技术",
+      "热储能"
+    ],
+    "analogy": "商场夏天下午电费贵得像黄金，半夜电费便宜一半。冰蓄冷系统趁着半夜用低价电偷偷把大水池冻成冰块（或相变蓄冷），白天电费最贵时关掉耗电的制冷机，改靠化冰吹冷风。蓄冷负荷转移就是算好“冻多少冰、选几度融化的材料、几点开融”，让全年电费和电网尖峰双双下降。",
+    "workflow": {
+      "input": "建筑典型日逐时冷负荷曲线、分时电价与需量电费规则、双工况冷机 COP 及蓄冷槽容量",
+      "action": "建立混合整数线性规划（MILP）模型，对比全蓄冷与部分蓄冷（主机优先/融冰优先）调度策略",
+      "output": "最优蓄冷槽容积与相变温度匹配、逐时充放冷调度曲线、峰值负荷削减率及投资回收期"
+    },
+    "researchStyle": [
+      {
+        "label": "优化调度与 MILP 建模",
+        "percentage": 55
+      },
+      {
+        "label": "经济性与投资回收核算",
+        "percentage": 25
+      },
+      {
+        "label": "建筑逐时冷负荷仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Experimental Characterization of a Direct Contact Latent Cold Storage with Ice (2025)",
+        "url": "https://openalex.org/W4413104263",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ice storage air conditioning",
+        "url": "https://en.wikipedia.org/wiki/Ice_storage_air_conditioning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "制冷与空调基础",
+        "运筹学（线性/整数规划）",
+        "Python（PuLP/Gurobi/CVXPY）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、开源优化求解器及公开商业建筑逐时冷负荷数据集即可完成全流程研究",
+      "topVenues": [
+        "Applied Energy",
+        "Energy and Buildings",
+        "Journal of Energy Storage",
+        "Energy"
+      ]
+    }
+  },
+  "epe-11-2-1": {
+    "nodeId": "epe-11-2-1",
+    "title": "压缩空气储能",
+    "englishTitle": "Compressed Air Energy Storage (CAES) Thermodynamics",
+    "breadcrumb": [
+      "能源与动力工程",
+      "储能技术",
+      "机械储能"
+    ],
+    "analogy": "拿打气筒打气时筒壁会发烫——压缩空气时产生的热量要是白白散掉，等晚上放气发电时空气又会冻成冰块、劲小一大截。先进绝热压缩空气储能（AA-CAES）像给大气球配了只热水瓶：白天用多余风光把空气压进地下盐穴并把压缩热存起来，晚上放气前再加热冲转透平发电。",
+    "workflow": {
+      "input": "多级压气机压比与级数、地下储气洞穴容积与压变范围、储热介质温度及膨胀机效率",
+      "action": "搭建充气-静置-释气全周期非稳态热力模型，耦合洞穴压力滑动与换热器夹点计算火用流分布",
+      "output": "系统往返效率（RTE）、储能密度、滑压与定压运行对比及各压缩/膨胀级火用损优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "全周期动态热力建模",
+        "percentage": 55
+      },
+      {
+        "label": "火用分析与级数优化",
+        "percentage": 30
+      },
+      {
+        "label": "洞穴滑压与节流评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：The role of compressed air energy storage (CAES) in future sustainable energy systems (2009)",
+        "url": "https://openalex.org/W2090730713",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Compressed-air energy storage",
+        "url": "https://en.wikipedia.org/wiki/Compressed-air_energy_storage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工程热力学（多级压缩与膨胀）",
+        "换热器基础",
+        "Python（CoolProp）或 MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "全系统热力学与火用动态仿真仅需普通电脑，无需高压储气实验装置",
+      "topVenues": [
+        "Applied Energy",
+        "Journal of Energy Storage",
+        "Energy",
+        "Energy Conversion and Management"
+      ]
+    }
+  },
+  "epe-11-2-2": {
+    "nodeId": "epe-11-2-2",
+    "title": "飞轮储能特性",
+    "englishTitle": "Flywheel Energy Storage Dynamics & Standby Losses",
+    "breadcrumb": [
+      "能源与动力工程",
+      "储能技术",
+      "机械储能"
+    ],
+    "analogy": "用力甩起一只重陀螺，把能量存成高速旋转的动能，随时能一秒释放出来稳住电网频率——而且能充放几十万次不怕老化。但想让它转得像子弹一样快又不会自己停下来，必须靠高强碳纤维防离心甩裂，并用磁悬浮和真空罩消除轴承摩擦与空气风阻这两只“偷电贼”。",
+    "workflow": {
+      "input": "转子几何形状系数、材料密度与许用抗拉强度、工作转速区间、真空度及磁轴承/电机参数",
+      "action": "推导比能量与转速平方极限关系，建立风阻损耗、铁损与磁轴承损耗模型模拟待机自放电减速曲线",
+      "output": "不同转子材料与截面形状的储能密度对比、24 小时自放电率曲线及最短经济储能时长边界"
+    },
+    "researchStyle": [
+      {
+        "label": "转子动力学与损耗建模",
+        "percentage": 50
+      },
+      {
+        "label": "有限元离心应力校核",
+        "percentage": 30
+      },
+      {
+        "label": "充放响应与寿命评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Transient Simulation and Optimization of Windage Loss in Flywheel Energy Storage Systems (2026)",
+        "url": "https://openalex.org/W7165027847",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Flywheel energy storage",
+        "url": "https://en.wikipedia.org/wiki/Flywheel_energy_storage",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "理论力学与材料力学",
+        "电机与电磁损耗基础",
+        "Python / MATLAB 或 ANSYS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "能量密度、风阻自放电建模及离心应力有限元仿真均可在普通电脑完成",
+      "topVenues": [
+        "Journal of Energy Storage",
+        "Applied Energy",
+        "IEEE Transactions on Energy Conversion",
+        "Energy"
+      ]
+    }
+  },
+  "epe-12-1-1": {
+    "nodeId": "epe-12-1-1",
+    "title": "余热梯级利用",
+    "englishTitle": "Waste Heat Cascade Utilization & Pinch Analysis",
+    "breadcrumb": [
+      "能源与动力工程",
+      "综合能源",
+      "系统集成"
+    ],
+    "analogy": "化工厂里一边有几十股滚烫物流急着花钱降温，另一边又有几十股冰凉物流急着烧蒸汽加热。夹点分析把所有热流和冷流分别拼成两条温度-热量曲线并往中间靠拢，直到刚好隔着最小允许温差“吻”在一起——那个最窄的“夹点”就是全厂省能的黄金分界线，跨线换热一律血亏。",
+    "workflow": {
+      "input": "工厂所有工艺冷热物流的进出口目标温度、热容流率（CP）及允许最小传热温差（ΔTmin）",
+      "action": "执行问题表算法（PTA）定位夹点温度，绘制冷热复合曲线与总复合曲线，综合设计最优换热网络（HEN）",
+      "output": "理论最小热/冷公用工程消耗量、换热器最少台数匹配网络图及 ΔTmin 投资-能耗权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "夹点分析与网络综合",
+        "percentage": 55
+      },
+      {
+        "label": "超结构数学规划优化",
+        "percentage": 30
+      },
+      {
+        "label": "工业流程案例验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Critical Review and Annotated Bibliography for Heat Exchanger Network Synthesis in the 20th Century (2002)",
+        "url": "https://openalex.org/W1995104246",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pinch analysis",
+        "url": "https://en.wikipedia.org/wiki/Pinch_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（换热器网络）",
+        "热力学基础",
+        "Python / MATLAB 或 Aspen Energy Analyzer"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与经典文献工业物流数据表即可实现夹点算法与换热网络优化",
+      "topVenues": [
+        "Energy",
+        "Applied Thermal Engineering",
+        "Applied Energy",
+        "Journal of Cleaner Production"
+      ]
+    }
+  },
+  "epe-12-1-2": {
+    "nodeId": "epe-12-1-2",
+    "title": "区域供能规划",
+    "englishTitle": "District Energy System Planning & Capacity Sizing",
+    "breadcrumb": [
+      "能源与动力工程",
+      "综合能源",
+      "系统集成"
+    ],
+    "analogy": "给一整座新城区建能源站，手里有光伏、热泵、燃气内燃机、电锅炉和蓄热罐等一堆积木。光靠拍脑袋买大设备既花冤枉钱又常年闲置；区域供能规划把全年每天的冷热电需求和波动电价装进优化模型，同时决定“每种设备买多大”以及“每小时谁开谁停”。",
+    "workflow": {
+      "input": "区域全年或典型日冷热电逐时负荷、风光资源曲线、分时电/气价、碳税及候选设备投资效率参数",
+      "action": "构建“规划-运行”双层或单层 MILP 能源枢纽（Energy Hub）模型，求解经济与碳排帕累托前沿",
+      "output": "各耦合设备最优装机容量清单、典型季逐时能量调度图及年化总成本与减碳率权衡方案"
+    },
+    "researchStyle": [
+      {
+        "label": "能源枢纽与 MILP 优化",
+        "percentage": 60
+      },
+      {
+        "label": "多目标帕累托与不确定性",
+        "percentage": 25
+      },
+      {
+        "label": "负荷聚类与场景生成",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Optimal Planning Design of a District-Level Integrated Energy System Considering the Impacts of Multi-Dimensional Uncertainties: A Multi-Objective Interval Optimization Method (2021)",
+        "url": "https://openalex.org/W3127597581",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：District heating",
+        "url": "https://en.wikipedia.org/wiki/District_heating",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（混合整数规划）",
+        "能源系统与工程经济基础",
+        "Python（Pyomo/CVXPY/oemof）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合开源求解器（HiGHS/CBC）或 Gurobi 学术许可即可完成园区级规划求解",
+      "topVenues": [
+        "Applied Energy",
+        "Energy",
+        "Energy Conversion and Management",
+        "Renewable and Sustainable Energy Reviews"
+      ]
+    }
+  },
+  "epe-12-2-1": {
+    "nodeId": "epe-12-2-1",
+    "title": "设备碳排核算",
+    "englishTitle": "Life Cycle Assessment (LCA) of Energy Equipment",
+    "breadcrumb": [
+      "能源与动力工程",
+      "综合能源",
+      "低碳评价"
+    ],
+    "analogy": "一台风电机或光伏板发电时不冒一缕烟，难道就是真正的“零碳”吗？其实从挖矿炼钢、烧制硅片、卡车运输、运转二十年到报废拆解，每一步都偷偷背着碳账单。生命周期评估（LCA）像给设备查“从摇篮到坟墓”的总账本，再摊到它发的每一度电上做公平对比。",
+    "workflow": {
+      "input": "设备全生命周期物料与能耗清单（LCI）、功能单位定义（如每 kWh 发电）及各工艺排放因子",
+      "action": "依据 ISO 14040 划定系统边界，用 Brightway2 / OpenLCA 矩阵求逆核算碳足迹并做蒙特卡洛不确定度分析",
+      "output": "制造/运行/退役各阶段碳排占比柱状图、度电碳足迹（gCO2e/kWh）及能量/碳回收期（EPBT/CPBT）"
+    },
+    "researchStyle": [
+      {
+        "label": "生命周期清单与边界建模",
+        "percentage": 50
+      },
+      {
+        "label": "贡献拆解与敏感性分析",
+        "percentage": 30
+      },
+      {
+        "label": "不确定度蒙特卡洛模拟",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Life cycle CO2e intensity of power-to-liquid sustainable aviation fuel scenarios and specific use cases (2025)",
+        "url": "https://openalex.org/W4414827670",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Life-cycle greenhouse gas emissions of energy sources",
+        "url": "https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "能源与环境基础",
+        "线性代数（矩阵核算）",
+        "OpenLCA / Brightway2 / Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及公开碳排因子数据库（如 ecoinvent 学术版、IPCC、GREET、CLCD）",
+      "topVenues": [
+        "Journal of Cleaner Production",
+        "Environmental Science & Technology",
+        "International Journal of Life Cycle Assessment",
+        "Applied Energy"
+      ]
+    }
+  },
+  "epe-12-2-2": {
+    "nodeId": "epe-12-2-2",
+    "title": "节能效果归因",
+    "englishTitle": "Energy Savings Attribution & Weather Normalization",
+    "breadcrumb": [
+      "能源与动力工程",
+      "综合能源",
+      "低碳评价"
+    ],
+    "analogy": "大楼今年夏天换了新空调，电费比去年少了 15%，先别急着发奖金——万一只是今年夏天特别凉快，或者楼里搬走了一半人呢？节能效果归因依据测量与验证（M&V）协议，用改造前的气象基线模型算出“如果不改造今年本该用多少电”，把天气的功劳扣掉后才是真节能量。",
+    "workflow": {
+      "input": "节能改造前后的逐日/逐月电表与燃气表数据、室外干球温度/湿度、入住率及产线产量",
+      "action": "依据 IPMVP 拟合变点回归（如 ASHRAE 逆向模型）或机器学习反事实基线，剥离气象与工况波动",
+      "output": "气象归一化后的真实节能量与不确定度（CVRMSE/NMBE 校验）、节能归因拆解与合同能源管理结算依据"
+    },
+    "researchStyle": [
+      {
+        "label": "反事实基线与回归建模",
+        "percentage": 55
+      },
+      {
+        "label": "IPMVP 校验与不确定度",
+        "percentage": 25
+      },
+      {
+        "label": "建筑/工厂实测数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "标准文献",
+        "title": "论文：International Performance Measurement and Verification Protocol: Concepts and Options for Determining Energy and Water Savings, Volume I (2001)",
+        "url": "https://openalex.org/W4239968962"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Measurement and verification",
+        "url": "https://en.wikipedia.org/wiki/Measurement_and_verification"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与回归分析",
+        "能源审计与 IPMVP 基础",
+        "Python / R"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托 ASHRAE Great Energy Predictor 或 BDG2 等公开建筑电表数据集即可在电脑开展研究",
+      "topVenues": [
+        "Energy and Buildings",
+        "Applied Energy",
+        "Building and Environment",
+        "Energy Policy"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2834 @@
+{
+  "iot-1-1-1": {
+    "nodeId": "iot-1-1-1",
+    "title": "温湿度偏差补偿",
+    "englishTitle": "Temperature and Humidity Drift Compensation",
+    "breadcrumb": [
+      "物联网工程",
+      "感知节点",
+      "环境感知"
+    ],
+    "analogy": "十块钱的温湿度传感器用久了或被电路板自身发热烤到，就像一只越走越快的便宜手表；偏差补偿把它和高精度气象参考站并排静置比对，拟合出校正曲线，让廉价节点也能报出接近专业仪表的读数。",
+    "workflow": {
+      "input": "低成本节点（如 DHT22/SHT30）与高精度标准参考站同步采集的多工况温湿度序列",
+      "action": "剔除异常毛刺后构建分段线性回归、多项式或交叉耦合补偿模型，并针对微控制器（MCU）浮点能力压缩系数",
+      "output": "可烧录至端侧节点的轻量级补偿公式、交叉验证 RMSE 降幅及长期漂移再标定周期"
+    },
+    "researchStyle": [
+      {
+        "label": "数据标定与回归建模",
+        "percentage": 45
+      },
+      {
+        "label": "实地采集与对照实验",
+        "percentage": 35
+      },
+      {
+        "label": "嵌入式轻量化部署",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hygrometer",
+        "url": "https://en.wikipedia.org/wiki/Hygrometer",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Calibration",
+        "url": "https://en.wikipedia.org/wiki/Calibration",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传感器基本原理与误差分析",
+        "线性回归与统计学基础",
+        "Python 与 Arduino/STM32 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "几十元至数百元的开源开发板与几只常用温湿度模块配合公开参考站数据即可实验",
+      "topVenues": [
+        "IEEE Sensors Journal",
+        "SenSys",
+        "IPSN",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-1-1-2": {
+    "nodeId": "iot-1-1-2",
+    "title": "光照测量校正",
+    "englishTitle": "Ambient Light Sensor Calibration",
+    "breadcrumb": [
+      "物联网工程",
+      "感知节点",
+      "环境感知"
+    ],
+    "analogy": "用廉价光敏探头测植物温室的照度，阳光斜着照进来或者换成 LED 补光灯时，探头读数往往会严重偏低；光照校正就像给它补测各个入射角度和不同色温下的响应偏差，还原真实照度值。",
+    "workflow": {
+      "input": "不同入射角（余弦响应）、多光谱光源（日光/LED/荧光灯）下待测探头与标准照度计的读数",
+      "action": "建立角度余弦修正函数与多通道光谱加权标定曲线，利用查找表（LUT）或分段插值在低功耗节点实时校正",
+      "output": "修正后的全向光谱照度输出模型、不同光源下的相对误差对比及标定装置操作规程"
+    },
+    "researchStyle": [
+      {
+        "label": "光学标定与实测实验",
+        "percentage": 50
+      },
+      {
+        "label": "曲线拟合与插值算法",
+        "percentage": 30
+      },
+      {
+        "label": "硬件封装与接口设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photodetector",
+        "url": "https://en.wikipedia.org/wiki/Photodetector",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Photodiode",
+        "url": "https://en.wikipedia.org/wiki/Photodiode",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "光电传感与照度（Lux）概念",
+        "最小二乘拟合与插值",
+        "I²C 通信与 Python 绘图"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一台商用便携式照度计、多款数字光感芯片（如 BH1750/AS7341）及简易转台即可开展",
+      "topVenues": [
+        "IEEE Sensors Journal",
+        "IEEE TIM",
+        "Measurement",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-1-2-1": {
+    "nodeId": "iot-1-2-1",
+    "title": "计步误差抑制",
+    "englishTitle": "Pedometer Step-Counting Error Suppression",
+    "breadcrumb": [
+      "物联网工程",
+      "感知节点",
+      "运动感知"
+    ],
+    "analogy": "戴着智能手环坐颠簸公交车、刷牙或抖腿时，手腕都在晃动，笨算法会把这些全算成暴走一万步；计步误差抑制从三轴加速度波形里认出真走路的规律节拍和双峰特征，过滤掉各种假动作干扰。",
+    "workflow": {
+      "input": "手机或手环在不同佩戴位置（口袋/手腕）及走跑、上下楼、乘车场景下的三轴加速度数据",
+      "action": "先做合加速度计算与带通滤波，再设计结合自适应峰值阈值、步频合法窗口与状态机的计步器，对比真值步数",
+      "output": "低误报率实时计步算法、多场景相对误差评估表及 MCU 算力/内存占用统计"
+    },
+    "researchStyle": [
+      {
+        "label": "信号滤波与特征提取",
+        "percentage": 45
+      },
+      {
+        "label": "多场景数据采集评测",
+        "percentage": 35
+      },
+      {
+        "label": "轻量级嵌入式实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Accelerometer",
+        "url": "https://en.wikipedia.org/wiki/Accelerometer",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pedometer",
+        "url": "https://en.wikipedia.org/wiki/Pedometer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IMU 加速度计数据格式",
+        "数字信号处理（带通滤波与峰值检测）",
+        "Python 或 C 语言编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通智能手机安装免费传感器记录 App（如 Phyphox）即可采集全部原始波形",
+      "topVenues": [
+        "UbiComp (IMWUT)",
+        "IEEE Sensors Journal",
+        "PerCom",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-1-2-2": {
+    "nodeId": "iot-1-2-2",
+    "title": "姿态漂移修正",
+    "englishTitle": "Inertial Attitude Drift Correction",
+    "breadcrumb": [
+      "物联网工程",
+      "感知节点",
+      "运动感知"
+    ],
+    "analogy": "闭着眼睛原地转圈，靠内耳感觉（陀螺仪）短时间很准，转几分钟就会彻底晕头转向；姿态漂移修正把陀螺仪的敏捷反应和重力/指南针（加速度计/磁力计）的长期基准融合起来，互纠短板。",
+    "workflow": {
+      "input": "6 轴或 9 轴 IMU（陀螺仪、加速度计、磁力计）高频采样流及光学动捕/高精度转台真值姿态",
+      "action": "实现四元数积分，对比互补滤波、Mahony/Madgwick 梯度下降与扩展卡尔曼滤波（EKF），测试磁场干扰与急加速下的漂移",
+      "output": "滚转/俯仰/偏航角均方根误差对比曲线、参数自适应融合代码及实时运行耗时基准"
+    },
+    "researchStyle": [
+      {
+        "label": "传感器融合与滤波算法",
+        "percentage": 50
+      },
+      {
+        "label": "三维几何与状态估计",
+        "percentage": 30
+      },
+      {
+        "label": "实测标定与嵌入式验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Wearable inertial sensors for human movement analysis (2016)",
+        "url": "https://openalex.org/W2428043126",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Inertial measurement unit",
+        "url": "https://en.wikipedia.org/wiki/Inertial_measurement_unit",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（旋转矩阵与四元数）",
+        "卡尔曼滤波与信号处理入门",
+        "Python/MATLAB 或 C++"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开 IMU 动捕数据集入门，或用数十元 MPU6050/BMI088 模块配合手机自采验证",
+      "topVenues": [
+        "IPIN",
+        "IEEE TIM",
+        "IEEE Sensors Journal",
+        "ICRA"
+      ]
+    }
+  },
+  "iot-2-1-1": {
+    "nodeId": "iot-2-1-1",
+    "title": "多标签识读效率",
+    "englishTitle": "Multi-Tag RFID Anti-Collision Efficiency",
+    "breadcrumb": [
+      "物联网工程",
+      "标识与定位",
+      "射频识别"
+    ],
+    "analogy": "超市收银台一秒钟要扫完一整箱贴满电子标签的衣服，如果所有标签同时大喊自己的编号，读写器只会听到一片噪音；防碰撞算法像给它们发随机抽签的发言时隙，并动态调整每轮格子数减少空等和撞车。",
+    "workflow": {
+      "input": "待盘点标签总数分布（数十至数千）、EPC Gen2 协议参数与动态帧时隙 ALOHA（DFSA）仿真环境",
+      "action": "实现 Vogt、Schoute 等标签数量估计算法与二进制搜索树变体，对比系统吞吐率（最高约 36.8%）与总盘点耗时",
+      "output": "自适应帧长调整策略、标签漏读率对比曲线及不同规模库存下的识别速率提升报告"
+    },
+    "researchStyle": [
+      {
+        "label": "MAC 层防碰撞算法",
+        "percentage": 45
+      },
+      {
+        "label": "概率统计与数量估计",
+        "percentage": 35
+      },
+      {
+        "label": "离散事件仿真/实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Novel Cross Layer Anti-Collision Algorithm for Slotted ALOHA-Based UHF RFID Systems (2019)",
+        "url": "https://openalex.org/W2967656796",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Radio-frequency identification",
+        "url": "https://en.wikipedia.org/wiki/Radio-frequency_identification",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与 ALOHA 随机接入原理",
+        "RFID 反向散射通信基础",
+        "Python 或 MATLAB 仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "协议与算法仿真在普通电脑即可完成；真机验证需课题组商用 UHF RFID 读写器",
+      "topVenues": [
+        "INFOCOM",
+        "IEEE RFID",
+        "IEEE TMC",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-2-1-2": {
+    "nodeId": "iot-2-1-2",
+    "title": "标签朝向影响",
+    "englishTitle": "RFID Tag Orientation Sensitivity Analysis",
+    "breadcrumb": [
+      "物联网工程",
+      "标识与定位",
+      "射频识别"
+    ],
+    "analogy": "线极化 RFID 标签就像一把扁平的接收天线，正对着读写器时几米外就能刷到，一旦顺着箱子转过九十度“十字交叉”，信号会瞬间跌落谷底导致漏扫；该方向定量刻画极化失配与材质遮挡并寻找应对方案。",
+    "workflow": {
+      "input": "不同封装的无源超高频标签、多角度旋转夹具（方位角/俯仰角）及线/圆极化读写器天线",
+      "action": "在空旷与金属/液体附着环境下扫描三维朝向，记录最小激活功率、RSSI 与最大可靠读取距离，构建极化衰减模型",
+      "output": "三维标签灵敏度方向图、盲区角度分布报告及多天线空间分集/双标签贴附改进方案"
+    },
+    "researchStyle": [
+      {
+        "label": "射频实测与控制变量",
+        "percentage": 55
+      },
+      {
+        "label": "电磁极化建模分析",
+        "percentage": 25
+      },
+      {
+        "label": "方向图可视化与优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multiport Circular Polarized RFID-Tag Antenna for UHF Sensor Applications (2017)",
+        "url": "https://openalex.org/W2729693777",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Circular polarization",
+        "url": "https://en.wikipedia.org/wiki/Circular_polarization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁波极化与分贝功率基础",
+        "RFID 链路预算概念",
+        "Python/MATLAB 数据绘图"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需使用实验室 UHF RFID 读写器（如 Impinj）与圆/线极化天线进行可重复角度扫测",
+      "topVenues": [
+        "IEEE RFID",
+        "IEEE TAP",
+        "IEEE JRFID",
+        "IEEE Sensors Journal"
+      ]
+    }
+  },
+  "iot-2-2-1": {
+    "nodeId": "iot-2-2-1",
+    "title": "蓝牙指纹定位",
+    "englishTitle": "BLE RSSI Fingerprinting Localization",
+    "breadcrumb": [
+      "物联网工程",
+      "标识与定位",
+      "室内定位"
+    ],
+    "analogy": "商场地下车库收不到 GPS，蓝牙指纹定位就像先在每个车位站一站，记下周围十几个蓝牙信标各自有多强，编成一张“信号密码本”；之后手机只要报出当前听到的信号组合，就能查表反推出你在哪个车位。",
+    "workflow": {
+      "input": "室内网格参考点（RP）离线采集的多信标 BLE RSSI 指纹库，以及在线测试轨迹与真实坐标",
+      "action": "针对 RSSI 抖动与人体遮挡做卡尔曼/中值滤波，对比 KNN、加权 KNN、概率贝叶斯与轻量级随机森林的定位精度",
+      "output": "定位误差累积分布函数（CDF）曲线、跨设备/跨时段鲁棒性评估及最优信标密度建议"
+    },
+    "researchStyle": [
+      {
+        "label": "机器学习与回归算法",
+        "percentage": 45
+      },
+      {
+        "label": "室内实测与指纹建库",
+        "percentage": 35
+      },
+      {
+        "label": "信号去噪与误差分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An evaluation of indoor location determination technologies (2011)",
+        "url": "https://openalex.org/W2149438367",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Indoor positioning system",
+        "url": "https://en.wikipedia.org/wiki/Indoor_positioning_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "蓝牙低功耗广播机制",
+        "基础机器学习（KNN/贝叶斯/PCA）",
+        "Python（scikit-learn）与数据处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可直接用公开室内指纹数据集（如 UJIIndoorLoc-BLE）或买十几个几十元的 iBeacon 自测",
+      "topVenues": [
+        "IPIN",
+        "MobiCom",
+        "IEEE TMC",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-2-2-2": {
+    "nodeId": "iot-2-2-2",
+    "title": "超宽带测距补偿",
+    "englishTitle": "UWB NLOS Ranging Error Mitigation",
+    "breadcrumb": [
+      "物联网工程",
+      "标识与定位",
+      "室内定位"
+    ],
+    "analogy": "超宽带（UWB）靠纳秒级脉冲飞行时间测距，空旷处能准到十几厘米；可一旦中间隔了个人或一堵柱子，脉冲被迫绕路或穿墙，就会误以为你离得更远。测距补偿负责揪出这些非视距（NLOS）歪信号并把多余距离扣掉。",
+    "workflow": {
+      "input": "UWB 芯片（如 DW1000/DW3000）输出的原始测距值、信道冲激响应（CIR）波形及激光测距仪真值",
+      "action": "从 CIR 中提取首径功率、上升时间与均方根时延扩展特征，先分类识别 LOS/NLOS，再训练回归模型或加权滤波消除正向偏差",
+      "output": "NLOS 识别准确率与补偿后测距 MAE/RMSE 指标、多基站 TWR/TDoA 二维定位轨迹对比"
+    },
+    "researchStyle": [
+      {
+        "label": "无线信号特征与建模",
+        "percentage": 45
+      },
+      {
+        "label": "室内/遮挡实验评测",
+        "percentage": 35
+      },
+      {
+        "label": "状态估计与定位融合",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Time-of-Arrival Based Localization Under NLOS Conditions (2006)",
+        "url": "https://openalex.org/W2150470808",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ultra-wideband",
+        "url": "https://en.wikipedia.org/wiki/Ultra-wideband",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "UWB 双向测距（TWR）原理",
+        "信号处理与分类回归基础",
+        "Python/MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "已有丰富公开 UWB CIR/NLOS 数据集；也可购买几百元的开源 DWM1000/BU01 开发套件实测",
+      "topVenues": [
+        "IPSN",
+        "SenSys",
+        "IPIN",
+        "IEEE TWC"
+      ]
+    }
+  },
+  "iot-3-1-1": {
+    "nodeId": "iot-3-1-1",
+    "title": "采集任务调度",
+    "englishTitle": "Real-Time Sensing Task Scheduling",
+    "breadcrumb": [
+      "物联网工程",
+      "嵌入式系统",
+      "实时软件"
+    ],
+    "analogy": "一颗单片机要同时兼顾每秒读一百次心率、保存 SD 卡和蓝牙上传，就像一个厨师既要盯紧快糊的煎蛋又要慢炖老火汤；实时任务调度（RTOS）按紧急程度合理切分时间片，确保高危任务绝不错过截止期。",
+    "workflow": {
+      "input": "多路周期性与偶发传感器采集任务集（周期、最坏执行时间 WCET、相对截止期与共享总线锁）",
+      "action": "在 FreeRTOS/Zephyr 或仿真器中对比单调速率（RM）与最早截止期优先（EDF），排查优先级反转与死锁并做可调度性分析",
+      "output": "最坏响应时间（WCRT）验证结果、任务优先级分配方案及截止期违约率为零的调度配置"
+    },
+    "researchStyle": [
+      {
+        "label": "实时调度理论与分析",
+        "percentage": 40
+      },
+      {
+        "label": "RTOS 开发与中断调试",
+        "percentage": 40
+      },
+      {
+        "label": "时序追踪与性能评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust Schedulability Tests for Fixed Job Priorities: Addressing Context Switch Costs with Non-Resumable Delays (2024)",
+        "url": "https://openalex.org/W4404531813",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Real-time operating system",
+        "url": "https://en.wikipedia.org/wiki/Real-time_operating_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C 语言与嵌入式操作系统（FreeRTOS）",
+        "中断、互斥锁与优先级反转概念",
+        "逻辑分析仪或 Trace 工具使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块 STM32/ESP32 开发板加几十元的简易逻辑分析仪即可观察真实任务切换波形",
+      "topVenues": [
+        "RTSS",
+        "RTAS",
+        "EMSOFT",
+        "ECRTS"
+      ]
+    }
+  },
+  "iot-3-1-2": {
+    "nodeId": "iot-3-1-2",
+    "title": "采样抖动控制",
+    "englishTitle": "Embedded Sampling Jitter Control",
+    "breadcrumb": [
+      "物联网工程",
+      "嵌入式系统",
+      "实时软件"
+    ],
+    "analogy": "录一段高清声音或工业振动波形，要求每隔整整 1 毫秒拍一张照；如果靠 CPU 写死循环延时去拍，一旦中途被别的中断叫走，拍照间隔就会忽宽忽窄（抖动），导致后续频谱分析严重失真。",
+    "workflow": {
+      "input": "单片机硬件定时器、ADC/SPI 传感器接口及模拟高负载并发通信中断（UART/Wi-Fi）环境",
+      "action": "对比软件轮询、定时中断与“硬件定时器触发 + DMA 双缓冲”三种架构，用示波器抓取实际采样脉冲间隔并统计标准差",
+      "output": "不同采样方案的峰峰值抖动分布、CPU 占用率对比及微秒/亚微秒级低抖动采集驱动模板"
+    },
+    "researchStyle": [
+      {
+        "label": "底层硬件外设驱动开发",
+        "percentage": 55
+      },
+      {
+        "label": "示波器/逻辑分析仪实测",
+        "percentage": 30
+      },
+      {
+        "label": "频谱失真定量分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Direct memory access",
+        "url": "https://en.wikipedia.org/wiki/Direct_memory_access",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Jitter",
+        "url": "https://en.wikipedia.org/wiki/Jitter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "单片机定时器、ADC 与 DMA 原理",
+        "C 语言寄存器/HAL 库开发",
+        "示波器或逻辑分析仪基础操作"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常见 STM32 Nucleo 开发板配一台基础示波器或逻辑分析仪即可精准测得采样抖动",
+      "topVenues": [
+        "IEEE TIM",
+        "EMSOFT",
+        "RTAS",
+        "IEEE TIE"
+      ]
+    }
+  },
+  "iot-3-2-1": {
+    "nodeId": "iot-3-2-1",
+    "title": "固件体积压缩",
+    "englishTitle": "Embedded Firmware Size Optimization",
+    "breadcrumb": [
+      "物联网工程",
+      "嵌入式系统",
+      "资源管理"
+    ],
+    "analogy": "给只有 128KB 闪存的微型物联网芯片塞进联网协议、加密库和业务逻辑，就像把两周出国行李装进登机小背包；固件优化通过剔除死代码、链接期合并和裁剪重型标准库，把每字节 Flash 都榨出价值。",
+    "workflow": {
+      "input": "典型嵌入式固件工程（如含 TLS、MQTT 或 TinyML 依赖）、编译工具链（GCC/Clang）及 ELF 符号表",
+      "action": "结合 -Os/-Oz、链接期优化（LTO）、段回收、newlib-nano 替换与字典/差分压缩，对比 ROM/RAM 占用与执行速度损失",
+      "output": "各模块内存占用火焰图/Bloaty 剖析报告、尺寸-性能权衡矩阵及 OTA 增量更新包缩减方案"
+    },
+    "researchStyle": [
+      {
+        "label": "编译链接与底层分析",
+        "percentage": 50
+      },
+      {
+        "label": "尺寸-性能基准评测",
+        "percentage": 30
+      },
+      {
+        "label": "压缩算法与差分工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Interprocedural optimization",
+        "url": "https://en.wikipedia.org/wiki/Interprocedural_optimization",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Firmware",
+        "url": "https://en.wikipedia.org/wiki/Firmware",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C/C++ 编译链接与 ELF 内存布局",
+        "ARM Thumb 指令集基础概念",
+        "GCC/CMake 与 Python 剖析脚本"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "交叉编译器与 QEMU 仿真可在 PC 完成绝大部分体积剖析，配合一块开发板测实机耗时",
+      "topVenues": [
+        "LCTES",
+        "CGO",
+        "EMSOFT",
+        "ACM TECS"
+      ]
+    }
+  },
+  "iot-3-2-2": {
+    "nodeId": "iot-3-2-2",
+    "title": "数据缓冲优化",
+    "englishTitle": "Ring Buffer and Memory Queue Optimization",
+    "breadcrumb": [
+      "物联网工程",
+      "嵌入式系统",
+      "资源管理"
+    ],
+    "analogy": "传感器像水龙头哗哗出水，无线模块像间歇开合的排水管；环形队列就是中间接水的小水桶。在内存捉襟见肘的芯片里，水桶太小会溢水丢数据，太大又挤占程序空间，还必须防备一边接水一边舀水时的数据错乱。",
+    "workflow": {
+      "input": "突发高速传感器采样流、间歇性无线发送带宽分布及受限 SRAM 预算（几 KB 至几十 KB）",
+      "action": "实现无锁单生产者-单消费者（SPSC）环形队列与动态水位线/选择性丢弃策略，在不同队列深度下测量溢出率与写入延迟",
+      "output": "溢出率-SRAM 占用帕累托曲线、DMA 零拷贝环形缓冲库及高并发压力测试验证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "数据结构与无锁并发",
+        "percentage": 45
+      },
+      {
+        "label": "嵌入式性能与压力测试",
+        "percentage": 35
+      },
+      {
+        "label": "排队论与容量建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Algorithm 938: Compressing circular buffers (2014)",
+        "url": "https://openalex.org/W2036706579",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Circular buffer",
+        "url": "https://en.wikipedia.org/wiki/Circular_buffer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C 语言指针、volatile 与内存屏障",
+        "队列与环形缓冲区数据结构",
+        "嵌入式 DMA/中断编程基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通 PC 仿真突发负载结合一块 MCU 开发板即可完成溢出率与并发安全性验证",
+      "topVenues": [
+        "ACM TECS",
+        "RTAS",
+        "IEEE IoTJ",
+        "SenSys"
+      ]
+    }
+  },
+  "iot-4-1-1": {
+    "nodeId": "iot-4-1-1",
+    "title": "唤醒周期选择",
+    "englishTitle": "Duty-Cycle Wake-Up Interval Optimization",
+    "breadcrumb": [
+      "物联网工程",
+      "低功耗设计",
+      "节点节能"
+    ],
+    "analogy": "野外监测节点靠一节纽扣电池要撑三年，不能 24 小时睁大眼睛看哨；唤醒周期选择就像安排哨兵打盹：睡 1 秒醒一次耗电太快，睡 1 小时醒一次又可能错过山火苗头，需精准算好占空比与响应延迟。",
+    "workflow": {
+      "input": "节点休眠/唤醒/采样/射频发射各状态功耗曲线、电池容量及目标事件到达率与最大允许延迟",
+      "action": "建立计及唤醒启动开销的能耗-延迟解析模型，并用电流计实测不同占空比（如 0.1%–10%）与自适应退避唤醒的续航寿命",
+      "output": "电池预期寿命预测模型、能耗-检测延迟权衡前沿及按事件活跃度动态伸缩的唤醒策略"
+    },
+    "researchStyle": [
+      {
+        "label": "能耗建模与随机优化",
+        "percentage": 45
+      },
+      {
+        "label": "微安级功耗实测",
+        "percentage": 35
+      },
+      {
+        "label": "低功耗固件仿真验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Synchronous contention-based MAC protocols for delay-sensitive wireless sensor networks: A review and taxonomy (2013)",
+        "url": "https://openalex.org/W2099648914",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Duty cycle",
+        "url": "https://en.wikipedia.org/wiki/Duty_cycle",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "MCU 睡眠模式与占空比概念",
+        "概率论（泊松过程）与基础优化",
+        "C 语言与功耗分析仪使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一台入门级功耗分析仪（如 PPK2，约几百元）配低功耗开发板即可测出精准电流曲线",
+      "topVenues": [
+        "SenSys",
+        "IPSN",
+        "IEEE IoTJ",
+        "ACM TOSN"
+      ]
+    }
+  },
+  "iot-4-1-2": {
+    "nodeId": "iot-4-1-2",
+    "title": "事件触发采样",
+    "englishTitle": "Event-Triggered Adaptive Sampling",
+    "breadcrumb": [
+      "物联网工程",
+      "低功耗设计",
+      "节点节能"
+    ],
+    "analogy": "温室温度一整个下午都是 25℃，传统周期采样像复读机一样每分钟发一次“还是 25℃”，白白烧干电量；事件触发采样只在温度变化超过设定门槛（如 ±0.5℃）时才发消息汇报，平时静静省电。",
+    "workflow": {
+      "input": "真实高频环境监测序列（温度、湿度、气压或结构振动）及重建误差上限要求（MAE/Max Error）",
+      "action": "对比周期采样、固定差值阈值（Send-on-Delta）与线性预测双模型触发，统计无线发送包削减率与信号重建保真度",
+      "output": "发送次数削减比例与重建误差关系曲线、抗传感器噪声误触发的自适应门限算法"
+    },
+    "researchStyle": [
+      {
+        "label": "自适应采样与预测算法",
+        "percentage": 50
+      },
+      {
+        "label": "公开数据集回放评测",
+        "percentage": 30
+      },
+      {
+        "label": "端侧功耗收益建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Overcoming Bandwidth Limitations in Wireless Sensor Networks by Exploitation of Cyclic Signal Patterns: An Event-triggered Learning Approach (2020)",
+        "url": "https://openalex.org/W2996947572",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sampling (signal processing)",
+        "url": "https://en.wikipedia.org/wiki/Sampling_(signal_processing)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号采样与插值重建基础",
+        "传感器能耗与无线发送开销模型",
+        "Python 或 MATLAB 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用 Intel Lab 等公开高频传感器数据集在普通电脑即可完成全套发送次数与误差对比",
+      "topVenues": [
+        "SenSys",
+        "IPSN",
+        "IEEE IoTJ",
+        "IEEE Sensors Journal"
+      ]
+    }
+  },
+  "iot-4-2-1": {
+    "nodeId": "iot-4-2-1",
+    "title": "光伏节点续航",
+    "englishTitle": "Solar Energy-Harvesting Node Sustainability",
+    "breadcrumb": [
+      "物联网工程",
+      "低功耗设计",
+      "能量采集"
+    ],
+    "analogy": "装在屋顶或路灯上的微型太阳能传感器，晴天电多得充不下，连着阴雨一周又可能彻底断气；续航调度研究像会过日子的家庭账房，预测明天有没有太阳，提前调低阴天的工作频率，实现“收支平衡永不断电”。",
+    "workflow": {
+      "input": "多年期太阳辐照度/室内光照采集轨迹、微型光伏板效率、超级电容/锂电池容量及节点负载功耗",
+      "action": "结合 EWMA/天气预报能量预测器与能量中性（ENO）动态占空比调度算法，仿真全年极端阴雨期的断电率与平均采集质量",
+      "output": "能量中性自适应调度器、不同储能器件老化与漏电下的硬件选型建议及全年零宕机概率"
+    },
+    "researchStyle": [
+      {
+        "label": "能量预测与在线调度",
+        "percentage": 50
+      },
+      {
+        "label": "长期轨迹仿真验证",
+        "percentage": 30
+      },
+      {
+        "label": "硬件电源管理建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Energy harvesting",
+        "url": "https://en.wikipedia.org/wiki/Energy_harvesting",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Maximum power point tracking",
+        "url": "https://en.wikipedia.org/wiki/Maximum_power_point_tracking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电路基础（电容储能、MPPT 概念）",
+        "动态规划或在线控制算法入门",
+        "Python 编程与时序预测"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "公开光照/气象轨迹与仿真框架可在 PC 完成；实物验证可用微型太阳能板加超级电容套件",
+      "topVenues": [
+        "SenSys",
+        "IPSN",
+        "ACM TOSN",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-4-2-2": {
+    "nodeId": "iot-4-2-2",
+    "title": "间歇计算恢复",
+    "englishTitle": "Intermittent Computing and Checkpointing",
+    "breadcrumb": [
+      "物联网工程",
+      "低功耗设计",
+      "能量采集"
+    ],
+    "analogy": "没有电池、全靠收集周围微弱射频或振动发电的微型芯片，算到一半可能几毫秒就会突然断电；间歇计算就像打高难度单机游戏时随时按 F5 存档（写入 FRAM），等下次凑够电量开机，立刻接着上次的进度继续算。",
+    "workflow": {
+      "input": "频繁掉电的微弱能量采集供电波形、典型计算任务（FFT/TinyML）及非易失性内存（FRAM）参数",
+      "action": "对比基于电压阈值的即时快照（Hibernus）、静态任务切分与增量脏页检查点，评估存档能耗开销与掉电后数据一致性",
+      "output": "低开销检查点插入策略、避免“活锁/反复回滚”的前进进度保障机制及总完成时间对比"
+    },
+    "researchStyle": [
+      {
+        "label": "运行时与编译器设计",
+        "percentage": 45
+      },
+      {
+        "label": "一致性与能耗建模",
+        "percentage": 30
+      },
+      {
+        "label": "无电池平台实测/仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Application checkpointing",
+        "url": "https://en.wikipedia.org/wiki/Application_checkpointing",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ferroelectric RAM",
+        "url": "https://en.wikipedia.org/wiki/Ferroelectric_RAM",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C 语言、栈/堆内存与寄存器状态",
+        "计算机组成与非易失性存储（FRAM）",
+        "MSP430 等低功耗 MCU 或仿真器"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块百元级 TI MSP430FR 系列（内置 FRAM）开发板配可编程电容供电即可复现经典实验",
+      "topVenues": [
+        "ASPLOS",
+        "OOPSLA",
+        "SenSys",
+        "IPSN"
+      ]
+    }
+  },
+  "iot-5-1-1": {
+    "nodeId": "iot-5-1-1",
+    "title": "广播发现时延",
+    "englishTitle": "BLE Advertising Discovery Latency",
+    "breadcrumb": [
+      "物联网工程",
+      "近距通信",
+      "蓝牙通信"
+    ],
+    "analogy": "两个低功耗蓝牙设备互相寻找，就像两个爱省电的人约定只在随机几秒里睁眼张望或挥手打招呼；如果广播间隔太长或扫描窗口太窄，两个人会反复完美错开，让手机转半天圈也搜不到新设备。",
+    "workflow": {
+      "input": "BLE 3 个广播信道配置、广播间隔、扫描间隔/窗口参数及周围共存 Wi-Fi/蓝牙干扰密度",
+      "action": "构建概率碰撞与发现时间解析模型，并在 nRF52 开发板或仿真器中扫参测试不同组合下的平均发现时延与双方功耗",
+      "output": "发现时延 CDF 分布与能耗帕累托前沿、面向防丢器/信标场景的最优扫描参数配置表"
+    },
+    "researchStyle": [
+      {
+        "label": "随机过程与概率建模",
+        "percentage": 40
+      },
+      {
+        "label": "BLE 真机/仿真扫参",
+        "percentage": 40
+      },
+      {
+        "label": "功耗-时延权衡分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Overview and Evaluation of Bluetooth Low Energy: An Emerging Low-Power Wireless Technology (2012)",
+        "url": "https://openalex.org/W1971130353",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bluetooth Low Energy",
+        "url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "BLE 广播与扫描状态机基础",
+        "概率论与期望计算",
+        "C 语言或 Python/MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两块 nRF52840/ESP32 开发板配一个百元级蓝牙抓包器（nRF Sniffer）即可实测",
+      "topVenues": [
+        "IEEE TMC",
+        "IEEE IoTJ",
+        "INFOCOM",
+        "EWSN"
+      ]
+    }
+  },
+  "iot-5-1-2": {
+    "nodeId": "iot-5-1-2",
+    "title": "组网消息冗余",
+    "englishTitle": "Bluetooth Mesh Flooding Redundancy",
+    "breadcrumb": [
+      "物联网工程",
+      "近距通信",
+      "蓝牙通信"
+    ],
+    "analogy": "全屋几十盏蓝牙 Mesh 智能灯靠“一传十、十传百”的可控泛洪传递开关指令：虽然简单可靠不怕个别灯坏掉，但如果每盏灯都拼命扯嗓子重复转发，整个房间会瞬间陷入回音广播风暴，反而把信号淹没。",
+    "workflow": {
+      "input": "多跳蓝牙 Mesh 拓扑（20–200 节点）、中继节点比例、TTL 跳数限制及重传次数配置",
+      "action": "对比全节点泛洪、骨干中继挑选与概率/自适应中继抑制机制，测量包投递率（PDR）、端到端延迟与冗余转发倍数",
+      "output": "抑制广播风暴的轻量级中继选择算法、网络吞吐饱和点曲线及节点平均功耗降幅"
+    },
+    "researchStyle": [
+      {
+        "label": "离散事件网络仿真",
+        "percentage": 45
+      },
+      {
+        "label": "图论与中继选择算法",
+        "percentage": 35
+      },
+      {
+        "label": "协议栈实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bluetooth Mesh Analysis, Issues, and Challenges (2020)",
+        "url": "https://openalex.org/W3010674577",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bluetooth mesh networking",
+        "url": "https://en.wikipedia.org/wiki/Bluetooth_mesh_networking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "蓝牙 Mesh 托管泛洪与中继机制",
+        "图论（连通支配集概念）",
+        "OMNeT++/ns-3 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "百节点级泛洪研究主要依靠仿真；小规模 5–10 节点实测可用便宜的 ESP32 模组完成",
+      "topVenues": [
+        "IEEE IoTJ",
+        "SenSys",
+        "EWSN",
+        "Computer Networks"
+      ]
+    }
+  },
+  "iot-5-2-1": {
+    "nodeId": "iot-5-2-1",
+    "title": "信道共存评估",
+    "englishTitle": "Zigbee and Wi-Fi Channel Coexistence",
+    "breadcrumb": [
+      "物联网工程",
+      "近距通信",
+      "低速无线"
+    ],
+    "analogy": "Zigbee 传感器和家用 Wi-Fi 挤在同一个 2.4GHz 免费频段里，就像蚂蚁和大象共用一条走廊：Wi-Fi 发射功率大、嗓门粗，一旦隔壁开始下电影，小声说话的 Zigbee 报文就极易被踩扁丢失。",
+    "workflow": {
+      "input": "2.4GHz 频段重叠/非重叠信道组合、不同负载强度的 Wi-Fi 干扰流及 Zigbee 发送速率/帧长",
+      "action": "在受控环境下利用软件无线电或商用节点同步发包，统计不同频偏与 CCA 阈值下的 Zigbee 包成功率（PRR）与重传率",
+      "output": "跨技术干扰脆弱性热力图、避让信道选择建议及动态帧长/跳频抗干扰增益评估"
+    },
+    "researchStyle": [
+      {
+        "label": "受控无线共存实测",
+        "percentage": 55
+      },
+      {
+        "label": "频谱与信道建模分析",
+        "percentage": 25
+      },
+      {
+        "label": "抗干扰策略设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Zigbee",
+        "url": "https://en.wikipedia.org/wiki/Zigbee",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：IEEE 802.15.4",
+        "url": "https://en.wikipedia.org/wiki/IEEE_802.15.4",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IEEE 802.15.4 与 802.11 信道划分",
+        "无线信噪比与 CSMA/CA 退避",
+        "Python 统计绘图与嵌入式基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两块 Zigbee 开发板（如 CC2530/nRF52840）加一台家用 Wi-Fi 路由器即可做真实共存测试",
+      "topVenues": [
+        "MobiCom",
+        "SenSys",
+        "IPSN",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-5-2-2": {
+    "nodeId": "iot-5-2-2",
+    "title": "自组网覆盖",
+    "englishTitle": "Thread IPv6 Mesh Network Coverage",
+    "breadcrumb": [
+      "物联网工程",
+      "近距通信",
+      "低速无线"
+    ],
+    "analogy": "基于 IPv6 的 Thread 智能家居网能自己搭桥接力，哪怕卧室角落的门磁够不着客厅网关，也能借道走廊插座传话；但如果全屋全是纯电池睡眠设备或中继跳数太长，就会出现孤岛和反应迟钝。",
+    "workflow": {
+      "input": "多层住宅平面布局、Thread 边界路由器/路由器/终端节点角色配比及发射功率设置",
+      "action": "借助 OpenThread OTNS 仿真器或小规模真机，统计不同建筑衰减下的连通覆盖率、跳数分布与单路由器掉线后的自愈耗时",
+      "output": "自组网覆盖盲区与跳数直方图、长供电路由节点最小部署密度及故障自愈评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "协议栈仿真与拓扑测试",
+        "percentage": 50
+      },
+      {
+        "label": "实地覆盖与自愈实验",
+        "percentage": 30
+      },
+      {
+        "label": "图连通性与路由分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Zigbee Vs. Matter Over Thread: Understanding IoT Protocol Performance in Practice (2026)",
+        "url": "https://arxiv.org/abs/2603.04221",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thread (network protocol)",
+        "url": "https://en.wikipedia.org/wiki/Thread_(network_protocol)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IPv6/6LoWPAN 与 Thread/Matter 概念",
+        "无线多跳路由（MLE/RPL）基础",
+        "Linux 与 OpenThread 工具链"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "官方开源 OpenThread 仿真器（OTNS）可在单机可视化运行上百个真实协议栈节点",
+      "topVenues": [
+        "EWSN",
+        "IEEE IoTJ",
+        "SenSys",
+        "PerCom"
+      ]
+    }
+  },
+  "iot-6-1-1": {
+    "nodeId": "iot-6-1-1",
+    "title": "远距链路适配",
+    "englishTitle": "LoRa Adaptive Data Rate and SF Selection",
+    "breadcrumb": [
+      "物联网工程",
+      "广域物联",
+      "非授权频段"
+    ],
+    "analogy": "在空旷山谷里对远处喊话，放慢语速拉长音调（调高扩频因子 SF）能传到十几公里外，但说一句话耗时极长且耗费体力；远距链路适配根据实时信号好坏，自动为每个 LoRa 节点挑出刚好听清且最省电的语速。",
+    "workflow": {
+      "input": "不同距离与遮挡下的 LoRa 链路 SNR/RSSI 实测轨迹、扩频因子（SF7–SF12）与发射功率档位",
+      "action": "对比标准 LoRaWAN ADR 与移动/波动信道下的增强适配算法，测量数据包到达率、空中时长（ToA）与单包能量消耗",
+      "output": "时变信道下的 SF/功率动态分配策略、收敛速度对比曲线及每比特能耗优化报告"
+    },
+    "researchStyle": [
+      {
+        "label": "链路仿真与适配算法",
+        "percentage": 45
+      },
+      {
+        "label": "户外拉距实测与建模",
+        "percentage": 35
+      },
+      {
+        "label": "物理层能耗分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Adaptive Spreading Factor Selection Scheme for a Single Channel LoRa Modem (2020)",
+        "url": "https://openalex.org/W3006251489",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：LoRa",
+        "url": "https://en.wikipedia.org/wiki/LoRa",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "LoRa 扩频调制（CSS）与 SF/BW 概念",
+        "无线路径损耗与 SNR 链路预算",
+        "Python/ns-3 或 LoRa 模组开发"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两块几十元的 SX1262/SX1278 LoRa 开发板即可在校园户外做公里级真实拉距与调参实验",
+      "topVenues": [
+        "MobiCom",
+        "SenSys",
+        "IPSN",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-6-1-2": {
+    "nodeId": "iot-6-1-2",
+    "title": "大量节点上报",
+    "englishTitle": "Massive LoRaWAN Uplink Scalability",
+    "breadcrumb": [
+      "物联网工程",
+      "广域物联",
+      "非授权频段"
+    ],
+    "analogy": "一座城市把几千块水表都连到同一个 LoRa 网关，它们全靠纯 ALOHA 随缘发言，且慢速远距节点发一次包要霸占信道一两秒；一旦同时上报扎堆，大量数据包会在空中撞碎，该方向研究如何突破单网关容量天花板。",
+    "workflow": {
+      "input": "单/多网关覆盖下的千级至万级终端分布、上报周期、占空比法规限制（如 1%）及捕获效应模型",
+      "action": "在 LoRaSim/ns-3 中仿真 SF 正交性与同频捕获效应，对比随机分配、负载均衡 SF 规划与时间同步时隙（TSCH/Class B）方案",
+      "output": "网关数据提取率（DER）随节点数衰减曲线、空中时长拥塞热力图及多网关协同增益"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模离散事件仿真",
+        "percentage": 50
+      },
+      {
+        "label": "MAC 调度与资源分配",
+        "percentage": 30
+      },
+      {
+        "label": "随机几何与容量建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving Scalability of LoRaWAN Networks by Spreading Factor Distribution (2021)",
+        "url": "https://openalex.org/W3158195028",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：LoRa",
+        "url": "https://zh.wikipedia.org/wiki/LoRa",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "LoRaWAN 架构与 ALOHA 接入原理",
+        "概率论（泊松点过程与捕获效应）",
+        "Python（LoRaSim/SimPy）或 ns-3"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "万级节点扩展性研究完全可在普通电脑上借助开源 LoRaSim/ns-3 模块高效完成",
+      "topVenues": [
+        "MobiCom",
+        "INFOCOM",
+        "IEEE TMC",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-6-2-1": {
+    "nodeId": "iot-6-2-1",
+    "title": "周期上报功耗",
+    "englishTitle": "NB-IoT Periodic Reporting Power Modeling",
+    "breadcrumb": [
+      "物联网工程",
+      "广域物联",
+      "蜂窝物联"
+    ],
+    "analogy": "NB-IoT 智能燃气表借用运营商基站传数据，却号称一节电池用十年，秘诀在于“干完活立刻深度冬眠（PSM）”；但如果信号极差躲在井盖底下，模组被迫重复喊几十遍才能连上基站，电量就会像开闸一样掉。",
+    "workflow": {
+      "input": "商用 NB-IoT 模组在不同覆盖增强等级（ECL 0/1/2）下的实时电流波形与 RRC 状态机定时器配置",
+      "action": "精确切分附着、重传、eDRX 寻呼与 PSM 休眠各阶段耗电量，建立上报周期、包长与下行可达延迟下的电池寿命解析模型",
+      "output": "NB-IoT 分阶段能耗拆解图、T3324/T3412 定时器调优指南及弱覆盖井下续航预测表"
+    },
+    "researchStyle": [
+      {
+        "label": "现网功耗实测与剖析",
+        "percentage": 50
+      },
+      {
+        "label": "状态机与能耗建模",
+        "percentage": 30
+      },
+      {
+        "label": "协议参数敏感性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Energy-Delay Evaluation and Optimization for NB-IoT PSM With Periodic Uplink Reporting (2018)",
+        "url": "https://openalex.org/W2906219485",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Narrowband IoT",
+        "url": "https://en.wikipedia.org/wiki/Narrowband_IoT",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NB-IoT RRC 状态与 PSM/eDRX 机制",
+        "AT 指令与基础串口调试",
+        "电流剖析仪与 Python 数据分析"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "几十元的 NB-IoT 开发板（含物联网卡）配一台便携功耗分析仪即可在现网实测",
+      "topVenues": [
+        "IMC",
+        "MobiSys",
+        "IEEE IoTJ",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-6-2-2": {
+    "nodeId": "iot-6-2-2",
+    "title": "移动物联连续性",
+    "englishTitle": "LTE-M Mobile IoT Handover Continuity",
+    "breadcrumb": [
+      "物联网工程",
+      "广域物联",
+      "蜂窝物联"
+    ],
+    "analogy": "给冷链货车、共享单车或宠物项圈装蜂窝定位器，不能像固定水表一样原地不动；LTE-M 既要省电又得在车子高速穿过一个个基站时不断网，该方向研究如何平衡频繁扫频切换的耗电与轨迹不中断的体验。",
+    "workflow": {
+      "input": "车载/骑行移动路测路线、蜂窝小区切换日志（RSRP/SINR、切换事件）或 ns-3 蜂窝移动仿真场景",
+      "action": "调整测量报告迟滞（Hysteresis）与触发时间（TTT）及 eDRX 周期，统计切换时延、乒乓切换率、掉线次数与额外能耗",
+      "output": "不同移动速度下的切换参数推荐区间、时延-功耗折中曲线及弱网重选优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真/现网路测分析",
+        "percentage": 50
+      },
+      {
+        "label": "切换策略与参数优化",
+        "percentage": 30
+      },
+      {
+        "label": "时延与功耗统计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Impact of HandOver parameters on mobility performance in LTE HetNets (2015)",
+        "url": "https://openalex.org/W2092964898",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：LTE-M",
+        "url": "https://en.wikipedia.org/wiki/LTE-M",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "蜂窝移动通信小区重选与切换基础",
+        "LTE-M 与 NB-IoT 协议差异",
+        "ns-3 或模组日志解析脚本"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用 ns-3/Simu5G 仿真高速切换，或携 LTE-M/Cat.1 模组搭配 GPS 开展真实校园/公交路测",
+      "topVenues": [
+        "IEEE TVT",
+        "IEEE TMC",
+        "IEEE IoTJ",
+        "MobiCom"
+      ]
+    }
+  },
+  "iot-7-1-1": {
+    "nodeId": "iot-7-1-1",
+    "title": "节点部署优化",
+    "englishTitle": "Wireless Sensor Network Deployment Optimization",
+    "breadcrumb": [
+      "物联网工程",
+      "传感器网络",
+      "网络组织"
+    ],
+    "analogy": "要在一片地形起伏、有障碍物的果园里放 50 个无线传感器，就像在漆黑院子里摆夜灯：摆太挤浪费名额留下大片盲区，摆太散彼此又传不到信号。部署优化找出同时保证“全看得见”和“全连得上”的最佳落点。",
+    "workflow": {
+      "input": "监测区域二维/三维网格、障碍物遮挡图、节点感知半径与通信半径及预算节点总数",
+      "action": "以最大覆盖率、k-覆盖与网络连通性为目标，对比规则网格、虚拟力、粒子群（PSO）与遗传算法等迭代布点策略",
+      "output": "最优节点坐标部署方案、覆盖盲区热图、连通性验证报告及收敛效率对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "元启发式与计算几何",
+        "percentage": 55
+      },
+      {
+        "label": "多约束仿真评测",
+        "percentage": 30
+      },
+      {
+        "label": "空间可视化与分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An efficient local improvement operator for the multi-objective wireless sensor network deployment problem (2011)",
+        "url": "https://openalex.org/W2002002028",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wireless sensor network",
+        "url": "https://en.wikipedia.org/wiki/Wireless_sensor_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算几何（Voronoi 图与圆覆盖）",
+        "群智能优化算法（PSO/GA）",
+        "Python 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与几何仿真任务，普通笔记本即可快速运行并绘制直观的动态覆盖演化图",
+      "topVenues": [
+        "ACM TOSN",
+        "IEEE TMC",
+        "INFOCOM",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-7-1-2": {
+    "nodeId": "iot-7-1-2",
+    "title": "分簇负载均衡",
+    "englishTitle": "Cluster-Based WSN Load Balancing",
+    "breadcrumb": [
+      "物联网工程",
+      "传感器网络",
+      "网络组织"
+    ],
+    "analogy": "一百个野外传感器如果个个直接向几公里外的基站汇报，远处的很快耗尽电量；分簇就像选出几位“小组长（簇首）”收齐大家的数据打包上交，而且不能总让同一个人累死，必须看剩余电量轮流坐庄。",
+    "workflow": {
+      "input": "随机分布的同构/异构传感器节点、无线一阶能耗模型、基站位置及各节点初始能量",
+      "action": "对比经典 LEACH、HEED 与融合剩余能量/距基站距离/节点度数的改进非均匀分簇协议，记录首节点死亡时间（FND）与半数死亡轮次",
+      "output": "网络生存周期延长曲线、剩余能量方差演化图及缓解“热区/能量空洞”的簇首轮换规则"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式分簇协议设计",
+        "percentage": 50
+      },
+      {
+        "label": "能耗与寿命仿真实验",
+        "percentage": 35
+      },
+      {
+        "label": "统计均衡性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Variants of LEACH Routing Protocol in WSN: A Comparative Analysis (2018)",
+        "url": "https://openalex.org/W2888600669",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Low-energy adaptive clustering hierarchy",
+        "url": "https://en.wikipedia.org/wiki/Low-energy_adaptive_clustering_hierarchy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无线传感器网络基础（LEACH）",
+        "无线电传输能耗与距离关系模型",
+        "MATLAB/Python 离散仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "无需硬件即可复现和改进经典分簇路由协议，非常适合本科生科研入门",
+      "topVenues": [
+        "ACM TOSN",
+        "IEEE Sensors Journal",
+        "IEEE IoTJ",
+        "Computer Networks"
+      ]
+    }
+  },
+  "iot-7-2-1": {
+    "nodeId": "iot-7-2-1",
+    "title": "时钟漂移校正",
+    "englishTitle": "WSN Clock Drift Synchronization",
+    "breadcrumb": [
+      "物联网工程",
+      "传感器网络",
+      "协同采集"
+    ],
+    "analogy": "在桥梁上布几十个节点同步测震动波，只要每颗芯片的廉价晶振每天快慢差一两秒，拼出来的波形就会完全错位；时钟同步通过节点间定时互发带时间戳的双向招呼，不仅对齐当前时刻，还算出并抵消各自表速的快慢斜率。",
+    "workflow": {
+      "input": "受温度波动影响的多跳无线节点晶振频偏轨迹、MAC 层时间戳记录及同步信标发送周期",
+      "action": "实现 TPSN 双向授时、FTSP 线性回归斜率估计与平均一致性算法，评估单跳/多跳累积同步误差与通信能耗",
+      "output": "微秒级多跳同步精度分布、温漂补偿增益及同步周期-误差权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "同步协议与回归估计算法",
+        "percentage": 45
+      },
+      {
+        "label": "多跳误差仿真/实测",
+        "percentage": 35
+      },
+      {
+        "label": "温漂建模与能耗分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The flooding time synchronization protocol (2004)",
+        "url": "https://openalex.org/W2094636498",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clock synchronization",
+        "url": "https://en.wikipedia.org/wiki/Clock_synchronization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "晶振时钟偏移与频偏模型",
+        "线性回归与最小二乘估计",
+        "Python/C 与嵌入式定时器基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真可在 PC 完成；若实测微秒级硬件同步，可用两三块支持无线 MAC 时间戳的开发板",
+      "topVenues": [
+        "IPSN",
+        "SenSys",
+        "ACM TOSN",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "iot-7-2-2": {
+    "nodeId": "iot-7-2-2",
+    "title": "冗余数据压缩",
+    "englishTitle": "In-Network Spatio-Temporal Data Aggregation",
+    "breadcrumb": [
+      "物联网工程",
+      "传感器网络",
+      "协同采集"
+    ],
+    "analogy": "同一个房间里相隔两米的五个温度传感器，测出的数字几乎一模一样；如果原封不动全传到云端纯属浪费无线电量。网内聚合像小组长把相似读数打包成“均值+微小差值”或用稀疏基压缩，大幅瘦身后再上传。",
+    "workflow": {
+      "input": "真实多节点高空间相关性监测矩阵（温度、光照、地震波）与允许的误差容限",
+      "action": "在簇首节点实现时空预测差分、主成分分析（PCA）或轻量级压缩感知（CS），对比压缩比、端侧计算耗电与云端重建精度",
+      "output": "通信总比特数削减比例、重建信噪比/RMSE 曲线及净能耗节省（含计算开销）评估"
+    },
+    "researchStyle": [
+      {
+        "label": "压缩感知与时空建模",
+        "percentage": 50
+      },
+      {
+        "label": "数据集重建实验评测",
+        "percentage": 30
+      },
+      {
+        "label": "通信-计算能耗权衡",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Spatial Correlation based Data Redundancy Elimination for Data Aggregation in Wireless Sensor Networks (2020)",
+        "url": "https://openalex.org/W3018734490",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：無線感測網路",
+        "url": "https://zh.wikipedia.org/wiki/%E7%84%A1%E7%B7%9A%E6%84%9F%E6%B8%AC%E7%B6%B2%E8%B7%AF",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数（PCA/稀疏表示）",
+        "信号采样与压缩感知入门",
+        "Python/MATLAB 科学计算"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开多节点传感器数据集（如 Intel Berkeley/GreenOrbs）在普通 PC 即可实验",
+      "topVenues": [
+        "IEEE IoTJ",
+        "ACM TOSN",
+        "IPSN",
+        "IEEE TSP"
+      ]
+    }
+  },
+  "iot-8-1-1": {
+    "nodeId": "iot-8-1-1",
+    "title": "上报可靠性",
+    "englishTitle": "MQTT QoS Delivery Reliability Evaluation",
+    "breadcrumb": [
+      "物联网工程",
+      "物联协议",
+      "消息传递"
+    ],
+    "analogy": "寄快递有三种选项：扔门口就走（QoS 0）、等签收短信（QoS 1）、和双方反复核对确保绝不丢也不重寄（QoS 2）；在信号时断时续的弱网里，MQTT 可靠性研究就是算出这三档究竟各自多花了多少流量、时延和电费。",
+    "workflow": {
+      "input": "受控弱网环境（不同丢包率、高抖动与短时断连）、MQTT Broker（EMQX/Mosquitto）及并发发布端",
+      "action": "对比 QoS 0/1/2 在不同包长与并发规模下的消息投递率、重复率、端到端时延与 TCP 额外控制字节开销",
+      "output": "弱网场景下 MQTT 各 QoS 等级性能-能耗对照表及混合业务的动态 QoS 选档指南"
+    },
+    "researchStyle": [
+      {
+        "label": "协议基准实测与抓包",
+        "percentage": 55
+      },
+      {
+        "label": "并发压力与统计分析",
+        "percentage": 25
+      },
+      {
+        "label": "Broker 架构调优",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Publish–subscribe pattern",
+        "url": "https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：MQTT",
+        "url": "https://en.wikipedia.org/wiki/MQTT",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "MQTT 发布/订阅模型与 TCP 基础",
+        "Linux netem 弱网模拟与 Wireshark",
+        "Python（paho-mqtt）与 Docker"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机用 Docker 启动开源 EMQX/Mosquitto 与数百个虚拟客户端即可完成完整压测",
+      "topVenues": [
+        "IEEE IoTJ",
+        "Computer Communications",
+        "Middleware",
+        "LCN"
+      ]
+    }
+  },
+  "iot-8-1-2": {
+    "nodeId": "iot-8-1-2",
+    "title": "受限设备交互",
+    "englishTitle": "CoAP Constrained Device Messaging",
+    "breadcrumb": [
+      "物联网工程",
+      "物联协议",
+      "消息传递"
+    ],
+    "analogy": "对于内存极小、连完整 HTTP 和 TCP 都跑不动的传感器，CoAP 就像把网页协议压缩成极简“电报版”并直接跑在 UDP 上；该方向研究它在丢包严重时如何靠确认消息（CON）和退避拥塞控制实现可靠轻盈的问答。",
+    "workflow": {
+      "input": "低带宽高丢包仿真网络（如 6LoWPAN/Cooja）、CoAP 客户端/服务端及可确认（CON）/非确认（NON）消息流",
+      "action": "对比默认 CoAP、CoCoA 与 CoCoA+ 等拥塞控制变体，测量数据包投递率、重传风暴比例、包头字节效率与节点吞吐",
+      "output": "不同拥塞强度下的 RTT 估计与重传超时（RTO）表现报告及轻量级协议参数改进建议"
+    },
+    "researchStyle": [
+      {
+        "label": "受限协议仿真与实测",
+        "percentage": 50
+      },
+      {
+        "label": "拥塞控制与退避算法",
+        "percentage": 30
+      },
+      {
+        "label": "字节效率与能耗评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 7252 - The Constrained Application Protocol (CoAP)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7252",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Constrained Application Protocol",
+        "url": "https://en.wikipedia.org/wiki/Constrained_Application_Protocol",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "UDP、RESTful API 与 CoAP 基础",
+        "重传超时（RTO）与指数退避",
+        "Contiki-NG/Cooja 或 Python（aiocoap）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 Cooja 仿真器或 Linux 下 libcoap/aiocoap 加 netem 即可在个人电脑复现全部实验",
+      "topVenues": [
+        "IEEE IoTJ",
+        "ICNP",
+        "EWSN",
+        "Computer Networks"
+      ]
+    }
+  },
+  "iot-8-2-1": {
+    "nodeId": "iot-8-2-1",
+    "title": "异构设备映射",
+    "englishTitle": "Heterogeneous IoT Thing Model Mapping",
+    "breadcrumb": [
+      "物联网工程",
+      "物联协议",
+      "互操作性"
+    ],
+    "analogy": "不同品牌的智能空调各自说方言：有的叫温度 temp_c，有的叫 T_val 还用华氏度；异构设备映射就像编写一本通用的“物模型普通话词典”，让跨平台应用无需写满胶水代码就能统一对话。",
+    "workflow": {
+      "input": "多厂商异构物联网设备的原始 JSON/Modbus 字段说明书与标准语义本体（W3C WoT TD/Matter）",
+      "action": "设计基于规则、语义本体相似度或轻量级语言模型辅助的自动字段对齐与单位换算管线，验证映射准确率与歧义消解能力",
+      "output": "统一标准化物模型描述文件、自动语义映射原型工具及人工复核工作量缩减评测"
+    },
+    "researchStyle": [
+      {
+        "label": "语义建模与知识图谱",
+        "percentage": 45
+      },
+      {
+        "label": "自动对齐算法与 NLP",
+        "percentage": 35
+      },
+      {
+        "label": "平台工程与集成测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Designing cross-domain semantic Web of things applications (2015)",
+        "url": "https://openalex.org/W7147017982",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Web of Things",
+        "url": "https://en.wikipedia.org/wiki/Web_of_Things",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "JSON Schema 与物模型基本概念",
+        "基础本体/知识图谱或文本相似度",
+        "Python 编程与 API 开发"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开 W3C WoT 示例与开源家居设备定义库即可在普通电脑完成实验",
+      "topVenues": [
+        "WWW",
+        "ISWC",
+        "IEEE IoTJ",
+        "PerCom"
+      ]
+    }
+  },
+  "iot-8-2-2": {
+    "nodeId": "iot-8-2-2",
+    "title": "网关协议转换",
+    "englishTitle": "IoT Gateway Protocol Translation",
+    "breadcrumb": [
+      "物联网工程",
+      "物联协议",
+      "互操作性"
+    ],
+    "analogy": "工厂车间里的老机床讲 Modbus，新传感器讲 CoAP，云平台只认 MQTT；物联网网关就像站在中间的同声传译员，把不同语言的字节流实时拆包、翻译并重新封装，同时保证人多并发时不卡顿、不丢字段。",
+    "workflow": {
+      "input": "多协议并发设备仿真流（Modbus/BLE/CoAP/HTTP）与部署在边缘网关（如树莓派）的转换代理",
+      "action": "对比硬编码桥接、声明式配置映射与统一内部消息总线架构，压测高并发下的转换尾延迟、内存拷贝次数与 CPU 吞吐",
+      "output": "低延迟插件化协议转换网关原型、千级设备并发性能基准报告及字段映射开销分解"
+    },
+    "researchStyle": [
+      {
+        "label": "边缘网关系统工程",
+        "percentage": 55
+      },
+      {
+        "label": "高并发压测与剖析",
+        "percentage": 30
+      },
+      {
+        "label": "协议状态机映射设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MQTT- CoAP Interconnector: IoT Interoperability Solution for Application Layer Protocols (2020)",
+        "url": "https://openalex.org/W3104399389",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Gateway (telecommunications)",
+        "url": "https://en.wikipedia.org/wiki/Gateway_(telecommunications)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "常见工业/物联协议（Modbus/MQTT/CoAP）",
+        "Linux 网络编程与多线程/异步 IO",
+        "Go/Rust/C++ 或 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一台普通 PC 可先开发，再部署到树莓派等 ARM 单板机测真实边缘算力与内存瓶颈",
+      "topVenues": [
+        "IEEE IoTJ",
+        "SEC",
+        "IEEE TII",
+        "Middleware"
+      ]
+    }
+  },
+  "iot-9-1-1": {
+    "nodeId": "iot-9-1-1",
+    "title": "声音事件识别",
+    "englishTitle": "On-Device TinyML Audio Event Recognition",
+    "breadcrumb": [
+      "物联网工程",
+      "边缘智能",
+      "端侧推理"
+    ],
+    "analogy": "让一个只有 256KB 内存、没联网的小芯片听懂“玻璃碎了”“婴儿哭了”或“机器异响”，就像把庞大的语音识别大脑浓缩进一颗绿豆里；靠剪枝和 INT8 定点量化，既保留敏锐听力又绝不把隐私录音上传云端。",
+    "workflow": {
+      "input": "公开语音/环境音数据集（如 Speech Commands、ESC-50）及 MCU 的 Flash/SRAM/延迟硬约束",
+      "action": "提取轻量级 MFCC/梅尔频谱特征，训练深度可分离卷积网络（DS-CNN），经 INT8 量化后用 TFLite Micro 部署至 MCU 实测",
+      "output": "压缩数十倍后的端侧音频模型、量化前后准确率落差表及单帧推理毫秒耗时与能耗"
+    },
+    "researchStyle": [
+      {
+        "label": "模型压缩与量化训练",
+        "percentage": 45
+      },
+      {
+        "label": "嵌入式 TinyML 部署",
+        "percentage": 35
+      },
+      {
+        "label": "音频特征提取与评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Advances in small-footprint keyword spotting for TinyML: A comprehensive review of efficient models and algorithms (2026)",
+        "url": "https://arxiv.org/abs/2506.11169",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：TinyML",
+        "url": "https://en.wikipedia.org/wiki/TinyML",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python、PyTorch/TensorFlow 基础",
+        "数字音频与 MFCC 频谱入门",
+        "C/C++ 与单片机开发基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张入门 GPU/Colab 训练，配合百元级带麦克风的开发板（如 ESP32-S3/Arduino Nano BLE）部署",
+      "topVenues": [
+        "MLSys",
+        "SenSys",
+        "ICASSP",
+        "MobiSys"
+      ]
+    }
+  },
+  "iot-9-1-2": {
+    "nodeId": "iot-9-1-2",
+    "title": "动作分类加速",
+    "englishTitle": "Accelerated On-Device Activity Recognition",
+    "breadcrumb": [
+      "物联网工程",
+      "边缘智能",
+      "端侧推理"
+    ],
+    "analogy": "智能手表实时识别你是在跑步、骑车还是摔倒，不仅要算得准，更怕算到一半中间特征把几十 KB 内存撑爆；动作分类加速通过精巧的一维卷积算子和缓存复用，让模型在极小内存峰值下跑得飞快。",
+    "workflow": {
+      "input": "穿戴式多轴 IMU 公开动作数据集（UCI-HAR/WISDM）与微控制器 SIMD 指令集（如 CMSIS-NN）",
+      "action": "设计一维卷积（1D-CNN）与早退分支架构，联合优化通道剪枝、片上激活值复用与算子融合，测量峰值 SRAM 与推理帧率",
+      "output": "低内存峰值的端侧动作分类模型、各层 MACs/内存剖析表及跌倒检测响应延迟评测"
+    },
+    "researchStyle": [
+      {
+        "label": "轻量网络架构与剪枝",
+        "percentage": 45
+      },
+      {
+        "label": "端侧算子与内存优化",
+        "percentage": 35
+      },
+      {
+        "label": "穿戴数据集基准测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Divide and Conquer-Based 1D CNN Human Activity Recognition Using Test Data Sharpening (2018)",
+        "url": "https://openalex.org/W2794833149",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Activity recognition",
+        "url": "https://en.wikipedia.org/wiki/Activity_recognition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习基础（一维卷积与量化）",
+        "C/C++ 与 ARM CMSIS-NN 概念",
+        "Python 与 PyTorch/TFLite"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "训练可在 Colab 或入门 GPU 完成；真机验证使用 STM32F4/H7 或 ESP32-S3 即可",
+      "topVenues": [
+        "UbiComp (IMWUT)",
+        "MLSys",
+        "SenSys",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-9-2-1": {
+    "nodeId": "iot-9-2-1",
+    "title": "推理分层部署",
+    "englishTitle": "Split Inference Between Device and Edge",
+    "breadcrumb": [
+      "物联网工程",
+      "边缘智能",
+      "云端协同"
+    ],
+    "analogy": "把高清照片原图直接发到云端识别太费流量且慢，全留在树莓派本地算又太卡；推理分层部署像在神经网络中间找个“最细的腰身”剪一刀，前端只算几层把体积大缩水的中间特征发出去，由边缘服务器接力完成。",
+    "workflow": {
+      "input": "预训练视觉/感知模型（各层计算量与输出特征尺寸）、端-边实时无线带宽与双方算力比",
+      "action": "结合特征瓶颈压缩/量化，动态搜索最优切分层（Split Point），在波动带宽下对比纯本地、纯云端与分层协同的总时延与能耗",
+      "output": "带宽感知的动态切分决策器、端到端推理延迟与上传字节数对比曲线及原型系统"
+    },
+    "researchStyle": [
+      {
+        "label": "协同系统建模与优化",
+        "percentage": 45
+      },
+      {
+        "label": "网络/推理联合实验",
+        "percentage": 35
+      },
+      {
+        "label": "中间特征压缩算法",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Joint Multiuser DNN Partitioning and Computational Resource Allocation for Collaborative Edge Intelligence (2020)",
+        "url": "https://arxiv.org/abs/2007.09072",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：邊緣運算",
+        "url": "https://zh.wikipedia.org/wiki/%E9%82%8A%E7%B7%A3%E9%81%8B%E7%AE%97",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度神经网络逐层计算与张量尺寸",
+        "TCP/HTTP 网络传输与带宽测试",
+        "Python 与 PyTorch 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一台树莓派/笔记本模拟端侧，加一台带 GPU 的主机模拟边缘服务器即可搭出完整协同链路",
+      "topVenues": [
+        "ASPLOS",
+        "MobiCom",
+        "INFOCOM",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "iot-9-2-2": {
+    "nodeId": "iot-9-2-2",
+    "title": "多设备协同训练",
+    "englishTitle": "Federated Learning over IoT Devices",
+    "breadcrumb": [
+      "物联网工程",
+      "边缘智能",
+      "云端协同"
+    ],
+    "analogy": "千家万户的智能音箱和摄像头都想一起把 AI 训练得更聪明，但谁都不愿把自家隐私数据交出去；联邦学习让模型去每家“上门自学”，只把学到的抽象参数更新（梯度）发回汇总，还要克服各家数据口味千差万别（Non-IID）的难题。",
+    "workflow": {
+      "input": "按非独立同分布（Non-IID）划分的多客户端物联网数据集、通信轮次预算与掉线/异构算力模型",
+      "action": "基于 Flower 等框架对比 FedAvg、FedProx 与梯度稀疏化/量化聚合，评测收敛速度、全局准确率与累计上行通信量",
+      "output": "抗数据异构的轻量级联邦聚合算法、准确率-通信轮次曲线及设备掉线鲁棒性分析"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式机器学习算法",
+        "percentage": 50
+      },
+      {
+        "label": "多客户端仿真实验",
+        "percentage": 35
+      },
+      {
+        "label": "通信压缩与隐私分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Federated Learning Based on Dynamic Regularization (2021)",
+        "url": "https://arxiv.org/abs/2111.04263",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Federated learning",
+        "url": "https://en.wikipedia.org/wiki/Federated_learning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "深度学习与随机梯度下降（SGD）",
+        "概率分布与 Non-IID 概念",
+        "Python 与 PyTorch/Flower 框架"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单张消费级 GPU 即可在同一台机器上模拟数十个物联网客户端的联邦训练轮次",
+      "topVenues": [
+        "ICML",
+        "NeurIPS",
+        "MLSys",
+        "INFOCOM"
+      ]
+    }
+  },
+  "iot-10-1-1": {
+    "nodeId": "iot-10-1-1",
+    "title": "遥测数据压缩",
+    "englishTitle": "IoT Time-Series Telemetry Compression",
+    "breadcrumb": [
+      "物联网工程",
+      "物联平台",
+      "时序服务"
+    ],
+    "analogy": "物联网平台每秒涌入百万条温度、电量日志，相邻两条的时间戳总是均匀递增、数值也只差小数点后一位；遥测压缩利用差分编码（Delta-of-Delta）和异或压缩，把原本几十字节的浮点记录压成区区几个比特，同时还能快速按时间查询。",
+    "workflow": {
+      "input": "真实工业/气象高精度浮点时序流（如 Gorilla/UCR 基准）及常见点查与区间聚合查询负载",
+      "action": "对比 Snappy/Zstd 通用压缩与 Gorilla、Chimp、Sprintz 等专用无损/有界有损编码，评测压缩比、吞吐与随机查询解压代价",
+      "output": "不同数据平滑度下的编码算法选型矩阵、存储成本节省比例及低延迟范围查询评测报告"
+    },
+    "researchStyle": [
+      {
+        "label": "位级编码与压缩算法",
+        "percentage": 50
+      },
+      {
+        "label": "存储引擎基准测试",
+        "percentage": 35
+      },
+      {
+        "label": "数据分布统计分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Time series database",
+        "url": "https://en.wikipedia.org/wiki/Time_series_database",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Delta encoding",
+        "url": "https://en.wikipedia.org/wiki/Delta_encoding",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IEEE 754 浮点数二进制表示",
+        "数据结构与位运算基础",
+        "C++/Rust/Java 或 Go 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开浮点时序数据集在普通多核 PC 上即可完成百万点/秒级的压缩与解压评测",
+      "topVenues": [
+        "VLDB",
+        "SIGMOD",
+        "ICDE",
+        "FAST"
+      ]
+    }
+  },
+  "iot-10-1-2": {
+    "nodeId": "iot-10-1-2",
+    "title": "迟到记录合并",
+    "englishTitle": "Out-of-Order IoT Stream Window Merging",
+    "breadcrumb": [
+      "物联网工程",
+      "物联平台",
+      "时序服务"
+    ],
+    "analogy": "野外传感器偶尔因为断网，把早上 8 点测到的异常数据拖到中午 12 点才补传上来；迟到记录合并就像给每张考卷按“作答时间”而不是“交卷时间”归档，靠水位线（Watermark）决定窗口等多久关门、迟到卷子如何增量修正统计。",
+    "workflow": {
+      "input": "含不同比例乱序与长尾延迟的物联网事件流、滚动/滑动时间窗口定义及延迟容忍预算",
+      "action": "在 Apache Flink 或自研流引擎中配置动态水位线与允许迟到（Allowed Lateness）策略，评测聚合误差、状态内存与输出时延",
+      "output": "水位线延迟-结果准确度权衡曲线、自适应乱序度估计策略及高并发状态后端开销分析"
+    },
+    "researchStyle": [
+      {
+        "label": "流式计算系统实验",
+        "percentage": 45
+      },
+      {
+        "label": "窗口语义与水位线算法",
+        "percentage": 35
+      },
+      {
+        "label": "延迟分布统计建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "HSTREAM: A Directive-Based Language Extension for Heterogeneous Stream Computing (2018)",
+        "url": "https://arxiv.org/abs/1809.09387",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Stream processing",
+        "url": "https://en.wikipedia.org/wiki/Stream_processing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "事件时间与处理时间流计算概念",
+        "SQL 与窗口聚合基础",
+        "Java/Python 与 Apache Flink 入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机本地模式运行 Apache Flink 即可注入可控乱序流并精确测量结果偏差与延迟",
+      "topVenues": [
+        "SIGMOD",
+        "VLDB",
+        "ICDE",
+        "Middleware"
+      ]
+    }
+  },
+  "iot-10-2-1": {
+    "nodeId": "iot-10-2-1",
+    "title": "设备状态同步",
+    "englishTitle": "IoT Device Shadow State Synchronization",
+    "breadcrumb": [
+      "物联网工程",
+      "物联平台",
+      "设备管理"
+    ],
+    "analogy": "你在手机 App 上把离线空调调成 26℃，与此同时家人在墙上遥控器按成了 22℃；设备影子（Digital Shadow）是云端替设备留的“同步便签”，研究如何在断网重连、消息乱序时化解版本冲突，确保云端和实物最终达成一致。",
+    "workflow": {
+      "input": "含 reported/desired 双状态的设备影子模型、并发多端控制指令及随机断网重连与消息乱序轨迹",
+      "action": "对比乐观锁版本号、时间戳最后写入胜出（LWW）与无冲突复制数据类型（CRDT），检验弱网下的最终一致性与带宽同步开销",
+      "output": "状态同步冲突解决策略评测报告、并发异常反例集及增量 Delta 同步协议优化实现"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式一致性与协议",
+        "percentage": 45
+      },
+      {
+        "label": "故障注入与仿真测试",
+        "percentage": 35
+      },
+      {
+        "label": "平台后端工程实践",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Review of the Roles of Digital Twin in CPS-based Production Systems (2017)",
+        "url": "https://openalex.org/W2755214325",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Digital twin",
+        "url": "https://en.wikipedia.org/wiki/Digital_twin",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "MQTT 与设备影子基本概念",
+        "分布式系统弱一致性与版本号",
+        "Python/Go/Node.js 后端编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机多进程模拟数千设备影子并发读写与随机断网即可完整复现状态冲突场景",
+      "topVenues": [
+        "IEEE IoTJ",
+        "Middleware",
+        "SOCC",
+        "ICDCS"
+      ]
+    }
+  },
+  "iot-10-2-2": {
+    "nodeId": "iot-10-2-2",
+    "title": "批量更新评估",
+    "englishTitle": "Large-Scale IoT OTA Rollout Evaluation",
+    "breadcrumb": [
+      "物联网工程",
+      "物联平台",
+      "设备管理"
+    ],
+    "analogy": "给全国十万台智能门锁远程升级固件（OTA），如果一口气全推，一旦新版本有 Bug 就会导致十万人进不了家门且瞬间挤爆服务器；批量更新研究如何像临床试药一样分批灰度放量，尽早识别异常并自动熔断回滚。",
+    "workflow": {
+      "input": "大规模设备集群画像（型号/电量/信号/在线率）、新固件缺陷潜伏概率及服务器并发下载带宽上限",
+      "action": "仿真对比固定比例金丝雀、分层抽样与多臂老虎机自适应分组发布，评测全量完成耗时、潜在“变砖”波及半径与回滚触发延迟",
+      "output": "低风险灰度分组发布算法、异常熔断阈值敏感性曲线及弱网断点续传成功率评估"
+    },
+    "researchStyle": [
+      {
+        "label": "发布调度与统计决策",
+        "percentage": 45
+      },
+      {
+        "label": "大规模集群离散仿真",
+        "percentage": 35
+      },
+      {
+        "label": "可靠性与风险量化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 9019 - A Firmware Update Architecture for Internet of Things",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9019",
+        "tag": "官方标准"
+      },
+      {
+        "type": "paper",
+        "title": "Secure over-the-air software updates in connected vehicles: A survey (2020)",
+        "url": "https://arxiv.org/abs/1904.00685",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "OTA 升级流程与差分补丁概念",
+        "概率统计与假设检验入门",
+        "Python 编程与 SimPy 仿真"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "十万级设备灰度发布与异常熔断仿真在普通电脑上几分钟即可跑出统计结果",
+      "topVenues": [
+        "IEEE IoTJ",
+        "ICSE",
+        "DSN",
+        "IEEE TDSC"
+      ]
+    }
+  },
+  "iot-11-1-1": {
+    "nodeId": "iot-11-1-1",
+    "title": "固件完整性验证",
+    "englishTitle": "IoT Firmware Integrity Verification",
+    "breadcrumb": [
+      "物联网工程",
+      "可信物联",
+      "设备可信"
+    ],
+    "analogy": "智能摄像头每次开机或升级前，如何确认肚子里的程序没被黑客偷偷篡改？固件完整性验证就像检查官方蜡封（数字签名与安全启动）：在算力极弱的单片机上，需要挑出既牢不可破又不会拖慢开机或耗光电池的验签方案。",
+    "workflow": {
+      "input": "不同大小的嵌入式固件镜像、MCU 硬件约束（无/有硬件加密引擎）及多套签名算法（RSA/ECDSA/Ed25519/LMS）",
+      "action": "基于 MCUboot 等开源引导程序，实测全镜像哈希与验签的 CPU 周期、闪存占用、验证功耗及抗回滚与远程证明扩展开销",
+      "output": "各类轻量级签名算法的验证耗时-能耗-安全性对照表及安全启动开销优化指南"
+    },
+    "researchStyle": [
+      {
+        "label": "安全启动实测与剖析",
+        "percentage": 50
+      },
+      {
+        "label": "轻量级密码学应用",
+        "percentage": 30
+      },
+      {
+        "label": "威胁建模与协议分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A method for obtaining digital signatures and public-key cryptosystems (1978)",
+        "url": "https://openalex.org/W4232836212",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Digital signature",
+        "url": "https://en.wikipedia.org/wiki/Digital_signature",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "哈希函数与数字签名原理",
+        "嵌入式 Bootloader 与 Flash 分区",
+        "C 语言与 mbedTLS/MCUboot 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一块 STM32/nRF52/ESP32 开发板即可实测安全启动与各类密码算法的真实验签耗时",
+      "topVenues": [
+        "CCS",
+        "NDSS",
+        "USENIX Security",
+        "IEEE TIFS"
+      ]
+    }
+  },
+  "iot-11-1-2": {
+    "nodeId": "iot-11-1-2",
+    "title": "身份凭据轮换",
+    "englishTitle": "IoT Device Credential Rotation",
+    "breadcrumb": [
+      "物联网工程",
+      "可信物联",
+      "设备可信"
+    ],
+    "analogy": "偏远山区的传感器可能半年才连一次网，如果它的入网密钥一年不换容易泄露，可要是到点就一刀切作废，正好在深度休眠的设备醒来就会被永远拒之门外；凭据轮换研究带离线容错的安全钥匙交接机制。",
+    "workflow": {
+      "input": "含长周期休眠/间歇离线节点的物联网拓扑、密钥有效期与宽限期策略及双向认证协议栈",
+      "action": "设计双密钥重叠窗口与安全引导重新注册机制，在仿真网络分区与报文丢失下测试密钥更新覆盖率、失联率与信令开销",
+      "output": "离线容错的轻量级凭据轮换协议、宽限期-暴露风险权衡模型及安全状态机验证结果"
+    },
+    "researchStyle": [
+      {
+        "label": "安全协议设计与验证",
+        "percentage": 45
+      },
+      {
+        "label": "离线容错与仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "密码学与 PKI 工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Key management",
+        "url": "https://en.wikipedia.org/wiki/Key_management",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Authentication",
+        "url": "https://en.wikipedia.org/wiki/Authentication",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "对称/非对称认证与 X.509 证书",
+        "物联网 DTLS/TLS 握手基础",
+        "Python/C 与安全协议分析基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用开源模拟环境与 ProVerif/Python 即可完成协议安全性验证与离线覆盖率仿真",
+      "topVenues": [
+        "CCS",
+        "NDSS",
+        "IEEE TDSC",
+        "IEEE IoTJ"
+      ]
+    }
+  },
+  "iot-11-2-1": {
+    "nodeId": "iot-11-2-1",
+    "title": "家居数据最小化",
+    "englishTitle": "Smart Home Data Minimization",
+    "breadcrumb": [
+      "物联网工程",
+      "可信物联",
+      "数据隐私"
+    ],
+    "analogy": "智能电表本来只需每月算一次总电费，如果每秒把精细用电曲线全传回云端，外人就能反推出你几点起床、几点看电视甚至家里有没有人；数据最小化研究在边缘本地先脱敏聚合，只上交够完成业务的最低粒度数据。",
+    "workflow": {
+      "input": "高频智能家居传感日志（智能电表 NILM、门磁、红外移动）及业务效用与隐私推断攻击任务",
+      "action": "施加时间降采样、本地聚合、蓄电池负荷整形或本地差分隐私（LDP），同时评测电费计费/节能准确率与住户在室推断攻击成功率",
+      "output": "隐私保护强度与业务效用帕累托曲线、最小化采样粒度推荐表及本地预处理网关插件"
+    },
+    "researchStyle": [
+      {
+        "label": "隐私攻防与效用评测",
+        "percentage": 45
+      },
+      {
+        "label": "本地聚合与 LDP 算法",
+        "percentage": 35
+      },
+      {
+        "label": "真实家居数据集分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data minimization",
+        "url": "https://en.wikipedia.org/wiki/Data_minimization",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Smart meter",
+        "url": "https://en.wikipedia.org/wiki/Smart_meter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "差分隐私与数据脱敏基础",
+        "机器学习分类（用于模拟推断攻击）",
+        "Python 数据处理与 scikit-learn"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用公开智能电表与智能家居数据集（如 UK-DALE/CASAS）在普通电脑即可完成实验",
+      "topVenues": [
+        "PETS",
+        "UbiComp (IMWUT)",
+        "IEEE S&P",
+        "CCS"
+      ]
+    }
+  },
+  "iot-11-2-2": {
+    "nodeId": "iot-11-2-2",
+    "title": "位置隐私度量",
+    "englishTitle": "Location Privacy Metrics and Perturbation",
+    "breadcrumb": [
+      "物联网工程",
+      "可信物联",
+      "数据隐私"
+    ],
+    "analogy": "用定位软件查附近加油站时，不想暴露自己精确到米的家门口坐标，于是给位置加一点随机偏移或画个模糊圆圈；但如果天天往同一个方向偏，攻击者攒几天轨迹依然能猜出真地址。该方向精准度量并优化这种模糊保护。",
+    "workflow": {
+      "input": "公开 GPS 移动轨迹数据集（如 GeoLife/T-Drive）与基于位置服务（LBS）的空间查询任务",
+      "action": "实现 k-匿名空间泛化、地理不可区分性（Geo-Indistinguishability，拉普拉斯噪声）与虚拟位置注入，评测贝叶斯推算误差与查询偏离度",
+      "output": "位置隐私度量指标（熵、期望推断误差）对比、连续轨迹相关性泄露分析及扰动参数指南"
+    },
+    "researchStyle": [
+      {
+        "label": "隐私机制与数学建模",
+        "percentage": 45
+      },
+      {
+        "label": "轨迹数据攻防仿真",
+        "percentage": 35
+      },
+      {
+        "label": "服务效用与空间分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Location-based service",
+        "url": "https://en.wikipedia.org/wiki/Location-based_service",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Differential privacy",
+        "url": "https://en.wikipedia.org/wiki/Differential_privacy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论、信息熵与贝叶斯推断",
+        "地理不可区分性/差分隐私基础",
+        "Python 空间数据处理与绘图"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 GeoLife 等公开轨迹数据集体量适中，普通笔记本即可跑完扰动与重构实验",
+      "topVenues": [
+        "PETS",
+        "CCS",
+        "IEEE TMC",
+        "SIGSPATIAL"
+      ]
+    }
+  },
+  "iot-12-1-1": {
+    "nodeId": "iot-12-1-1",
+    "title": "土壤水分估计",
+    "englishTitle": "Soil Moisture Estimation via Multi-Depth Sensing",
+    "breadcrumb": [
+      "物联网工程",
+      "行业应用",
+      "智慧农业"
+    ],
+    "analogy": "一望无际的农田不可能每平方米都插一根价格不菲的土壤探针；土壤水分估计靠稀疏布设的多深度（10/30/60 厘米）传感器，结合降雨、温度和空间插值算法，推演出整块田地从表层到根系的立体墒情地图。",
+    "workflow": {
+      "input": "多深度土壤湿度传感读数、气象降雨/蒸发数据及田间少量卫星遥感或人工烘干标定真值",
+      "action": "对比反距离加权（IDW）、克里金（Kriging）空间插值与融合气象特征的机器学习回归模型，采用留一法交叉验证估计误差",
+      "output": "三维农田墒情时空分布图、不同探针布设密度下的 RMSE 曲线及传感器故障补全方案"
+    },
+    "researchStyle": [
+      {
+        "label": "空间插值与回归建模",
+        "percentage": 50
+      },
+      {
+        "label": "农业物联网数据分析",
+        "percentage": 30
+      },
+      {
+        "label": "传感布点与误差评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Automated Low-Cost Soil Moisture Sensors: Trade-Off between Cost and Accuracy (2023)",
+        "url": "https://openalex.org/W4321601203",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Soil moisture sensor",
+        "url": "https://en.wikipedia.org/wiki/Soil_moisture_sensor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "基础统计学与空间插值（Kriging）",
+        "传感器数据清洗与回归建模",
+        "Python（PyKrige/scikit-learn）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可使用国际土壤湿度观测网（ISMN）公开高精度数据集在普通 PC 完成全部建模",
+      "topVenues": [
+        "Computers and Electronics in Agriculture",
+        "IEEE IoTJ",
+        "Remote Sensing of Environment",
+        "Agricultural Water Management"
+      ]
+    }
+  },
+  "iot-12-1-2": {
+    "nodeId": "iot-12-1-2",
+    "title": "温室环境调节",
+    "englishTitle": "Smart Greenhouse Microclimate Control",
+    "breadcrumb": [
+      "物联网工程",
+      "行业应用",
+      "智慧农业"
+    ],
+    "analogy": "大棚靠太阳晒热、靠天窗通风、靠滴灌降温，就像一个互相牵扯的生态盒子：开窗降了温却跑光了湿气，浇水多既费水又易生病害；温室调节结合分区传感和预测控制，用最少的水和电把微气候稳在作物最舒服的区间。",
+    "workflow": {
+      "input": "温室多分区温湿度/光照/CO₂ 监测数据、室外气象预报、作物适宜生长区间及执行器能耗参数",
+      "action": "建立简化的室内外热湿平衡物理模型，对比开关阈值控制、PID 与模型预测控制（MPC），仿真评估温湿越界时长与总水电能耗",
+      "output": "多变量协同分区控制策略、节水节能百分比对比报告及极端高温/寒潮天气鲁棒性验证"
+    },
+    "researchStyle": [
+      {
+        "label": "控制算法与物理建模",
+        "percentage": 45
+      },
+      {
+        "label": "多工况仿真与优化",
+        "percentage": 35
+      },
+      {
+        "label": "多目标能耗-效用分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IoT-Based Smart Irrigation and Fertilization System with Realtime Cloud Integration (2026)",
+        "url": "https://openalex.org/W7153865352",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Greenhouse",
+        "url": "https://en.wikipedia.org/wiki/Greenhouse",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理（PID/MPC 入门）",
+        "热湿平衡微分方程基础",
+        "Python/MATLAB 与仿真工具"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开温室控制基准数据集（如 AGC）与仿真环境即可完成，也可搭建桌面微型植物箱",
+      "topVenues": [
+        "Computers and Electronics in Agriculture",
+        "IEEE IoTJ",
+        "Biosystems Engineering",
+        "IEEE TCST"
+      ]
+    }
+  },
+  "iot-12-2-1": {
+    "nodeId": "iot-12-2-1",
+    "title": "垃圾清运调度",
+    "englishTitle": "Smart Waste Collection Routing",
+    "breadcrumb": [
+      "物联网工程",
+      "行业应用",
+      "智慧城市"
+    ],
+    "analogy": "传统环卫车像盲人摸象，每天按固定路线挨个掏垃圾桶，结果有的桶空着白跑一趟，有的桶早已满溢发臭；装上超声波满溢传感器后，系统预测哪些桶快满了，动态规划最短的顺路清运路线，省油又干净。",
+    "workflow": {
+      "input": "城市各垃圾桶历史填充率时序数据、实时满溢上报、路网距离矩阵及清运车队载重与工时约束",
+      "action": "先用时序模型预测未来 24 小时满溢概率，再将次日清运建模为带容量约束的车辆路径问题（CVRP）并用启发式求解",
+      "output": "动态按需清运调度路线图、空桶无效造访削减率、总行驶里程与满溢惩罚双指标对比"
+    },
+    "researchStyle": [
+      {
+        "label": "组合优化与路径规划",
+        "percentage": 50
+      },
+      {
+        "label": "填充率时序预测",
+        "percentage": 30
+      },
+      {
+        "label": "城市路网仿真评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Truck Dispatching Problem (1959)",
+        "url": "https://openalex.org/W2111563176",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Vehicle routing problem",
+        "url": "https://en.wikipedia.org/wiki/Vehicle_routing_problem",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（TSP/CVRP 路径问题）",
+        "时间序列预测与统计学",
+        "Python（OR-Tools/OSMnx）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "结合 OpenStreetMap 真实路网与开源 OR-Tools 求解器在普通笔记本即可完整仿真",
+      "topVenues": [
+        "IEEE TITS",
+        "IEEE IoTJ",
+        "Sustainable Cities and Society",
+        "Waste Management"
+      ]
+    }
+  },
+  "iot-12-2-2": {
+    "nodeId": "iot-12-2-2",
+    "title": "停车位状态融合",
+    "englishTitle": "Parking Space Occupancy Sensor Fusion",
+    "breadcrumb": [
+      "物联网工程",
+      "行业应用",
+      "智慧城市"
+    ],
+    "analogy": "埋在路边车位里的地磁传感器靠钢铁车身扰动地球磁场判断是否停了车，可一旦遇到底盘极高的货车、隔壁大巴经过或强电磁干扰就容易误报；状态融合把地磁、雷达或视频弱证据拼在一起，大幅压低“显示空位却停满车”的尴尬。",
+    "workflow": {
+      "input": "车位三轴地磁信号波形、辅助传感器读数（毫米波雷达/超声波/光照）及人工标注的真实进出时刻",
+      "action": "处理温度基线漂移，对比单地磁阈值、支持向量机/决策树与贝叶斯/D-S 证据理论多源融合，统计误报率、漏报率与节点功耗",
+      "output": "高准确率车位占用判别算法、复杂车型/相邻车位干扰测试报告及自适应背景基线更新机制"
+    },
+    "researchStyle": [
+      {
+        "label": "多源融合与分类算法",
+        "percentage": 45
+      },
+      {
+        "label": "信号去噪与基线追踪",
+        "percentage": 35
+      },
+      {
+        "label": "真实场景误差与功耗分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Geomagnetic Sensor Based Abnormal Parking Detection in Smart Roads (2023)",
+        "url": "https://openalex.org/W4392152590",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Edge‑Enabled Sensor Fusion and Hybrid Machine Learning Framework for Real‑Time Smart Parking Detection and Scalable Occupancy Prediction (2025)",
+        "url": "https://openalex.org/W7117654461",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "地磁/雷达传感基本原理",
+        "概率融合与二分类评估指标（F1/ROC）",
+        "Python 与信号滤波基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开路侧车位传感数据集或手机磁力计采集对比数据，在普通电脑即可开展研究",
+      "topVenues": [
+        "IEEE TITS",
+        "IEEE IoTJ",
+        "IEEE Sensors Journal",
+        "PerCom"
+      ]
+    }
+  }
+}

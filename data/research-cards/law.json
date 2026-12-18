@@ -1,0 +1,415 @@
+{
+  "law-1-1-1": {
+    "nodeId": "law-1-1-1",
+    "title": "公法权利与政府规制",
+    "englishTitle": "Public Law Rights and Government Regulation",
+    "breadcrumb": [
+      "法学",
+      "宪法与行政法学",
+      "宪法实施与行政法治"
+    ],
+    "analogy": "如果路口的智能摄像头全自动抓拍并直接扣分罚款，既没有交警听你申辩、你也不知道算法怎么判定的，这算不算程序正义？公法研究专门给政府权力画边界、装护栏——从审查地方红头文件是否违宪，到守住数字政府时代的公民隐私与知情权。",
+    "workflow": {
+      "input": "宪法条文、行政法律法规、全国人大备案审查案例、典型行政诉讼判决书及域外公法制度文本",
+      "action": "运用法教义学体系解释、比例原则审查、比较法对照及行政裁判实证统计，剖析公权力扩张下的权利救济漏洞",
+      "output": "回应自动化行政、合宪性审查或信息公开边界的法学论文、立法修法建议与经典判例评析"
+    },
+    "researchStyle": [
+      {
+        "label": "法教义学与规范解释",
+        "percentage": 50
+      },
+      {
+        "label": "判例评析与实证统计",
+        "percentage": 25
+      },
+      {
+        "label": "比较法与制度建构",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Administrative due process when using automated decision-making in public administration: some notes from a Finnish perspective (2020)",
+        "url": "https://openalex.org/W3027963383",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：违宪审查",
+        "url": "https://zh.wikipedia.org/wiki/%E8%BF%9D%E5%AE%AA%E5%AE%A1%E6%9F%A5",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "宪法学与行政法/行政诉讼法",
+        "法理学与法律检索能力",
+        "基本比较法外语阅读"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与法律数据库权限（如北大法宝、威科先行、中国裁判文书网）",
+      "topVenues": [
+        "中国社会科学",
+        "法学研究",
+        "中国法学",
+        "行政法学研究"
+      ]
+    }
+  },
+  "law-2-1-1": {
+    "nodeId": "law-2-1-1",
+    "title": "人格权、合同与侵权",
+    "englishTitle": "Personality Rights, Contracts, and Tort Law",
+    "breadcrumb": [
+      "法学",
+      "民商法与知识产权法",
+      "民法典实施与商事规则"
+    ],
+    "analogy": "从外卖骑手被算法困在系统里算不算公司员工、AI 换脸侵权怎么火速申请“人格权禁令”，到新公司法下中小股东怎么防大股东掏空，《民法典》和商事规则就像社会日常运转的“操作系统”，研究者的任务是在新纠纷涌现时不断打补丁、写清楚解释规则。",
+    "workflow": {
+      "input": "《民法典》《公司法》及司法解释、最高法指导性案例、海量基层裁判文书与域外民商法判例",
+      "action": "通过类案检索发现司法裁判分歧，运用请求权基础思维、法教义学论证与法经济学成本效益分析，提出统一适用方案",
+      "output": "指导司法裁判的条文释义论文、典型案例评注、新型用工/商事纠纷解决机制与立法草案建议"
+    },
+    "researchStyle": [
+      {
+        "label": "法教义学与解释论",
+        "percentage": 50
+      },
+      {
+        "label": "类案检索与裁判实证",
+        "percentage": 30
+      },
+      {
+        "label": "比较法与法经济分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Constitutional Values in the Gig-Economy? Why Labor Law Fails at Platform Work, and What Can We Do about It? (2021)",
+        "url": "https://openalex.org/W3184649000",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：中华人民共和国民法典",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E6%B3%95%E5%85%B8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "民法总论/物权/合同/侵权/人格权",
+        "商法学（公司法与破产法）",
+        "案例检索与法律论证写作"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及北大法宝、裁判文书网、法信等法律数据库权限",
+      "topVenues": [
+        "法学研究",
+        "中国法学",
+        "中外法学",
+        "清华法学"
+      ]
+    }
+  },
+  "law-2-2-1": {
+    "nodeId": "law-2-2-1",
+    "title": "技术创新与反垄断",
+    "englishTitle": "Intellectual Property, Innovation, and Antitrust Law",
+    "breadcrumb": [
+      "法学",
+      "民商法与知识产权法",
+      "知识产权与竞争法"
+    ],
+    "analogy": "用海量网图训练 AI 算不算偷画师版权？AI 生成的画归谁？两大网购平台逼商家“二选一”或定价算法悄悄默契涨价算不算垄断？这个方向站在法律与科技商业的交汇点，既要给真创新足够的专利版权保护，又要防止巨头借垄断掐死竞争活力。",
+    "workflow": {
+      "input": "知识产权与反垄断法规、国内外里程碑判例（如 AIGC 版权案、SEP 费率案）、执法处罚决定书及产业经济数据",
+      "action": "结合法教义学、产业组织经济学与前沿技术原理，评估相关市场界定、FRAND 许可费率或训练数据合理使用边界",
+      "output": "回应 AIGC 著作权归属、标准必要专利博弈或算法共谋规制的学术论文、专家意见书与合规指引"
+    },
+    "researchStyle": [
+      {
+        "label": "规则解释与判例比较",
+        "percentage": 45
+      },
+      {
+        "label": "法经济学与市场分析",
+        "percentage": 35
+      },
+      {
+        "label": "技术原理追踪与评析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Designing a Limited Text and Data Mining Exception for Generative AI Training (2026)",
+        "url": "https://openalex.org/W7221440037",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Essential patent",
+        "url": "https://en.wikipedia.org/wiki/Essential_patent",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "知识产权法与竞争法（反垄断）",
+        "基础微观经济学与产业组织",
+        "英语判例（美欧）阅读能力"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、中外文法律数据库（如 Westlaw/HeinOnline）及公开执法文书",
+      "topVenues": [
+        "法学研究",
+        "中国法学",
+        "知识产权",
+        "IIC - International Review of IP and Competition Law"
+      ]
+    }
+  },
+  "law-3-1-1": {
+    "nodeId": "law-3-1-1",
+    "title": "网络犯罪与企业合规",
+    "englishTitle": "Cybercrime and Corporate Criminal Compliance",
+    "breadcrumb": [
+      "法学",
+      "刑法学与诉讼法学",
+      "新型犯罪与刑事合规"
+    ],
+    "analogy": "把银行卡租给陌生人收一笔“跑腿费”可能构成帮信罪；自动驾驶汽车撞了人，该关程序员、车企老板还是方向盘后的乘客？而对违法但不至于倒闭的民营企业，怎么通过“合规整改”挽救几百个员工饭碗？刑法研究正在为这些新难题精准划定入罪与出罪红线。",
+    "workflow": {
+      "input": "刑法典及修正案、电信网络诈骗与帮信罪裁判样本、涉案企业合规整改典型案例及域外刑事合规制度",
+      "action": "运用犯罪论体系（如共犯、过失与客观归责）和实证量刑数据，检验新型犯罪口袋化风险并构建有效的合规不起诉标准",
+      "output": "清晰区分罪与非罪的刑法教义学论文、自动驾驶刑事责任分配方案及涉案企业合规考察验收标准"
+    },
+    "researchStyle": [
+      {
+        "label": "刑法教义学与归责推演",
+        "percentage": 50
+      },
+      {
+        "label": "裁判文书实证分析",
+        "percentage": 30
+      },
+      {
+        "label": "域外合规制度比较",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Corporate Culpability as a Limit to the Overcriminalization of Corporate Criminal Liability: The Interplay Between Self-Regulation, Corporate Compliance, and Corporate Citizenship (2011)",
+        "url": "https://openalex.org/W2067911824",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cybercrime",
+        "url": "https://en.wikipedia.org/wiki/Cybercrime",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "刑法总论与分论",
+        "刑事诉讼法基础",
+        "类案检索与基础统计分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与法律裁判数据库权限；部分实证课题需调研检察院或律所合规实践",
+      "topVenues": [
+        "法学研究",
+        "中国法学",
+        "中外法学",
+        "政法论坛"
+      ]
+    }
+  },
+  "law-3-2-1": {
+    "nodeId": "law-3-2-1",
+    "title": "智慧司法与电子证据",
+    "englishTitle": "Smart Justice and Electronic Evidence",
+    "breadcrumb": [
+      "法学",
+      "刑法学与诉讼法学",
+      "司法制度与证据法"
+    ],
+    "analogy": "微信聊天记录容易被 P 图，区块链存证号称“不可篡改”但上链前本身如果是假的怎么办？隔着屏幕在线开庭、用 AI 辅助法官写判决书，效率高了却会不会伤害庄严感与公平性？这个方向专门检验技术进入法庭后的程序正义与证据可信度。",
+    "workflow": {
+      "input": "诉讼法与电子证据司法解释、互联网法院在线庭审与区块链存证案例、法官/律师访谈及智慧法院实践调研",
+      "action": "从证据真实性/合法性规则与程序正义理论出发，剖析电子取证漏洞、量刑协商自愿性及司法 AI 算法黑箱风险",
+      "output": "区块链/电子数据审查认定规则、在线诉讼程序保障建议或认罪认罚从宽制度的实证评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "诉讼程序与证据规则分析",
+        "percentage": 45
+      },
+      {
+        "label": "法院实证调研与访谈",
+        "percentage": 35
+      },
+      {
+        "label": "技术与司法伦理评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Blockchain-Based Framework for OSINT Evidence Collection and Identification (2025)",
+        "url": "https://openalex.org/W4417045750",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electronic evidence",
+        "url": "https://en.wikipedia.org/wiki/Electronic_evidence",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "民事/刑事诉讼法学",
+        "证据法学基础",
+        "实证调研设计与基础法律科技常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、法律文书数据库及法院/检察院实习调研渠道",
+      "topVenues": [
+        "法学研究",
+        "中国法学",
+        "证据科学",
+        "法商研究"
+      ]
+    }
+  },
+  "law-4-1-1": {
+    "nodeId": "law-4-1-1",
+    "title": "跨境规则博弈",
+    "englishTitle": "International Economic Law and Cross-Border Rules",
+    "breadcrumb": [
+      "法学",
+      "国际法与数字法学",
+      "国际经贸与涉外法治"
+    ],
+    "analogy": "当中国企业出海遭遇外国反倾销制裁、WTO 上诉机构停摆，或者各国为“数据能不能传出国境”争执不下时，拼的不只是产品价格，更是对国际条约和仲裁规则的掌控力。国际法学者就像全球博弈场上的规则建筑师，拆解裁决先例并提出中国涉外法治方案。",
+    "workflow": {
+      "input": "WTO 协定与争端解决裁决、国际投资仲裁（ISDS）文书、RCEP/DEPA/CPTPP 文本及各国涉外制裁与出口管制法案",
+      "action": "精读英文原始条约与仲裁裁决，运用条约解释规则（VCLT）与比较法分析，追踪域外管辖、数字贸易条款与国家安全例外演变",
+      "output": "回应国际经贸规则重构、跨境数据流动协定或企业出海合规的学术论文、仲裁评析与涉外法治咨政报告"
+    },
+    "researchStyle": [
+      {
+        "label": "国际条约与裁决精读",
+        "percentage": 50
+      },
+      {
+        "label": "比较法与地缘规则分析",
+        "percentage": 30
+      },
+      {
+        "label": "制度方案与涉外实务",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Recent Trends in Investor–State Dispute Settlement (2016)",
+        "url": "https://openalex.org/W2307997255",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：世界贸易组织争端解决机制",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%96%E7%95%8C%E8%B4%B8%E6%98%93%E7%BB%84%E7%BB%87%E4%BA%89%E7%AB%AF%E8%A7%A3%E5%86%B3%E6%9C%BA%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际公法与国际经济法",
+        "极强的法律英语读写能力",
+        "基础国际贸易与国际关系常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及 WTO/ICSID 公开裁决库、HeinOnline/Westlaw 等外文法律数据库",
+      "topVenues": [
+        "Journal of International Economic Law",
+        "AJIL",
+        "武大国际法评论",
+        "法学研究"
+      ]
+    }
+  },
+  "law-4-2-1": {
+    "nodeId": "law-4-2-1",
+    "title": "新兴科技法治",
+    "englishTitle": "Data Law and Artificial Intelligence Governance",
+    "breadcrumb": [
+      "法学",
+      "国际法与数字法学",
+      "数据法与人工智能治理"
+    ],
+    "analogy": "你每次点“同意隐私政策”其实很少细看，而你产生的海量数据到底算谁的财产？高风险 AI 医疗诊断出错该由谁兜底？数据法与 AI 治理面对的是“跑得比立法快十倍”的技术，通过“三权分置”和分级分类监管，为数字经济和人工智能系上安全带。",
+    "workflow": {
+      "input": "《个人信息保护法》《数据二十条》、欧盟 GDPR/《AI 法案》、中美监管指南及全球数据隐私/大模型执法案例",
+      "action": "开展跨法域监管模式比较（如欧盟强监管 vs 美国敏捷治理 vs 中国分类治理），结合技术机理构建数据确权与 AI 问责模型",
+      "output": "数据产权构造、知情同意制度改良或大模型分级分类治理立法论文、行业合规标准与政策建言"
+    },
+    "researchStyle": [
+      {
+        "label": "跨法域立法与监管比较",
+        "percentage": 45
+      },
+      {
+        "label": "法理与新型权利构造",
+        "percentage": 35
+      },
+      {
+        "label": "执法案例与技术追踪",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The EU AI Act at a crossroads: generative AI as a challenge for regulation (2023)",
+        "url": "https://openalex.org/W4401046271",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：中华人民共和国个人信息保护法",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%B3%95",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "民法与行政法基础",
+        "数据法与网络法导论",
+        "外文立法文件阅读与基本 AI 技术常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、中外文法律数据库及全球监管机构公开政策文件",
+      "topVenues": [
+        "Computer Law & Security Review",
+        "法学研究",
+        "中国法学",
+        "东方法学"
+      ]
+    }
+  }
+}

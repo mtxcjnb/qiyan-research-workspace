@@ -1,0 +1,415 @@
+{
+  "jour-1-1-1": {
+    "nodeId": "jour-1-1-1",
+    "title": "新媒体新闻生产",
+    "englishTitle": "Digital News Production and Journalism Practice",
+    "breadcrumb": [
+      "新闻学",
+      "新闻理论与新闻实务",
+      "深度报道与专业主义演进"
+    ],
+    "analogy": "过去记者跑新闻靠一支笔、一个本和报社编辑部；今天算法推荐、流量 KPI 和数据可视化改写了整个采编流水线。这个方向钻进编辑部观察记者怎么在“追热点”和“守真相”之间拉锯，也研究如何用交互图表和沉浸式叙事讲好复杂深度故事。",
+    "workflow": {
+      "input": "新闻编辑部参与式观察笔记、记者编辑深度访谈、代表性数据新闻/非虚构报道作品及公开统计数据集",
+      "action": "运用新闻生产社会学与扎根理论剖析算法压力下的专业主义重塑，或结合内容分析与可视化实验评估受众理解与信任度",
+      "output": "揭示数字时代编辑部转型与记者角色演变的实证论文，以及面向一线媒体的数据/深度报道创新框架"
+    },
+    "researchStyle": [
+      {
+        "label": "编辑部民族志与访谈",
+        "percentage": 45
+      },
+      {
+        "label": "内容分析与案例剖析",
+        "percentage": 35
+      },
+      {
+        "label": "数据可视化与叙事实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "18. Exploring narrativity in data visualization in journalism (2020)",
+        "url": "https://openalex.org/W4214483045",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data journalism",
+        "url": "https://en.wikipedia.org/wiki/Data_journalism",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "新闻学概论与新闻采写编评",
+        "质性研究方法与内容分析",
+        "基础数据可视化或新闻实务经验"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、录音/编码软件（NVivo）及与媒体机构开展访谈观察的渠道",
+      "topVenues": [
+        "Digital Journalism",
+        "Journalism Studies",
+        "Journalism",
+        "新闻与传播研究"
+      ]
+    }
+  },
+  "jour-1-2-1": {
+    "nodeId": "jour-1-2-1",
+    "title": "媒介记忆与新闻史",
+    "englishTitle": "Media Memory and History of Journalism",
+    "breadcrumb": [
+      "新闻学",
+      "新闻理论与新闻实务",
+      "新闻史与传媒制度"
+    ],
+    "analogy": "报纸和广播不只是当年消遣的日用品，它们共同塑造了一代人对重大历史事件的集体记忆。新闻史学者翻查百年前泛黄的《申报》广告与社论，也采访亲历者留下口述史，看清老媒介如何搭起最早的“公共讨论广场”，又如何决定什么被铭记、什么被遗忘。",
+    "workflow": {
+      "input": "近代报刊原文（如《申报》《大公报》）、报人日记信札、广播电视影像档案及历史事件亲历者口述访谈",
+      "action": "开展报刊史料考辨、版本比对与话语演变梳理，结合哈布瓦赫集体记忆理论与新闻制度史视角重构历史现场",
+      "output": "史论结合的新闻史专题论文、报刊数据库整理成果或重大公共事件媒介记忆演变专著"
+    },
+    "researchStyle": [
+      {
+        "label": "报刊档案与史料考证",
+        "percentage": 50
+      },
+      {
+        "label": "口述史与记忆文本分析",
+        "percentage": 30
+      },
+      {
+        "label": "制度史与理论阐释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Press Freedom, Privacy and The Public Sphere (2013)",
+        "url": "https://openalex.org/W2092538488",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：中国新闻史",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E6%96%B0%E9%97%BB%E5%8F%B2",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中外新闻传播史",
+        "史料检索与口述史访谈方法",
+        "近现代历史与社会学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、近代报刊全文数据库权限及图书馆/档案馆查阅条件",
+      "topVenues": [
+        "新闻与传播研究",
+        "国际新闻界",
+        "新闻大学",
+        "Media History"
+      ]
+    }
+  },
+  "jour-2-1-1": {
+    "nodeId": "jour-2-1-1",
+    "title": "平台算法与信息生态",
+    "englishTitle": "Platform Algorithms and Information Ecosystems",
+    "breadcrumb": [
+      "新闻学",
+      "智能传播与计算传播学",
+      "算法推荐与人机传播"
+    ],
+    "analogy": "刷短视频越刷越像自己的想法，人们常担心被困进“信息茧房”；也有人开始把 AI 聊天机器人当成知心朋友甚至伴侣。这个方向不只凭感觉焦虑，而是用算法审计、受控实验和深度访谈，检验茧房到底有多厚、人机情感依恋怎样发生。",
+    "workflow": {
+      "input": "推荐系统模拟/审计日志、用户浏览问卷与日志追踪数据、AI 聊天机器人交互记录及受控线上实验样本",
+      "action": "设计随机对照实验检验算法推荐对观点极化的影响，或结合人机传播理论分析用户对 AIGC 内容的信任与准社会关系",
+      "output": "回应“信息茧房”真伪的实证检验、AIGC 新闻采纳与伦理影响评估或算法透明度改进建议"
+    },
+    "researchStyle": [
+      {
+        "label": "受控实验与问卷统计",
+        "percentage": 45
+      },
+      {
+        "label": "算法审计与日志分析",
+        "percentage": 30
+      },
+      {
+        "label": "质性访谈与理论反思",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Echo Chambers and Filter Bubbles (2024)",
+        "url": "https://openalex.org/W4395086075",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Filter bubble",
+        "url": "https://en.wikipedia.org/wiki/Filter_bubble",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传播学理论与受众研究",
+        "定量实验设计与统计学",
+        "Python / R 与基础爬虫/日志分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合实验问卷平台与 Python/R 统计分析即可，无需高端算力",
+      "topVenues": [
+        "Journal of Communication",
+        "New Media & Society",
+        "Human-Machine Communication",
+        "新闻与传播研究"
+      ]
+    }
+  },
+  "jour-2-2-1": {
+    "nodeId": "jour-2-2-1",
+    "title": "社交网络大数据分析",
+    "englishTitle": "Social Network Big Data and Computational Communication",
+    "breadcrumb": [
+      "新闻学",
+      "智能传播与计算传播学",
+      "计算传播与舆论动力学"
+    ],
+    "analogy": "一条谣言为什么往往比辟谣跑得快六倍、转得更远？计算传播学把微博、X 上的转发链条画成庞大的社交网络，借用传染病扩散模型、情感分析和网络指标，像气象台追踪台风路径一样，实时还原舆论爆发、极化与平息的动力学规律。",
+    "workflow": {
+      "input": "合规采集的社交媒体公开帖文、转发/评论关系网络、热搜时间序列及权威事实核查标注数据集",
+      "action": "运用 Python 开展文本主题建模（LDA/BERTopic）、情感计算、复杂网络中心性分析与多主体仿真（ABM）",
+      "output": "突发事件舆情演化预警模型、虚假新闻扩散特征与有效辟谣策略的量化证据"
+    },
+    "researchStyle": [
+      {
+        "label": "文本挖掘与网络建模",
+        "percentage": 45
+      },
+      {
+        "label": "数据采集清洗与标注",
+        "percentage": 30
+      },
+      {
+        "label": "传播学机制解释",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Moralization and extremism robustly amplify myside sharing (2023)",
+        "url": "https://openalex.org/W4363678960",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fake news",
+        "url": "https://en.wikipedia.org/wiki/Fake_news",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算传播学导论与统计学",
+        "Python / R 编程与文本分析基础",
+        "复杂网络分析（NetworkX/Gephi）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规百万级帖文分析多核电脑即可；若使用大模型微调做细粒度立场分类需单卡 GPU",
+      "topVenues": [
+        "Journal of Computer-Mediated Communication",
+        "Computational Communication Research",
+        "Science",
+        "国际新闻界"
+      ]
+    }
+  },
+  "jour-3-1-1": {
+    "nodeId": "jour-3-1-1",
+    "title": "对外传播效能",
+    "englishTitle": "International Communication and Nation Branding",
+    "breadcrumb": [
+      "新闻学",
+      "国际传播与公共关系",
+      "国家形象与跨文化传播"
+    ],
+    "analogy": "为什么宏大生硬的官方宣传片有时没人点开，而一条拍乡村美食、城市夜景或外国博主真实打卡的短视频却能在海外收获千万点赞？对外传播效能研究用真实播放、评论情感和海外受众调研，测算“怎么讲故事，世界才愿意听且听得进去”。",
+    "workflow": {
+      "input": "海外社媒（TikTok/YouTube/Instagram）短视频与评论数据、国际主流媒体报道及海外受众问卷实验",
+      "action": "开展多语种情感与主题挖掘、叙事框架对比及跨国受众实验，检验不同主体与视觉风格对国家/城市形象认知的影响",
+      "output": "可量化的对外传播效果评估指标体系、跨文化破圈叙事策略及城市/文化品牌国际传播方案"
+    },
+    "researchStyle": [
+      {
+        "label": "海外社媒数据与内容分析",
+        "percentage": 40
+      },
+      {
+        "label": "受众效果调研与实验",
+        "percentage": 35
+      },
+      {
+        "label": "国际传播理论与案例",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Foreign policy and place branding (2025)",
+        "url": "https://openalex.org/W4411641568",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Public diplomacy",
+        "url": "https://en.wikipedia.org/wiki/Public_diplomacy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "国际传播与跨文化传播",
+        "内容分析与问卷实验方法",
+        "熟练外语阅读与基础数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、多语种文本分析工具及海外公开社媒/媒体数据获取渠道",
+      "topVenues": [
+        "International Communication Gazette",
+        "Journal of International Communication",
+        "Place Branding and Public Diplomacy",
+        "现代传播"
+      ]
+    }
+  },
+  "jour-3-2-1": {
+    "nodeId": "jour-3-2-1",
+    "title": "组织传播与声誉管理",
+    "englishTitle": "Organizational Communication and Reputation Management",
+    "breadcrumb": [
+      "新闻学",
+      "国际传播与公共关系",
+      "危机公关与战略传播"
+    ],
+    "analogy": "企业爆雷后发一封道歉信，为什么有的能挽回人心，有的却被网友骂上热搜二次翻车？组织传播与声誉管理像企业的“舆论急诊科”，用情境危机传播理论、对照实验和 ESG 文本，测算出不同危机类型下最真诚、最能修复信任的回应策略。",
+    "workflow": {
+      "input": "典型企业/政务危机公关声明、社交媒体舆论反应时间序列、企业 ESG 报告及模拟危机场景受众实验数据",
+      "action": "设计情境实验（如否认 vs 担责 vs 补偿）测度品牌信任与愤怒情绪变化，结合案例比较与回归分析检验修复效果",
+      "output": "不同危机责任归属下的最优话语修复指南、企业 ESG 防“漂绿”沟通策略及政务新媒体互动优化建议"
+    },
+    "researchStyle": [
+      {
+        "label": "情境实验与问卷统计",
+        "percentage": 45
+      },
+      {
+        "label": "真实危机案例与内容分析",
+        "percentage": 35
+      },
+      {
+        "label": "战略传播理论建构",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Online Stakeholder Interaction of Some Airlines in the Light of Situational Crisis Communication Theory (2016)",
+        "url": "https://openalex.org/W2511655373",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Crisis communication",
+        "url": "https://en.wikipedia.org/wiki/Crisis_communication",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "公共关系学与组织传播",
+        "实验设计与 SPSS/R 统计分析",
+        "基础消费者行为与心理学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑与在线问卷实验平台，极易结合热点公共事件开展实证研究",
+      "topVenues": [
+        "Public Relations Review",
+        "Journal of Public Relations Research",
+        "International Journal of Strategic Communication",
+        "国际新闻界"
+      ]
+    }
+  },
+  "jour-4-1-1": {
+    "nodeId": "jour-4-1-1",
+    "title": "数字内容生态规制",
+    "englishTitle": "Digital Content Governance and Media Ethics",
+    "breadcrumb": [
+      "新闻学",
+      "传媒经济与网络治理",
+      "平台治理与媒介伦理"
+    ],
+    "analogy": "AI 换脸视频真假难辨，老年人容易在短视频里轻信谣言，平台一边要靠流量赚钱一边又要审核海量违规内容。数字内容规制就像给庞大的互联网社区制定“交通法规”，在保护言论活力、打击有害信息与守护弱势群体之间寻找稳妥的治理方案。",
+    "workflow": {
+      "input": "国内外平台社区公约、互联网内容治理法规（如欧盟 DSA）、深度伪造案例、审核员访谈及老年数字素养调研",
+      "action": "开展比较政策与文本分析、平台审核规则历时追踪，结合传播伦理学框架与用户田野访谈评估治理工具的实际成效",
+      "output": "平台算法伦理与内容审核透明化建议、深度伪造风险分级治理方案及弥合银发数字鸿沟的实证报告"
+    },
+    "researchStyle": [
+      {
+        "label": "政策法规与规则比较",
+        "percentage": 45
+      },
+      {
+        "label": "伦理思辨与案例研究",
+        "percentage": 35
+      },
+      {
+        "label": "用户/从业者调研",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Regulating Disinformation and Ideological Entrepreneurs: An Exploratory Research on the Digital Services Act Implementation (2025)",
+        "url": "https://openalex.org/W4409773086",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Content moderation",
+        "url": "https://en.wikipedia.org/wiki/Content_moderation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "新闻传播法与媒介伦理",
+        "传媒经济与平台治理导论",
+        "比较政策分析与质性研究基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、国内外法规/平台政策文本库及学术期刊权限",
+      "topVenues": [
+        "Policy & Internet",
+        "Internet Policy Review",
+        "Telecommunications Policy",
+        "新闻与传播研究"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2834 @@
+{
+  "mse-1-1-1": {
+    "nodeId": "mse-1-1-1",
+    "title": "晶体取向分析",
+    "englishTitle": "Crystallographic Texture and Orientation Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料结构",
+      "晶体学"
+    ],
+    "analogy": "多晶金属像操场上站满的小方阵，每个方阵朝向不同。晶体取向分析就是航拍统计“多少人朝正东、多少人朝西南”——如果大家整齐一致，钢板在冲压成汽车车门时就会在某个方向格外好拉或容易开裂。",
+    "workflow": {
+      "input": "经过轧制、退火或增材制造的金属样品，以及 XRD 或 EBSD 采集的衍射与背散射花样数据",
+      "action": "利用 MTEX 等工具重构取向分布函数（ODF），绘制极图与反极图并计算织构系数",
+      "output": "定量描述晶粒择优取向强度的极图图谱，以及与轧向/横向力学各向异性的对应关系"
+    },
+    "researchStyle": [
+      {
+        "label": "显微表征与衍射实验",
+        "percentage": 45
+      },
+      {
+        "label": "取向统计与图像处理",
+        "percentage": 35
+      },
+      {
+        "label": "晶体学与几何建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Processing–Microstructure–Crystallographic Texture–Surface Property Relationships in Friction Stir Processing of Titanium (2017)",
+        "url": "https://openalex.org/W2752649751",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Crystallographic texture",
+        "url": "https://en.wikipedia.org/wiki/Crystallographic_texture",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（晶体学与密勒指数）",
+        "X射线衍射或扫描电镜基础",
+        "MATLAB/Python 数据绘图基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "样品制备与 XRD/EBSD 测试需依赖校级测试中心，后续极图分析普通笔记本即可完成",
+      "topVenues": [
+        "Acta Materialia",
+        "Journal of Applied Crystallography",
+        "Materials Characterization",
+        "Scripta Materialia"
+      ]
+    }
+  },
+  "mse-1-1-2": {
+    "nodeId": "mse-1-1-2",
+    "title": "晶格畸变估计",
+    "englishTitle": "Lattice Distortion Estimation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料结构",
+      "晶体学"
+    ],
+    "analogy": "理想晶体像排得笔直的弹簧床垫，掺进大个子原子或猛烈敲打后，弹簧就会局部被拉长或压扁。通过观察 X 射线衍射峰的左右偏移和“胖瘦”变化，就能反推出床垫内部究竟被扭曲得多厉害。",
+    "workflow": {
+      "input": "冷变形金属、高熵合金或薄膜样品的高分辨 XRD 谱图及标准无应变标样（如 LaB6）数据",
+      "action": "扣除仪器宽化后，采用 Williamson-Hall 法、Warren-Averbach 法或 Rietveld 精修分离晶粒细化与微应变贡献",
+      "output": "宏/微观晶格应变数值、晶胞参数偏移量及其对材料固溶强化与残余应力的定量解释"
+    },
+    "researchStyle": [
+      {
+        "label": "衍射谱采集与峰形精修",
+        "percentage": 50
+      },
+      {
+        "label": "数据分析与误差评估",
+        "percentage": 30
+      },
+      {
+        "label": "固体物理与弹性理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "X-ray crystallographic diffraction study by whole powder pattern fitting (WPPF) method: Refinement of crystalline nanostructure polymorphs TiO2 (2024)",
+        "url": "https://openalex.org/W4404002614",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：X-ray crystallography",
+        "url": "https://en.wikipedia.org/wiki/X-ray_crystallography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（晶体缺陷与固溶体）",
+        "X射线衍射原理（布拉格方程与峰宽化）",
+        "基础线性回归与拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "常规高分辨 XRD 可在公共分析中心完成，部分高熵合金局部畸变需同步辐射或中子源",
+      "topVenues": [
+        "Acta Materialia",
+        "Journal of Applied Crystallography",
+        "Physical Review Materials",
+        "Scripta Materialia"
+      ]
+    }
+  },
+  "mse-1-2-1": {
+    "nodeId": "mse-1-2-1",
+    "title": "位错强化机制",
+    "englishTitle": "Dislocation Strengthening Mechanisms",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料结构",
+      "晶体缺陷"
+    ],
+    "analogy": "铁丝反复弯折会越来越硬，因为内部的“位错”（原子排列的错位线）就像地铁早高峰里互相穿插的人群：人少时走得顺畅，人一多彼此堵死纠缠，想让金属继续变形就得使出大得多的力气。",
+    "workflow": {
+      "input": "不同冷变形量或热处理工艺下的金属试样，配合拉伸应力-应变曲线及 XRD/TEM 表征数据",
+      "action": "通过线剖面分析或透射电镜统计位错密度与组态，结合 Taylor 公式量化位错塞积、林位错交互对屈服强度的贡献",
+      "output": "位错密度与屈服强度的定量关系模型，以及兼顾高强度与足够延伸率的变形工艺建议"
+    },
+    "researchStyle": [
+      {
+        "label": "力学测试与微观表征",
+        "percentage": 50
+      },
+      {
+        "label": "经典强化模型解析",
+        "percentage": 30
+      },
+      {
+        "label": "位错动力学模拟",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The mechanism of plastic deformation of crystals. Part I.—Theoretical (1934)",
+        "url": "https://openalex.org/W2043179737",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dislocation",
+        "url": "https://en.wikipedia.org/wiki/Dislocation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（位错理论与滑移系）",
+        "材料力学性能（屈服与加工硬化）",
+        "透射电镜或 XRD 基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "拉伸试验机与 XRD 容易获取，但直接观察位错缠结与原位演化通常需要高分辨透射电镜",
+      "topVenues": [
+        "Acta Materialia",
+        "International Journal of Plasticity",
+        "Scripta Materialia",
+        "Materials Science and Engineering: A"
+      ]
+    }
+  },
+  "mse-1-2-2": {
+    "nodeId": "mse-1-2-2",
+    "title": "晶界迁移模拟",
+    "englishTitle": "Grain Boundary Migration Simulation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料结构",
+      "晶体缺陷"
+    ],
+    "analogy": "肥皂泡堆在一起时，大泡泡会慢慢吞并小泡泡以减少总表面积。金属加热退火时，晶粒之间的边界也在做类似的事——模拟晶界怎么在曲率、杂质原子拖拽下移动，就能提前预知材料会不会长成又粗又脆的晶粒。",
+    "workflow": {
+      "input": "初始多晶微结构（来自 Voronoi 剖分或实测 EBSD 图）、晶界能与迁移率各向异性参数及温度场",
+      "action": "运用相场法、蒙特卡洛 Potts 模型或分子动力学求解晶界运动方程，追踪不同取向差晶界的演化",
+      "output": "平均晶粒尺寸随时间的长大曲线、晶界网络拓扑演变动画及异常晶粒长大的触发条件"
+    },
+    "researchStyle": [
+      {
+        "label": "数值模拟与代码实现",
+        "percentage": 60
+      },
+      {
+        "label": "界面热力学与动力学理论",
+        "percentage": 25
+      },
+      {
+        "label": "退火实验对比验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase field modelling of grain boundary motion driven by curvature and stored energy gradients. Part II: Application to recrystallisation (2012)",
+        "url": "https://openalex.org/W2169250824",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Grain boundary",
+        "url": "https://en.wikipedia.org/wiki/Grain_boundary",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（晶界与再结晶）",
+        "偏微分方程基础与数值方法",
+        "Python / C++ 或 LAMMPS / MOOSE 使用基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "二维相场与蒙特卡洛可在普通工作站运行，三维大规模分子动力学或相场需实验室 GPU/CPU 集群",
+      "topVenues": [
+        "Acta Materialia",
+        "Computational Materials Science",
+        "Modelling and Simulation in Materials Science and Engineering",
+        "npj Computational Materials"
+      ]
+    }
+  },
+  "mse-2-1-1": {
+    "nodeId": "mse-2-1-1",
+    "title": "合金相区预测",
+    "englishTitle": "Alloy Phase Region Prediction (CALPHAD)",
+    "breadcrumb": [
+      "材料科学与工程",
+      "相变与扩散",
+      "相平衡"
+    ],
+    "analogy": "往锅里按不同比例放五六种金属元素，就像调配复杂鸡尾酒，靠盲目试错烧炼成本太高。CALPHAD 方法就像给每种可能出现的物相算好“能量账本”，用电脑一键算出任意温度和成分下到底会稳稳长出哪几种相。",
+    "workflow": {
+      "input": "多元合金成分范围、温度压力条件，以及来自文献实验或 DFT 第一性原理的热力学数据库（TDB）",
+      "action": "使用 Thermo-Calc、Pandat 或开源 pycalphad 最小化体系总吉布斯自由能，评估并优化各相交互作用参数",
+      "output": "等温截面、垂直截面相图、液相线/固相线温度及各平衡相摩尔分数随温度的变化曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "热力学计算与软件建模",
+        "percentage": 60
+      },
+      {
+        "label": "物理化学与相图理论",
+        "percentage": 25
+      },
+      {
+        "label": "DSC 与金相实验校核",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase diagram calculation: past, present and future (2003)",
+        "url": "https://openalex.org/W1965564250",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：CALPHAD",
+        "url": "https://en.wikipedia.org/wiki/CALPHAD",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料热力学（吉布斯自由能与活度）",
+        "相图与相平衡基础",
+        "基础编程能力（使用 pycalphad 时）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规多组分平衡相图计算在个人电脑即可秒级完成，商业软件 Thermo-Calc 需课题组授权",
+      "topVenues": [
+        "CALPHAD",
+        "Acta Materialia",
+        "Journal of Phase Equilibria and Diffusion",
+        "Intermetallics"
+      ]
+    }
+  },
+  "mse-2-1-2": {
+    "nodeId": "mse-2-1-2",
+    "title": "多相比例估算",
+    "englishTitle": "Multiphase Fraction Estimation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "相变与扩散",
+      "相平衡"
+    ],
+    "analogy": "一碗刚炖好的浓汤里既有清汤又有油花和沉淀，合金在半固态或双相区也同时存在多种物相。利用相图上的“杠杆定律”，就像玩跷跷板一样量出两边臂长，就能快速算出硬相和软相各占几成。",
+    "workflow": {
+      "input": "已知合金名义成分、热处理温度下的二元/三元相图，以及对应的 Scheil 非平衡凝固假设条件",
+      "action": "在平衡两相区或三相区应用杠杆定律与重心法则，并对比实际金相统计或 XRD 定量结果修正非平衡偏析",
+      "output": "各组成相（如铁素体、奥氏体、共晶相）的质量与体积分数表，以及成分波动对相比例的敏感度曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "相图解析与定量计算",
+        "percentage": 50
+      },
+      {
+        "label": "金相与物相实验验证",
+        "percentage": 35
+      },
+      {
+        "label": "热力学与凝固理论",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Expanded Lever Rule for Phase Volume Fraction Calculation of High-Strength Low-Alloy Steel in Thermal Simulation (2016)",
+        "url": "https://openalex.org/W2317706137",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lever rule",
+        "url": "https://en.wikipedia.org/wiki/Lever_rule",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（二元/三元相图）",
+        "材料热力学基础",
+        "基础金相显微观察知识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论估算仅需普通电脑或电子表格；若需实验对照则用到基础光学显微镜与 ImageJ",
+      "topVenues": [
+        "Journal of Phase Equilibria and Diffusion",
+        "Metallurgical and Materials Transactions A",
+        "CALPHAD",
+        "Materials Characterization"
+      ]
+    }
+  },
+  "mse-2-2-1": {
+    "nodeId": "mse-2-2-1",
+    "title": "析出相粗化",
+    "englishTitle": "Precipitate Coarsening Kinetics",
+    "breadcrumb": [
+      "材料科学与工程",
+      "相变与扩散",
+      "动力学"
+    ],
+    "analogy": "冰箱里的冰淇淋放久了会变得有冰碴，因为小冰晶融化后重新长到大冰晶上。高温合金里的强化纳米颗粒在长年服役中也会发生类似的“大吃小”（奥斯特瓦尔德熟化），颗粒一变粗变稀，材料强度就会悄悄滑坡。",
+    "workflow": {
+      "input": "不同高温时效时长后的合金样品，配合 SEM/TEM/APT 拍摄的析出相三维或二维形貌图像",
+      "action": "统计各时刻的析出相粒径分布与数密度，用 LSW 理论及修正多组元扩散模型拟合半径立方与时间的线性关系",
+      "output": "粗化速率常数、界面能反演值，以及预测构件在高温服役数千小时后的粒子尺寸与软化趋势"
+    },
+    "researchStyle": [
+      {
+        "label": "长时热处理与显微统计",
+        "percentage": 50
+      },
+      {
+        "label": "动力学方程拟合与建模",
+        "percentage": 30
+      },
+      {
+        "label": "相变与扩散机制分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Redox reaction induced Ostwald ripening for size- and shape-focusing of palladium nanocrystals (2015)",
+        "url": "https://zenodo.org/record/894802",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ostwald ripening",
+        "url": "https://en.wikipedia.org/wiki/Ostwald_ripening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（固态相变与扩散）",
+        "基础统计学（粒径分布与拟合）",
+        "扫描/透射电镜图像识别"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要箱式热处理炉进行长时保温及高倍 SEM/TEM 观测，纳米级早期析出相可能涉及 APT",
+      "topVenues": [
+        "Acta Materialia",
+        "Metallurgical and Materials Transactions A",
+        "Scripta Materialia",
+        "Journal of Alloys and Compounds"
+      ]
+    }
+  },
+  "mse-2-2-2": {
+    "nodeId": "mse-2-2-2",
+    "title": "扩散系数反演",
+    "englishTitle": "Diffusion Coefficient Inversion",
+    "breadcrumb": [
+      "材料科学与工程",
+      "相变与扩散",
+      "动力学"
+    ],
+    "analogy": "把两块不同颜色的橡皮泥紧贴在一起，时间久了交界处会晕染出过渡带。通过测量过渡带里每微米的元素浓度变化，就能反推出各种原子在高温下“串门”跑得有多快，这是设计防扩散涂层和焊点的关键。",
+    "workflow": {
+      "input": "经真空扩散退火的二元/多元扩散偶样品，以及电子探针（EPMA）测得的沿界面法向成分-距离曲线",
+      "action": "对实测浓度剖面进行平滑拟合，应用 Boltzmann-Matano 法、Sauer-Freise 法或数值反演求解菲克第二定律",
+      "output": "随成分和温度变化的互扩散系数矩阵、扩散激活能（Arrhenius 关系）及原子迁移率数据库参数"
+    },
+    "researchStyle": [
+      {
+        "label": "扩散偶制备与微区成分测试",
+        "percentage": 45
+      },
+      {
+        "label": "数值反演与偏微分方程求解",
+        "percentage": 35
+      },
+      {
+        "label": "热力学与扩散动力学分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Ueber Diffusion (1855)",
+        "url": "https://openalex.org/W4240384253",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fick's laws of diffusion",
+        "url": "https://en.wikipedia.org/wiki/Fick%27s_laws_of_diffusion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（菲克第一/第二定律）",
+        "微积分与数值积分/插值",
+        "MATLAB 或 Python 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要管式/真空退火炉和电子探针（EPMA）或带能谱的 SEM，反演计算在个人电脑即可完成",
+      "topVenues": [
+        "Acta Materialia",
+        "Metallurgical and Materials Transactions A",
+        "Journal of Alloys and Compounds",
+        "CALPHAD"
+      ]
+    }
+  },
+  "mse-3-1-1": {
+    "nodeId": "mse-3-1-1",
+    "title": "晶粒细化效应",
+    "englishTitle": "Grain Refinement Effect in Steels",
+    "breadcrumb": [
+      "材料科学与工程",
+      "金属材料",
+      "钢铁材料"
+    ],
+    "analogy": "普通材料往往变硬就变脆，但把钢铁内部的晶粒越做越细却能“既更结实又更耐摔”。晶界就像一道道减速带和防火墙，晶粒越小，裂纹和位错每走一小步就得撞墙转向，大大消耗了破坏所需的能量。",
+    "workflow": {
+      "input": "经不同控轧控冷（TMCP）或微合金化（Nb/Ti/V）处理的钢材试样，采集其显微组织与拉伸/冲击数据",
+      "action": "用截线法或 EBSD 精确测定有效晶粒尺寸，回归霍尔-佩奇（Hall-Petch）斜率并分析韧脆转变温度变化",
+      "output": "晶粒尺寸与屈服强度、冲击韧性的定量图谱，以及最优加热温度与终轧冷却工艺窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "热机械加工与力学测试",
+        "percentage": 50
+      },
+      {
+        "label": "显微组织定量表征",
+        "percentage": 30
+      },
+      {
+        "label": "强韧化机制分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Breaks in the Hall–Petch Relationship after Severe Plastic Deformation of Magnesium, Aluminum, Copper, and Iron (2023)",
+        "url": "https://arxiv.org/abs/2402.11798",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Grain boundary strengthening",
+        "url": "https://en.wikipedia.org/wiki/Grain_boundary_strengthening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "金属学与热处理（铁碳相图与相变）",
+        "材料力学性能（拉伸与夏比冲击）",
+        "金相制样与显微观察"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "实验轧机、热处理炉、拉伸与冲击试验机为高校材料院系常规配置，部分涉及 Gleeble 热模拟",
+      "topVenues": [
+        "Acta Materialia",
+        "Materials Science and Engineering: A",
+        "ISIJ International",
+        "Metallurgical and Materials Transactions A"
+      ]
+    }
+  },
+  "mse-3-1-2": {
+    "nodeId": "mse-3-1-2",
+    "title": "双相钢变形",
+    "englishTitle": "Deformation Behavior of Dual-Phase Steels",
+    "breadcrumb": [
+      "材料科学与工程",
+      "金属材料",
+      "钢铁材料"
+    ],
+    "analogy": "双相钢就像钢筋混凝土：软韧的铁素体负责兜底和拉长，硬朗的马氏体岛负责扛重担。拉伸时两者步调并不一致——研究谁先变形、谁扛了多少力，能帮车企造出既轻量化又在碰撞时能吸能的车身骨架。",
+    "workflow": {
+      "input": "不同马氏体体积分数与分布形态的双相钢（DP 钢），结合原位拉伸 SEM 与数字图像相关（DIC）斑点图像",
+      "action": "追踪微米级局部应变场演化，量化铁素体/马氏体间的应力-应变分配比，并结合晶体塑性有限元（CPFEM）验证",
+      "output": "两相局部应变分配规律、相界面微孔洞萌生位置图谱，以及延缓开裂的马氏体形态调控准则"
+    },
+    "researchStyle": [
+      {
+        "label": "原位力学实验与 DIC 表征",
+        "percentage": 45
+      },
+      {
+        "label": "微观力学与有限元建模",
+        "percentage": 35
+      },
+      {
+        "label": "钢铁组织调控与分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An Overview of Dual-Phase Steels: Advances in Microstructure-Oriented Processing and Micromechanically Guided Design (2015)",
+        "url": "https://openalex.org/W1950640499",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dual-phase steel",
+        "url": "https://en.wikipedia.org/wiki/Dual-phase_steel",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "金属学与热处理",
+        "材料力学性能（弹塑性变形）",
+        "基础有限元或 DIC 图像处理概念"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "宏观拉伸易开展，微区原位 SEM+DIC 需要专用原位拉伸台，CPFEM 模拟需多核工作站",
+      "topVenues": [
+        "Acta Materialia",
+        "International Journal of Plasticity",
+        "Materials Science and Engineering: A",
+        "Scripta Materialia"
+      ]
+    }
+  },
+  "mse-3-2-1": {
+    "nodeId": "mse-3-2-1",
+    "title": "铝合金时效响应",
+    "englishTitle": "Age-Hardening Response of Aluminum Alloys",
+    "breadcrumb": [
+      "材料科学与工程",
+      "金属材料",
+      "轻合金"
+    ],
+    "analogy": "刚淬完火的铝合金像刚拌好的水泥，摸起来还比较软；放进烘箱按合适温度“焖”上几小时，内部会析出密密麻麻的纳米钉子把原子层钉牢，硬度蹭蹭上涨。但焖过头了钉子变粗变少，反而会“过时效”变软。",
+    "workflow": {
+      "input": "固溶淬火态 2xxx/6xxx/7xxx 系铝合金试样，设定单级或双级时效温度与时间梯度",
+      "action": "定时测量维氏硬度与电导率绘制时效曲线，利用 DSC 与高分辨 TEM 识别 GP 区、亚稳相与平衡相演变序列",
+      "output": "欠时效-峰时效-过时效完整硬化曲线、析出相尺寸分布，以及兼顾高强与抗晶间腐蚀的时效制度"
+    },
+    "researchStyle": [
+      {
+        "label": "热处理与硬度/电导测试",
+        "percentage": 45
+      },
+      {
+        "label": "热分析与纳米表征",
+        "percentage": 35
+      },
+      {
+        "label": "析出强化动力学建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On the Precipitation Hardening of Selective Laser Melted AlSi10Mg (2015)",
+        "url": "https://openalex.org/W434299268",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Precipitation hardening",
+        "url": "https://en.wikipedia.org/wiki/Precipitation_hardening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（脱溶沉淀与时效）",
+        "有色金属材料学",
+        "DSC 曲线与硬度测试基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "马弗炉、恒温油浴/烘箱与维氏硬度计即可完成核心曲线测绘；高分辨 TEM 用于进阶机理",
+      "topVenues": [
+        "Acta Materialia",
+        "Materials Science and Engineering: A",
+        "Journal of Alloys and Compounds",
+        "Corrosion Science"
+      ]
+    }
+  },
+  "mse-3-2-2": {
+    "nodeId": "mse-3-2-2",
+    "title": "镁合金各向异性",
+    "englishTitle": "Mechanical Anisotropy of Magnesium Alloys",
+    "breadcrumb": [
+      "材料科学与工程",
+      "金属材料",
+      "轻合金"
+    ],
+    "analogy": "镁是最轻的实用结构金属，但它的密排六方晶体像一叠扑克牌，顺着牌面滑很轻松，斜着掰却极难。沿着轧制板材一拉一压，屈服强度能差出一倍，还会因为局部“孪生”翻转突然变脆，研究它就是为了驯服这种脾气。",
+    "workflow": {
+      "input": "轧制或挤压态镁合金（如 AZ31、WE43）沿不同方向（RD/TD/ND）切割的拉伸与压缩试样",
+      "action": "对比拉压不对称性与面内各向异性，结合 EBSD 追踪 {10-12} 拉伸孪晶激活比例，用 VPSC 模型模拟滑移/孪生竞争",
+      "output": "各向异性系数与织构/稀土合金化的定量关联，以及通过弱化基面织构改善室温成形性的方案"
+    },
+    "researchStyle": [
+      {
+        "label": "多向力学测试与 EBSD 表征",
+        "percentage": 50
+      },
+      {
+        "label": "晶体塑性多晶模拟",
+        "percentage": 30
+      },
+      {
+        "label": "变形机制与合金化分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Texture weakening and ductility improvement of Mg-1.1Mn-0.5Al alloy via medium temperature-high reduction rolling: twinning variants selection and dynamic recrystallization mechanism (2023)",
+        "url": "https://openalex.org/W4381250977",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Magnesium alloy",
+        "url": "https://en.wikipedia.org/wiki/Magnesium_alloy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（密排六方晶体与孪生）",
+        "材料力学性能",
+        "基础织构与极图识读"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "万能力学试验机可测拉压不对称性，EBSD 与 VPSC 多晶塑性模拟软件常用于机制拆解",
+      "topVenues": [
+        "Journal of Magnesium and Alloys",
+        "Acta Materialia",
+        "International Journal of Plasticity",
+        "Materials Science and Engineering: A"
+      ]
+    }
+  },
+  "mse-4-1-1": {
+    "nodeId": "mse-4-1-1",
+    "title": "烧结致密化",
+    "englishTitle": "Ceramic Sintering and Densification",
+    "breadcrumb": [
+      "材料科学与工程",
+      "无机非金属材料",
+      "陶瓷"
+    ],
+    "analogy": "把一把雪捏成雪球，再慢慢压实变成冰块，中间的空气被一点点挤掉。陶瓷烧结就是在低于熔点的高温下，靠原子扩散把松散粉体“粘”在一起并排空气孔，既要烧得像玉石一样致密，又不能让晶粒疯狂长粗。",
+    "workflow": {
+      "input": "氧化铝、氧化锆或氮化硅等陶瓷粉体生坯，配合热膨胀仪（DIL）收缩曲线与不同烧结温度制度",
+      "action": "用阿基米德排水法测相对密度，结合 SEM 统计晶粒尺寸与气孔分布，绘制致密化轨迹与主烧结曲线（MSC）",
+      "output": "气孔率与晶粒尺寸随升温速率/保温时间的演化规律，以及实现高致密、细晶粒的烧结工艺参数"
+    },
+    "researchStyle": [
+      {
+        "label": "粉体成型与高温烧结实验",
+        "percentage": 50
+      },
+      {
+        "label": "密度/孔隙与显微表征",
+        "percentage": 30
+      },
+      {
+        "label": "烧结动力学建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Enhancement of densification and mechanical property of (Hf 0.2Zr 0.2Ti 0.2Nb 0.2Ta 0.2)N high-entropy bulk ceramic via silicon carbide addition (2024)",
+        "url": "https://openalex.org/W4404446734",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sintering",
+        "url": "https://en.wikipedia.org/wiki/Sintering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机材料科学基础（表面能与烧结理论）",
+        "粉体工程基础",
+        "基础热分析与 SEM 识图"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要压片机、高温箱式炉/管式炉及精密天平；进阶方向会用到热压炉或放电等离子烧结（SPS）",
+      "topVenues": [
+        "Journal of the European Ceramic Society",
+        "Journal of the American Ceramic Society",
+        "Ceramics International",
+        "Scripta Materialia"
+      ]
+    }
+  },
+  "mse-4-1-2": {
+    "nodeId": "mse-4-1-2",
+    "title": "陶瓷增韧机制",
+    "englishTitle": "Toughening Mechanisms in Ceramics",
+    "breadcrumb": [
+      "材料科学与工程",
+      "无机非金属材料",
+      "陶瓷"
+    ],
+    "analogy": "瓷碗掉地上啪一声碎掉，是因为裂纹一旦出现就会一路直线狂奔。给陶瓷增韧就像在裂纹前方布下“迷宫和绊马索”——加入晶须、片晶或相变颗粒，逼着裂纹拐弯、分叉或被桥联拉住，让它跑不动也撕不开。",
+    "workflow": {
+      "input": "含增韧相（如氧化锆、SiC 晶须或层状界面）的预制缺口陶瓷试样",
+      "action": "通过单边切口梁（SENB）或压痕法测试断裂韧度与 R 曲线，用 SEM 观察裂纹偏转、拔出与桥联路径",
+      "output": "断裂韧度提升幅度、不同增韧机制的能量耗散贡献拆解，以及强韧协同的微结构设计准则"
+    },
+    "researchStyle": [
+      {
+        "label": "断裂力学测试与裂纹观测",
+        "percentage": 50
+      },
+      {
+        "label": "微观增韧机理定量解析",
+        "percentage": 30
+      },
+      {
+        "label": "复相陶瓷配方与制备",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Construction of nacre-mimetic composites with a “brick-and-mortar” architecture based on structural defects in ice-templating (2021)",
+        "url": "https://openalex.org/W3138334350",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fracture toughness",
+        "url": "https://en.wikipedia.org/wiki/Fracture_toughness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机非金属材料学",
+        "材料力学性能（线弹性断裂力学基础）",
+        "陶瓷制备与 SEM 分析基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需精密线切割/金刚石锯制备微缺口、三点弯曲力学试验机与扫描电镜",
+      "topVenues": [
+        "Journal of the American Ceramic Society",
+        "Journal of the European Ceramic Society",
+        "Acta Materialia",
+        "Ceramics International"
+      ]
+    }
+  },
+  "mse-4-2-1": {
+    "nodeId": "mse-4-2-1",
+    "title": "玻璃转变分析",
+    "englishTitle": "Glass Transition Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "无机非金属材料",
+      "玻璃"
+    ],
+    "analogy": "玻璃既不像冰那样有清晰熔点，也不像水那样自由流动，更像是被突然按下“暂停键”的拥堵车流。冷却得越快，车流冻结得越早、结构越松散；分析玻璃转变温度 Tg 就是摸清它从脆硬固体变软流动的临界拐点。",
+    "workflow": {
+      "input": "经不同冷却速率或退火热历史的氧化物、硫系或金属玻璃样品",
+      "action": "使用差示扫描量热仪（DSC）与动态热机械分析测定变温速率下的热容阶跃，应用 Moynihan 方程与 TNM 模型拟合",
+      "output": "精确的玻璃转变温度 Tg、脆度指数 m、虚构温度 Tf 及热历史对结构弛豫与热稳定性的影响规律"
+    },
+    "researchStyle": [
+      {
+        "label": "DSC/热膨胀等热分析实验",
+        "percentage": 50
+      },
+      {
+        "label": "弛豫动力学模型拟合",
+        "percentage": 30
+      },
+      {
+        "label": "无序态物理与热力学",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Supercooled liquids and the glass transition (2001)",
+        "url": "https://openalex.org/W2114479908",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Glass transition",
+        "url": "https://en.wikipedia.org/wiki/Glass_transition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无机材料科学基础（玻璃态结构）",
+        "物理化学与热力学基础",
+        "DSC 曲线基础解读"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要差示扫描量热仪（DSC）及可控降温高温炉，数据拟合普通电脑即可完成",
+      "topVenues": [
+        "Journal of Non-Crystalline Solids",
+        "Journal of the American Ceramic Society",
+        "The Journal of Chemical Physics",
+        "Acta Materialia"
+      ]
+    }
+  },
+  "mse-4-2-2": {
+    "nodeId": "mse-4-2-2",
+    "title": "透明度影响因素",
+    "englishTitle": "Factors Governing Optical Transparency of Glass and Ceramics",
+    "breadcrumb": [
+      "材料科学与工程",
+      "无机非金属材料",
+      "玻璃"
+    ],
+    "analogy": "同样是水，纯净冰块晶莹剔透，蓬松积雪却一片雪白，差别就在于内部有没有微气泡和杂质把光线弹得到处乱跑。研究玻璃与透明陶瓷的透光率，就像给光线清理“路上障碍物”，逐一排查气孔、分相与晶界散射。",
+    "workflow": {
+      "input": "不同配方或热处理制度的玻璃、微晶玻璃及透明陶瓷抛光片",
+      "action": "用紫外-可见-近红外分光光度计测直线透过率与雾度，结合瑞利-甘斯-德拜散射模型与折射率失配数据定量归因",
+      "output": "各波长段透光损失来源分解（反射、吸收、气孔/晶粒散射）及允许的最大残余气孔与晶粒尺寸上限"
+    },
+    "researchStyle": [
+      {
+        "label": "光学谱学与精密抛光实验",
+        "percentage": 45
+      },
+      {
+        "label": "散射物理建模与定量分析",
+        "percentage": 30
+      },
+      {
+        "label": "微结构与缺陷表征",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Transparent Alumina: A Light‐Scattering Model (2003)",
+        "url": "https://openalex.org/W2096959647",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transparent ceramics",
+        "url": "https://en.wikipedia.org/wiki/Transparent_ceramics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "大学物理（几何与波动光学）",
+        "无机材料科学基础",
+        "紫外-可见分光光度计基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需双面研磨抛光机、紫外-可见-近红外分光光度计及阿贝折射仪等常规光学测试设备",
+      "topVenues": [
+        "Journal of the American Ceramic Society",
+        "Journal of Non-Crystalline Solids",
+        "Optical Materials",
+        "Journal of the European Ceramic Society"
+      ]
+    }
+  },
+  "mse-5-1-1": {
+    "nodeId": "mse-5-1-1",
+    "title": "链段松弛特性",
+    "englishTitle": "Polymer Segmental Relaxation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "高分子材料",
+      "聚合物物理"
+    ],
+    "analogy": "高分子链像一碗纠缠在一起的意大利面。冬天冻硬时每根面条只能原地抖动；温度一升高，一小段一小段面条开始扭动蠕行，吸收震动能量——这正是跑鞋中底缓震和汽车减震胶发挥作用的秘密。",
+    "workflow": {
+      "input": "高分子薄膜、弹性体或共混物条状样条，配合不同频率与温度扫描计划",
+      "action": "利用动态力学分析仪（DMA）或宽频介电谱仪测量储能模量、损耗模量与损耗因子，并用 WLF/VFT 方程构建主曲线",
+      "output": "α/β 松弛转变温度、活化能、松弛时间谱以及宽温域内的阻尼减震性能图谱"
+    },
+    "researchStyle": [
+      {
+        "label": "DMA 与介电谱学实验",
+        "percentage": 50
+      },
+      {
+        "label": "黏弹性理论与曲线拟合",
+        "percentage": 30
+      },
+      {
+        "label": "分子结构-松弛关联分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Dynamic mechanical analysis of ethylene–propylene–diene monomer rubber and styrene–butadiene rubber blends (2008)",
+        "url": "https://openalex.org/W2015170485",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dynamic mechanical analysis",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_mechanical_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高分子物理（链段运动与黏弹性）",
+        "材料力学性能（动态模量概念）",
+        "基础热分析数据处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "核心设备为动态力学分析仪（DMA）与液氮控温系统，宽频介电谱仪用于进阶研究",
+      "topVenues": [
+        "Macromolecules",
+        "Polymer",
+        "Soft Matter",
+        "Journal of Polymer Science"
+      ]
+    }
+  },
+  "mse-5-1-2": {
+    "nodeId": "mse-5-1-2",
+    "title": "结晶动力学",
+    "englishTitle": "Polymer Crystallization Kinetics",
+    "breadcrumb": [
+      "材料科学与工程",
+      "高分子材料",
+      "聚合物物理"
+    ],
+    "analogy": "长长的高分子链很难像盐粒那样瞬间排齐，只能像把杂乱的毛线一段段折叠成整齐的片晶，再长成辐射状的“球晶”。冷却太快就来不及叠好、变成透明无定形塑料；冷却慢一点就能叠出高结晶度、更耐热的制品。",
+    "workflow": {
+      "input": "半结晶聚合物（如 PP、PLA、PEEK）粒料，设定等温结晶温度或非等温降温速率梯度",
+      "action": "用 DSC 记录结晶放热峰并结合 Avrami/Jeziorny 方程拟合，辅以偏光显微镜（POM）实时拍摄球晶生长速率",
+      "output": "半结晶时间、Avrami 指数、相对结晶度曲线及成核剂对球晶尺寸与结晶速率的调控效果"
+    },
+    "researchStyle": [
+      {
+        "label": "DSC 与偏光显微原位观测",
+        "percentage": 50
+      },
+      {
+        "label": "动力学方程拟合",
+        "percentage": 30
+      },
+      {
+        "label": "结晶形态与性能关联",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Identification of isothermal crystallization kinetics of poly(ether‐ketone‐ketone) based on spherulite growth measurements and enthalpic data (2020)",
+        "url": "https://openalex.org/W3048299034",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Crystallization of polymers",
+        "url": "https://en.wikipedia.org/wiki/Crystallization_of_polymers",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高分子物理（结晶形态与热力学）",
+        "DSC 曲线分析基础",
+        "偏光显微镜基础操作"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要带高精度控温的 DSC 与配热台的偏光显微镜，普通高校高分子实验室普遍配备",
+      "topVenues": [
+        "Macromolecules",
+        "Polymer",
+        "Crystal Growth & Design",
+        "European Polymer Journal"
+      ]
+    }
+  },
+  "mse-5-2-1": {
+    "nodeId": "mse-5-2-1",
+    "title": "共混相容性",
+    "englishTitle": "Polymer Blend Miscibility and Compatibility",
+    "breadcrumb": [
+      "材料科学与工程",
+      "高分子材料",
+      "改性与加工"
+    ],
+    "analogy": "把两种塑料融化拌在一起，往往像油和水一样彼此嫌弃、很快分层，做出来的材料一掰就断。加入“增容剂”就像滴进洗洁精，一头拉住油、一头拉住水，把分散相切得细密均匀，让两种塑料取长补短。",
+    "workflow": {
+      "input": "两种及以上聚合物原料（如 PLA/PBAT）与不同比例的嵌段/接枝增容剂，经密炼或双螺杆挤出",
+      "action": "用 SEM 观察脆断面的海岛/双连续相区尺寸，结合 DSC 测玻璃转变温度偏移与 Flory-Huggins 参数评估相容性",
+      "output": "分散相平均粒径分布、界面张力估算值，以及相态演变与冲击韧性、断裂伸长率的对应关系"
+    },
+    "researchStyle": [
+      {
+        "label": "熔融共混加工与配方实验",
+        "percentage": 45
+      },
+      {
+        "label": "SEM 相态与 DSC/流变表征",
+        "percentage": 35
+      },
+      {
+        "label": "高分子热力学与界面分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Structuration, selective dispersion and compatibilizing effect of (nano)fillers in polymer blends (2014)",
+        "url": "https://openalex.org/W2004159661",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Polymer blend",
+        "url": "https://en.wikipedia.org/wiki/Polymer_blend",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高分子物理（高分子溶液与共混热力学）",
+        "高分子材料加工原理",
+        "SEM 与力学测试基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需转矩流变仪/微型双螺杆挤出机、注塑机与常规扫描电镜及摆锤冲击试验机",
+      "topVenues": [
+        "Polymer",
+        "Macromolecules",
+        "Composites Science and Technology",
+        "ACS Applied Polymer Materials"
+      ]
+    }
+  },
+  "mse-5-2-2": {
+    "nodeId": "mse-5-2-2",
+    "title": "熔体流变响应",
+    "englishTitle": "Polymer Melt Rheological Response",
+    "breadcrumb": [
+      "材料科学与工程",
+      "高分子材料",
+      "改性与加工"
+    ],
+    "analogy": "番茄酱静置时浓稠得倒不出来，用力甩几下却顺滑流下，这就是“剪切变稀”。塑料熔体挤出或注塑时也一样：长链在高速剪切下解缠取向，黏度骤降；摸清它的流变曲线，才能避免 3D 打印堵头或薄膜起皱。",
+    "workflow": {
+      "input": "不同分子量、支化度或填料含量的聚合物熔体样品，设定剪切速率与角频率测试区间",
+      "action": "利用旋转流变仪与毛细管流变仪测稳态黏度曲线及动态模量，用 Carreau-Yasuda 或 Cross 模型拟合",
+      "output": "零切黏度、非牛顿指数、熔体破裂临界剪切速率，以及挤出/注塑模具 CFD 仿真所需的本构参数"
+    },
+    "researchStyle": [
+      {
+        "label": "流变仪多模式测试",
+        "percentage": 50
+      },
+      {
+        "label": "本构模型拟合与数据解析",
+        "percentage": 30
+      },
+      {
+        "label": "加工稳定性与分子链关联",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Melt rheology and extrudate swell properties of talc filled polyethylene compounds (2020)",
+        "url": "https://openalex.org/W3032801998",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Shear thinning",
+        "url": "https://en.wikipedia.org/wiki/Shear_thinning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高分子物理（高分子流变学基础）",
+        "流体力学基础（剪切应力与黏度）",
+        "基础非线性拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "核心设备为平行板旋转流变仪与高温毛细管流变仪，通常需配备氮气保护防氧化降解",
+      "topVenues": [
+        "Journal of Rheology",
+        "Macromolecules",
+        "Rheologica Acta",
+        "Polymer"
+      ]
+    }
+  },
+  "mse-6-1-1": {
+    "nodeId": "mse-6-1-1",
+    "title": "层合板刚度预测",
+    "englishTitle": "Stiffness Prediction of Composite Laminates",
+    "breadcrumb": [
+      "材料科学与工程",
+      "复合材料",
+      "纤维增强"
+    ],
+    "analogy": "木头顺着纹理硬、横着纹理脆，碳纤维单向布也一样。工程师把它们按 0°、±45°、90° 交叉叠成“千层饼”并用树脂粘牢；经典层合理论就是一张精准的算盘，提前算出这叠板子拉、弯、扭时的刚度。",
+    "workflow": {
+      "input": "单层碳纤维/玻纤预浸料的弹性常数（E1、E2、G12、ν12）、单层厚度及铺层顺序与角度",
+      "action": "基于经典层合板理论（CLT）通过坐标变换叠加各层刚度矩阵，组装 ABD 矩阵并对比三点弯曲/拉伸实验或有限元结果",
+      "output": "层合板等效面内与弯曲弹性模量、拉弯/拉剪耦合判定，以及满足减重目标的最优铺层设计方案"
+    },
+    "researchStyle": [
+      {
+        "label": "复合材料力学建模与编程",
+        "percentage": 55
+      },
+      {
+        "label": "有限元仿真与铺层优化",
+        "percentage": 25
+      },
+      {
+        "label": "层合板制备与力学验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mechanics-informed machine learning using classical lamination theory-derived data for screening and ranking carbon/basalt/glass hybrid laminates (2026)",
+        "url": "https://openalex.org/W7237265023",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Composite laminate",
+        "url": "https://en.wikipedia.org/wiki/Composite_laminate",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学与弹性力学基础",
+        "线性代数（矩阵变换）",
+        "Python 或 MATLAB 编程基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "ABD 矩阵解析计算普通笔记本即可完成；若结合实验验证则需热压罐/模压机与万能试验机",
+      "topVenues": [
+        "Composite Structures",
+        "Composites Part B: Engineering",
+        "Composites Science and Technology",
+        "Composites Part A: Applied Science and Manufacturing"
+      ]
+    }
+  },
+  "mse-6-1-2": {
+    "nodeId": "mse-6-1-2",
+    "title": "界面载荷传递",
+    "englishTitle": "Interfacial Load Transfer in Fiber Composites",
+    "breadcrumb": [
+      "材料科学与工程",
+      "复合材料",
+      "纤维增强"
+    ],
+    "analogy": "碳纤维再结实，如果和周围塑料基体粘不牢，一拉就会像抽干草一样被整根拔出来。纤维-基体界面就像传递接力棒的手，通过剪切力把软基体承受的力稳稳交到硬纤维身上，且纤维必须长过临界长度才能完全发力。",
+    "workflow": {
+      "input": "经不同上浆剂或表面改性处理的单根纤维与树脂基体微滴/单丝试样",
+      "action": "开展单丝拔出、微滴脱粘或单丝断裂实验测界面剪切强度（IFSS），结合 Cox/Kelly-Tyson 剪滞模型与拉曼频移分析应力分布",
+      "output": "沿纤维轴向的拉应力与界面剪应力剖面、临界纤维长度及表面改性对界面结合强度的提升幅度"
+    },
+    "researchStyle": [
+      {
+        "label": "微力学实验与表面表征",
+        "percentage": 50
+      },
+      {
+        "label": "剪滞理论与有限元模拟",
+        "percentage": 30
+      },
+      {
+        "label": "纤维表面化学改性",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effect of temperature on matrix multicracking evolution of C/SiC fiber-reinforced ceramic-matrix composites (2020)",
+        "url": "https://openalex.org/W3034246959",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fiber-reinforced composite",
+        "url": "https://en.wikipedia.org/wiki/Fiber-reinforced_composite",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "复合材料原理",
+        "材料力学（剪应力与拉应力平衡）",
+        "基础表面化学与显微观察"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "微滴脱粘仪或高灵敏度力学传感器配合光学显微镜/拉曼光谱仪，制样需要较高精细度",
+      "topVenues": [
+        "Composites Science and Technology",
+        "Composites Part A: Applied Science and Manufacturing",
+        "Composites Part B: Engineering",
+        "ACS Applied Materials & Interfaces"
+      ]
+    }
+  },
+  "mse-6-2-1": {
+    "nodeId": "mse-6-2-1",
+    "title": "导热网络形成",
+    "englishTitle": "Thermal Conductive Network Formation in Composites",
+    "breadcrumb": [
+      "材料科学与工程",
+      "复合材料",
+      "颗粒增强"
+    ],
+    "analogy": "塑料本身像厚棉被一样隔热，如果往里随便撒几颗氮化硼或石墨烯，它们彼此孤立就像海里的小岛，热量还是过不去。只有让填料手拉手搭起连续的“散热高速公路”，同时减少接头处的过路费（界面热阻），芯片热量才能迅速导走。",
+    "workflow": {
+      "input": "不同形貌（球形、片状、纤维状）导热填料与聚合物基体复合材料，记录填料体积分数与取向方式",
+      "action": "用激光闪射法（LFA）测面内/面外热导率，结合 SEM/Micro-CT 观察连通性并用有效介质理论（EMA）与有限元反演界面热阻",
+      "output": "导热逾渗阈值、热导率-填料含量曲线、界面热阻数值，以及兼顾低填充高导热与绝缘性的取向结构方案"
+    },
+    "researchStyle": [
+      {
+        "label": "复合材料构筑与热导测试",
+        "percentage": 50
+      },
+      {
+        "label": "有效介质与传热仿真",
+        "percentage": 30
+      },
+      {
+        "label": "微结构与界面改性表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Review of Experimental and Computational Advances in Thermal Boundary Conductance and Nanoscale Thermal Transport across Solid Interfaces (2019)",
+        "url": "https://openalex.org/W2967831047",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Interfacial thermal resistance",
+        "url": "https://en.wikipedia.org/wiki/Interfacial_thermal_resistance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学基础（傅里叶定律与热阻）",
+        "高分子复合材料基础",
+        "基础 SEM 图像与 COMSOL 概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "核心设备为激光导热仪（LFA）或热常数分析仪，进阶冰模板/磁场取向制备需对应辅助装置",
+      "topVenues": [
+        "Composites Part A: Applied Science and Manufacturing",
+        "Composites Science and Technology",
+        "ACS Nano",
+        "Chemical Engineering Journal"
+      ]
+    }
+  },
+  "mse-6-2-2": {
+    "nodeId": "mse-6-2-2",
+    "title": "颗粒增韧效果",
+    "englishTitle": "Particle Toughening of Composites",
+    "breadcrumb": [
+      "材料科学与工程",
+      "复合材料",
+      "颗粒增强"
+    ],
+    "analogy": "往脆性环氧树脂里掺入微米级橡胶球或纳米二氧化硅颗粒，就像在易撕开的纸张里埋进无数缓冲气囊和绊脚石：裂纹扩展遇到软球会诱发空穴和剪切带吸收大量能量，遇到硬颗粒则被迫钉扎绕路，让材料更耐摔抗裂。",
+    "workflow": {
+      "input": "含不同粒径、体积分数与核壳结构的颗粒改性树脂试样，按 ASTM D5045 预制尖锐裂纹",
+      "action": "测平面应变断裂韧度 KIC 与临界能量释放率 GIC，通过 SEM 断口形貌量化裂纹钉扎、空穴化与塑性剪切带贡献",
+      "output": "断裂能提升倍数与颗粒分散度的定量关系，以及避免颗粒团聚导致强度反降的最佳添加窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "断裂力学测试与断口分析",
+        "percentage": 50
+      },
+      {
+        "label": "增韧机理模型拆解",
+        "percentage": 30
+      },
+      {
+        "label": "纳米颗粒分散与复合制备",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mixed-mode I/III fracture toughness of polymer matrix composites toughened with waste particles (2017)",
+        "url": "https://openalex.org/W2593599682",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Composite material",
+        "url": "https://en.wikipedia.org/wiki/Composite_material",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "复合材料基础",
+        "材料力学性能（断裂韧度与冲击）",
+        "SEM 断口形貌基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要高速分散/超声脱泡设备、三点弯曲或紧凑拉伸夹具及扫描电镜",
+      "topVenues": [
+        "Polymer",
+        "Composites Science and Technology",
+        "Composites Part B: Engineering",
+        "Engineering Fracture Mechanics"
+      ]
+    }
+  },
+  "mse-7-1-1": {
+    "nodeId": "mse-7-1-1",
+    "title": "迁移率温度依赖",
+    "englishTitle": "Temperature Dependence of Carrier Mobility",
+    "breadcrumb": [
+      "材料科学与工程",
+      "半导体材料",
+      "载流子输运"
+    ],
+    "analogy": "电子在半导体里奔跑就像行人在商场穿梭：极低温时杂质离子像停在路中央的路障，跑得慢反而容易被绊住；高温时晶格剧烈振动像到处乱撞的拥挤人群，温度越高越难走。测出迁移率随温度的曲线，就能揪出究竟谁在拖电子后腿。",
+    "workflow": {
+      "input": "不同掺杂浓度的硅、碳化硅或二维半导体霍尔巴（Hall bar）样品",
+      "action": "在变温磁场系统中开展霍尔效应测试，提取 10–400 K 载流子浓度与迁移率，按 Matthiessen 定则拟合声子与电离杂质散射幂律",
+      "output": "迁移率-温度双对数曲线、主导散射机制温区划分，以及掺杂补偿度与缺陷浓度的反演估计"
+    },
+    "researchStyle": [
+      {
+        "label": "变温霍尔电学输运测试",
+        "percentage": 50
+      },
+      {
+        "label": "散射机制与输运模型拟合",
+        "percentage": 30
+      },
+      {
+        "label": "半导体物理与能带分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On a New Action of the Magnet on Electric Currents (1879)",
+        "url": "https://openalex.org/W2331632140",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electron mobility",
+        "url": "https://en.wikipedia.org/wiki/Electron_mobility",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体物理（载流子输运与散射）",
+        "固体物理基础",
+        "基础电磁学与数据分析"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需要变温霍尔效应测试系统或综合物性测量系统（PPMS），常规室温测试则可在探针台完成",
+      "topVenues": [
+        "Applied Physics Letters",
+        "Physical Review B",
+        "Journal of Applied Physics",
+        "IEEE Transactions on Electron Devices"
+      ]
+    }
+  },
+  "mse-7-1-2": {
+    "nodeId": "mse-7-1-2",
+    "title": "薄膜电阻差异",
+    "englishTitle": "Sheet Resistance Variation in Thin Films",
+    "breadcrumb": [
+      "材料科学与工程",
+      "半导体材料",
+      "载流子输运"
+    ],
+    "analogy": "手机屏幕上的透明导电膜薄得只有头发丝的几百分之一，哪怕边缘比中心薄了几个纳米，或晶粒大小不均，电阻就会明显波动。用四根细探针把通电和测电压分开，就能消除接触电阻干扰，精准画出整片晶圆的“电阻地形图”。",
+    "workflow": {
+      "input": "经磁控溅射、ALD 或旋涂制备的 ITO、金属或透明导电薄膜晶圆样品",
+      "action": "采用四探针法与范德堡法进行多点面扫描，结合台阶仪/椭偏仪测得的膜厚分布计算体电阻率，应用几何修正因子与 Fuchs-Sondheimer 模型分析",
+      "output": "方块电阻与电阻率二维均匀性分布图、表面/晶界散射对薄层电阻激增的定量贡献及镀膜均匀性改进建议"
+    },
+    "researchStyle": [
+      {
+        "label": "电学扫描与膜厚表征",
+        "percentage": 50
+      },
+      {
+        "label": "空间统计与误差修正",
+        "percentage": 30
+      },
+      {
+        "label": "薄膜生长与输运机理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nondestructive sheet resistance prediction of silver nanowire transparent electrode with convolutional neural network (2026)",
+        "url": "https://openalex.org/W7131360897",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sheet resistance",
+        "url": "https://en.wikipedia.org/wiki/Sheet_resistance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体物理或材料物理性能",
+        "薄膜制备技术基础",
+        "大学物理（电路与电阻率）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "四探针测试仪是半导体与微电子实验室最常见的入门设备，搭配台阶仪即可完成",
+      "topVenues": [
+        "Thin Solid Films",
+        "Applied Surface Science",
+        "Journal of Vacuum Science & Technology A",
+        "Applied Physics Letters"
+      ]
+    }
+  },
+  "mse-7-2-1": {
+    "nodeId": "mse-7-2-1",
+    "title": "光学带隙估算",
+    "englishTitle": "Optical Bandgap Estimation (Tauc Plot)",
+    "breadcrumb": [
+      "材料科学与工程",
+      "半导体材料",
+      "光电性能"
+    ],
+    "analogy": "半导体的带隙就像一道门槛，能量低于门槛的光子会直接穿过去，高于门槛的光子才会被吸收激发电子。用不同颜色的光依次照射薄膜，找到吸收率突然“起飞”的拐点并用 Tauc 图外推，就能量出这道门槛有多高。",
+    "workflow": {
+      "input": "钙钛矿、氧化物或硫族半导体薄膜的紫外-可见透射/反射谱（粉末样品则用漫反射谱）及准确膜厚",
+      "action": "计算吸收系数 α（或 Kubelka-Munk 函数），区分直接/间接允许跃迁绘制 Tauc 图，并扣除 Urbach 尾与基底干涉后线性外推",
+      "output": "光学带隙估值及其拟合误差区间、Urbach 能量（反映无序度），以及成分调控对光谱吸收范围的影响"
+    },
+    "researchStyle": [
+      {
+        "label": "紫外-可见光谱测试",
+        "percentage": 45
+      },
+      {
+        "label": "Tauc 拟合与误差敏感性分析",
+        "percentage": 35
+      },
+      {
+        "label": "半导体能带与光学理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optical Properties and Electronic Structure of Amorphous Germanium (1966)",
+        "url": "https://openalex.org/W2040875144",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tauc plot",
+        "url": "https://en.wikipedia.org/wiki/Tauc_plot",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体物理（能带与直接/间接带隙）",
+        "大学物理（光吸收与朗伯-比尔定律）",
+        "Origin/Python 线性拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仅需常规紫外-可见分光光度计（配积分球可测粉末漫反射），非常适合本科生入门实践",
+      "topVenues": [
+        "Journal of Physical Chemistry Letters",
+        "ACS Energy Letters",
+        "Applied Physics Letters",
+        "Journal of Applied Physics"
+      ]
+    }
+  },
+  "mse-7-2-2": {
+    "nodeId": "mse-7-2-2",
+    "title": "缺陷复合分析",
+    "englishTitle": "Defect-Assisted Recombination Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "半导体材料",
+      "光电性能"
+    ],
+    "analogy": "太阳光把电子激发成能量满满的“运动员”，本该跑去外电路发电或发光，但晶体里的缺陷像一个个隐藏陷阱，掉进去就白白变成热量浪费掉。测荧光多久熄灭，就像给运动员计时——活得越久，说明陷阱越少、电池或 LED 越高效。",
+    "workflow": {
+      "input": "经不同钝化处理的钙钛矿、量子点或 III-V 族半导体薄膜与器件样品",
+      "action": "采集时间分辨光致发光（TRPL）、稳态 PL 与绝对量子产率（PLQY），结合多指数衰减与 SRH/辐射/俄歇复合速率方程拟合",
+      "output": "平均载流子寿命、非辐射复合速率常数、准费米能级分裂损失，以及钝化分子减少体相/界面缺陷的定量证据"
+    },
+    "researchStyle": [
+      {
+        "label": "稳态与瞬态光谱表征",
+        "percentage": 50
+      },
+      {
+        "label": "载流子动力学拟合",
+        "percentage": 30
+      },
+      {
+        "label": "缺陷钝化化学与物理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Time-resolved photoluminescence on double graded Cu(In,Ga)Se 2 – Impact of front surface recombination and its temperature dependence (2019)",
+        "url": "https://openalex.org/W2918453247",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Carrier generation and recombination",
+        "url": "https://en.wikipedia.org/wiki/Carrier_generation_and_recombination",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "半导体物理（载流子产生与复合）",
+        "光电子学基础",
+        "基础微分方程与指数拟合"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "TRPL（时间相关单光子计数）与积分球 PLQY 通常位于校级分析中心或光电课题组",
+      "topVenues": [
+        "Nature Energy",
+        "Advanced Materials",
+        "ACS Energy Letters",
+        "Journal of Physical Chemistry Letters"
+      ]
+    }
+  },
+  "mse-8-1-1": {
+    "nodeId": "mse-8-1-1",
+    "title": "磁滞行为分析",
+    "englishTitle": "Magnetic Hysteresis Behavior Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "功能材料",
+      "磁性与铁电"
+    ],
+    "analogy": "磁铁内部由无数微型指南针（磁畴）组成。加磁场让它们立正站好，撤掉磁场后有的能死死记住方向（如钕铁硼永磁体），有的却立刻放松归零（如变压器软磁铁芯）。磁滞回线就像磁铁的“记忆力体检表”，胖回线耐退磁，瘦回线损耗低。",
+    "workflow": {
+      "input": "永磁、软磁或磁性纳米颗粒样品，配合不同温度与外加磁场扫描范围",
+      "action": "使用振动样品磁强计（VSM）或 SQUID 测 M-H 磁滞回线与 FORC 图，结合磁力显微镜（MFM）或洛伦兹电镜观察磁畴壁运动",
+      "output": "饱和磁化强度、剩磁比、矫顽力、最大磁能积及回线损耗面积，揭示畴壁钉扎与反磁化形核主导机制"
+    },
+    "researchStyle": [
+      {
+        "label": "磁性测量与磁畴显微观测",
+        "percentage": 50
+      },
+      {
+        "label": "磁滞回线与 FORC 解析",
+        "percentage": 30
+      },
+      {
+        "label": "微磁学模拟与物理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Nanoscale Imaging of High‐Field Magnetic Hysteresis in Meteoritic Metal Using X‐Ray Holography (2020)",
+        "url": "https://openalex.org/W3016563098",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Magnetic hysteresis",
+        "url": "https://en.wikipedia.org/wiki/Magnetic_hysteresis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "大学物理（电磁学与磁介质）",
+        "材料物理性能（铁磁性与磁畴）",
+        "基础数据处理"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "常规 VSM 在高校测试中心较普及，低温/弱磁样品需 SQUID，微磁学模拟可用开源 OOMMF/MuMax3",
+      "topVenues": [
+        "Acta Materialia",
+        "Journal of Magnetism and Magnetic Materials",
+        "Applied Physics Letters",
+        "IEEE Transactions on Magnetics"
+      ]
+    }
+  },
+  "mse-8-1-2": {
+    "nodeId": "mse-8-1-2",
+    "title": "压电响应比较",
+    "englishTitle": "Piezoelectric Response Comparison",
+    "breadcrumb": [
+      "材料科学与工程",
+      "功能材料",
+      "磁性与铁电"
+    ],
+    "analogy": "压电陶瓷像一只双向翻译官：使劲捏它一下就能发出电火花（打火机），给它通电它又能精确伸缩微米级距离（手机对焦马达和超声探头）。比较不同成分与极化工艺下的压电常数，就是在挑翻译得最灵敏、最耐高温的那一款。",
+    "workflow": {
+      "input": "经高温烧结与高压直流极化的压电陶瓷（如 PZT、无铅 KNN/BT）或 PVDF 薄膜样品",
+      "action": "用准静态 d33 测试仪、阻抗分析仪（谐振-反谐振法）及压电力显微镜（PFM）测压电常数、机电耦合系数与电致应变蝶形曲线",
+      "output": "d33、kp、居里温度 TC 与应变滞后对比表，以及准同型相界（MPB）和织构取向对压电增强的贡献"
+    },
+    "researchStyle": [
+      {
+        "label": "压电/铁电性能表征",
+        "percentage": 50
+      },
+      {
+        "label": "相界调控与陶瓷制备",
+        "percentage": 30
+      },
+      {
+        "label": "晶体对称性与电畴分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Development and Application of Piezoelectric Materials for Ultrasound Generation and Detection (2011)",
+        "url": "https://openalex.org/W2018631166",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Piezoelectric coefficient",
+        "url": "https://en.wikipedia.org/wiki/Piezoelectric_coefficient",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料物理性能（介电与压电效应）",
+        "无机材料科学基础",
+        "基础电路与阻抗概念"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "d33 测试仪、极化装置与铁电分析仪是功能陶瓷组常规配置；PFM 纳米畴表征需 AFM 平台",
+      "topVenues": [
+        "Journal of the American Ceramic Society",
+        "Acta Materialia",
+        "Advanced Functional Materials",
+        "Applied Physics Letters"
+      ]
+    }
+  },
+  "mse-8-2-1": {
+    "nodeId": "mse-8-2-1",
+    "title": "电极循环衰减",
+    "englishTitle": "Electrode Cycling Degradation Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "功能材料",
+      "能源材料"
+    ],
+    "analogy": "锂电池正负极像一座高楼停车场，每次充放电都是海量锂离子涌入涌出。反复几百次后，楼体开始开裂掉皮（颗粒粉化）、门口淤泥越积越厚（SEI 膜增厚），导致车位越来越少、手机续航缩水。阻抗谱就像给电池做无损 B 超，定位堵车在哪一层。",
+    "workflow": {
+      "input": "经不同循环圈数与倍率充放电的扣式/软包锂离子或钠离子电池样品",
+      "action": "追踪容量保持率、dQ/dV 微分容量峰偏移与电化学阻抗谱（EIS）等效电路拟合，辅以拆解后 SEM/XRD 观察裂纹与相变",
+      "output": "容量衰减主导模式拆解（活性锂损失、活性物质损失、内阻增长）及界面包覆/电解液添加剂改善效果"
+    },
+    "researchStyle": [
+      {
+        "label": "电池组装与电化学测试",
+        "percentage": 50
+      },
+      {
+        "label": "EIS/dQ-dV 数据诊断",
+        "percentage": 30
+      },
+      {
+        "label": "循环后微观失效表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Aging Analysis of High-Capacity Graphite/NMC811 Lithium-Ion Battery Using Incremental Capacity and Electrochemical Impedance Spectroscopy (2026)",
+        "url": "https://openalex.org/W7143362023",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dielectric spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/Dielectric_spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电化学基础（能斯特方程与极化）",
+        "新能源材料基础",
+        "基础等效电路与曲线拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要手套箱、扣式电池封口机、蓝电/新威充放电仪与电化学工作站，新能源方向非常普遍",
+      "topVenues": [
+        "Journal of Power Sources",
+        "Energy & Environmental Science",
+        "Advanced Energy Materials",
+        "ACS Energy Letters"
+      ]
+    }
+  },
+  "mse-8-2-2": {
+    "nodeId": "mse-8-2-2",
+    "title": "热电性能权衡",
+    "englishTitle": "Thermoelectric Performance Trade-offs",
+    "breadcrumb": [
+      "材料科学与工程",
+      "功能材料",
+      "能源材料"
+    ],
+    "analogy": "理想的热电材料像个“矛盾综合体”：它既要像铜一样痛快导电，又要像玻璃一样死死隔热，才能把汽车尾气或深空探测器的温差直接变成电。偏偏导电好的材料往往也导热好，研究它就像在塞贝克系数、电导率和热导率之间走钢丝。",
+    "workflow": {
+      "input": "不同掺杂浓度或纳米复合的 Bi2Te3、PbTe、SnSe 等块体热电样品",
+      "action": "分别测变温电导率与塞贝克系数（ZEM）及热导率（LFA），用 Pisarenko 曲线与单抛物线能带（SPB）模型拆解电子/晶格热导率",
+      "output": "无量纲优值 zT 与功率因子随温度分布图、最优载流子浓度窗口，以及能带收敛/声子散射解耦策略评估"
+    },
+    "researchStyle": [
+      {
+        "label": "热电输运物性测量",
+        "percentage": 45
+      },
+      {
+        "label": "能带与声子输运建模",
+        "percentage": 35
+      },
+      {
+        "label": "掺杂合成与微结构表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Complex thermoelectric materials (2008)",
+        "url": "https://zenodo.org/records/894370",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thermoelectric materials",
+        "url": "https://en.wikipedia.org/wiki/Thermoelectric_materials",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "固体物理（能带与晶格振动）",
+        "半导体物理基础",
+        "热力学与传热基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需热电性能测试系统（如 ZEM-3）与激光导热仪（LFA）及真空熔炼/SPS 烧结设备",
+      "topVenues": [
+        "Energy & Environmental Science",
+        "Advanced Materials",
+        "Journal of the American Chemical Society",
+        "Materials Today Physics"
+      ]
+    }
+  },
+  "mse-9-1-1": {
+    "nodeId": "mse-9-1-1",
+    "title": "涂层附着评价",
+    "englishTitle": "Coating Adhesion Evaluation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "表面与界面",
+      "表面工程"
+    ],
+    "analogy": "给航空发动机叶片或刀具穿上一层耐磨“盔甲”，如果盔甲粘得不牢、一磕就整片脱落，再硬也白搭。划痕试验就像拿一根金刚石针从轻到重在表面划过去，边划边听声发射“咯吱”声，准确找出涂层开裂剥落的那一瞬间载荷。",
+    "workflow": {
+      "input": "经 PVD、CVD 或热喷涂制备在金属/陶瓷基底上的硬质或热障涂层试样",
+      "action": "执行渐进载荷划痕实验（同步记录摩擦力与声发射信号）或拉伸拉拔测试，结合光学显微镜/SEM 识别 Lc1/Lc2/Lc3 失效模式",
+      "output": "临界附着载荷值、内聚开裂与界面剥落分界判定，以及基底预处理与过渡层对结合力的提升规律"
+    },
+    "researchStyle": [
+      {
+        "label": "划痕/拉拔力学测试",
+        "percentage": 50
+      },
+      {
+        "label": "划痕形貌与失效分析",
+        "percentage": 30
+      },
+      {
+        "label": "接触力学与界面建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scratching as a Fracture Process: From Butter to Steel (2011)",
+        "url": "https://openalex.org/W2064217338",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Scratch hardness",
+        "url": "https://en.wikipedia.org/wiki/Scratch_hardness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料表面工程基础",
+        "材料力学性能（硬度与接触力学）",
+        "光学显微/SEM 识图"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需微/纳米划痕仪（配备声发射与显微镜）或万能试验机拉拔夹具",
+      "topVenues": [
+        "Surface and Coatings Technology",
+        "Thin Solid Films",
+        "Applied Surface Science",
+        "Acta Materialia"
+      ]
+    }
+  },
+  "mse-9-1-2": {
+    "nodeId": "mse-9-1-2",
+    "title": "表面润湿变化",
+    "englishTitle": "Surface Wettability and Contact Angle Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "表面与界面",
+      "表面工程"
+    ],
+    "analogy": "雨滴落在荷叶上滚成圆珠带走灰尘，落在干净玻璃上却摊成薄水膜。决定水珠“站得多直”的有两大开关：表面化学成分喜不喜欢水，以及微观纹理有多粗糙——微纳凸起能把空气垫在底下，造出自清洁、防结冰的神奇表面。",
+    "workflow": {
+      "input": "经激光刻蚀、等离子体处理或低表面能修饰的金属/聚合物/玻璃表面样品",
+      "action": "用接触角测量仪测静态接触角、前进/后退角与滚动角，结合激光共聚焦/AFM 粗糙度数据用 Young、Wenzel 与 Cassie-Baxter 模型分析",
+      "output": "润湿态（Wenzel/Cassie）转换判据、表面自由能分量，以及经磨损或紫外老化后的疏水耐久性曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "接触角与三维形貌测试",
+        "percentage": 50
+      },
+      {
+        "label": "润湿模型与界面热力学",
+        "percentage": 30
+      },
+      {
+        "label": "微纳表面加工与改性",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The effect of oxygen vacancies on water wettability of a ZnO surface (2013)",
+        "url": "https://openalex.org/W2170387629",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wetting",
+        "url": "https://en.wikipedia.org/wiki/Wetting",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学（表面张力与界面现象）",
+        "材料表面工程基础",
+        "基础图像处理与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "光学接触角测量仪操作简单、高校普及率极高，非常适合本科生快速上手",
+      "topVenues": [
+        "Langmuir",
+        "ACS Applied Materials & Interfaces",
+        "Applied Surface Science",
+        "Journal of Colloid and Interface Science"
+      ]
+    }
+  },
+  "mse-9-2-1": {
+    "nodeId": "mse-9-2-1",
+    "title": "钝化膜性能",
+    "englishTitle": "Passive Film Performance and Stability",
+    "breadcrumb": [
+      "材料科学与工程",
+      "表面与界面",
+      "腐蚀科学"
+    ],
+    "analogy": "不锈钢和铝合金其实并不是“绝对不生锈”，而是表面瞬间长出了一层仅几纳米厚的致密氧化膜，像一层透明隐形雨衣挡住外界酸碱和盐雾。研究钝化膜就是看这件雨衣够不够厚实、有没有针眼漏洞，以及破了能不能自己补好。",
+    "workflow": {
+      "input": "浸泡在含氯模拟海水或酸碱溶液中的不锈钢、钛合金或高熵合金工作电极",
+      "action": "通过动电位极化曲线、EIS 阻抗谱与 Mott-Schottky 曲线评估钝化区宽度与半导体缺陷密度，辅以 XPS 深度剖析膜层化学价态",
+      "output": "维钝电流密度、点蚀击穿电位、钝化膜电阻与供体/受体密度，以及合金元素（Cr/Mo/N）对膜稳定性的贡献"
+    },
+    "researchStyle": [
+      {
+        "label": "电化学腐蚀测试",
+        "percentage": 50
+      },
+      {
+        "label": "阻抗谱与点缺陷模型分析",
+        "percentage": 30
+      },
+      {
+        "label": "XPS 等表面化学表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Electrochemical Behavior of 15-5PH Stainless Steel in Acidic Solutions (2015)",
+        "url": "https://openalex.org/W4382021278",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Passivation (chemistry)",
+        "url": "https://en.wikipedia.org/wiki/Passivation_(chemistry)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料腐蚀与防护",
+        "电化学基础（三电极体系与极化）",
+        "基础等效电路拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一台常规电化学工作站配三电极电解池即可开展核心测试；XPS 深度剖析依赖校级中心",
+      "topVenues": [
+        "Corrosion Science",
+        "Electrochimica Acta",
+        "Journal of The Electrochemical Society",
+        "npj Materials Degradation"
+      ]
+    }
+  },
+  "mse-9-2-2": {
+    "nodeId": "mse-9-2-2",
+    "title": "局部腐蚀统计",
+    "englishTitle": "Statistical Analysis of Localized Corrosion",
+    "breadcrumb": [
+      "材料科学与工程",
+      "表面与界面",
+      "腐蚀科学"
+    ],
+    "analogy": "埋在地下的油气管道往往不是整根均匀烂掉，而是某一个针尖大小的点蚀坑不断往下钻，最后突然穿孔漏油。因为蚀坑深浅随机性极强，不能只看平均值，而要用极值统计就像水利局预测“百年一遇洪水”那样，推算整条管道最深的那一个坑。",
+    "workflow": {
+      "input": "经加速盐雾、浸泡或现场服役后的金属挂片，去除腐蚀产物后拍摄表面形貌",
+      "action": "用激光共聚焦显微镜（CLSM）或白光干涉仪批量提取数百个蚀坑深度与口径，采用 Gumbel 极值分布与广义极值分布（GEV）拟合外推",
+      "output": "蚀坑深度概率分布与不同重现期下的最大坑深预测值（含置信区间），用于大面积构件剩余穿孔寿命评估"
+    },
+    "researchStyle": [
+      {
+        "label": "腐蚀三维形貌采集",
+        "percentage": 40
+      },
+      {
+        "label": "极值统计与可靠性建模",
+        "percentage": 40
+      },
+      {
+        "label": "点蚀萌生与扩展机理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Statistical Modelling of Pitting Corrosion: Extrapolation of the Maximum Pit Depth-Growth (2014)",
+        "url": "https://openalex.org/W2737873574",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pitting corrosion",
+        "url": "https://en.wikipedia.org/wiki/Pitting_corrosion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计（极值分布概念）",
+        "材料腐蚀与防护",
+        "Python/R 数据拟合与绘图"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数据统计在普通电脑完成；三维蚀坑测量需激光共聚焦显微镜或白光干涉仪",
+      "topVenues": [
+        "Corrosion Science",
+        "Corrosion",
+        "Reliability Engineering & System Safety",
+        "npj Materials Degradation"
+      ]
+    }
+  },
+  "mse-10-1-1": {
+    "nodeId": "mse-10-1-1",
+    "title": "应变硬化分析",
+    "englishTitle": "Strain Hardening Behavior Analysis",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料力学行为",
+      "变形与断裂"
+    ],
+    "analogy": "好的金属就像个越挫越勇的选手：拉到某处稍微变细时，那里反而立刻变得更硬，逼着旁边没变形的地方一起分担拉力，从而避免早早拉断。看应变硬化曲线，就能知道汽车钢板冲压成复杂曲面时到底能拉得多均匀。",
+    "workflow": {
+      "input": "金属拉伸试样的载荷-引伸计位移原始数据，直至颈缩断裂",
+      "action": "将工程应力-应变换算为真应力-真应变，绘制 Kocks-Mecking 应变硬化率曲线（dσ/dε vs σ），用 Hollomon 或 Voce 方程拟合硬化指数 n",
+      "output": "应变硬化指数、Considère 颈缩失稳判据交点，以及由滑移向孪生或相变诱导塑性（TWIP/TRIP）切换的阶段划分"
+    },
+    "researchStyle": [
+      {
+        "label": "单轴拉伸实验与引伸计测控",
+        "percentage": 40
+      },
+      {
+        "label": "本构曲线微分与拟合分析",
+        "percentage": 35
+      },
+      {
+        "label": "微观变形机制关联",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Strain hardening exponent and strain rate sensitivity exponent of dual-phase steels at quasi-static strain rates during tensile testing (2023)",
+        "url": "https://openalex.org/W4388138471",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Work hardening",
+        "url": "https://en.wikipedia.org/wiki/Work_hardening",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学性能（拉伸与真应力应变）",
+        "微积分（数值微分与平滑）",
+        "Origin/Python 数据处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "万能力学试验机配引伸计（或 DIC）即可获得高质量原始数据，非常适合入门",
+      "topVenues": [
+        "Acta Materialia",
+        "Materials Science and Engineering: A",
+        "International Journal of Plasticity",
+        "Scripta Materialia"
+      ]
+    }
+  },
+  "mse-10-1-2": {
+    "nodeId": "mse-10-1-2",
+    "title": "断口形貌定量",
+    "englishTitle": "Quantitative Fractography",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料力学行为",
+      "变形与断裂"
+    ],
+    "analogy": "材料断掉后留下的断口就像案发现场的“指纹”：韧性断裂布满像蜂窝一样的韧窝，脆性解理则像劈开的冰面一样平坦反光。把电镜下的韧窝大小、深度和面积比例精准量出来，就能像法医一样还原构件是过载拉断还是冷脆崩断。",
+    "workflow": {
+      "input": "拉伸、冲击或疲劳断裂后的试样断口，采集多视场 SEM 二次电子图像与立体对三维重建数据",
+      "action": "借助 ImageJ 或深度学习分割算法提取韧窝等效直径、纵横比与解理/沿晶面积分数，建立与断裂韧度或冲击功的关联",
+      "output": "各断裂特征面积占比统计表、韧窝尺寸分布直方图，以及微观断裂特征与宏观韧性的定量回归关系"
+    },
+    "researchStyle": [
+      {
+        "label": "SEM 断口拍摄与特征识别",
+        "percentage": 45
+      },
+      {
+        "label": "图像分割与定量统计",
+        "percentage": 35
+      },
+      {
+        "label": "失效分析与断裂力学",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Quantitative fractography of fatigue and an illustrative case study (2018)",
+        "url": "https://openalex.org/W2897210319",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fractography",
+        "url": "https://en.wikipedia.org/wiki/Fractography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学性能（韧性与脆性断裂）",
+        "扫描电镜基础",
+        "ImageJ 或 Python 图像处理基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "核心依赖扫描电镜拍摄清晰断口图；定量分割与三维重建在普通电脑/单卡 GPU 即可完成",
+      "topVenues": [
+        "Engineering Failure Analysis",
+        "Materials Characterization",
+        "Engineering Fracture Mechanics",
+        "Materials Science and Engineering: A"
+      ]
+    }
+  },
+  "mse-10-2-1": {
+    "nodeId": "mse-10-2-1",
+    "title": "高温蠕变预测",
+    "englishTitle": "High-Temperature Creep Prediction",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料力学行为",
+      "长期服役"
+    ],
+    "analogy": "蜡烛在夏天室温下即使没人掰它，斜插久了也会自己慢慢弯掉。电厂锅炉管道和航空涡轮叶片在数百度高温下承受远低于屈服强度的持续拉力，也会像慢动作一样一点点拉长直至断裂——蠕变预测就是用几百小时的加速试验推算它们十万小时的安全寿命。",
+    "workflow": {
+      "input": "不同温度与恒定应力下耐热钢或高温合金的蠕变应变-时间曲线及断裂寿命数据",
+      "action": "提取稳态蠕变速率，应用 Norton 幂律求解应力指数 n 与表观激活能 Q，并用 Larson-Miller 参数（LMP）构建主曲线外推长时寿命",
+      "output": "蠕变变形机制图（位错攀移/扩散蠕变）、长时许用应力外推曲线及外推置信区间评估"
+    },
+    "researchStyle": [
+      {
+        "label": "蠕变曲线分析与外推建模",
+        "percentage": 45
+      },
+      {
+        "label": "高温持久/蠕变实验",
+        "percentage": 35
+      },
+      {
+        "label": "高温组织退化与孔洞分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Understanding creep—a review (2002)",
+        "url": "https://openalex.org/W2035753974",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Creep (deformation)",
+        "url": "https://en.wikipedia.org/wiki/Creep_(deformation)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学性能（高温蠕变）",
+        "材料热力学与扩散基础",
+        "非线性回归与统计学基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "高温蠕变持久试验机占用时间长（常达数百至数千小时），入门常结合公开文献/标准数据集建模",
+      "topVenues": [
+        "Acta Materialia",
+        "Materials Science and Engineering: A",
+        "International Journal of Pressure Vessels and Piping",
+        "Metallurgical and Materials Transactions A"
+      ]
+    }
+  },
+  "mse-10-2-2": {
+    "nodeId": "mse-10-2-2",
+    "title": "循环疲劳离散性",
+    "englishTitle": "Scatter and Reliability in Cyclic Fatigue Life",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料力学行为",
+      "长期服役"
+    ],
+    "analogy": "一模一样的两根钢轴在同样载荷下反复弯折，一根撑了 100 万次，另一根 30 万次就断了——这就是疲劳寿命惊人的“随机性”，源于表面微小划痕或内部夹杂物的偶然分布。飞机和高铁设计必须算出“99% 都不坏”的安全底线（P-S-N 曲线），而不是只赌平均数。",
+    "workflow": {
+      "input": "多个应力幅值水平下（每组至少 5–10 根）的金属或 3D 打印试样循环疲劳寿命数据（含未断截尾样本）",
+      "action": "采用对数正态分布或两/三参数威布尔分布配合极大似然估计（MLE）处理截尾数据，绘制不同存活率下的 P-S-N 曲线并溯源缺陷尺寸",
+      "output": "95%/99% 存活率下的 P-S-N 曲线、寿命离散系数，以及内部气孔/夹杂物尺寸（√area）与疲劳寿命的对应模型"
+    },
+    "researchStyle": [
+      {
+        "label": "可靠性统计与威布尔建模",
+        "percentage": 45
+      },
+      {
+        "label": "高周/超声疲劳实验",
+        "percentage": 35
+      },
+      {
+        "label": "疲劳断口裂纹源溯源",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "What is fatigue damage? A view point from the observation of low cycle fatigue process (2005)",
+        "url": "https://openalex.org/W1992765039",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fatigue (material)",
+        "url": "https://en.wikipedia.org/wiki/Fatigue_(material)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计（极大似然与威布尔分布）",
+        "材料力学性能（疲劳与 S-N 曲线）",
+        "Python/R 统计编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "疲劳试验机需较长机时与较多试样；统计建模与缺陷关联分析可在普通电脑完成",
+      "topVenues": [
+        "International Journal of Fatigue",
+        "Fatigue & Fracture of Engineering Materials & Structures",
+        "Acta Materialia",
+        "Engineering Fracture Mechanics"
+      ]
+    }
+  },
+  "mse-11-1-1": {
+    "nodeId": "mse-11-1-1",
+    "title": "显微组织分割",
+    "englishTitle": "Microstructure Image Segmentation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料表征",
+      "显微分析"
+    ],
+    "analogy": "过去材料学者为了算出钢里硬相占多少比例，得在电镜照片上铺透明方格纸一个个手工数点。如今用图像算法和 U-Net 深度学习，就像给电脑戴上“涂色眼镜”，几秒钟就能把铁素体、珠光体、析出相涂成不同颜色并精确量出面积和尺寸。",
+    "workflow": {
+      "input": "光学显微镜或 SEM 拍摄的多相金属、陶瓷或复合材料显微组织原始灰度图及少量人工标注掩膜",
+      "action": "对比传统阈值/分水岭算法与 U-Net、Segment Anything 等模型，进行光照均衡、交叉验证并提取面积分数与特征尺寸",
+      "output": "像素级分割掩膜图、Dice/IoU 精度指标，以及批处理输出的各相体积分数与晶粒/颗粒形态统计表"
+    },
+    "researchStyle": [
+      {
+        "label": "计算机视觉与图像处理编程",
+        "percentage": 55
+      },
+      {
+        "label": "显微图像标注与质量控制",
+        "percentage": 25
+      },
+      {
+        "label": "金相组织识别与领域验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Patch-Based convolutional neural networks for multiple microstructural features detection in FIB-SEM micrographs of irradiated nuclear fuel (2026)",
+        "url": "https://openalex.org/W7118175205",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Metallography",
+        "url": "https://en.wikipedia.org/wiki/Metallography",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 基础与数字图像处理",
+        "基础深度学习概念（如 CNN/U-Net）",
+        "基础金相组织识读"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统分割与推理在普通电脑即可完成；微调深度学习模型用单张消费级 GPU 或 Colab 即可",
+      "topVenues": [
+        "Materials Characterization",
+        "Acta Materialia",
+        "Computational Materials Science",
+        "npj Computational Materials"
+      ]
+    }
+  },
+  "mse-11-1-2": {
+    "nodeId": "mse-11-1-2",
+    "title": "晶界类型统计",
+    "englishTitle": "Grain Boundary Character Distribution (GBCD)",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料表征",
+      "显微分析"
+    ],
+    "analogy": "晶粒之间的边界也有“好坏之分”：排列极其规整的特殊晶界（如 Σ3 孪晶界）像严丝合缝的榫卯结构，既抗腐蚀又难开裂；杂乱无章的随机大角度晶界则容易成为生锈和开裂的通道。统计各类晶界占比，就是为“晶界工程”做精准体检。",
+    "workflow": {
+      "input": "经电解抛光或振动抛光的多晶金属试样，由扫描电镜 EBSD 探头采集的取向成像数据（.ctf/.ang）",
+      "action": "在 MTEX 或 Channel 5 中去除噪点并重构晶界，依据取向差角与 Brandon 准则分类统计小角度、随机大角度及 CSL 特殊晶界",
+      "output": "晶界特征分布（GBCD）彩图、取向差角直方图（对比 Mackenzie 随机分布）及 Σ3n 特殊晶界比例与连通性指标"
+    },
+    "researchStyle": [
+      {
+        "label": "EBSD 数据采集与精细制样",
+        "percentage": 45
+      },
+      {
+        "label": "晶体学脚本统计与网络分析",
+        "percentage": 35
+      },
+      {
+        "label": "晶界工程与性能关联",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Electron backscatter diffraction study of orientation gradients at the grain boundaries of a polycrystalline steel sheet deformed along different loading paths (2017)",
+        "url": "https://openalex.org/W2741674380",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Electron backscatter diffraction",
+        "url": "https://en.wikipedia.org/wiki/Electron_backscatter_diffraction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料科学基础（晶体学与晶界）",
+        "EBSD 基本原理与金相抛光",
+        "MATLAB（MTEX）或 Python 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "EBSD 测试需依赖公共扫描电镜平台，后续 MTEX 批量统计与绘图在普通电脑即可完成",
+      "topVenues": [
+        "Acta Materialia",
+        "Materials Characterization",
+        "Scripta Materialia",
+        "Corrosion Science"
+      ]
+    }
+  },
+  "mse-11-2-1": {
+    "nodeId": "mse-11-2-1",
+    "title": "物相定量分析",
+    "englishTitle": "Quantitative Phase Analysis via XRD",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料表征",
+      "谱学与衍射"
+    ],
+    "analogy": "每种晶体在 X 射线衍射谱上都有独一无二的“条形码”。当一包粉末里混了水泥熟料的四种物相时，这些条形码会重叠在一起。全谱拟合（Rietveld 精修）就像用电脑不断微调四种条形码的叠加比例，直到合成曲线与实测曲线严丝合缝。",
+    "workflow": {
+      "input": "多相粉末或块体样品的高信噪比 XRD 步进扫描数据，以及对应的标准晶体结构文件（CIF）",
+      "action": "利用 GSAS-II、FullProf 或 TOPAS 进行 Rietveld 全谱精修，依次放开背底、零点、晶胞参数、峰形与比例因子并控制择优取向",
+      "output": "各晶相精确质量分数、精修残差因子（Rwp、GOF）、精修后晶胞参数及残差对比图谱"
+    },
+    "researchStyle": [
+      {
+        "label": "Rietveld 全谱精修与解析",
+        "percentage": 55
+      },
+      {
+        "label": "XRD 样品制备与谱图采集",
+        "percentage": 25
+      },
+      {
+        "label": "晶体结构与衍射理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A profile refinement method for nuclear and magnetic structures (1969)",
+        "url": "https://openalex.org/W2016260972",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rietveld refinement",
+        "url": "https://en.wikipedia.org/wiki/Rietveld_refinement",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "X射线衍射分析基础",
+        "晶体学（空间群与 CIF 文件）",
+        "GSAS-II 或 FullProf 软件基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "XRD 为常规公共测试仪器，开源软件 GSAS-II 与 FullProf 在普通笔记本上即可流畅运行",
+      "topVenues": [
+        "Journal of Applied Crystallography",
+        "Powder Diffraction",
+        "Cement and Concrete Research",
+        "Acta Materialia"
+      ]
+    }
+  },
+  "mse-11-2-2": {
+    "nodeId": "mse-11-2-2",
+    "title": "表面化学态辨识",
+    "englishTitle": "Surface Chemical State Identification (XPS)",
+    "breadcrumb": [
+      "材料科学与工程",
+      "材料表征",
+      "谱学与衍射"
+    ],
+    "analogy": "同样是铁原子，生锈的红铁和光亮的纯铁，外层电子被拉住的松紧程度不同。XPS 用 X 射线把材料表面几纳米内的电子“敲”出来并测出它们的动能，就像给原子做测谎仪——通过峰位偏移和分峰拟合，准确辨认铁到底是 0 价、+2 价还是 +3 价。",
+    "workflow": {
+      "input": "催化剂、电极界面或钝化膜样品的 XPS 全谱与高分辨精细谱（如 C 1s、O 1s、过渡金属 2p）",
+      "action": "进行合理荷电校正与 Shirley 背底扣除，基于自旋-轨道分裂间距与面积比约束，在 CasaXPS/Avantage 中进行 Voigt 峰拟合",
+      "output": "各元素不同价态/化学键的结合能与原子百分比，以及反应前后表面氧化还原状态与氧空位变化证据"
+    },
+    "researchStyle": [
+      {
+        "label": "XPS 分峰拟合与物理约束校验",
+        "percentage": 55
+      },
+      {
+        "label": "表面化学与催化/腐蚀机理",
+        "percentage": 25
+      },
+      {
+        "label": "超高真空谱学测试设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Definition of a new (Doniach‐Sunjic‐Shirley) peak shape for fitting asymmetric signals applied to reduced graphene oxide/graphene oxide XPS spectra (2021)",
+        "url": "https://openalex.org/W3205155889",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：X-ray photoelectron spectroscopy",
+        "url": "https://en.wikipedia.org/wiki/X-ray_photoelectron_spectroscopy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料现代分析测试方法（XPS 原理）",
+        "物理化学/无机化学（原子轨道与价态）",
+        "基础光谱分峰规范"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "XPS 仪器昂贵但几乎所有高校分析测试中心均开放送样；谱图分峰在个人电脑即可完成",
+      "topVenues": [
+        "Applied Surface Science",
+        "Surface and Interface Analysis",
+        "Journal of Vacuum Science & Technology A",
+        "ACS Catalysis"
+      ]
+    }
+  },
+  "mse-12-1-1": {
+    "nodeId": "mse-12-1-1",
+    "title": "晶体形成能计算",
+    "englishTitle": "First-Principles Formation Energy Calculation",
+    "breadcrumb": [
+      "材料科学与工程",
+      "计算材料学",
+      "多尺度模拟"
+    ],
+    "analogy": "在真动手进炉子烧一种从未见过的晶体前，可以先在计算机里按量子力学规律把原子摆好、让它们自动找到最舒服的站位，再算一下“组队后的总能量”是不是比“单干时”更低。能量越低，这种新材料在自然界就越容易稳定合成出来。",
+    "workflow": {
+      "input": "候选晶体的初始结构文件（CIF/POSCAR）及组成元素的参考单质相结构",
+      "action": "用 VASP 或开源 Quantum ESPRESSO 基于密度泛函理论（DFT）做截断能/K 点收敛测试与结构弛豫，计算形成能与凸包距离（Ehull）",
+      "output": "弛豫后的平衡晶格常数、形成能数值、相对于已知竞争相的热力学稳定性判定及电子态密度基础信息"
+    },
+    "researchStyle": [
+      {
+        "label": "DFT 第一性原理计算与调参",
+        "percentage": 55
+      },
+      {
+        "label": "量子力学与固体物理理论",
+        "percentage": 25
+      },
+      {
+        "label": "高通量脚本与数据管理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Commentary: The Materials Project: A materials genome approach to accelerating materials innovation (2013)",
+        "url": "https://openalex.org/W1992985800",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Materials Project",
+        "url": "https://en.wikipedia.org/wiki/Materials_Project",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "固体物理或材料物理基础",
+        "量子力学基础概念",
+        "Linux 命令行与 Python（pymatgen/ASE）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "小晶胞计算可在多核工作站或免费超算试用机时跑通；大规模体系与高通量筛选需 CPU 集群",
+      "topVenues": [
+        "npj Computational Materials",
+        "Physical Review B",
+        "Physical Review Materials",
+        "Computational Materials Science"
+      ]
+    }
+  },
+  "mse-12-1-2": {
+    "nodeId": "mse-12-1-2",
+    "title": "凝固组织演化",
+    "englishTitle": "Phase-Field Simulation of Solidification Microstructure",
+    "breadcrumb": [
+      "材料科学与工程",
+      "计算材料学",
+      "多尺度模拟"
+    ],
+    "analogy": "金属液冷却凝固时不会平平地结冰，而是像冬天窗户上的冰花一样长出精美的树枝状晶体（枝晶）。相场法不用费力追踪弯弯曲曲的固液边界，而是用一个从 0 渐变到 1 的“模糊场”，像放电影一样把枝晶怎么分叉、溶质怎么偏析完整演出来。",
+    "workflow": {
+      "input": "合金热力学与界面参数（过冷度、各向异性强度、溶质分配系数、扩散系数）及激光增材/铸造冷却条件",
+      "action": "耦合求解相场序参量与溶质/温度扩散偏微分方程（借助 Python、MOOSE 或 CUDA 加速代码），模拟单晶枝晶与柱状晶竞争生长",
+      "output": "枝晶二维/三维形貌演化动画、一次/二次枝晶臂间距定量预测及晶间溶质微观偏析分布图"
+    },
+    "researchStyle": [
+      {
+        "label": "偏微分方程数值求解与编程",
+        "percentage": 60
+      },
+      {
+        "label": "凝固热力学与相场理论",
+        "percentage": 25
+      },
+      {
+        "label": "增材制造/铸造实验对比",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Phase‐Field Methods in Materials Science and Engineering (2010)",
+        "url": "https://openalex.org/W629146100",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Phase-field model",
+        "url": "https://en.wikipedia.org/wiki/Phase-field_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "凝固原理或材料科学基础",
+        "偏微分方程与有限差分/有限元基础",
+        "Python / C++ / CUDA 编程基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维简化相场模型普通笔记本可运行；三维定量枝晶模拟通常需要单张或数张高端 GPU",
+      "topVenues": [
+        "Acta Materialia",
+        "Computational Materials Science",
+        "Modelling and Simulation in Materials Science and Engineering",
+        "Additive Manufacturing"
+      ]
+    }
+  },
+  "mse-12-2-1": {
+    "nodeId": "mse-12-2-1",
+    "title": "成分性能预测",
+    "englishTitle": "Composition-Property Prediction in Materials Informatics",
+    "breadcrumb": [
+      "材料科学与工程",
+      "计算材料学",
+      "材料信息学"
+    ],
+    "analogy": "以前猜一种新合金硬不硬、导不导电，靠老师傅几十年经验；材料信息学把元素周期表里的原子半径、电负性、价电子数翻译成“配方特征向量”，喂给随机森林或神经网络学习历史数据，让模型像经验丰富的老专家一样瞬间预估新配方的性能。",
+    "workflow": {
+      "input": "来自 Materials Project、文献或实验室的“化学成分-工艺-目标性能”清洗后数据集",
+      "action": "用 Matminer 构建 Magpie 等元素描述符，经特征选择后训练随机森林、XGBoost 或图神经网络，做分组交叉验证防数据泄漏并用 SHAP 解释",
+      "output": "留出测试集上的 MAE/R² 精度报告、关键主导物理特征排序，以及可用于快速初筛的可解释预测模型"
+    },
+    "researchStyle": [
+      {
+        "label": "机器学习建模与特征工程",
+        "percentage": 55
+      },
+      {
+        "label": "数据清洗与防泄漏验证",
+        "percentage": 25
+      },
+      {
+        "label": "材料物理可解释性分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Perspective: Materials informatics across the product lifecycle: Selection, manufacturing, and certification (2016)",
+        "url": "https://openalex.org/W2317309722",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Materials informatics",
+        "url": "https://en.wikipedia.org/wiki/Materials_informatics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 pandas / scikit-learn",
+        "基础机器学习与统计学",
+        "基础材料化学与元素周期律"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "表格类成分预测模型在普通笔记本电脑即可秒级训练，仅大规模晶体图神经网络需单张 GPU",
+      "topVenues": [
+        "npj Computational Materials",
+        "Acta Materialia",
+        "Digital Discovery",
+        "Chemistry of Materials"
+      ]
+    }
+  },
+  "mse-12-2-2": {
+    "nodeId": "mse-12-2-2",
+    "title": "候选材料筛选",
+    "englishTitle": "Active Learning & Bayesian Optimization for Materials Screening",
+    "breadcrumb": [
+      "材料科学与工程",
+      "计算材料学",
+      "材料信息学"
+    ],
+    "analogy": "在几百万种可能的新配方里做实验，就像蒙着眼睛在整座大山里找最高峰。贝叶斯优化每测一个点，不仅记住海拔有多高，还画出“哪里还没去过、可能藏着惊喜”的不确定度地图，专门挑最值得试的下一批配方，用极少实验次数逼近性能巅峰。",
+    "workflow": {
+      "input": "少量初始实验/DFT 样本数据、庞大的未探索候选材料空间，以及单次实验成本与多目标约束",
+      "action": "用高斯过程回归（GPR）拟合均值与不确定度，基于期望提升（EI）或 UCB 采集函数迭代推荐下一轮候选，并用模拟闭环验证加速比",
+      "output": "每轮推荐的 Top-K 候选配方清单（附预测值与置信区间）、帕累托前沿折衷曲线及相对随机搜索的寻优效率提升"
+    },
+    "researchStyle": [
+      {
+        "label": "贝叶斯优化与概率建模",
+        "percentage": 55
+      },
+      {
+        "label": "实验设计（DoE）与闭环评估",
+        "percentage": 25
+      },
+      {
+        "label": "材料领域约束与合成验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Accelerated design of high-performance Mg-Mn-based magnesium alloys based on novel bayesian optimization (2024)",
+        "url": "https://openalex.org/W4391070625",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：贝叶斯优化",
+        "url": "https://zh.wikipedia.org/wiki/%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%BC%98%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python（BoTorch/Ax 或 scikit-optimize）",
+        "概率统计（高斯过程与贝叶斯推断）",
+        "基础材料性能指标知识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "主动学习与贝叶斯优化算法本身在普通笔记本即可运行；若衔接真实湿实验则取决于课题组设备",
+      "topVenues": [
+        "npj Computational Materials",
+        "Nature Communications",
+        "Digital Discovery",
+        "Acta Materialia"
+      ]
+    }
+  }
+}

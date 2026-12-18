@@ -1,0 +1,2834 @@
+{
+  "chemeng-1-1-1": {
+    "nodeId": "chemeng-1-1-1",
+    "title": "汽液平衡拟合",
+    "englishTitle": "Vapor-Liquid Equilibrium (VLE) Data Regression",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工热力学",
+      "相平衡"
+    ],
+    "analogy": "把乙醇和水一起烧开，锅盖上的蒸汽里酒精浓度远高于锅里的液体，这就是蒸馏提纯的原理。汽液平衡拟合就像用数学公式（如 NRTL、UNIQUAC）把不同配比下“锅里和锅盖各含多少酒精”的规律精准记下来，供整座精馏塔设计查表。",
+    "workflow": {
+      "input": "来自 NIST/DECHEMA 数据库或平衡釜实测的二元/多元体系 T-x-y 或 P-x-y 汽液平衡实验数据",
+      "action": "先进行 Herington/van Ness 热力学一致性检验，再采用极大似然法拟合 NRTL、Wilson 或 UNIQUAC 二元交互参数",
+      "output": "最优活度系数模型参数集、汽相组成与泡点温度平均绝对偏差（AAD），以及共沸点位置预测图"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性参数回归与编程",
+        "percentage": 55
+      },
+      {
+        "label": "化工热力学与相平衡理论",
+        "percentage": 30
+      },
+      {
+        "label": "平衡釜实验或数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Local compositions in thermodynamic excess functions for liquid mixtures (1968)",
+        "url": "https://openalex.org/W2171250148",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Non-random two-liquid model",
+        "url": "https://en.wikipedia.org/wiki/Non-random_two-liquid_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工热力学（逸度与活度系数模型）",
+        "物理化学（拉乌尔定律与共沸）",
+        "Python/MATLAB 或 Aspen Properties"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯参数回归与热力学一致性检验在普通笔记本即可完成，仅实测新体系需汽液平衡釜",
+      "topVenues": [
+        "Fluid Phase Equilibria",
+        "Industrial & Engineering Chemistry Research",
+        "Journal of Chemical & Engineering Data",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-1-1-2": {
+    "nodeId": "chemeng-1-1-2",
+    "title": "液液分相预测",
+    "englishTitle": "Liquid-Liquid Equilibrium (LLE) Phase Splitting Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工热力学",
+      "相平衡"
+    ],
+    "analogy": "油和水倒进杯子晃匀后很快分成上下两层，往里再加一点“和事佬”丙酮，它们又可能互溶成清澈一层。液液分相预测就像在三元三角相图上画出“分手警戒线”和联结线，帮萃取工艺算准需要加多少溶剂才能把目标物质顺利拽到另一层。",
+    "workflow": {
+      "input": "三元或多元液体混合物的组成、温度与实测分层平衡数据，或分子官能团结构信息",
+      "action": "基于吉布斯自由能切平面距离（TPD）判据判定相稳定性，用 NRTL/UNIQUAC 或预测型 UNIFAC/COSMO-RS 计算双节线与联结线",
+      "output": "等温三元液液相图、溶质分配系数与选择性随组成的变化，以及上/下临界会溶温度（UCST/LCST）"
+    },
+    "researchStyle": [
+      {
+        "label": "相稳定性计算与模型预测",
+        "percentage": 55
+      },
+      {
+        "label": "热力学与分子间作用分析",
+        "percentage": 25
+      },
+      {
+        "label": "液液分层与气相色谱校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Liquid–liquid equilibrium for the ternary systems of water + acetic acid +ethyl acetate at T=298.2K (2015)",
+        "url": "https://openalex.org/W3133142159",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ternary plot",
+        "url": "https://en.wikipedia.org/wiki/Ternary_plot",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工热力学（液液平衡与过量吉布斯能）",
+        "多元微积分与最优化基础",
+        "Aspen Plus 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "模型计算普通电脑即可完成；实验校验通常只需恒温振荡箱与气相色谱仪（GC）",
+      "topVenues": [
+        "Fluid Phase Equilibria",
+        "Journal of Chemical & Engineering Data",
+        "Industrial & Engineering Chemistry Research",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-1-2-1": {
+    "nodeId": "chemeng-1-2-1",
+    "title": "气体压缩性估算",
+    "englishTitle": "Gas Compressibility Factor Estimation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工热力学",
+      "物性计算"
+    ],
+    "analogy": "高中学的理想气体方程假设气体分子没有体积也不互相吸引，但在几百个大气压的氢气罐或深海天然气管道里，分子挤成一团，理想气体算出来的储量会差一大截。引入压缩因子 Z 和状态方程，就是给高压气体算准“真实缩水/膨胀系数”。",
+    "workflow": {
+      "input": "纯气体或天然气/CO2 混合气体的临界参数（Tc、Pc）、偏心因子 ω、组分摩尔分数及温压工况",
+      "action": "选用 PR、SRK 等立方型状态方程或 GERG-2008 方程求解体积根与压缩因子 Z，并与 NIST 基准数据对比误差",
+      "output": "不同温压区间下的压缩因子 Z 与密度预测曲线、逸度系数，以及压缩机绝热功与储罐容积修正值"
+    },
+    "researchStyle": [
+      {
+        "label": "状态方程求解与算法对比",
+        "percentage": 55
+      },
+      {
+        "label": "热力学物性与混合规则分析",
+        "percentage": 30
+      },
+      {
+        "label": "高压基准数据误差核验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Equilibrium constants from a modified Redlich-Kwong equation of state (1972)",
+        "url": "https://openalex.org/W2094818470",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cubic equations of state",
+        "url": "https://en.wikipedia.org/wiki/Cubic_equations_of_state",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工热力学（状态方程与对应态原理）",
+        "物理化学（真实气体）",
+        "Python/MATLAB（或 CoolProp 库）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全可在个人笔记本上完成，借助开源 CoolProp 或 thermo 库可快速复现与对比",
+      "topVenues": [
+        "Fluid Phase Equilibria",
+        "Industrial & Engineering Chemistry Research",
+        "Journal of Chemical Thermodynamics",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-1-2-2": {
+    "nodeId": "chemeng-1-2-2",
+    "title": "混合焓预测",
+    "englishTitle": "Excess Enthalpy (Heat of Mixing) Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工热力学",
+      "物性计算"
+    ],
+    "analogy": "浓硫酸倒进水里会剧烈发烫，硝酸铵溶进水里却冰凉刺骨，这是因为新旧分子“牵手”拆键的能量不同。化工厂里几百吨物料一混合，如果没提前算准混合焓是吸热还是放热，反应釜可能突然超温冒顶或冻结堵塞。",
+    "workflow": {
+      "input": "二元/多元液体体系的等温量热实验数据（不同温度与摩尔分数下的过量焓 HE）及 VLE 参考数据",
+      "action": "采用 Redlich-Kister 多项式、改造型 UNIFAC-Dortmund 或基于 Gibbs-Helmholtz 关系的 NRTL 温变参数进行联合回归",
+      "output": "混合焓随组成与温度的预测曲线、各官能团贡献及同时兼顾相平衡与热效应的统一热力学参数"
+    },
+    "researchStyle": [
+      {
+        "label": "多目标热力学回归与建模",
+        "percentage": 50
+      },
+      {
+        "label": "分子间相互作用与氢键分析",
+        "percentage": 25
+      },
+      {
+        "label": "微量/等温量热实验验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Enthalpy change of solution",
+        "url": "https://en.wikipedia.org/wiki/Enthalpy_change_of_solution",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Enthalpy of mixing",
+        "url": "https://en.wikipedia.org/wiki/Enthalpy_of_mixing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工热力学（偏摩尔性质与 Gibbs-Helmholtz 方程）",
+        "物理化学（溶液热力学）",
+        "基础非线性回归"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "建模与预测普通电脑即可；若需实测则依赖等温滴定量热仪（ITC）或流动量热仪",
+      "topVenues": [
+        "Fluid Phase Equilibria",
+        "The Journal of Chemical Thermodynamics",
+        "Journal of Chemical & Engineering Data",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-2-1-1": {
+    "nodeId": "chemeng-2-1-1",
+    "title": "填充床压降",
+    "englishTitle": "Pressure Drop in Packed Beds",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "传递过程",
+      "动量传递"
+    ],
+    "analogy": "想象用吸管往装满细沙的瓶子里吹气，比往装满玻璃弹珠的瓶子里吹气费劲得多。固定床反应器里塞满了催化剂颗粒，流体穿过弯弯曲曲的缝隙需要克服黏性摩擦和惯性撞击——压降过大不仅费电费泵，还可能把底层催化剂压碎。",
+    "workflow": {
+      "input": "颗粒粒径与球形度、床层空隙率分布、床高直径比（D/dp），以及流体密度、黏度与表观流速",
+      "action": "对比 Ergun 方程及其近壁面效应修正模型，结合 DEM-CFD 颗粒尺度仿真或填充床压差实测数据评估层流/湍流过渡误差",
+      "output": "单位床高压降-表观流速曲线、摩擦因子-雷诺数关联式，以及降低压降的颗粒构型（球形/拉西环/三叶草）优选建议"
+    },
+    "researchStyle": [
+      {
+        "label": "压降关联式与 CFD/DEM 仿真",
+        "percentage": 50
+      },
+      {
+        "label": "流体力学与多孔介质理论",
+        "percentage": 25
+      },
+      {
+        "label": "填充床压差实验验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CFD-DEM Investigation on Pressure Drops of Heterogeneous Alternative-Layer Particle Beds for Low-Carbon Operating Blast Furnaces (2022)",
+        "url": "https://openalex.org/W4297888138",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ergun equation",
+        "url": "https://en.wikipedia.org/wiki/Ergun_equation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/流体力学（雷诺数与阻力）",
+        "传递过程原理",
+        "Python 或 Fluent/OpenFOAM 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一维 Ergun 模型与实验压差管极易开展；三维颗粒解析 CFD 需要多核工作站或服务器",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Powder Technology",
+        "Chemical Engineering Journal"
+      ]
+    }
+  },
+  "chemeng-2-1-2": {
+    "nodeId": "chemeng-2-1-2",
+    "title": "非牛顿流体输送",
+    "englishTitle": "Pipeline Transport of Non-Newtonian Fluids",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "传递过程",
+      "动量传递"
+    ],
+    "analogy": "抽水只要知道水的固定黏度就行，但牙膏、原油、泥浆和聚合物溶液却会“看人下菜碟”——推得越慢越像泥巴粘着不动，推得越快反而越稀溜。给这类流体选管道和泵，必须先摸清它的流变脾气，否则要么启动憋死要么浪费大量泵功。",
+    "workflow": {
+      "input": "非牛顿流体的流变曲线（剪切应力-剪切速率）、管径与管长、流量范围及弯头阀门局部阻力件",
+      "action": "用幂律、Bingham 或 Herschel-Bulkley 模型拟合流变参数，计算广义雷诺数（Metzner-Reed）并评估层流/湍流摩擦因子与沿程压降",
+      "output": "管道输送压降与泵功率预测曲线、临界过渡流速，以及管径优化与避免滞流死区的操作窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "流变建模与管流压降计算",
+        "percentage": 45
+      },
+      {
+        "label": "流变仪与环道输送实验",
+        "percentage": 35
+      },
+      {
+        "label": "非牛顿流体力学与 CFD",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Hysteresis and Bistability Bifurcation Induced by Combined Fluid Shear Thickening and Double-Diffusive Convection in Shallow Porous Enclosures Filled with Non-Newtonian Power-Law Fluids (2024)",
+        "url": "https://openalex.org/W4394895177",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power-law fluid",
+        "url": "https://en.wikipedia.org/wiki/Power-law_fluid",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（流体输送与机械能衡算）",
+        "流变学基础（剪切变稀与屈服应力）",
+        "基础编程与数据拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论计算与压降校核普通电脑即可；实验部分需要旋转流变仪或实验室小型循环管路",
+      "topVenues": [
+        "Journal of Non-Newtonian Fluid Mechanics",
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Chemical Engineering Research and Design"
+      ]
+    }
+  },
+  "chemeng-2-2-1": {
+    "nodeId": "chemeng-2-2-1",
+    "title": "液膜传质估算",
+    "englishTitle": "Liquid-Film Mass Transfer Coefficient Estimation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "传递过程",
+      "热质传递"
+    ],
+    "analogy": "把二氧化碳通进碱液吸收塔时，气体并不是瞬间钻进整缸水里，而是在气液交界处卡在两层极薄的静止“滞流膜”里慢慢挤过去。双膜理论就像把阻力拆成气膜和液膜两道关卡，算出哪道关卡最窄（液膜控制还是气膜控制），就能精准强化传质。",
+    "workflow": {
+      "input": "气液物系物性（溶解度亨利系数、扩散系数、黏度）、填料或鼓泡塔结构参数及气液表观流速",
+      "action": "对比双膜、渗透与表面更新理论，利用 Onda/Billet 等无量纲关联式或化学吸收法实验（如 CO2-NaOH）分离 kL 与比表面积 a",
+      "output": "液膜/气膜传质系数、气膜阻力占比、有效相界面积及强化吸收速率的操作参数（如液速或微通道尺寸）"
+    },
+    "researchStyle": [
+      {
+        "label": "无量纲关联式与传质建模",
+        "percentage": 45
+      },
+      {
+        "label": "吸收/解吸实验与浓度测定",
+        "percentage": 35
+      },
+      {
+        "label": "传递过程与界面物理分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The two film theory of gas absorption (1962)",
+        "url": "https://openalex.org/W1979596812",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mass transfer coefficient",
+        "url": "https://en.wikipedia.org/wiki/Mass_transfer_coefficient",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（传质与吸收）",
+        "传递过程原理（菲克扩散与双膜理论）",
+        "基础物理化学"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论估算普通电脑即可；标准化学吸收实验用实验室小型填料柱、流量计与滴定/pH 仪即可完成",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Chemical Engineering Journal"
+      ]
+    }
+  },
+  "chemeng-2-2-2": {
+    "nodeId": "chemeng-2-2-2",
+    "title": "蒸发过程耦合",
+    "englishTitle": "Coupled Heat and Mass Transfer in Evaporation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "传递过程",
+      "热质传递"
+    ],
+    "analogy": "夏天洗完澡吹风扇格外凉快，因为皮肤上的水蒸发变成水蒸气（传质）的同时，必须顺手偷走身体里的热量（传热）。蒸发过程耦合就是算清这两股流怎么互相拉扯——温度降下来会让蒸发变慢，直到在“湿球温度”达成微妙平衡。",
+    "workflow": {
+      "input": "液滴、降膜或湿润表面的初始温度、空气干湿球温度与风速、液体饱和蒸汽压及汽化潜热数据",
+      "action": "建立同步耦合的能量与组分守恒方程，应用 Chilton-Colburn 热质类比与 Lewis 数评估湿球温度、蒸发通量与界面温降",
+      "output": "液滴半径/液膜厚度与表面温度随时间的演化曲线、传热与传质系数耦合关系及冷却塔/喷雾干燥设计参考"
+    },
+    "researchStyle": [
+      {
+        "label": "耦合微分方程建模与仿真",
+        "percentage": 55
+      },
+      {
+        "label": "热质类比与传递理论",
+        "percentage": 25
+      },
+      {
+        "label": "液滴蒸发或降膜实验校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wet-bulb temperature",
+        "url": "https://en.wikipedia.org/wiki/Wet-bulb_temperature",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chilton and Colburn J-factor analogy",
+        "url": "https://en.wikipedia.org/wiki/Chilton_and_Colburn_J-factor_analogy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传递过程原理（对流传热与传质）",
+        "工程热力学/化工原理（湿空气与干燥）",
+        "常/偏微分方程数值求解"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数值建模在个人电脑即可完成；单液滴蒸发观测仅需高速/微距相机与温湿度可控腔室",
+      "topVenues": [
+        "International Journal of Heat and Mass Transfer",
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Drying Technology"
+      ]
+    }
+  },
+  "chemeng-3-1-1": {
+    "nodeId": "chemeng-3-1-1",
+    "title": "泵管匹配分析",
+    "englishTitle": "Pump-Pipeline System Matching Analysis",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工原理",
+      "流体机械"
+    ],
+    "analogy": "离心泵像一个力气随步速变化的挑夫，走得越快能扛的高度（扬程）越低；管路则像一条越跑风阻越大的上坡路。把两条曲线画在同一张图上，交点就是泵实际干活的“工作点”——配不好不仅费电，还可能引发汽蚀把叶轮啃得千疮百孔。",
+    "workflow": {
+      "input": "离心泵厂商特性曲线（H-Q、η-Q、NPSHr-Q）、管路高差、管长管径、局部阻力件及流体物性",
+      "action": "绘制管路特性曲线并与泵曲线联立求交点，对比节流阀调节与变频调速的能耗，同时校核有效汽蚀余量（NPSHa）与串并联切换",
+      "output": "实际运行流量/扬程/效率点、汽蚀安全裕度报告，以及变工况下采用变频调速的年度节电量评估"
+    },
+    "researchStyle": [
+      {
+        "label": "系统水力建模与曲线分析",
+        "percentage": 50
+      },
+      {
+        "label": "流体机械实验与压差测试",
+        "percentage": 25
+      },
+      {
+        "label": "节能优化与工程经济评估",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Centrifugal Pumps (2010)",
+        "url": "https://openalex.org/W4241977788",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Centrifugal pump",
+        "url": "https://en.wikipedia.org/wiki/Centrifugal_pump",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（柏努利方程与离心泵）",
+        "工程流体力学基础",
+        "Excel/Python 绘图与方程求解"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "计算与优化普通电脑即可完成；化工原理教学实验台通常自带离心泵特性测定装置",
+      "topVenues": [
+        "Chemical Engineering Research and Design",
+        "Energy",
+        "Journal of Fluids Engineering",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "chemeng-3-1-2": {
+    "nodeId": "chemeng-3-1-2",
+    "title": "搅拌均匀性",
+    "englishTitle": "Mixing Uniformity and Power Number in Stirred Tanks",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工原理",
+      "流体机械"
+    ],
+    "analogy": "泡咖啡时光顺着杯壁打转，中间的糖往往半天化不开，加根挡板或换个桨叶角度就能瞬间搅匀。化工厂几十立方米的搅拌釜也是同理：研究怎么用最省电的转速和桨型消除死区、缩短混合时间，既防局部过热又防副反应飙升。",
+    "workflow": {
+      "input": "搅拌釜几何尺寸（釜径、液高、挡板）、桨叶类型（Rushton/斜叶桨/锚式）、转速及流体黏度密度",
+      "action": "通过电导率示踪脉冲或 PLIF 测 95% 混合时间，结合功率准数 Np-Re 曲线与多参考系（MRF）CFD 模拟排查速度死区",
+      "output": "混合时间与单位体积功耗对比图、釜内三维流场与死区占比，以及从烧杯放大到工业釜的等功耗/等叶尖速度准则"
+    },
+    "researchStyle": [
+      {
+        "label": "CFD 流场仿真与示踪建模",
+        "percentage": 50
+      },
+      {
+        "label": "电导示踪与扭矩实验",
+        "percentage": 30
+      },
+      {
+        "label": "放大准则与无量纲分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mixing (process engineering)",
+        "url": "https://en.wikipedia.org/wiki/Mixing_(process_engineering)",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Power number",
+        "url": "https://en.wikipedia.org/wiki/Power_number",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（机械搅拌与无量纲数）",
+        "流体力学基础",
+        "Fluent/OpenFOAM 或 Python 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "桌面透明搅拌槽加电导率探头即可做经典实验；瞬态 CFD 混合模拟需多核工作站",
+      "topVenues": [
+        "Chemical Engineering Research and Design",
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-3-2-1": {
+    "nodeId": "chemeng-3-2-1",
+    "title": "换热面积核算",
+    "englishTitle": "Heat Exchanger Area Rating and Sizing",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工原理",
+      "换热设备"
+    ],
+    "analogy": "换热器就像热量界的“以物易物市场”，让滚烫的物料在不混在一起的前提下把热量传给冰凉的物料。面积买小了冷却不够、影响下游反应；买大了既多花钢材钱又占厂房面积。核算换热面积就是算准既够用又留有合理余量的“交易摊位大小”。",
+    "workflow": {
+      "input": "冷热两股流体的进出口温度、流量、物性参数、允许压降、选定壳管/板式换热器几何尺寸及污垢热阻",
+      "action": "计算对数平均温差（LMTD）及多管程温差修正系数 FT（或 ε-NTU 法），估算管程/壳程对流传热系数（Bell-Delaware 法）并迭代校核压降",
+      "output": "总传热系数 U、所需最小面积与实际裕度百分比、双侧压降核算表及折流板间距/管程数调整建议"
+    },
+    "researchStyle": [
+      {
+        "label": "传热计算与设备校核建模",
+        "percentage": 55
+      },
+      {
+        "label": "工程软件（HTRI/EDR）与编程",
+        "percentage": 25
+      },
+      {
+        "label": "传热实验与压降测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Numerical and Experimental Analysis of Shell and Tube Heat Exchanger with Round and Hexagonal Tubes (2023)",
+        "url": "https://openalex.org/W4315701761",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Logarithmic mean temperature difference",
+        "url": "https://en.wikipedia.org/wiki/Logarithmic_mean_temperature_difference",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/传热学（对流传热与 LMTD）",
+        "基础流体力学（管壳程压降）",
+        "Python/Excel 迭代计算"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全可在普通电脑上完成，化工原理实验室的套管/列管换热器可用于入门实测校验",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Heat Transfer Engineering",
+        "International Journal of Heat and Mass Transfer",
+        "Chemical Engineering Research and Design"
+      ]
+    }
+  },
+  "chemeng-3-2-2": {
+    "nodeId": "chemeng-3-2-2",
+    "title": "结垢性能衰减",
+    "englishTitle": "Fouling-Induced Performance Degradation in Heat Exchangers",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "化工原理",
+      "换热设备"
+    ],
+    "analogy": "家里的热水壶用久了内壁会结一层厚厚的水垢，烧开水越来越慢、越来越费电。炼油厂和化工厂的换热器同样会被焦炭、盐类或微生物“穿棉袄”，同时管子变窄导致泵压飙升——追踪结垢衰减曲线，就能算准到底什么时候停机清洗最省钱。",
+    "workflow": {
+      "input": "换热器长期运行的进出口温度、流量与压降历史时序监测数据，以及清洗成本与燃料/停机损失参数",
+      "action": "反算总传热系数衰减与瞬时污垢热阻 Rf(t)，用 Kern-Seaton 渐近模型或 Ebert-Panchal 阈值模型拟合沉积-剥蚀平衡并优化清洗周期",
+      "output": "污垢热阻随运行天数的增长曲线、额外燃料与泵送能耗损失，以及总费用最低的最优清洗调度时间表"
+    },
+    "researchStyle": [
+      {
+        "label": "时序监测数据反演与建模",
+        "percentage": 50
+      },
+      {
+        "label": "结垢机理与传热分析",
+        "percentage": 25
+      },
+      {
+        "label": "清洗周期优化与经济分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improving heat exchanger fouling detection for phosphoric acid concentration units: A hybrid inverse approach integrating genetic algorithms and the Levenberg-Marquardt technique (2025)",
+        "url": "https://openalex.org/W4411589970",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fouling",
+        "url": "https://en.wikipedia.org/wiki/Fouling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学/化工原理（热阻串联与换热器）",
+        "基础时序数据处理与非线性回归",
+        "Python/MATLAB 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于工厂运行数据或公开基准数据集的建模只需普通电脑；机理实验需专门高温结垢回路",
+      "topVenues": [
+        "Applied Thermal Engineering",
+        "Heat Transfer Engineering",
+        "Chemical Engineering Research and Design",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-4-1-1": {
+    "nodeId": "chemeng-4-1-1",
+    "title": "反应级数辨识",
+    "englishTitle": "Reaction Order Identification and Kinetics Fitting",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "反应工程",
+      "反应动力学"
+    ],
+    "analogy": "把原料浓度翻倍，反应速度会翻倍、翻四倍还是纹丝不动？这个“敏感度指数”就是反应级数。就像通过汽车每隔一秒的里程表读数反推它的加速度公式，辨识反应级数就是从浓度随时间下降的曲线里，挖出决定反应快慢的真正速率方程。",
+    "workflow": {
+      "input": "不同初始浓度与温度下间歇反应器采样的浓度-时间（c-t）曲线（或在线红外/色谱监测数据）",
+      "action": "分别用积分法、微分法与常微分方程（ODE）数值非线性最小二乘拟合，结合残差图、AIC/BIC 与 Arrhenius 回归检验模型合理性",
+      "output": "反应级数、指前因子与表观活化能的极大似然估计及 95% 置信区间，和不同候选机理的统计优选结论"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性回归与 ODE 参数估计",
+        "percentage": 50
+      },
+      {
+        "label": "间歇反应实验与色谱/光谱分析",
+        "percentage": 30
+      },
+      {
+        "label": "化学动力学与统计诊断",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Kinetic Study of Living Ring-Opening Metathesis Polymerization with Third-Generation Grubbs Catalysts (2017)",
+        "url": "https://openalex.org/W2759296203",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rate equation",
+        "url": "https://en.wikipedia.org/wiki/Rate_equation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学/化学反应工程（反应动力学）",
+        "常微分方程与非线性最小二乘",
+        "Python（scipy.integrate/optimize）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "数据拟合与模型辨识普通电脑即可；若自行采集数据需恒温反应釜与紫外/GC/HPLC 检测",
+      "topVenues": [
+        "Chemical Engineering Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Chemical Engineering Science",
+        "Reaction Chemistry & Engineering"
+      ]
+    }
+  },
+  "chemeng-4-1-2": {
+    "nodeId": "chemeng-4-1-2",
+    "title": "并联反应选择性",
+    "englishTitle": "Selectivity Optimization in Parallel Reactions",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "反应工程",
+      "反应动力学"
+    ],
+    "analogy": "同样的面粉既能做成香喷喷的面包（目标产物），也可能一不小心烤成黑炭（副产物）。当两条反应路径抢同一份原料时，如果目标反应更爱高浓度和低温，就该选平推流反应器且低温慢反应——研究选择性就是“偏心”地把流量往好路径引。",
+    "workflow": {
+      "input": "主副并联/串联反应的速率方程参数（级数、活化能）、原料进料浓度、允许转化率与产品/分离价格",
+      "action": "计算瞬时与总选择性、收率随转化率的演化，对比全混釜（CSTR）、平推流（PFR）、半间歇加料及最优温度序列策略",
+      "output": "不同反应器型式与加料方式下的选择性-转化率曲线、最优温度与浓度分布，以及最高目标产物收率方案"
+    },
+    "researchStyle": [
+      {
+        "label": "反应网络建模与动态优化",
+        "percentage": 55
+      },
+      {
+        "label": "化学反应工程理论分析",
+        "percentage": 25
+      },
+      {
+        "label": "反应器选型与实验对比",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chemoselectivity",
+        "url": "https://en.wikipedia.org/wiki/Chemoselectivity",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Yield (chemistry)",
+        "url": "https://en.wikipedia.org/wiki/Yield_(chemistry)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化学反应工程（复杂反应与选择性）",
+        "微积分与最优化基础",
+        "Python/MATLAB ODE 求解"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论建模与加料策略优化在个人电脑即可完成，非常适合本科生科研训练",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Organic Process Research & Development"
+      ]
+    }
+  },
+  "chemeng-4-2-1": {
+    "nodeId": "chemeng-4-2-1",
+    "title": "返混程度评估",
+    "englishTitle": "Backmixing Assessment via Residence Time Distribution",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "反应工程",
+      "反应器模型"
+    ],
+    "analogy": "理想排队过安检时“先来先走”，但真实反应器里总有些“偷跑”的分子刚进来就从出口溜了（短路），也有些分子躲在角落里转半天不出去（死区）。往入口打一针染料（示踪剂）并在出口记录颜色消退曲线，就能像体检一样算出反应器到底有多“混”。",
+    "workflow": {
+      "input": "脉冲或阶跃注入惰性示踪剂（如氯化钠、荧光染料）后在反应器出口测得的浓度-时间响应曲线",
+      "action": "归一化得到停留时间分布密度函数 E(t) 与累积函数 F(t)，计算均值与方差，并拟合多釜串联模型（N）与轴向扩散模型（Pe 数）",
+      "output": "等效串联釜数 N、佩克莱准数 Pe、死区/沟流诊断指标，以及返混对目标反应转化率损失的定量评估"
+    },
+    "researchStyle": [
+      {
+        "label": "示踪实验与信号采集",
+        "percentage": 40
+      },
+      {
+        "label": "RTD 分布统计与模型拟合",
+        "percentage": 40
+      },
+      {
+        "label": "反应器非理想流动诊断",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Liquid-phase RTD studies in a flotation column: an analysis between tanks-in-series and axial dispersion models (2021)",
+        "url": "https://openalex.org/W3124529715",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Residence time",
+        "url": "https://en.wikipedia.org/wiki/Residence_time",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化学反应工程（停留时间分布 RTD）",
+        "概率统计（分布函数、均值与方差）",
+        "Python/Excel 数值积分"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "电导率/紫外在线探头配合泵和玻璃管/槽即可完成经典实验，教学实验室非常普及",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "Chemical Engineering Journal",
+        "AIChE Journal",
+        "Reaction Chemistry & Engineering"
+      ]
+    }
+  },
+  "chemeng-4-2-2": {
+    "nodeId": "chemeng-4-2-2",
+    "title": "理想反应器比较",
+    "englishTitle": "Performance Comparison of Ideal Reactors",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "反应工程",
+      "反应器模型"
+    ],
+    "analogy": "做同样一锅菜，是分批下锅炒（间歇釜 BR）、用一个大锅边倒生菜边盛熟菜（全混釜 CSTR），还是像传送带烤炉一样一路烤熟（平推流 PFR）？对于正级数反应，PFR 像精准流水线体积最省；但对于自催化发酵，CSTR 留着“老面引子”反而更快。",
+    "workflow": {
+      "input": "目标反应速率式（正级数、负级数或自催化/米氏动力学）、处理量、目标转化率及反应热效应",
+      "action": "基于物料与能量衡算绘制 Levenspiel 图（FA0/-rA vs X），对比 BR、PFR、单釜及多釜串联 CSTR 所需的反应器总容积与热稳定性",
+      "output": "各型式及组合（如 CSTR+PFR 串联）的容积效率对比图、辅助时间影响及针对给定动力学的最优组合方案"
+    },
+    "researchStyle": [
+      {
+        "label": "物料能量衡算与数值仿真",
+        "percentage": 60
+      },
+      {
+        "label": "反应工程设计与 Levenspiel 分析",
+        "percentage": 25
+      },
+      {
+        "label": "多目标选型与成本评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Continuous stirred-tank reactor",
+        "url": "https://en.wikipedia.org/wiki/Continuous_stirred-tank_reactor",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Plug flow reactor model",
+        "url": "https://en.wikipedia.org/wiki/Plug_flow_reactor_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化学反应工程（理想反应器设计方程）",
+        "基础微积分与数值积分",
+        "Python 或 Aspen Plus 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全可在个人笔记本上通过 Python 或流程模拟软件完成，是反应工程核心入门课题",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Education for Chemical Engineers"
+      ]
+    }
+  },
+  "chemeng-5-1-1": {
+    "nodeId": "chemeng-5-1-1",
+    "title": "吸附模型比较",
+    "englishTitle": "Comparison of Adsorption Isotherm Models",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "催化工程",
+      "表面反应"
+    ],
+    "analogy": "固体催化剂表面像一排排电影院座位，反应物分子先“抢座”才能牵手反应。朗缪尔模型假设所有座位一样舒服、一人一座；弗伦德利希模型假设有的靠前有的靠后；BET 则允许观众叠罗汉坐多层。对比不同模型，就是弄清分子到底怎么落座。",
+    "workflow": {
+      "input": "多温度下固体催化剂或吸附剂的平衡吸附量-压力/浓度（q-P/C）等温实验数据",
+      "action": "采用非线性回归（而非有偏线性化）拟合 Langmuir、Freundlich、Sips、Temkin 与 BET 模型，用 R²、RMSE、AIC 与残差正态性比较",
+      "output": "最优等温模型、最大单层吸附容量 qm、平衡常数与等量吸附热 ΔH（Clausius-Clapeyron），及表面非均质性推断"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性统计拟合与模型选择",
+        "percentage": 45
+      },
+      {
+        "label": "气体/液相吸附等温实验",
+        "percentage": 35
+      },
+      {
+        "label": "表面热力学与物理化学分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "THE ADSORPTION OF GASES ON PLANE SURFACES OF GLASS, MICA AND PLATINUM. (1918)",
+        "url": "https://zenodo.org/records/1429050",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Langmuir adsorption model",
+        "url": "https://en.wikipedia.org/wiki/Langmuir_adsorption_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学（表面吸附与等温式）",
+        "催化原理基础",
+        "Python/Origin 非线性回归"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "拟合分析普通电脑即可；液相批量吸附用摇床+紫外即可，气体高压吸附需物理吸附仪（ASAP）",
+      "topVenues": [
+        "Adsorption",
+        "Langmuir",
+        "Chemical Engineering Journal",
+        "Applied Catalysis B: Environmental"
+      ]
+    }
+  },
+  "chemeng-5-1-2": {
+    "nodeId": "chemeng-5-1-2",
+    "title": "表观动力学拟合",
+    "englishTitle": "Apparent Catalytic Kinetics Fitting (LHHW)",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "催化工程",
+      "表面反应"
+    ],
+    "analogy": "多相催化反应像一家餐馆：进门点菜（吸附）、后厨炒菜（表面反应）、结账离开（脱附）。往往只有一个最慢的环节拖累全店翻台率（速控步），有时副产物还占着茅坑不拉屎（竞争吸附抑制）。用 LHHW 模型拟合数据，就是找出谁是真正的瓶颈。",
+    "workflow": {
+      "input": "已排除内外扩散影响的固定床微分/积分反应器本征动力学数据（多温度、多进料分压组合）",
+      "action": "基于不同速控步假设推导 LHHW 或 Eley-Rideal 速率方程，用重参数化非线性回归拟合并用 Boudart-Mears-Vannice 准则剔除不合热力学的参数",
+      "output": "通过热力学一致性与残差检验的最佳速率方程、活化能与吸附焓估值，以及用于工业反应器仿真的动力学子程序"
+    },
+    "researchStyle": [
+      {
+        "label": "LHHW 机理建模与残差诊断",
+        "percentage": 50
+      },
+      {
+        "label": "固定床无扩散动力学实验",
+        "percentage": 30
+      },
+      {
+        "label": "多相催化理论与统计校验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Investigation of competitive COS and HCN hydrolysis reactions upon an industrial catalyst: Langmuir-Hinshelwood kinetics modeling (2016)",
+        "url": "https://openalex.org/W2560471850",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reactions on surfaces",
+        "url": "https://en.wikipedia.org/wiki/Reactions_on_surfaces",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化学反应工程（气固相催化动力学）",
+        "工业催化基础",
+        "Python/MATLAB 非线性优化与 ODE"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "建模普通电脑即可；本征动力学实验需微反固定床装置配合质量流量计与在线 GC",
+      "topVenues": [
+        "ACS Catalysis",
+        "Journal of Catalysis",
+        "AIChE Journal",
+        "Chemical Engineering Journal"
+      ]
+    }
+  },
+  "chemeng-5-2-1": {
+    "nodeId": "chemeng-5-2-1",
+    "title": "内扩散影响",
+    "englishTitle": "Internal Diffusion Limitations in Porous Catalysts",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "催化工程",
+      "多孔催化"
+    ],
+    "analogy": "多孔催化剂颗粒内部像一座曲折的蚁穴，表面和深处都涂满了昂贵的贵金属活性位。如果反应跑得飞快、分子却钻得太慢，原料刚进洞口就被消耗光了，洞穴深处的贵金属全在“躺平摸鱼”。蒂勒模数和有效因子就是用来算这批贵金属究竟发挥了几成功力。",
+    "workflow": {
+      "input": "催化剂颗粒半径与孔隙率/曲折因子、有效扩散系数、本征反应速率常数，或不同粒径筛分下的实测表观速率",
+      "action": "计算蒂勒模数（Thiele modulus）与 Weisz-Prater 判据，求解球形/柱形颗粒内的反应-扩散微分方程并绘制有效因子 η 曲线",
+      "output": "颗粒内部无量纲浓度剖面、有效因子 η、消除内扩散所需的临界粒径上限，以及蛋壳型催化剂的节材收益"
+    },
+    "researchStyle": [
+      {
+        "label": "反应-扩散方程建模与求解",
+        "percentage": 55
+      },
+      {
+        "label": "催化反应工程与多孔传质",
+        "percentage": 25
+      },
+      {
+        "label": "变粒径微反实验验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Effectiveness Factors and Conversion in a Biocatalytic Membrane Reactor (2016)",
+        "url": "https://openalex.org/W2336413321",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thiele modulus",
+        "url": "https://en.wikipedia.org/wiki/Thiele_modulus",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化学反应工程（气固催化内扩散）",
+        "常微分方程边值问题",
+        "Python/MATLAB 数值计算"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论计算与 Weisz-Prater 校核普通电脑即可；变粒径实验需筛分模具与固定床微反装置",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "Journal of Catalysis",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-5-2-2": {
+    "nodeId": "chemeng-5-2-2",
+    "title": "失活趋势预测",
+    "englishTitle": "Catalyst Deactivation Trend Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "催化工程",
+      "多孔催化"
+    ],
+    "analogy": "催化剂就像马拉松选手，跑久了难免因为积炭（堵住毛孔）、中毒（硫磷占住活性位）或烧结（金属纳米颗粒抱团变大）而体力下滑。盯着转化率随运行天数的衰减曲线，提前预测它还能扛多久，就能决定是温和升温补偿还是提前安排停车再生。",
+    "workflow": {
+      "input": "催化装置长周期运行的转化率、选择性、床层温度与压降时间序列，及新鲜/失活样品的表征（TGA/BET/TEM）",
+      "action": "拟合广义幂律失活方程（GPLE）或积炭-烧结耦合动力学，对比时序统计/机器学习外推并量化温度-失活速率耦合",
+      "output": "催化剂剩余有效寿命预测、失活级数与主导失活机制归因，以及维持恒定产量的最优升温补偿轨迹（SOR 到 EOR）"
+    },
+    "researchStyle": [
+      {
+        "label": "衰减动力学与时序外推建模",
+        "percentage": 45
+      },
+      {
+        "label": "失活样品表征与归因分析",
+        "percentage": 30
+      },
+      {
+        "label": "长周期评价实验与再生设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mechanisms of catalyst deactivation (2001)",
+        "url": "https://openalex.org/W1970648125",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Catalyst poisoning",
+        "url": "https://en.wikipedia.org/wiki/Catalyst_poisoning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工业催化（催化剂失活与再生）",
+        "化学反应工程基础",
+        "Python 时序分析与非线性回归"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "基于运行数据的建模仅需电脑；长周期失活测试需多日/数周稳定微反装置及 TGA/BET 表征",
+      "topVenues": [
+        "Applied Catalysis A: General",
+        "ACS Catalysis",
+        "Journal of Catalysis",
+        "Chemical Engineering Journal"
+      ]
+    }
+  },
+  "chemeng-6-1-1": {
+    "nodeId": "chemeng-6-1-1",
+    "title": "精馏能耗权衡",
+    "englishTitle": "Distillation Energy-Stage Trade-off Analysis",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "分离工程",
+      "精馏与吸收"
+    ],
+    "analogy": "精馏塔把混合液一层层烧开又冷凝来提纯，塔板造得越多（初期买设备越贵），需要倒回去重蒸的比例（回流比）就越小、每天烧的蒸汽费越省；反之塔越矮越费蒸汽。化工设计师的绝活，就是在“买塔的一次性花销”和“十年蒸汽电费”之间找到总价最低的甜蜜点。",
+    "workflow": {
+      "input": "进料组成/流量/热状态、塔顶与塔底纯度指标、选定热力学方法（如 NRTL/SRK）及设备与蒸汽/冷却水单价",
+      "action": "先用 Fenske-Underwood-Gilliland 简捷法确定最小级数与最小回流比，再在 Aspen Plus RadFrac 中做严格模拟与灵敏度分析",
+      "output": "Gilliland 曲线（N vs R）、最佳进料板位置、再沸器/冷凝器热负荷随回流比变化图及总年化费用（TAC）最优解"
+    },
+    "researchStyle": [
+      {
+        "label": "流程模拟与灵敏度优化",
+        "percentage": 55
+      },
+      {
+        "label": "分离工程与热力学理论",
+        "percentage": 25
+      },
+      {
+        "label": "技术经济（TAC）评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Graphical Design of Fractionating Columns (1925)",
+        "url": "https://openalex.org/W2038015605",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：McCabe–Thiele method",
+        "url": "https://en.wikipedia.org/wiki/McCabe%E2%80%93Thiele_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/分离工程（精馏与 McCabe-Thiele）",
+        "化工热力学基础",
+        "Aspen Plus / DWSIM 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源流程模拟软件 DWSIM 或高校授权 Aspen Plus 在普通笔记本即可流畅运行",
+      "topVenues": [
+        "Separation and Purification Technology",
+        "Industrial & Engineering Chemistry Research",
+        "Computers & Chemical Engineering",
+        "Energy"
+      ]
+    }
+  },
+  "chemeng-6-1-2": {
+    "nodeId": "chemeng-6-1-2",
+    "title": "吸收塔性能",
+    "englishTitle": "Gas Absorption Column Performance Evaluation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "分离工程",
+      "精馏与吸收"
+    ],
+    "analogy": "吸收塔就像一座逆向冲澡的淋浴间：废气从底下往上冒，吸收液从头顶顺着填料往下淋，把废气里的有害气体（如 CO2、SO2、氨气）洗进水里。洗液开太小洗不干净，开太大又会“液泛”把水憋得溢出来——算准塔高和液气比，才能洗得干净又省水省风。",
+    "workflow": {
+      "input": "废气流量与溶质进出浓度、吸收剂物性与相平衡线、填料规格（比表面积、填料因子）及操作温压",
+      "action": "计算最小液气比（L/V）min、气相总传质单元数 NOG 与高度 HOG，用 Eckert 关联图校核液泛气速并评估速率基（Rate-based）模型偏差",
+      "output": "所需填料层高度与塔径、泛点率、压降曲线，以及吸收剂温度/浓度变化对脱除率的灵敏度图谱"
+    },
+    "researchStyle": [
+      {
+        "label": "传质单元与水力学计算",
+        "percentage": 50
+      },
+      {
+        "label": "速率基流程模拟与校验",
+        "percentage": 30
+      },
+      {
+        "label": "填料塔吸收实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Absorption (chemistry)",
+        "url": "https://en.wikipedia.org/wiki/Absorption_(chemistry)",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Packed bed",
+        "url": "https://en.wikipedia.org/wiki/Packed_bed",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/分离工程（气体吸收与填料塔）",
+        "气液传质与相平衡基础",
+        "DWSIM/Aspen 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "计算与模拟普通电脑即可；实验验证可用化工原理实验室常见玻璃填料吸收塔",
+      "topVenues": [
+        "Separation and Purification Technology",
+        "International Journal of Greenhouse Gas Control",
+        "Chemical Engineering Research and Design",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-6-2-1": {
+    "nodeId": "chemeng-6-2-1",
+    "title": "萃取级数估算",
+    "englishTitle": "Liquid-Liquid Extraction Stage Estimation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "分离工程",
+      "萃取与吸附"
+    ],
+    "analogy": "就像洗掉衣服上的油渍，单靠清水搓不掉，得换一种专门爱溶解油污的干洗剂。多级逆流萃取让最脏的原料液先遇到用过几遍的萃取剂，快洗净的原料液最后遇到全新萃取剂，像接力洗衣服一样既省溶剂又把目标物捞得干干净净。",
+    "workflow": {
+      "input": "待分离原料液组成、萃取剂选择（分配系数与选择性）、目标萃余相残余浓度及三元液液相图数据",
+      "action": "针对部分互溶体系在三角相图上用操作点法逐级求解（完全不互溶则用 Kremser 方程），对比错流与多级逆流的溶剂比差异",
+      "output": "不同溶剂比（S/F）下的理论萃取级数、萃取率与最小溶剂比，以及萃取剂回收能耗的综合权衡"
+    },
+    "researchStyle": [
+      {
+        "label": "多级相平衡计算与编程",
+        "percentage": 55
+      },
+      {
+        "label": "溶剂筛选与热力学分析",
+        "percentage": 25
+      },
+      {
+        "label": "分液漏斗/离心萃取实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Extraction, Liquid‐Liquid (2007)",
+        "url": "https://openalex.org/W1825610237",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Liquid–liquid extraction",
+        "url": "https://en.wikipedia.org/wiki/Liquid%E2%80%93liquid_extraction",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/分离工程（液液萃取）",
+        "化工热力学（三元液液相图）",
+        "Python/Aspen Plus 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "级数估算与图解法在普通电脑即可完成；实验校验只需分液漏斗、恒温摇床与常规浓度分析",
+      "topVenues": [
+        "Separation and Purification Technology",
+        "Hydrometallurgy",
+        "Industrial & Engineering Chemistry Research",
+        "Solvent Extraction and Ion Exchange"
+      ]
+    }
+  },
+  "chemeng-6-2-2": {
+    "nodeId": "chemeng-6-2-2",
+    "title": "吸附床利用率",
+    "englishTitle": "Fixed-Bed Adsorption Utilization and Breakthrough",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "分离工程",
+      "萃取与吸附"
+    ],
+    "analogy": "家用净水器滤芯吸满杂质时，出口的水会突然变脏——这就是“穿透点”。但此时滤芯最底端其实还有一小段没完全吸满（传质区 MTZ）。传质区越短越陡峭，滤芯在报废前被吃干抹净的比例（床层利用率）就越高，换芯成本也就越低。",
+    "workflow": {
+      "input": "不同床高、空床流速与进料浓度下固定床吸附柱出口浓度随时间变化的穿透曲线（C/C0 vs t）",
+      "action": "通过积分计算穿透时间与饱和时间、传质区长度（LMTZ）与未利用床层长度（LUB），并用 Thomas、Yoon-Nelson 或 LDF 模型拟合",
+      "output": "动态吸附容量、床层利用率百分比、BDST 放大直线，以及变温/变压再生切换周期的优化建议"
+    },
+    "researchStyle": [
+      {
+        "label": "穿透曲线模型拟合与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "固定床动态吸附实验",
+        "percentage": 30
+      },
+      {
+        "label": "吸附传质与放大分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fixed bed adsorption of chromium and the Weibull function (2021)",
+        "url": "https://zenodo.org/record/5215299",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Breakthrough curve",
+        "url": "https://en.wikipedia.org/wiki/Breakthrough_curve",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分离工程（固定床吸附与穿透曲线）",
+        "传质与吸附等温线基础",
+        "Python/MATLAB 数值积分与拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数据分析普通电脑即可；固定床穿透实验用玻璃/不锈钢吸附柱配合在线紫外或气体传感器即可",
+      "topVenues": [
+        "Chemical Engineering Journal",
+        "Separation and Purification Technology",
+        "Adsorption",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-7-1-1": {
+    "nodeId": "chemeng-7-1-1",
+    "title": "膜通量衰减",
+    "englishTitle": "Membrane Flux Decline and Fouling Modeling",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "膜与结晶技术",
+      "膜过程"
+    ],
+    "analogy": "拿滤纸过滤现磨咖啡，刚开始滴得飞快，慢慢越滴越慢：先是咖啡粉在滤纸表面越堆越浓（浓差极化），接着细颗粒堵死小孔、最后糊成一层厚滤饼。用串联阻力模型拆解这几层“绊脚石”，就能决定该加大错流冲刷还是该化学反洗。",
+    "workflow": {
+      "input": "恒压过滤下的膜渗透通量-时间（J-t）曲线、纯水通量恢复率、跨膜压差与错流流速等实验数据",
+      "action": "运用阻力串联模型分离膜固有阻力、浓差极化与可逆/不可逆污染阻力，并用 Hermia 四大阻塞定律识别主导污染机制",
+      "output": "各阻力分量占比、临界通量与污染机制转换时刻，以及优化曝气冲刷、反洗频率与膜表面亲水改性的依据"
+    },
+    "researchStyle": [
+      {
+        "label": "错流/死端膜过滤实验",
+        "percentage": 45
+      },
+      {
+        "label": "阻塞定律与阻力模型拟合",
+        "percentage": 35
+      },
+      {
+        "label": "膜面污染层表征（SEM/FTIR）",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Potential Pitfalls in Membrane Fouling Evaluation: Merits of Data Representation as Resistance Instead of Flux Decline in Membrane Filtration (2021)",
+        "url": "https://openalex.org/W3173887672",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Concentration polarization",
+        "url": "https://en.wikipedia.org/wiki/Concentration_polarization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/分离工程（膜分离与过滤）",
+        "流体力学与传质基础",
+        "基础非线性回归"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "小型死端搅拌超滤杯或平板错流装置配电子天平与压力表即可搭建，非常适合本科生入门",
+      "topVenues": [
+        "Journal of Membrane Science",
+        "Desalination",
+        "Separation and Purification Technology",
+        "Water Research"
+      ]
+    }
+  },
+  "chemeng-7-1-2": {
+    "nodeId": "chemeng-7-1-2",
+    "title": "混合气分离评价",
+    "englishTitle": "Mixed-Gas Membrane Separation Evaluation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "膜与结晶技术",
+      "膜过程"
+    ],
+    "analogy": "把 CO2 和 CH4 混在一起送进高分子分离膜，就像让两种不同身材的游客过安检门。纯气体分别测出来往往“又快又准”，可一混在一起，大块头或强吸附的 CO2 会把门框撑松（塑化）或抢占通道（竞争吸附），导致真实分离效果大打折扣。",
+    "workflow": {
+      "input": "单组分与多组分混合气（如 CO2/N2、CO2/CH4）在不同压差、湿度与截留率下的渗透通量与 GC 组成数据",
+      "action": "计算真实渗透系数与混合气分离因子，用双模式吸附与逸度修正解析塑化与竞争吸附效应，并在 Robeson 上限图上对标",
+      "output": "渗透率-选择性 Robeson 对比图、理想与真实选择性偏差归因，以及高压抗塑化交联或混合基质膜改性评估"
+    },
+    "researchStyle": [
+      {
+        "label": "气体渗透测试与 GC 分析",
+        "percentage": 50
+      },
+      {
+        "label": "溶解-扩散与竞争吸附建模",
+        "percentage": 30
+      },
+      {
+        "label": "膜材料微孔结构表征",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Correlation of separation factor versus permeability for polymeric membranes (1991)",
+        "url": "https://openalex.org/W2122840059",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Membrane gas separation",
+        "url": "https://en.wikipedia.org/wiki/Membrane_gas_separation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分离工程（气体膜分离）",
+        "化工热力学（逸度与分压）",
+        "高分子物理或多孔材料基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需要定容变压或定压吹扫气膜渗透测试台及气相色谱仪（GC）",
+      "topVenues": [
+        "Journal of Membrane Science",
+        "Nature Materials",
+        "Macromolecules",
+        "ACS Applied Materials & Interfaces"
+      ]
+    }
+  },
+  "chemeng-7-2-1": {
+    "nodeId": "chemeng-7-2-1",
+    "title": "晶体粒度预测",
+    "englishTitle": "Crystal Size Distribution (CSD) Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "膜与结晶技术",
+      "结晶工程"
+    ],
+    "analogy": "煮糖水降温结冰糖，如果一下子冰镇，锅里会瞬间冒出密密麻麻的细糖砂（爆发成核）；如果慢慢降温并放几颗晶种，糖分子就会老老实实长成整齐的大方块。群体平衡方程就像晶体王国的“人口普查”，实时追踪每天出生多少小晶体、长大了多少。",
+    "workflow": {
+      "input": "溶质溶解度/超溶解度曲线、成核与生长动力学参数、冷却温度曲线及在线 FBRM/离线激光粒度仪分布数据",
+      "action": "耦合求解一维群体平衡方程（PBM）与溶质物料/能量衡算（矩方法或有限体积法），拟合动力学参数并优化降温与晶种策略",
+      "output": "晶体粒度分布（CSD）演化曲线、中位径 d50 与变异系数 CV，以及避免细晶过多、方便后续过滤洗涤的冷却曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "PBM 数值求解与动态优化",
+        "percentage": 50
+      },
+      {
+        "label": "结晶实验与粒度在线/离线表征",
+        "percentage": 30
+      },
+      {
+        "label": "成核生长热力学与动力学",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Coupling population balance and residence time distribution for the ice crystallization modeling in a scraped surface heat exchanger (2013)",
+        "url": "https://openalex.org/W2050725953",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Population balance equation",
+        "url": "https://en.wikipedia.org/wiki/Population_balance_equation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工结晶原理或分离工程",
+        "偏微分方程与常微分方程基础",
+        "Python/MATLAB 数值求解"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "PBM 建模普通电脑即可；实验需夹套控温结晶器、激光粒度仪或显微镜（FBRM 为进阶配置）",
+      "topVenues": [
+        "Crystal Growth & Design",
+        "Chemical Engineering Science",
+        "Organic Process Research & Development",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-7-2-2": {
+    "nodeId": "chemeng-7-2-2",
+    "title": "结晶收率估计",
+    "englishTitle": "Crystallization Yield and Mother Liquor Loss Estimation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "膜与结晶技术",
+      "结晶工程"
+    ],
+    "analogy": "熬盐或制药结晶时，哪怕把温度降得很低，总还有一部分产品赖在剩下的母液里不肯析出；如果把母液全蒸发干，杂质又会跟着混进来。结晶收率估计就是算清“温度降到几度、加多少反溶剂、母液套用几轮”，才能在纯度达标的前提下把损失压到最低。",
+    "workflow": {
+      "input": "目标产物在单一/混合溶剂中的溶解度-温度数据、原料初始浓度、溶剂配比及杂质共析溶解度边界",
+      "action": "用 Apelblat、van't Hoff 或 NRTL-SAC 方程拟合溶解度曲线，结合水合物/溶剂化物化学计量进行物料衡算与母液循环累积分析",
+      "output": "理论与实际结晶收率曲线、母液残余损失量、反溶剂最佳投加比，以及母液套用后杂质超标的临界循环次数"
+    },
+    "researchStyle": [
+      {
+        "label": "溶解度建模与物料衡算",
+        "percentage": 50
+      },
+      {
+        "label": "溶解度测定与结晶验证实验",
+        "percentage": 30
+      },
+      {
+        "label": "工艺路线与溶剂回收权衡",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mechanism of precipitate formation during spontaneous crystallization from supersaturated aqueous solutions (2014)",
+        "url": "https://openalex.org/W2025231521",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Supersaturation",
+        "url": "https://en.wikipedia.org/wiki/Supersaturation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学/化工热力学（固液平衡）",
+        "化工物料衡算基础",
+        "Excel/Python 回归拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "计算与模型拟合普通电脑即可；重量法溶解度测定只需恒温水浴摇床、滤膜与分析天平",
+      "topVenues": [
+        "Organic Process Research & Development",
+        "Crystal Growth & Design",
+        "Journal of Chemical & Engineering Data",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-8-1-1": {
+    "nodeId": "chemeng-8-1-1",
+    "title": "气泡尺寸分布",
+    "englishTitle": "Bubble Size Distribution in Gas-Liquid Flows",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "多相流与颗粒",
+      "气液流动"
+    ],
+    "analogy": "往鱼缸里打氧，同样一升空气，冒出一个大泡泡的接触面积远不如冒出一万个细密小泡泡。在鼓泡塔反应器和发酵罐里，气泡一边上升一边碰撞合并又被湍流打碎——用高速相机拍下它们并算出索特平均直径（d32），就能直接评估氧气或反应气体的吸收效率。",
+    "workflow": {
+      "input": "透明鼓泡塔或微反应器在不同表观气速、液体黏度与分布器孔径下拍摄的高速背光阴影图像",
+      "action": "利用图像处理（分水岭/椭圆拟合）或深度学习实例分割拆分重叠气泡，统计粒径直方图并计算索特平均直径 d32 与纵横比",
+      "output": "气泡尺寸分布（BSD）、d32 随气速/塔高的变化规律、界面面积浓度，以及用于群体平衡模型（PBM）的校验数据"
+    },
+    "researchStyle": [
+      {
+        "label": "图像分割与重叠气泡识别",
+        "percentage": 45
+      },
+      {
+        "label": "高速摄影与鼓泡塔实验",
+        "percentage": 35
+      },
+      {
+        "label": "气泡聚并/破碎统计分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Characterization of Bubble Size Distributions within a Bubble Column (2018)",
+        "url": "https://openalex.org/W2791099196",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Sauter mean diameter",
+        "url": "https://en.wikipedia.org/wiki/Sauter_mean_diameter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "多相流或化工原理基础",
+        "Python 图像处理（OpenCV/PyTorch）",
+        "基础统计学（均值直径定义）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "透明亚克力鼓泡柱配 LED 背光与工业/高速相机即可开展；深度学习分割可用单张消费级 GPU",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "International Journal of Multiphase Flow",
+        "Chemical Engineering Journal",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-8-1-2": {
+    "nodeId": "chemeng-8-1-2",
+    "title": "塔内持液率",
+    "englishTitle": "Liquid Holdup and Flow Regime in Columns",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "多相流与颗粒",
+      "气液流动"
+    ],
+    "analogy": "往装满鹅卵石的玻璃柱上淋水，柱子里时刻挂着和流动着的水占总空间的比例就是“持液率”。气速低时水顺着石头乖乖往下淌（滴流/均相）；气速一猛，气体顶着水剧烈翻滚甚至把水吹上天（湍动/液泛）。准确测算持液率，是算准反应器真实有效容积的关键。",
+    "workflow": {
+      "input": "鼓泡塔或填料塔的几何尺寸、气液物性与表观流速，以及压差变送器/快速切断阀/液位膨胀实测信号",
+      "action": "通过静压差法或排液法区分静/动持液率，利用 drift-flux 图与压力脉动标准差/功率谱识别均相鼓泡流向非均相湍动流的转变点",
+      "output": "气含率/持液率随气液速变化的经验关联式、流型转变图，以及与欧拉-欧拉双流体 CFD 仿真的对比偏差"
+    },
+    "researchStyle": [
+      {
+        "label": "多相流实验与压差信号分析",
+        "percentage": 45
+      },
+      {
+        "label": "经验关联式与流型识别",
+        "percentage": 30
+      },
+      {
+        "label": "欧拉双流体 CFD 模拟",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bubble column reactors (2005)",
+        "url": "https://openalex.org/W2156231221",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bubble column reactor",
+        "url": "https://en.wikipedia.org/wiki/Bubble_column_reactor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（流体静力学与塔设备）",
+        "多相流基础概念",
+        "信号处理基础与 Python 绘图"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "压差法测气含率/持液率在常规小型有机玻璃塔即可完成；进阶研究涉及双流体 CFD 或射线 CT",
+      "topVenues": [
+        "Chemical Engineering Science",
+        "AIChE Journal",
+        "International Journal of Multiphase Flow",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-8-2-1": {
+    "nodeId": "chemeng-8-2-1",
+    "title": "沉降速度预测",
+    "englishTitle": "Particle Settling Velocity Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "多相流与颗粒",
+      "固液分离"
+    ],
+    "analogy": "把一粒细沙和一块石子同时扔进水里，细沙慢悠悠飘落，石子噗通直沉。重力往下拽、浮力和水的阻力往上托，三股力打平后颗粒就匀速下落（终端沉降速度）。如果颗粒很多互相挤撞（干涉沉降）或形状不规则，下落会更慢，直接决定沉降池该建多大。",
+    "workflow": {
+      "input": "颗粒粒径、密度、球形度（圆度）、颗粒体积浓度，以及连续相流体的密度、黏度与容器壁径",
+      "action": "通过无量纲数（阿基米德数 Ar）或迭代法联合 Schiller-Naumann/Haider-Levenspiel 阻力系数求解单颗粒沉降速度，并用 Richardson-Zaki 公式修正高浓度干涉效应",
+      "output": "不同粒径与形状下的终端沉降速度曲线、沉降流型区间（滞流/过渡/湍流）及重力沉降槽/旋液分离器最小底面积"
+    },
+    "researchStyle": [
+      {
+        "label": "阻力关联式与数值迭代计算",
+        "percentage": 50
+      },
+      {
+        "label": "沉降柱观测与颗粒表征",
+        "percentage": 30
+      },
+      {
+        "label": "颗粒流体力学理论分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The drag coefficient and settling velocity of natural sediment particles (2019)",
+        "url": "https://openalex.org/W2909588330",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Terminal velocity",
+        "url": "https://en.wikipedia.org/wiki/Terminal_velocity",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（非均相物系分离与沉降）",
+        "流体力学（阻力系数与雷诺数）",
+        "Python/MATLAB 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "理论预测普通电脑即可；实验校验只需透明量筒/沉降柱、秒表或普通摄像机即可完成",
+      "topVenues": [
+        "Powder Technology",
+        "Chemical Engineering Science",
+        "Minerals Engineering",
+        "Separation and Purification Technology"
+      ]
+    }
+  },
+  "chemeng-8-2-2": {
+    "nodeId": "chemeng-8-2-2",
+    "title": "滤饼阻力反演",
+    "englishTitle": "Filter Cake Specific Resistance Inversion",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "多相流与颗粒",
+      "固液分离"
+    ],
+    "analogy": "用布袋挤豆浆时，随着袋子里的豆渣越积越厚，过滤阻力越来越大；而且豆渣是软的，你越使劲压它，它反而被压得越瓷实、越难透水（可压缩滤饼）。通过记录不同压力下滤液体积随时间的变化，就能反演出滤饼的“透气难易度”和“怕压程度”。",
+    "workflow": {
+      "input": "多个恒定压差下抽滤/压滤实验采集的累计滤液体积-时间（V-t）数据、料浆固含量、滤液黏度与过滤面积",
+      "action": "绘制 Ruth 直线（t/V vs V）斜率与截距提取平均比阻 αav 与介质阻力 Rm，再用幂律关系回归跨压差的滤饼压缩性指数 s",
+      "output": "滤饼比阻 αav、压缩性指数 s、最佳助滤剂添加比例及工业板框/转鼓过滤机单周期最大产能预测"
+    },
+    "researchStyle": [
+      {
+        "label": "恒压过滤实验与数据采集",
+        "percentage": 45
+      },
+      {
+        "label": "Ruth 方程反演与非线性回归",
+        "percentage": 35
+      },
+      {
+        "label": "滤饼孔隙结构与助滤优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Liquid Filtration (2019)",
+        "url": "https://openalex.org/W4253461735",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Filter cake",
+        "url": "https://en.wikipedia.org/wiki/Filter_cake",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理（过滤基本方程与恒压过滤）",
+        "多孔介质达西定律基础",
+        "Excel/Python 线性与非线性拟合"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "布氏漏斗/小型加压过滤筒配稳压阀与电子天平即可完成全部核心实验，极易入门",
+      "topVenues": [
+        "Separation and Purification Technology",
+        "Chemical Engineering Science",
+        "Drying Technology",
+        "Powder Technology"
+      ]
+    }
+  },
+  "chemeng-9-1-1": {
+    "nodeId": "chemeng-9-1-1",
+    "title": "循环物流收敛",
+    "englishTitle": "Recycle Stream Convergence in Process Simulation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程系统工程",
+      "流程模拟"
+    ],
+    "analogy": "化工厂为了不浪费没反应完的原料，常把出口气体抽回入口循环利用。但在模拟软件里这就像“鸡生蛋、蛋生鸡”——不知入口就算不出出口，不知出口又算不出入口。撕裂流股就是先剪断一处猜个初值，再用 Wegstein 或 Broyden 算法反复迭代直到剪口两边严丝合缝。",
+    "workflow": {
+      "input": "含单回路或多嵌套循环物流的化工流程图拓扑（如合成氨、甲醇合成）及各单元模块参数",
+      "action": "在序贯模块法中选取最优撕裂流股，对比直接替换法、Wegstein 加速法、Broyden 拟牛顿法与联立方程法（EO）的迭代次数与发散边界",
+      "output": "不同收敛算法与初值下的残差衰减曲线、最优撕裂流股集合，以及解决高循环比流程假收敛的调参方案"
+    },
+    "researchStyle": [
+      {
+        "label": "数值迭代算法与编程",
+        "percentage": 55
+      },
+      {
+        "label": "流程模拟与图论拓扑分析",
+        "percentage": 30
+      },
+      {
+        "label": "收敛稳定性诊断与调优",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Decoupling the constraints for process simulation in large-scale flowsheet optimization (2018)",
+        "url": "https://openalex.org/W2790203712",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chemical process modeling",
+        "url": "https://en.wikipedia.org/wiki/Chemical_process_modeling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工过程模拟或化工设计基础",
+        "数值分析（不动点迭代与牛顿法）",
+        "Aspen Plus/DWSIM 或 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全在普通笔记本电脑上即可完成，是过程系统工程最经典的计算实践课题之一",
+      "topVenues": [
+        "Computers & Chemical Engineering",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Chemical Engineering Research and Design"
+      ]
+    }
+  },
+  "chemeng-9-1-2": {
+    "nodeId": "chemeng-9-1-2",
+    "title": "全流程衡算核验",
+    "englishTitle": "Plant-Wide Material Balance and Data Reconciliation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程系统工程",
+      "流程模拟"
+    ],
+    "analogy": "工厂里上百个流量计和温度计总有微小误差，有时甚至有一两个表坏掉了，导致账面上“进厂 100 吨原料、出厂 103 吨产品”。数据协调就像一位精明的审计师，以质量守恒为铁律，微调正常仪表的随机噪声，同时一眼揪出撒谎的故障仪表（显著误差检测）。",
+    "workflow": {
+      "input": "包含冗余测点的化工流程拓扑矩阵、仪表实测流量/组成/温度数据及各传感器已知测量方差",
+      "action": "先进行自由度与冗余度分析，构建以质量/能量守恒为约束的加权最小二乘数据协调问题，配合全局检验与测量检验（MT）排查显著误差",
+      "output": "严格闭合的协调后物料/能量衡算表、待排查故障传感器清单（显著误差定位）及协调前后估计方差缩减比"
+    },
+    "researchStyle": [
+      {
+        "label": "约束优化与统计检验编程",
+        "percentage": 55
+      },
+      {
+        "label": "自由度分析与图论拆解",
+        "percentage": 25
+      },
+      {
+        "label": "工厂测量数据诊断与核验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Evaluation of robust functions for data reconciliation in thermal systems (2016)",
+        "url": "https://openalex.org/W2335937918",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data validation and reconciliation",
+        "url": "https://en.wikipedia.org/wiki/Data_validation_and_reconciliation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工物料与能量衡算",
+        "线性代数与概率统计（卡方检验与最小二乘）",
+        "Python（numpy/scipy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "只需普通笔记本电脑即可运行全部矩阵求解与卡方显著误差检测流程",
+      "topVenues": [
+        "Computers & Chemical Engineering",
+        "Industrial & Engineering Chemistry Research",
+        "AIChE Journal",
+        "Journal of Process Control"
+      ]
+    }
+  },
+  "chemeng-9-2-1": {
+    "nodeId": "chemeng-9-2-1",
+    "title": "换热网络集成",
+    "englishTitle": "Heat Exchanger Network Synthesis (Pinch Analysis)",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程系统工程",
+      "过程优化"
+    ],
+    "analogy": "车间里一边用昂贵蒸汽加热冷料，另一边又用大量冷却水把热料白白吹凉，就像冬天开着暖气同时开冷气。夹点技术把全厂所有冷热物流画成两条“复合曲线”，精准算出内部最多能互相抵消多少热量、必须外购的最少蒸汽与冷水是多少。",
+    "workflow": {
+      "input": "全厂各冷热物流的进出口温度、热容流率（CP）、允许最小传热温差 ΔTmin 及公用工程价格与换热器成本系数",
+      "action": "执行问题表法（PTA）定位夹点温度，绘制温-焓复合曲线与总复合曲线（GCC），按夹点设计原则（严禁跨夹点传热）或 MILP/MINLP 匹配换热器",
+      "output": "最小热/冷公用工程目标（QHmin/QCmin）、换热网络网格图、Supertargeting 最优 ΔTmin 及节能改造投资回收期"
+    },
+    "researchStyle": [
+      {
+        "label": "夹点分析与数学规划优化",
+        "percentage": 60
+      },
+      {
+        "label": "热力学能量梯级利用分析",
+        "percentage": 25
+      },
+      {
+        "label": "工厂用能经济性评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Critical Review and Annotated Bibliography for Heat Exchanger Network Synthesis in the 20th Century (2002)",
+        "url": "https://openalex.org/W1995104246",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Pinch analysis",
+        "url": "https://en.wikipedia.org/wiki/Pinch_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/工程热力学（热量衡算）",
+        "化工过程系统工程（夹点技术）",
+        "Python（Pyomo/SciPy）或 Aspen Energy Analyzer"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典夹点算法与中小规模超结构 MILP 优化在普通笔记本电脑即可快速求解",
+      "topVenues": [
+        "Energy",
+        "Applied Thermal Engineering",
+        "Computers & Chemical Engineering",
+        "Journal of Cleaner Production"
+      ]
+    }
+  },
+  "chemeng-9-2-2": {
+    "nodeId": "chemeng-9-2-2",
+    "title": "设备规模权衡",
+    "englishTitle": "Equipment Sizing and Techno-Economic Trade-offs",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程系统工程",
+      "过程优化"
+    ],
+    "analogy": "建一座化工厂就像开餐厅：锅买大一倍，成本往往只贵约 1.5 倍（六分之十法则），单位产量的折旧更便宜；但如果市场需求波动、一半时间空转，或者运输半径拉太长，大厂反而亏本。设备规模权衡就是算清总年化成本最低、最抗价格波动的最优产能。",
+    "workflow": {
+      "input": "基准设备投资与规模指数（六分之十法则/模块系数法）、原料与公用工程单价、折旧年限、利率及市场需求区间",
+      "action": "构建资本支出（CAPEX）与运营支出（OPEX）折现模型，计算总年化成本（TAC）、净现值（NPV）与平准化成本，开展龙卷风图与蒙特卡洛灵敏度分析",
+      "output": "CAPEX-OPEX 折衷曲线、最优单系列规模与模块并联阈值，以及对原料/电价波动最敏感的关键成本驱动项排序"
+    },
+    "researchStyle": [
+      {
+        "label": "技术经济（TEA）建模",
+        "percentage": 55
+      },
+      {
+        "label": "灵敏度与蒙特卡洛不确定性分析",
+        "percentage": 30
+      },
+      {
+        "label": "化工流程参数耦合校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ECO-ANA: a Python package for early-stage techno-economic analysis of chemical processes under capital cost model uncertainty (2026)",
+        "url": "https://openalex.org/W7248809717",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Chemical plant",
+        "url": "https://en.wikipedia.org/wiki/Chemical_plant",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工设计基础与物料衡算",
+        "工程经济学（贴现率、NPV 与年化成本）",
+        "Python 或 Excel 建模"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全在个人笔记本电脑完成，适合与任何化工模拟项目（如制氢、碳捕集）配套开展",
+      "topVenues": [
+        "Computers & Chemical Engineering",
+        "Industrial & Engineering Chemistry Research",
+        "Energy Conversion and Management",
+        "AIChE Journal"
+      ]
+    }
+  },
+  "chemeng-10-1-1": {
+    "nodeId": "chemeng-10-1-1",
+    "title": "液位阶跃响应",
+    "englishTitle": "Step Response Identification of Liquid Level Systems",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程控制",
+      "动态建模"
+    ],
+    "analogy": "往一个底下开小孔的水桶里突然拧大进水龙头，水位不会瞬间跳到新高度，而是先快后慢地爬升，直到进水和出水再次打平。爬升到总变化量 63.2% 花的时间就是“时间常数”——摸清这个惯性脾气，就能帮 PID 控制器算准该多早、多温柔地关小阀门。",
+    "workflow": {
+      "input": "单容或双容水箱/缓冲罐在进水阀门开度阶跃变化后的液位-时间（h-t）采样曲线",
+      "action": "通过机理动态物料衡算推导一阶加纯滞后（FOPDT）传递函数，对比切线法、两点法与非线性最小二乘辨识过程增益 K、时间常数 τ 与滞后 θ",
+      "output": "FOPDT 传递函数模型、阶跃响应拟合残差，以及基于 IMC/Ziegler-Nichols 准则整定的 PID 控制器参数与超调对比"
+    },
+    "researchStyle": [
+      {
+        "label": "系统辨识与控制仿真",
+        "percentage": 50
+      },
+      {
+        "label": "动态实验与传感器采集",
+        "percentage": 30
+      },
+      {
+        "label": "传递函数与控制理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Measurement noise attenuation in modified Smith predictor and automatic offset controllers for integrator plus dead-time system (2026)",
+        "url": "https://openalex.org/W7128598769",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Step response",
+        "url": "https://en.wikipedia.org/wiki/Step_response",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工过程控制（拉普拉斯变换与 FOPDT）",
+        "常微分方程基础",
+        "Python（scipy/control）或 MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仿真与参数辨识普通电脑即可；几乎所有化工专业实验室都有现成的双容水箱过程控制实训台",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "Industrial & Engineering Chemistry Research",
+        "Computers & Chemical Engineering"
+      ]
+    }
+  },
+  "chemeng-10-1-2": {
+    "nodeId": "chemeng-10-1-2",
+    "title": "塔温动态关联",
+    "englishTitle": "Multivariable Dynamic Interaction in Distillation Columns",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程控制",
+      "动态建模"
+    ],
+    "analogy": "调节精馏塔就像调老式双旋钮淋浴器：拧热水的旋钮不仅改变了水温，还把水压也变大了，搞得旁边调水压的旋钮跟着打架。精馏塔里调回流比会同时影响塔顶和塔底温度——用相对增益矩阵（RGA）算清谁和谁最“门当户对”，才能避免两个控制器互相拆台。",
+    "workflow": {
+      "input": "精馏塔在回流流量、再沸器蒸汽量等操纵变量微扰下的多块灵敏板温度动态响应数据（PRBS 激励或动态模拟）",
+      "action": "辨识 2×2 或多变量传递函数矩阵，计算稳态与动态相对增益阵列（RGA）及条件数，比较单回路配对与前馈解耦/MPC 控制效果",
+      "output": "灵敏板优选位置、RGA 配对矩阵与耦合强度评估、解耦器设计及抗进料扰动下的闭环温度波动曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "多变量辨识与控制仿真",
+        "percentage": 55
+      },
+      {
+        "label": "精馏动态建模（Aspen Dynamics）",
+        "percentage": 25
+      },
+      {
+        "label": "控制结构与解耦理论",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "On a new measure of interaction for multivariable process control (1966)",
+        "url": "https://openalex.org/W2037137208",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Relative gain array",
+        "url": "https://en.wikipedia.org/wiki/Relative_gain_array",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工过程控制（多变量与 RGA）",
+        "线性代数（矩阵求逆与奇异值）",
+        "MATLAB/Simulink 或 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多变量辨识与仿真普通电脑即可；高保真动态模型可借助 Aspen Dynamics 或开源标准精馏算例",
+      "topVenues": [
+        "Journal of Process Control",
+        "Industrial & Engineering Chemistry Research",
+        "Computers & Chemical Engineering",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "chemeng-10-2-1": {
+    "nodeId": "chemeng-10-2-1",
+    "title": "工况切换识别",
+    "englishTitle": "Operating Mode Identification and Transition Monitoring",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程控制",
+      "运行监测"
+    ],
+    "analogy": "化工厂并非一年到头只按一个档位跑，有时满负荷生产、有时降负荷省电、有时切换原料牌号，如果用同一套报警红线去监控所有状态，换档时就会警报乱响。用主成分分析和聚类把几十个传感器数据投影到低维空间，就能自动认出工厂当前处于哪种正常“档位”还是真出了故障。",
+    "workflow": {
+      "input": "化工装置（如田纳西-伊斯曼 TE 基准或工业 DCS）多变量历史时序数据（温度、压力、流量、液位等）",
+      "action": "做标准化与滑动窗口平滑后，应用 PCA/慢特征分析（SFA）提取潜变量，结合高斯混合模型（GMM）或 K-means 聚类划分稳态模式与过渡段",
+      "output": "低维工况聚类散点图与时序状态标签、各模式专属 T²/SPE 监测控制限，以及显著降低过渡期误报率的监控框架"
+    },
+    "researchStyle": [
+      {
+        "label": "多元统计与机器学习编程",
+        "percentage": 60
+      },
+      {
+        "label": "工业过程数据清洗与预处理",
+        "percentage": 25
+      },
+      {
+        "label": "故障检测与工况机理验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Linear Chain Conditional Random Field for Operating Mode Identification and Multimode Process Monitoring (2022)",
+        "url": "https://openalex.org/W4290879871",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hotelling's T-squared distribution",
+        "url": "https://en.wikipedia.org/wiki/Hotelling%27s_T-squared_distribution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与线性代数（PCA/协方差）",
+        "Python（scikit-learn/numpy）",
+        "化工过程监测基础概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开工业基准数据集（如 Tennessee Eastman 过程）在普通笔记本即可完整复现",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "IEEE Transactions on Industrial Informatics",
+        "Computers & Chemical Engineering"
+      ]
+    }
+  },
+  "chemeng-10-2-2": {
+    "nodeId": "chemeng-10-2-2",
+    "title": "产品纯度预测",
+    "englishTitle": "Soft Sensor Modeling for Product Purity Prediction",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "过程控制",
+      "运行监测"
+    ],
+    "analogy": "化验室用气相色谱测一次产品纯度，取样加分析可能要等一两个小时，等发现不合格时好几吨产品已经偏了。软测量就像给工厂配了一位看表秒算的“老司仪”：盯紧实时跳动的塔板温度、压力和回流比，再考虑物料在管道里跑的滞后时间，实时推算出此刻的产品纯度。",
+    "workflow": {
+      "input": "高频采样（秒/分钟级）的辅助过程变量（温度/压力/流量）与低频滞后（小时级）的实验室纯度化验数据",
+      "action": "完成异常值剔除、时间滞后对齐与按时间顺序切分（防未来泄漏），训练 PLS、SVR 或 LSTM 软测量模型并加入即时学习（JITL）应对工况漂移",
+      "output": "实时在线纯度预测曲线、测试集 RMSE/R² 精度评估、关键辅助变量权重（VIP），以及模型漂移自适应更新机制"
+    },
+    "researchStyle": [
+      {
+        "label": "软测量建模与时序特征工程",
+        "percentage": 60
+      },
+      {
+        "label": "工业数据对齐与漂移处理",
+        "percentage": 25
+      },
+      {
+        "label": "工艺机理变量筛选",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Data-driven Soft Sensors in the process industry (2009)",
+        "url": "https://openalex.org/W2000651380",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Soft sensor",
+        "url": "https://en.wikipedia.org/wiki/Soft_sensor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与基础机器学习（PLS/SVR）",
+        "概率统计（交叉验证与回归评估）",
+        "化工单元操作（如精馏/脱丁烷塔）常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传统 PLS/树模型与公开脱丁烷塔/硫回收装置数据集在普通电脑即可完成；深度时序模型可选单卡 GPU",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "Computers & Chemical Engineering",
+        "Industrial & Engineering Chemistry Research"
+      ]
+    }
+  },
+  "chemeng-11-1-1": {
+    "nodeId": "chemeng-11-1-1",
+    "title": "分子量分布建模",
+    "englishTitle": "Molecular Weight Distribution (MWD) Modeling",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "产品与工艺",
+      "聚合物工艺"
+    ],
+    "analogy": "一锅聚合出来的塑料里，分子链并不像流水线剪出的筷子一样齐刷刷，而是有长有短。链太短塑料脆、链太长又稠得挤不动。因为不同长度的链有几万种，逐一列方程太累，化工学者用“矩方法”抓住总根数、总重量等前几个统计特征，就能快速算出平均分子量和胖瘦宽窄（PDI）。",
+    "workflow": {
+      "input": "自由基或配位聚合反应机理（引发、增长、转移、终止）速率常数、单体/引发剂进料配方、温度与凝胶效应关联式",
+      "action": "推导各阶活性/死链矩的常微分方程组（或用动态蒙特卡洛 KMC），求解数均/重均分子量（Mn、Mw）与分散系数（PDI），并与 GPC 实测曲线比对",
+      "output": "转化率与 Mn、Mw、PDI 随反应时间的演化曲线、完整分子量分布形状，以及控制窄分布的半间歇补料策略"
+    },
+    "researchStyle": [
+      {
+        "label": "聚合动力学 ODE/KMC 建模",
+        "percentage": 60
+      },
+      {
+        "label": "高分子化学与统计矩理论",
+        "percentage": 25
+      },
+      {
+        "label": "GPC 分布数据校验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Polymer Molecular Weight Analysis by 1H NMR Spectroscopy (2011)",
+        "url": "https://openalex.org/W2084433694",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Molar mass distribution",
+        "url": "https://en.wikipedia.org/wiki/Molar_mass_distribution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高分子化学（自由基聚合机理）",
+        "化学反应工程与常微分方程",
+        "Python/MATLAB 数值求解"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "矩方法建模在普通电脑秒级完成；高分辨率动力学蒙特卡洛（KMC）需编写优化代码或使用工作站",
+      "topVenues": [
+        "Macromolecular Reaction Engineering",
+        "AIChE Journal",
+        "Industrial & Engineering Chemistry Research",
+        "Macromolecules"
+      ]
+    }
+  },
+  "chemeng-11-1-2": {
+    "nodeId": "chemeng-11-1-2",
+    "title": "挤出流动模拟",
+    "englishTitle": "Polymer Extrusion Flow Simulation",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "产品与工艺",
+      "聚合物工艺"
+    ],
+    "analogy": "塑料颗粒在挤出机里就像被一只旋转的“阿基米德大螺丝”往前推着压化、揉匀，再从模具缝隙挤成管子或薄膜。如果螺槽里剪切太狠会把塑料烤焦（黏性耗散），或者挤出口模后突然像橡皮筋一样弹胖（口模膨胀）——提前用仿真看清流场和停留时间，就能避免反复开模报废。",
+    "workflow": {
+      "input": "单/双螺杆或衣架式平膜口模三维几何 CAD、聚合物剪切变稀/黏弹性本构参数（Carreau/PTT）、螺杆转速与机筒温度",
+      "action": "利用 Polyflow、Fluent 或 OpenFOAM 求解非等温非牛顿/黏弹性流动与能量方程，追踪粒子停留时间分布（RTD）与剪切温升",
+      "output": "出口流速均匀性分布、沿程压力与黏性生热温度场、累积停留时间分布及抑制口模膨胀的流道几何优化方案"
+    },
+    "researchStyle": [
+      {
+        "label": "非牛顿 CFD 仿真与网格建模",
+        "percentage": 55
+      },
+      {
+        "label": "流变本构测试与参数拟合",
+        "percentage": 25
+      },
+      {
+        "label": "模具/螺杆结构优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Analysis of residence time distribution in the extrusion process including the effect of 3‐D circulatory flow (1993)",
+        "url": "https://openalex.org/W2070853243",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Plastic extrusion",
+        "url": "https://en.wikipedia.org/wiki/Plastic_extrusion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "聚合物成型加工原理",
+        "流体力学与非牛顿流变学基础",
+        "ANSYS Fluent/Polyflow 或 OpenFOAM 基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "二维简化模型可在普通电脑运行；三维双螺杆与黏弹性挤出仿真需多核工作站及较大内存",
+      "topVenues": [
+        "Polymer Engineering & Science",
+        "Journal of Non-Newtonian Fluid Mechanics",
+        "International Polymer Processing",
+        "Chemical Engineering Science"
+      ]
+    }
+  },
+  "chemeng-11-2-1": {
+    "nodeId": "chemeng-11-2-1",
+    "title": "乳液稳定性",
+    "englishTitle": "Emulsion Stability and Droplet Coalescence",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "产品与工艺",
+      "精细化工"
+    ],
+    "analogy": "护肤乳液、牛奶和农药乳剂都是把亿万颗微米级油滴悬浮在水里，表面活性剂像给每颗油滴套上的防撞气囊。如果气囊太弱或液滴太大，油滴就会上浮（乳析）、抱团（絮凝）甚至合并成一层漂油（聚并）导致产品报废。研究稳定性就是算出这套“防撞系统”能撑几年。",
+    "workflow": {
+      "input": "不同油水比、乳化剂 HLB 值/纳米固体颗粒（Pickering 乳液）与均质转速制备的乳液体系",
+      "action": "定期用激光粒度仪/光学显微镜追踪液滴粒径分布，结合 Zeta 电位、多重光散射（Turbiscan）稳定性指数与离心加速法评估失稳机制",
+      "output": "平均粒径 d32 与乳析/聚并速率常数、静电/空间位阻主导稳定机制判定，以及兼顾低乳化剂用量与长货架期的配方窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "乳液配方制备与加速稳定性测试",
+        "percentage": 45
+      },
+      {
+        "label": "粒径/Zeta 电位与显微表征",
+        "percentage": 35
+      },
+      {
+        "label": "胶体界面化学与聚并动力学",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multiple Emulsions: An Overview (2006)",
+        "url": "https://openalex.org/W2137226303",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Emulsion",
+        "url": "https://en.wikipedia.org/wiki/Emulsion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学（胶体与界面化学、DLVO 理论）",
+        "精细化工/表面活性剂基础",
+        "基础统计与曲线拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "高速剪切均质机、光学显微镜、离心机与常规粒度/Zeta 电位仪即可完成核心研究",
+      "topVenues": [
+        "Journal of Colloid and Interface Science",
+        "Langmuir",
+        "Colloids and Surfaces A",
+        "Food Hydrocolloids"
+      ]
+    }
+  },
+  "chemeng-11-2-2": {
+    "nodeId": "chemeng-11-2-2",
+    "title": "涂料流平性能",
+    "englishTitle": "Leveling and Thixotropic Performance of Coatings",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "产品与工艺",
+      "精细化工"
+    ],
+    "analogy": "刷墙漆有个两难愿望：刷子蘸漆甩过去时它要立刻变稀顺滑、刷完后赶紧靠表面张力把刷痕填平；可一挂在垂直墙面上，它又得马上变稠“站住脚”，不能往下流眼泪（流挂）。这种刷时稀、静时稠的“记忆本领”叫触变性，研究它就是精准拿捏流平与抗流挂的黄金平衡。",
+    "workflow": {
+      "input": "含不同增稠剂、流平剂与溶剂挥发速率的水性或溶剂型涂料配方样品",
+      "action": "用旋转流变仪做三段式触变恢复测试（3ITT：低-高-低剪切），配合表面张力仪、波纹扫描仪/流挂仪及 Orchard 流平方程定量分析",
+      "output": "黏度恢复半衰期、流平时间与抗流挂临界膜厚对比图，以及消除橘皮、刷痕和缩孔的助剂复配窗口"
+    },
+    "researchStyle": [
+      {
+        "label": "3ITT 流变与涂膜表观测试",
+        "percentage": 50
+      },
+      {
+        "label": "流平/流挂动力学模型解析",
+        "percentage": 25
+      },
+      {
+        "label": "配方设计与助剂协同优化",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Paints and Coatings, 4. Pigments, Extenders, and Additives (2010)",
+        "url": "https://openalex.org/W1565757805",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Thixotropy",
+        "url": "https://en.wikipedia.org/wiki/Thixotropy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理化学（表面张力与润湿）",
+        "流变学基础（触变性与屈服应力）",
+        "基础实验设计与统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "核心依赖旋转流变仪、线棒涂布器与表面张力仪/流挂刮板，易于在实验室开展",
+      "topVenues": [
+        "Progress in Organic Coatings",
+        "Journal of Coatings Technology and Research",
+        "ACS Applied Polymer Materials",
+        "Journal of Rheology"
+      ]
+    }
+  },
+  "chemeng-12-1-1": {
+    "nodeId": "chemeng-12-1-1",
+    "title": "过程物耗比较",
+    "englishTitle": "Green Metrics and Process Mass Intensity Comparison",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "绿色化工",
+      "资源效率"
+    ],
+    "analogy": "做一道菜哪怕主料全吃光了，如果为了洗菜、焯水、油炸用掉十桶水和半桶油，其实非常浪费。化学生产也是如此：原子经济性只看反应方程式本身，而环境因子（E-factor）和过程质量强度（PMI）把溶剂、催化剂、洗涤水全算进账里，一眼照出哪条合成路线真正绿色省料。",
+    "workflow": {
+      "input": "同一目标化学品/药物中间体的多条候选合成工艺路线（化学计量、收率、溶剂与后处理洗涤用量及回收率）",
+      "action": "逐步骤核算原子经济性（AE）、反应质量效率（RME）、E-factor（区分含水/不含水）与 PMI，并结合溶剂回收循环率做敏感性分析",
+      "output": "各工艺路线物耗瀑布分解图（区分原料、溶剂、水与试剂）、最大废物来源工序定位及绿色替代路线推荐"
+    },
+    "researchStyle": [
+      {
+        "label": "绿色度量核算与物料衡算",
+        "percentage": 55
+      },
+      {
+        "label": "合成路线文献调研与对比",
+        "percentage": 25
+      },
+      {
+        "label": "溶剂回收与过程改进评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Professors Trost and Sheldon’s Promotion of Catalytic Technologies, Atom Economy, and the E-Factor Metrics in Synthetic Organic Chemistry and the Fine Chemical and Pharmaceutical Industries, to Speed the Early Evolution of “Green Chemistry” (2023)",
+        "url": "https://openalex.org/W4386929483",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Atom economy",
+        "url": "https://en.wikipedia.org/wiki/Atom_economy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "有机化学或精细化工工艺基础",
+        "化工物料衡算",
+        "Excel/Python 数据处理与可视化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯定量核算与工艺对比，只需普通笔记本电脑及公开文献/专利工艺数据即可开展",
+      "topVenues": [
+        "Green Chemistry",
+        "ACS Sustainable Chemistry & Engineering",
+        "Organic Process Research & Development",
+        "Journal of Cleaner Production"
+      ]
+    }
+  },
+  "chemeng-12-1-2": {
+    "nodeId": "chemeng-12-1-2",
+    "title": "用水网络优化",
+    "englishTitle": "Water Network Optimization and Water Pinch Analysis",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "绿色化工",
+      "资源效率"
+    ],
+    "analogy": "家里把洗菜水留着浇花、冲马桶，一盆水用出三盆的效果。化工厂里不同车间对水质要求天差地别：精洗车间流出的微浊废水，对粗洗车间来说可能已经足够干净。水夹点分析就像给全厂水管当红娘，安排“梯级回用”与局部再生，把新鲜自来水和污水排放双双压到最低。",
+    "workflow": {
+      "input": "厂区各用水单元的流量、关键污染物（如 COD、悬浮物、盐度）允许最高入口/出口浓度及废水再生处理单元去除率",
+      "action": "绘制单杂质浓度-质量负荷复合曲线定位水夹点，或构建含直接回用、再生回用与再生循环的超结构 LP/NLP 优化模型",
+      "output": "理论最小新鲜水用量与最小废水排放量、水网络管网连接图，以及回用管道投资与节水排污费收益对比"
+    },
+    "researchStyle": [
+      {
+        "label": "水夹点分析与数学规划编程",
+        "percentage": 60
+      },
+      {
+        "label": "工业水平衡与水质约束建模",
+        "percentage": 25
+      },
+      {
+        "label": "节水经济与环境效益评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Wastewater minimisation (1994)",
+        "url": "https://openalex.org/W4237504711",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Water pinch analysis",
+        "url": "https://en.wikipedia.org/wiki/Water_pinch_analysis",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工物料衡算与系统工程基础",
+        "线性/非线性规划基础",
+        "Python（Pyomo/PuLP）或 GAMS"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "完全可在普通笔记本电脑上求解，非常适合结合真实园区/造纸/石化公开案例开展",
+      "topVenues": [
+        "Journal of Cleaner Production",
+        "Resources, Conservation & Recycling",
+        "Computers & Chemical Engineering",
+        "Water Research"
+      ]
+    }
+  },
+  "chemeng-12-2-1": {
+    "nodeId": "chemeng-12-2-1",
+    "title": "分离过程电气化",
+    "englishTitle": "Electrification of Separation Processes (Heat Pump Distillation)",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "绿色化工",
+      "低碳流程"
+    ],
+    "analogy": "传统精馏塔底部烧煤烧气产生蒸汽加热，顶部却把大量温热蒸汽白白排进冷却塔。热泵精馏（MVR）就像给精馏塔装上一台“能量搬运空调”：用少量绿电把塔顶微温蒸汽稍微加压升温，直接送回塔底当热源，不仅省掉九成锅炉燃料，还能借风光绿电大幅砍掉碳排放。",
+    "workflow": {
+      "input": "近沸点或常规精馏体系（如丙烯/丙烷、乙醇/水）、传统塔基准模拟结果、压缩机效率、电价/蒸汽价及电网碳排放因子",
+      "action": "在 Aspen Plus/DWSIM 中搭建蒸汽再压缩（MVR）与内部热耦合（HIDiC）流程，计算热泵能效比（COP）、一次能耗与总年化费用（TAC）及碳排",
+      "output": "不同塔顶塔底温差（ΔT）下的 COP 与节能率曲线、电气化相对传统蒸汽塔的成本盈亏平衡电价及减碳量"
+    },
+    "researchStyle": [
+      {
+        "label": "流程模拟与热泵系统集成",
+        "percentage": 55
+      },
+      {
+        "label": "热力学㶲分析与能效评估",
+        "percentage": 25
+      },
+      {
+        "label": "技术经济与电网碳因子分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Process Design and Techno-Economic Analysis of Heat Pump-Assisted Distillation for Crude Phenol Separation (2025)",
+        "url": "https://openalex.org/W4415490232",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Mechanical vapor recompression",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_vapor_recompression",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工原理/分离工程（精馏）",
+        "工程热力学（压缩机与热泵循环）",
+        "Aspen Plus 或 DWSIM 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本电脑即可运行完整流程模拟、㶲分析与碳成本敏感性计算",
+      "topVenues": [
+        "Energy",
+        "Applied Energy",
+        "Separation and Purification Technology",
+        "ACS Sustainable Chemistry & Engineering"
+      ]
+    }
+  },
+  "chemeng-12-2-2": {
+    "nodeId": "chemeng-12-2-2",
+    "title": "流程碳足迹",
+    "englishTitle": "Process Carbon Footprint and Life Cycle Assessment",
+    "breadcrumb": [
+      "化学工程与工艺",
+      "绿色化工",
+      "低碳流程"
+    ],
+    "analogy": "买一杯奶茶的碳排放不只是封口机那点电，还包括种茶施肥、养牛产奶、造塑料杯和冷链卡车。核算化工流程碳足迹（LCA）就是画好“从摇篮到大门/坟墓”的系统边界，把上游原料、过程直接排气、蒸汽电力和废物处理一笔笔算清，揪出真正的排碳大户，防止“伪绿色”。",
+    "workflow": {
+      "input": "化工流程模拟输出的完整物料/能量清单（LCI）、功能单位定义、系统边界设定及上游排放因子数据库（如 ecoinvent/CLCD）",
+      "action": "按 ISO 14040/14044 框架借助 openLCA 或 Brightway2 建模，处理副产物分配（质量/经济/系统扩展）并计算 GWP100 碳足迹与不确定性",
+      "output": "单位产品全生命周期碳足迹（kg CO2-eq/kg）热点贡献柱状图、不同分配方法敏感性对比及向绿电/绿氢转型后的减排路径"
+    },
+    "researchStyle": [
+      {
+        "label": "LCA 建模与排放清单核算",
+        "percentage": 55
+      },
+      {
+        "label": "化工流程模拟与数据耦合",
+        "percentage": 25
+      },
+      {
+        "label": "不确定性与政策情景分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Machine learning–based multi-objective optimisation of low-carbon and profitable hydrogen and diesel production from non-recycled municipal plastic waste: An integrated life cycle assessment and cost–benefit analysis (2026)",
+        "url": "https://openalex.org/W7128296402",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Carbon footprint",
+        "url": "https://en.wikipedia.org/wiki/Carbon_footprint",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "化工物料与能量衡算",
+        "绿色化学与可持续发展基础",
+        "openLCA / Python（Brightway2）或 Excel"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源工具 openLCA/Brightway2 在普通笔记本即可运行；商业背景库 ecoinvent 需学校授权（入门可用免费公开库）",
+      "topVenues": [
+        "Environmental Science & Technology",
+        "Journal of Cleaner Production",
+        "ACS Sustainable Chemistry & Engineering",
+        "The International Journal of Life Cycle Assessment"
+      ]
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "hist-1-1-1": {
+    "nodeId": "hist-1-1-1",
+    "title": "国家治理与基层社会",
+    "englishTitle": "State Governance and Local Society in Imperial China",
+    "breadcrumb": [
+      "历史学",
+      "中国古代史",
+      "政治制度与社会经济史"
+    ],
+    "analogy": "古代没有电话和互联网，皇帝的一道圣旨传到千里之外的县城，怎么真正让乡下农民交税服役？这个方向既看朝廷的“顶层制度”（如两税法、一条鞭法），也钻进江南市镇的宗族契约和碑刻里，看基层士绅与普通百姓如何和国家权力博弈互动。",
+    "workflow": {
+      "input": "正史纪传、政书典章、实录奏折、地方志，以及民间田宅契约、族谱与田野碑刻铭文",
+      "action": "辨伪存真、互证官修史书与民间文书，结合“历史人类学”田野考察还原制度在基层的实际运作与财政逻辑",
+      "output": "揭示中央-地方权力运作、赋役制度变革或区域商业网络演变的考据论文与学术专著"
+    },
+    "researchStyle": [
+      {
+        "label": "文献研读与史料考据",
+        "percentage": 55
+      },
+      {
+        "label": "田野碑刻与民间文书",
+        "percentage": 25
+      },
+      {
+        "label": "制度与社会理论阐释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Single-Whip Method of Yunnan Garrison Taxation, Fifteenth – Seventeenth Centuries (2021)",
+        "url": "https://openalex.org/W3159850977",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：一条鞭法",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%80%E6%9D%A1%E9%9E%AD%E6%B3%95",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国古代史通史",
+        "古代汉语与繁体竖排古籍阅读",
+        "史料学与目录学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑与古籍/地方志数据库权限即可；部分课题需赴基层开展碑刻与族谱田野调查",
+      "topVenues": [
+        "历史研究",
+        "中国史研究",
+        "中国经济史研究",
+        "史学月刊"
+      ]
+    }
+  },
+  "hist-1-2-1": {
+    "nodeId": "hist-1-2-1",
+    "title": "边疆与丝路史",
+    "englishTitle": "Frontier Studies and Silk Road History",
+    "breadcrumb": [
+      "历史学",
+      "中国古代史",
+      "民族交融与中外交流史"
+    ],
+    "analogy": "丝绸之路不是一条孤零零的沙漠土路，而是一张把长安、敦煌、撒马尔罕与泉州港连成一体的跨文明巨网。研究者把汉文史书与敦煌文书、墓志、沉船瓷器甚至满蒙藏胡语档案拼在一起，还原商队、使节与多民族如何在交往交融中塑造中华疆域。",
+    "workflow": {
+      "input": "传世四裔史料、敦煌吐鲁番文书、考古发掘报告（墓葬/沉船/壁画）及满、蒙、藏或波斯等多元语文档案",
+      "action": "运用二重证据法（传世文献与出土文物互证）与多语种对勘，追踪人群迁徙、商贸路线、宗教传播与边疆治理机制",
+      "output": "还原陆海丝路网络、族群认同演变或清代边疆因俗而治制度的高水平考证论文与专著"
+    },
+    "researchStyle": [
+      {
+        "label": "多源文献与档案对勘",
+        "percentage": 50
+      },
+      {
+        "label": "考古与文物图像互证",
+        "percentage": 30
+      },
+      {
+        "label": "空间路线与文化阐释",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Sogdian Merchants and Sogdian Culture on the Silk Road (2022)",
+        "url": "https://openalex.org/W4320062381",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：丝绸之路",
+        "url": "https://zh.wikipedia.org/wiki/%E4%B8%9D%E7%BB%B8%E4%B9%8B%E8%B7%AF",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国古代史与中外关系史",
+        "古籍阅读与历史地理基础",
+        "外语或相关民族古文字（进阶加分）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、古籍/敦煌数字图像库（如 IDP）及图书馆考古报告资源",
+      "topVenues": [
+        "历史研究",
+        "中国边疆史地研究",
+        "西域研究",
+        "文史"
+      ]
+    }
+  },
+  "hist-2-1-1": {
+    "nodeId": "hist-2-1-1",
+    "title": "制度与思想近代化",
+    "englishTitle": "Modernization of Institutions and Thought in Modern China",
+    "breadcrumb": [
+      "历史学",
+      "中国近现代史",
+      "近代转型与社会变迁"
+    ],
+    "analogy": "从晚清到民国，中国社会在短短几十年里经历了“数千年未有之大变局”：从科举到新式学堂，从马车到电车，从文言奏折到白话报刊。研究者透过官员奏折、士人日记、海关报告和老上海报纸，看清一个古老帝国在剧烈碰撞中如何艰难转身。",
+    "workflow": {
+      "input": "晚清民国官方档案（如清宫/北洋/国民政府档案）、海关报告、人物日记书信、近代报刊及海外传教士记录",
+      "action": "在档案馆与数据库中爬梳一手史料，厘清时间线与关键概念演变，结合城市史与思想史方法剖析转型动力与阻力",
+      "output": "还原近代工业化、市民社会兴起或知识分子观念转折的实证史学论文与专著"
+    },
+    "researchStyle": [
+      {
+        "label": "一手档案与报刊检索",
+        "percentage": 50
+      },
+      {
+        "label": "概念史与思想脉络分析",
+        "percentage": 30
+      },
+      {
+        "label": "社会史与叙事写作",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Self-Strengthening Movement of Late Qing China: an Intermediate Reform Doomed to Failure (2016)",
+        "url": "https://openalex.org/W2507256673",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：洋务运动",
+        "url": "https://zh.wikipedia.org/wiki/%E6%B4%8B%E5%8A%A1%E8%BF%90%E5%8A%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国近现代史与思想史",
+        "半文言/近代文献阅读与目录检索",
+        "英语或日语二手/一手史料阅读"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、民国报刊与档案馆缩微/数字数据库权限",
+      "topVenues": [
+        "历史研究",
+        "近代史研究",
+        "抗日战争研究",
+        "史林"
+      ]
+    }
+  },
+  "hist-2-2-1": {
+    "nodeId": "hist-2-2-1",
+    "title": "社会动员与国家建设",
+    "englishTitle": "Social Mobilization and State Building",
+    "breadcrumb": [
+      "历史学",
+      "中国近现代史",
+      "革命史与当代中国史"
+    ],
+    "analogy": "现代国家不是在图纸上自动长出来的。在战火纷飞的抗战大后方、热火朝天的土改与工业化工厂，以及改革开放初期的乡镇企业里，国家如何把亿万普通人组织动员起来、又怎样重塑了人们的日常生活？这个方向把宏大历史落回工厂、乡村与亲历者的记忆中。",
+    "workflow": {
+      "input": "各级档案馆藏工作报告、政策文件、厂矿/公社账簿、基层宣传画，以及普通亲历者的口述史访谈记录",
+      "action": "将上层决策文献与基层执行档案、口述回忆交叉核验，避免事后记忆偏差，精准描绘国家动员机制与社会反馈",
+      "output": "兼具宏阔视野与生活温度的革命史、当代中国社会经济史论文或抢救性口述史料集"
+    },
+    "researchStyle": [
+      {
+        "label": "基层档案与文献互证",
+        "percentage": 50
+      },
+      {
+        "label": "口述史访谈与田野",
+        "percentage": 30
+      },
+      {
+        "label": "政治社会学理论对话",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "How Different Degrees of Land Reform Affect Economic Development: Comparative Analysis Based on China and India after 1950s (2023)",
+        "url": "https://openalex.org/W4393242154",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：土地改革运动",
+        "url": "https://zh.wikipedia.org/wiki/%E5%9C%9F%E5%9C%B0%E6%94%B9%E9%9D%A9%E8%BF%90%E5%8A%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国现代史与当代中国史",
+        "档案查阅与史料批判能力",
+        "口述史伦理与访谈技巧"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、录音设备及地方档案馆/图书馆公开文献查阅权限",
+      "topVenues": [
+        "历史研究",
+        "中共党史研究",
+        "当代中国史研究",
+        "近代史研究"
+      ]
+    }
+  },
+  "hist-3-1-1": {
+    "nodeId": "hist-3-1-1",
+    "title": "欧美与亚非拉史",
+    "englishTitle": "World History and Regional Area Histories",
+    "breadcrumb": [
+      "历史学",
+      "世界史与全球史",
+      "区域国别史与文明互鉴"
+    ],
+    "analogy": "为什么工业革命率先发生在英国而不是别处？冷战时期美苏领导人每次危机时在密室里究竟怎么想？世界史学者拒绝只看“单一中心”的简化剧本，直接钻进多国解密外交档案、欧洲宗教改革小册子与亚非拉本地史料里，拼出多元文明兴衰的立体图景。",
+    "workflow": {
+      "input": "多国解密外交档案（如冷战国际史项目）、外国议会记录、原始外文报刊、教堂/司法卷宗及国际前沿史学专著",
+      "action": "运用多国多边档案互证与比较史学方法，跳出单一民族国家叙事，还原重大历史转折背后的深层结构与偶然决策",
+      "output": "基于外文一手档案的国别史、国际关系史或跨文明比较研究论文与学术专著"
+    },
+    "researchStyle": [
+      {
+        "label": "外文一手档案研读",
+        "percentage": 50
+      },
+      {
+        "label": "国际学术史对话",
+        "percentage": 30
+      },
+      {
+        "label": "跨区域比较与论证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Energy Efficiency as a Factor of Modernization in Era of the Industrial Revolution in 18th—19th Centuries in Europe (Sweden and England) (2020)",
+        "url": "https://openalex.org/W3090702895",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Industrial Revolution",
+        "url": "https://en.wikipedia.org/wiki/Industrial_Revolution",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "世界通史与国际史学史",
+        "扎实的英语阅读（及目标国第二外语）",
+        "外文档案数据库检索能力"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑及海外数字档案馆权限（如 Wilson Center Digital Archive、FRUS、Gale）",
+      "topVenues": [
+        "世界历史",
+        "历史研究",
+        "American Historical Review",
+        "Past & Present"
+      ]
+    }
+  },
+  "hist-3-2-1": {
+    "nodeId": "hist-3-2-1",
+    "title": "物种、疾病与商品史",
+    "englishTitle": "Global History of Species, Disease, and Commodities",
+    "breadcrumb": [
+      "历史学",
+      "世界史与全球史",
+      "全球史视野下的跨国流动"
+    ],
+    "analogy": "一颗原产南美洲的土豆如何养活了半个欧洲、引发人口暴涨？一船船美洲白银和中国茶叶怎样在 16 世纪就把地球绑成同一个市场？一次大流行病又怎样倒逼现代海关检疫诞生？全球史专门跟着一只微小“商品、作物或病毒”的脚步，讲透宏大的世界联系。",
+    "workflow": {
+      "input": "跨国贸易公司账簿（如东印度公司）、海关进出口统计、航海日志、近代疫情公报与植物/农学史料",
+      "action": "打破国界追踪单一物种、商品或疫病的全球传播链，结合生态史、经济史与医学史方法分析跨洲际连锁效应",
+      "output": "打通欧亚美非的全球微观史/商品史论文、跨国贸易数据可视化或兼具可读性与深度的专著"
+    },
+    "researchStyle": [
+      {
+        "label": "跨国多源史料追踪",
+        "percentage": 45
+      },
+      {
+        "label": "全球互联与宏观综合",
+        "percentage": 35
+      },
+      {
+        "label": "跨学科知识（生态/医学）",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Disease and Expansion: A Review of Medical, Ecological and Social Consequences of the Columbian Exchange (2024)",
+        "url": "https://openalex.org/W4404028198",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：哥倫布大交換",
+        "url": "https://zh.wikipedia.org/wiki/%E5%93%A5%E5%80%AB%E5%B8%83%E5%A4%A7%E4%BA%A4%E6%8F%9B",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "世界史与全球史导论",
+        "较强的英语及其他外语文献阅读",
+        "基础经济史与生态/医学常识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、中外文电子档案与学术数据库权限，极易与多学科文献交叉",
+      "topVenues": [
+        "Journal of Global History",
+        "Journal of World History",
+        "全球史评论",
+        "世界历史"
+      ]
+    }
+  },
+  "hist-4-1-1": {
+    "nodeId": "hist-4-1-1",
+    "title": "新兴专门史",
+    "englishTitle": "Environmental, Medical, and Gender History",
+    "breadcrumb": [
+      "历史学",
+      "专门史与数字史学",
+      "医疗社会史与环境史"
+    ],
+    "analogy": "传统历史书的封面写满帝王将相和刀光剑影，新兴专门史却把聚光灯打向大自然、病痛和普通家庭：小冰期降温与特大旱灾如何动摇王朝根基？古人面对瘟疫怎么求医救荒？普通女性在柴米油盐和婚育规范里又怎样活出自己的主体性？",
+    "workflow": {
+      "input": "地方志灾异与物候记录、古代医案与善书、荒政奏折、家庭账本、墓志铭及古气候代用指标（如树轮/冰芯）",
+      "action": "将人文史料与自然科学气候数据或医学/性别理论结合，重建灾荒应对、生态变迁或医疗/家庭日常生活的历史图景",
+      "output": "揭示人与自然、疾病与社会、性别与权力互动规律的跨学科专门史论文与专著"
+    },
+    "researchStyle": [
+      {
+        "label": "专题史料挖掘与编年",
+        "percentage": 45
+      },
+      {
+        "label": "跨学科理论与数据互证",
+        "percentage": 35
+      },
+      {
+        "label": "微观生活史叙事",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CHAPTER EIGHT Famine Relief: The High Qing Model (2007)",
+        "url": "https://openalex.org/W4299313114",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Environmental history",
+        "url": "https://en.wikipedia.org/wiki/Environmental_history",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "中国史/世界史基础",
+        "古籍或近代文献阅读能力",
+        "环境史/医学史/社会性别研究入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仅需普通电脑、方志与医籍数据库权限，以及公开历史气候/人口数据",
+      "topVenues": [
+        "Environmental History",
+        "Social History of Medicine",
+        "清史研究",
+        "中国历史地理论丛"
+      ]
+    }
+  },
+  "hist-4-2-1": {
+    "nodeId": "hist-4-2-1",
+    "title": "跨学科史学方法",
+    "englishTitle": "Digital History and Historical Documentation",
+    "breadcrumb": [
+      "历史学",
+      "专门史与数字史学",
+      "历史文献学与数字史学"
+    ],
+    "analogy": "一位史学家穷尽一生最多细读几百位进士的传记，但用古籍 OCR、大模型抽取和历史人物数据库（CBDB），电脑几分钟就能扫描唐宋几十万条婚姻与做官记录，在宏观尺度上发现以前肉眼根本看不见的门阀联姻圈与人才迁徙潮。",
+    "workflow": {
+      "input": "扫描古籍图像、中国历史地理信息系统（CHGIS）、CBDB 人物关系库、清代缙绅录或量化历史人口税粮表格",
+      "action": "利用 OCR 与 NLP 将非结构化史料转为数据库，运行 GIS 空间可视化、社会网络分析与计量统计，并回溯原始史料核验",
+      "output": "可复用的开放历史专题数据库、动态时空演变地图，以及宏观量化与微观史料结合的实证论文"
+    },
+    "researchStyle": [
+      {
+        "label": "史料结构化与数据库构建",
+        "percentage": 40
+      },
+      {
+        "label": "GIS/网络/量化统计分析",
+        "percentage": 35
+      },
+      {
+        "label": "传统史料批判与校验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "China Biographical Database (CBDB): A Relational Database for Prosopographical Research of Pre-Modern China (2022)",
+        "url": "https://openalex.org/W4210698538",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：數位史學",
+        "url": "https://zh.wikipedia.org/wiki/%E6%95%B8%E4%BD%8D%E5%8F%B2%E5%AD%B8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "历史文献学与史料批判",
+        "SQL / Python / R 数据处理入门",
+        "QGIS 或 Gephi 可视化基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合 CBDB/CHGIS 公开库与 QGIS/Python 即可；大规模古籍 OCR 可借用算力",
+      "topVenues": [
+        "Journal of Interdisciplinary History",
+        "Historical Methods",
+        "历史研究",
+        "数字人文"
+      ]
+    }
+  }
+}

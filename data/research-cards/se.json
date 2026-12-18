@@ -1,0 +1,2834 @@
+{
+  "se-1-1-1": {
+    "nodeId": "se-1-1-1",
+    "title": "评论需求聚类",
+    "englishTitle": "App Review Requirement Clustering",
+    "breadcrumb": [
+      "软件工程",
+      "需求工程",
+      "需求获取"
+    ],
+    "analogy": "就像把奶茶店意见箱里几万张碎纸条摊在桌上，自动把“少冰不甜”“吸管太细”“出餐太慢”各自归堆，让产品经理一眼看清大家最迫切想改什么。",
+    "workflow": {
+      "input": "应用商店用户评论、社交媒体反馈与开源仓库原始 Issue 文本",
+      "action": "清洗噪声后用主题模型或句向量聚类，结合轮廓系数确定簇数并提炼高频诉求",
+      "output": "按功能痛点归类的需求主题清单与代表性用户原声摘要"
+    },
+    "researchStyle": [
+      {
+        "label": "文本挖掘与聚类实验",
+        "percentage": 40
+      },
+      {
+        "label": "需求标注与定性分析",
+        "percentage": 35
+      },
+      {
+        "label": "数据清洗与工程管线",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CACM 经典综述：概率主题模型（Probabilistic Topic Models）",
+        "url": "https://openalex.org/W2174706414",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "数据驱动的应用商店评论需求优先级排序框架",
+        "url": "https://openalex.org/W7147385204",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 编程基础",
+        "自然语言处理入门",
+        "基础聚类与评测指标"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可跑通 LDA 与 TF-IDF；使用预训练句向量可借用 Colab 免费 GPU",
+      "topVenues": [
+        "RE",
+        "ICSE",
+        "FSE",
+        "REJ"
+      ]
+    }
+  },
+  "se-1-1-2": {
+    "nodeId": "se-1-1-2",
+    "title": "用户故事去重",
+    "englishTitle": "User Story Deduplication",
+    "breadcrumb": [
+      "软件工程",
+      "需求工程",
+      "需求获取"
+    ],
+    "analogy": "好比整理全班秋游许愿单，有人写“想去海边看日落”，有人写“希望去沙滩吹风看夕阳”，用语义尺子量出它们其实是一回事，避免团队反复排期做两遍。",
+    "workflow": {
+      "input": "敏捷迭代中多名干系人提交的原始用户故事与历史需求池",
+      "action": "拆分角色、目标与价值子句，计算句向量语义相似度并设定阈值合并近义条目",
+      "output": "去重后的精简需求待办列表及疑似重复故事的关联映射"
+    },
+    "researchStyle": [
+      {
+        "label": "语义相似度实验",
+        "percentage": 45
+      },
+      {
+        "label": "敏捷需求数据集构建",
+        "percentage": 35
+      },
+      {
+        "label": "模型微调与阈值校准",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IST 论文：用户故事管理软件工具的比较研究",
+        "url": "https://openalex.org/W1965251925",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：用户故事（User Story）概念与实践",
+        "url": "https://zh.wikipedia.org/wiki/%E7%94%A8%E6%88%B7%E6%95%85%E4%BA%8B",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 基础",
+        "敏捷开发与用户故事格式",
+        "词向量/句向量概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯 CPU 即可完成中小规模需求池的语义检索与对比实验",
+      "topVenues": [
+        "RE",
+        "REFSQ",
+        "IST",
+        "EMSE"
+      ]
+    }
+  },
+  "se-1-2-1": {
+    "nodeId": "se-1-2-1",
+    "title": "歧义条款识别",
+    "englishTitle": "Ambiguity Detection in Requirements",
+    "breadcrumb": [
+      "软件工程",
+      "需求工程",
+      "需求质量"
+    ],
+    "analogy": "像租房签合同时拿荧光笔专门挑出“适当维修”“尽快退款”这类模棱两可的词，在写代码之前把容易扯皮的灰色地带提前标红澄清。",
+    "workflow": {
+      "input": "软件需求规格说明书（SRS）、行业标准文本或合同条款句子",
+      "action": "结合模糊词典、依存句法分析与分类模型，定位词汇、句法及指代层面的歧义",
+      "output": "带歧义类型标签、高亮片段及改写建议的审查报告"
+    },
+    "researchStyle": [
+      {
+        "label": "语言学规则与NLP建模",
+        "percentage": 40
+      },
+      {
+        "label": "专家标注与案例研究",
+        "percentage": 40
+      },
+      {
+        "label": "工具原型与误报分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "结合 TF-IDF、字符 n-gram 与 SBERT 的需求文档歧义检测框架",
+        "url": "https://openalex.org/W7220401637",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Requirements Engineering（需求工程词条）",
+        "url": "https://en.wikipedia.org/wiki/Requirements_engineering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "需求工程基础",
+        "Python 与 spaCy/NLTK",
+        "基础句法分析概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "笔记本电脑即可运行规则与轻量级语言模型，无需高端显卡",
+      "topVenues": [
+        "RE",
+        "REJ",
+        "TSE",
+        "ICSE"
+      ]
+    }
+  },
+  "se-1-2-2": {
+    "nodeId": "se-1-2-2",
+    "title": "需求变更追踪",
+    "englishTitle": "Requirements Change Traceability",
+    "breadcrumb": [
+      "软件工程",
+      "需求工程",
+      "需求质量"
+    ],
+    "analogy": "好比给大楼的每根水管贴上通往哪个房间的追踪码，一旦客厅要改装修，顺着线条就能立刻查出该动哪面墙的暗管，不会误凿承重或漏改开关。",
+    "workflow": {
+      "input": "需求文档、设计模型、Git 提交记录、源码文件与测试用例",
+      "action": "利用信息检索、提交关联和变更传播分析，构建并动态维护双向需求追踪矩阵",
+      "output": "覆盖需求到代码与测试的追踪链接图及变更影响范围清单"
+    },
+    "researchStyle": [
+      {
+        "label": "信息检索与关联算法",
+        "percentage": 50
+      },
+      {
+        "label": "软件仓库实证评估",
+        "percentage": 30
+      },
+      {
+        "label": "追踪可视化与工具实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE 标准指南：系统需求规格说明书开发规范",
+        "url": "https://openalex.org/W4249980412",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Requirements Traceability（需求可追踪性）",
+        "url": "https://en.wikipedia.org/wiki/Requirements_traceability",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Git 版本控制",
+        "信息检索基础（TF-IDF/BM25）",
+        "软件生命周期知识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 CPU 即可处理常规开源项目的提交与文档关联实验",
+      "topVenues": [
+        "ICSE",
+        "TSE",
+        "RE",
+        "EMSE"
+      ]
+    }
+  },
+  "se-2-1-1": {
+    "nodeId": "se-2-1-1",
+    "title": "模块边界恢复",
+    "englishTitle": "Software Architecture Recovery",
+    "breadcrumb": [
+      "软件工程",
+      "软件设计",
+      "架构建模"
+    ],
+    "analogy": "就像拿到一栋丢失原始图纸的老房子，通过观察人们每天怎么在房间之间串门走动，重新画出一份清晰的“生活区、办公区、储藏区”功能平面图。",
+    "workflow": {
+      "input": "大型遗留项目的源代码目录、类调用关系与文件共同变更历史",
+      "action": "抽取结构依赖图与语义特征，运行社区发现或层次聚类算法重新划分模块边界",
+      "output": "高层子系统聚类视图及与人工参考架构的 MoJoFM 对比指标"
+    },
+    "researchStyle": [
+      {
+        "label": "图聚类与依赖分析",
+        "percentage": 50
+      },
+      {
+        "label": "遗留系统实证基准测试",
+        "percentage": 35
+      },
+      {
+        "label": "架构可视化与解释",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICSE 论文：基于精确依赖的软件架构恢复技术对比研究",
+        "url": "https://openalex.org/W4255868459",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Software Architecture Recovery（软件架构恢复）",
+        "url": "https://en.wikipedia.org/wiki/Software_architecture_recovery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与图论",
+        "面向对象编程",
+        "静态代码解析基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通台式机或笔记本即可解析百万行级依赖图并运行聚类",
+      "topVenues": [
+        "ICSA",
+        "ICSE",
+        "TSE",
+        "JSS"
+      ]
+    }
+  },
+  "se-2-1-2": {
+    "nodeId": "se-2-1-2",
+    "title": "架构偏离检测",
+    "englishTitle": "Architecture Erosion & Drift Detection",
+    "breadcrumb": [
+      "软件工程",
+      "软件设计",
+      "架构建模"
+    ],
+    "analogy": "好比物业拿着小区最初的规划图定期巡逻，抓出那些私自打通承重墙、把消防通道改成货架的“违建”调用，防止系统年久失修彻底塌成一团乱麻。",
+    "workflow": {
+      "input": "预期的分层架构约束规则（反射模型）与当前版本源码的静态依赖图",
+      "action": "比对实际依赖与规则，自动检出跨层违规调用、隐藏循环依赖与缺失连接",
+      "output": "架构违规边列表、循环依赖环路及随版本演化的侵蚀趋势图"
+    },
+    "researchStyle": [
+      {
+        "label": "静态依赖与规则校验",
+        "percentage": 40
+      },
+      {
+        "label": "多版本演化实证研究",
+        "percentage": 40
+      },
+      {
+        "label": "架构约束语言与工具",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "奠基论文：软件架构研究基础（Perry & Wolf, 1992）",
+        "url": "https://openalex.org/W2118023438",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "经典模型：软件架构 4+1 视图蓝图（Kruchten）",
+        "url": "https://arxiv.org/abs/2006.04975",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件体系结构基础",
+        "Java/Python 编程",
+        "有向图环路检测算法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可运行 ArchUnit、Depends 等工具完成分析",
+      "topVenues": [
+        "ICSA",
+        "ECSA",
+        "TSE",
+        "ICSME"
+      ]
+    }
+  },
+  "se-2-2-1": {
+    "nodeId": "se-2-2-1",
+    "title": "设计模式识别",
+    "englishTitle": "Design Pattern Detection",
+    "breadcrumb": [
+      "软件工程",
+      "软件设计",
+      "设计演化"
+    ],
+    "analogy": "就像建筑系老师走进一座陌生古镇，不用看施工说明，单凭斗拱、飞檐和柱子的组合方式，就能指认出哪间是亭台、哪间是牌坊。",
+    "workflow": {
+      "input": "面向对象项目的源代码、抽象语法树（AST）及类间继承/关联图",
+      "action": "通过子图同构匹配、图神经网络或行为特征规则，定位单例、观察者等模式实例",
+      "output": "源码中各设计模式的角色映射清单（如主体类、观察者类）与置信度"
+    },
+    "researchStyle": [
+      {
+        "label": "程序表示与子图匹配",
+        "percentage": 50
+      },
+      {
+        "label": "公开基准数据集评测",
+        "percentage": 30
+      },
+      {
+        "label": "AST解析工具开发",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Software Design Pattern（软件设计模式）",
+        "url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：设计模式（计算机）",
+        "url": "https://zh.wikipedia.org/wiki/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F_(%E8%AE%A1%E7%AE%97%E6%9C%BA)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "常见 GoF 设计模式",
+        "编译原理/AST 基础",
+        "图算法或基础机器学习"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可处理标准 Java 基准库；若训练图神经网络可用单卡入门 GPU",
+      "topVenues": [
+        "TSE",
+        "IST",
+        "JSS",
+        "SANER"
+      ]
+    }
+  },
+  "se-2-2-2": {
+    "nodeId": "se-2-2-2",
+    "title": "类职责拆分",
+    "englishTitle": "Extract Class Refactoring",
+    "breadcrumb": [
+      "软件工程",
+      "软件设计",
+      "设计演化"
+    ],
+    "analogy": "像把一家既修电脑又卖早餐还代收快递的“全能杂货铺”拆成三家专卖店，每家店只管自己那摊事，货架摆放更整齐，顾客也不再挤成一团。",
+    "workflow": {
+      "input": "规模臃肿的“上帝类”源码及其方法对字段的读写访问矩阵",
+      "action": "度量类内聚度与耦合度，利用图划分或启发式搜索将紧密关联的方法与字段聚类拆分",
+      "output": "候选拆分新类的成员分配方案及重构前后的内聚/耦合改善预测"
+    },
+    "researchStyle": [
+      {
+        "label": "软件度量与搜索优化",
+        "percentage": 40
+      },
+      {
+        "label": "重构行为保持验证",
+        "percentage": 35
+      },
+      {
+        "label": "开发者接受度评估",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "基于内聚度与耦合度的贪心式“提取类”重构方法",
+        "url": "https://openalex.org/W4292292137",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cohesion（计算机科学中的内聚性）",
+        "url": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "面向对象设计原则（SOLID）",
+        "Java/C++ 编程",
+        "软件度量指标（LCOM/CBO）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 CPU 即可运行图划分与搜索式重构算法",
+      "topVenues": [
+        "TSE",
+        "ICSME",
+        "SANER",
+        "TOSEM"
+      ]
+    }
+  },
+  "se-3-1-1": {
+    "nodeId": "se-3-1-1",
+    "title": "空值告警筛选",
+    "englishTitle": "Null-Pointer Warning Prioritization",
+    "breadcrumb": [
+      "软件工程",
+      "程序分析",
+      "静态分析"
+    ],
+    "analogy": "好比机场安检门太敏感，连皮带扣和硬币都嘀嘀乱叫；告警筛选就是帮安检员快速过滤掉九成无害误报，把真正藏在包里的危险空指针排在最前面。",
+    "workflow": {
+      "input": "静态分析工具（如 SpotBugs、Infer）产出的海量空指针告警及上下文代码",
+      "action": "引入路径敏感数据流分析或基于历史修复记录的排序模型，剔除不可达路径与误报",
+      "output": "按真实缺陷概率排序的高置信度空值告警列表与触发路径摘要"
+    },
+    "researchStyle": [
+      {
+        "label": "静态数据流分析",
+        "percentage": 50
+      },
+      {
+        "label": "误报分类与实证评测",
+        "percentage": 30
+      },
+      {
+        "label": "分析器插件工程实现",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "OOPSLA 论文：追踪空值与未定义值错误的源头",
+        "url": "https://openalex.org/W2144551802",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Null Pointer（空指针与解引用风险）",
+        "url": "https://en.wikipedia.org/wiki/Null_pointer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "编译原理基础",
+        "Java 或 C/C++",
+        "程序分析基础（控制流/数据流）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规静态分析需较大内存（16–32GB）跑大型 C/Java 仓库",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ISSTA",
+        "ASE"
+      ]
+    }
+  },
+  "se-3-1-2": {
+    "nodeId": "se-3-1-2",
+    "title": "资源泄漏定位",
+    "englishTitle": "Resource Leak Detection",
+    "breadcrumb": [
+      "软件工程",
+      "程序分析",
+      "静态分析"
+    ],
+    "analogy": "就像宿舍楼的查水电阿姨，顺着每间房的进出记录核对：谁打开了水龙头（申请文件句柄/连接）却忘了关就摔门而出（异常返回），专门抓漏关的那个环节。",
+    "workflow": {
+      "input": "目标程序源码或字节码，以及资源的申请与释放 API 生命周期规范",
+      "action": "在控制流图上构建有限状态机追踪资源状态，结合别名分析检查异常与提前返回分支",
+      "output": "未释放资源的精确分配行号、泄漏执行路径与修复位置提示"
+    },
+    "researchStyle": [
+      {
+        "label": "静态程序分析与状态机",
+        "percentage": 60
+      },
+      {
+        "label": "开源缺陷挖掘与验证",
+        "percentage": 25
+      },
+      {
+        "label": "形式化 soundness 证明",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ISSTA 论文：基于全稀疏值流分析的静态内存泄漏检测",
+        "url": "https://openalex.org/W1996567876",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "ICSE 论文：结合大模型资源意图推断增强静态资源泄漏检测",
+        "url": "https://arxiv.org/abs/2311.04448",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C/C++ 内存管理或 Java/Android",
+        "控制流图与指针分析入门",
+        "操作系统资源概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "分析 Linux 内核或大型开源软件建议配备 32GB 内存与多核 CPU",
+      "topVenues": [
+        "PLDI",
+        "OOPSLA",
+        "ISSTA",
+        "ICSE"
+      ]
+    }
+  },
+  "se-3-2-1": {
+    "nodeId": "se-3-2-1",
+    "title": "执行热点定位",
+    "englishTitle": "Execution Hotspot Profiling",
+    "breadcrumb": [
+      "软件工程",
+      "程序分析",
+      "动态分析"
+    ],
+    "analogy": "像给正在冲刺的接力队拍高速连拍照片，最后叠在一起看火焰图：哪一棒选手占的画面最宽，说明大部分时间都耗在他身上，优化就该先找他。",
+    "workflow": {
+      "input": "运行中的目标程序、典型性能负载与低开销硬件/定时器采样事件",
+      "action": "高频采集函数调用栈样本，聚合生成火焰图或调用上下文树以定位耗时瓶颈",
+      "output": "按自耗时与总耗时排序的热点函数榜单、火焰图及采样开销报告"
+    },
+    "researchStyle": [
+      {
+        "label": "系统性能剖析与实验",
+        "percentage": 45
+      },
+      {
+        "label": "底层插桩与低开销工程",
+        "percentage": 40
+      },
+      {
+        "label": "统计采样偏差分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TOPLAS 经典论文：程序的最优剖析与追踪（Ball & Larus）",
+        "url": "https://openalex.org/W2031487553",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Profiling（程序性能剖析与热点分析）",
+        "url": "https://en.wikipedia.org/wiki/Profiling_(computer_programming)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Linux 基础与 perf/eBPF 概念",
+        "操作系统与函数调用栈",
+        "C/C++ 或 Java"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通 Linux 物理机或虚拟机即可；测硬件性能计数器（PMU）推荐本地物理机",
+      "topVenues": [
+        "PLDI",
+        "ASPLOS",
+        "ISSTA",
+        "CGO"
+      ]
+    }
+  },
+  "se-3-2-2": {
+    "nodeId": "se-3-2-2",
+    "title": "运行轨迹压缩",
+    "englishTitle": "Execution Trace Compression",
+    "breadcrumb": [
+      "软件工程",
+      "程序分析",
+      "动态分析"
+    ],
+    "analogy": "好比把一整天拍下的 100GB 监控录像压缩成精华索引，把走廊里一动不动的 8 小时和反复循环的巡逻片段折叠成一个记号，既省硬盘又能随时还原。",
+    "workflow": {
+      "input": "程序运行时记录的海量指令流、内存访问序列或方法调用轨迹",
+      "action": "识别重复循环子串与上下文无关文法（如 Sequitur），设计流式无损或支持随机查询的编码",
+      "output": "体积缩小几个数量级的压缩轨迹文件及解压速度/查询延迟评测"
+    },
+    "researchStyle": [
+      {
+        "label": "压缩算法与数据结构",
+        "percentage": 55
+      },
+      {
+        "label": "系统实现与吞吐评测",
+        "percentage": 30
+      },
+      {
+        "label": "信息论压缩率分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EMSE 综述：微服务追踪与可观测性分析的工业界调研",
+        "url": "https://openalex.org/W3216137074",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Tracing（软件运行时追踪）",
+        "url": "https://en.wikipedia.org/wiki/Tracing_(software)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与字符串算法",
+        "C/C++ 系统编程",
+        "基础信息论与压缩编码"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "需要较大的 SSD 存储空间存放原始动态轨迹（几十 GB 以上）",
+      "topVenues": [
+        "PLDI",
+        "ICSE",
+        "TSE",
+        "ISSTA"
+      ]
+    }
+  },
+  "se-4-1-1": {
+    "nodeId": "se-4-1-1",
+    "title": "分支覆盖提升",
+    "englishTitle": "Search-Based Branch Coverage Generation",
+    "breadcrumb": [
+      "软件工程",
+      "软件测试",
+      "用例生成"
+    ],
+    "analogy": "就像玩迷宫游戏时放出成百上千只“小蚂蚁”不断试探路口，每次越靠近还没走过的隐蔽岔道就给它加分并繁殖下一代，直到把迷宫里每个角落都踩遍。",
+    "workflow": {
+      "input": "待测软件源码/字节码及目标函数的控制流分支结构",
+      "action": "以分支距离和接近度为适应度函数，用遗传算法或动态符号执行迭代变异生成输入",
+      "output": "高分支覆盖率的自动化单元测试套件（如 EvoSuite 生成的 JUnit 用例）"
+    },
+    "researchStyle": [
+      {
+        "label": "搜索式优化与测试算法",
+        "percentage": 50
+      },
+      {
+        "label": "大规模开源基准评测",
+        "percentage": 35
+      },
+      {
+        "label": "测试工具插桩与工程",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "基于自适应遗传算法的路径导向自动化测试用例生成",
+        "url": "https://openalex.org/W4323312323",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：American fuzzy lop（覆盖引导模糊测试）",
+        "url": "https://zh.wikipedia.org/wiki/American_fuzzy_lop",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试基础",
+        "Java/Python 编程",
+        "启发式搜索/遗传算法入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "搜索式测试需多次重复实验消除随机性，多核 CPU 服务器可大幅缩短时间",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ISSTA",
+        "TSE"
+      ]
+    }
+  },
+  "se-4-1-2": {
+    "nodeId": "se-4-1-2",
+    "title": "业务规则检验",
+    "englishTitle": "Property-Based & Boundary Testing",
+    "breadcrumb": [
+      "软件工程",
+      "软件测试",
+      "用例生成"
+    ],
+    "analogy": "传统测试像老师只出三道固定算术题考学生；属性测试则直接定下规矩“任何数加零都等于自己”，然后随机抛出上万个刁钻数字，专门找能让规矩破功的最小反例。",
+    "workflow": {
+      "input": "待测业务逻辑模块与人工提炼的领域不变量/前置约束（如幂等性、守恒律）",
+      "action": "结合边界值分析与随机生成器批量构造合法输入，一旦违反规则便自动缩减反例",
+      "output": "违背业务规则的最小可复现反例输入及属性覆盖情况报告"
+    },
+    "researchStyle": [
+      {
+        "label": "测试预言与生成器设计",
+        "percentage": 40
+      },
+      {
+        "label": "真实系统缺陷验证",
+        "percentage": 35
+      },
+      {
+        "label": "形式化规范表达",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典实证：等价类划分、边界值分析与随机测试对比",
+        "url": "https://openalex.org/W2124040333",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "AST 论文：使用 QuickCheck 进行基于属性的测试",
+        "url": "https://openalex.org/W2162390625",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试与单元测试",
+        "函数式思维或 Python（Hypothesis）",
+        "离散数学与逻辑"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可流畅运行 Hypothesis、QuickCheck 等属性测试框架",
+      "topVenues": [
+        "ICFP",
+        "ISSTA",
+        "PLDI",
+        "ICSE"
+      ]
+    }
+  },
+  "se-4-2-1": {
+    "nodeId": "se-4-2-1",
+    "title": "用例优先排序",
+    "englishTitle": "Test Case Prioritization",
+    "breadcrumb": [
+      "软件工程",
+      "软件测试",
+      "回归测试"
+    ],
+    "analogy": "就像医生急诊分诊，不能让所有人按挂号顺序慢慢排，而要把历史最容易出急症、症状最危险的“高危测试用例”放到最前面跑，争取在五分钟内就抓到 Bug。",
+    "workflow": {
+      "input": "完整回归测试集、代码覆盖信息、本次变更文件及历史失败执行记录",
+      "action": "依据历史失败率、覆盖增量或强化学习排序策略重排队列，并用 APFD 指标衡量效率",
+      "output": "最优回归测试执行序列及早期缺陷检出率提升对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "排序算法与实证对比",
+        "percentage": 45
+      },
+      {
+        "label": "CI 历史数据挖掘",
+        "percentage": 35
+      },
+      {
+        "label": "策略与统计显著性检验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "跨数据集的历史驱动回归测试用例优先排序探索研究",
+        "url": "https://openalex.org/W4392144177",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：回归测试（Regression Testing）",
+        "url": "https://zh.wikipedia.org/wiki/%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试基础",
+        "Python 数据分析",
+        "基础统计假设检验"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开 CI 测试日志（如 RTPTorrent）在普通笔记本上即可完成实验",
+      "topVenues": [
+        "TSE",
+        "ISSTA",
+        "ICSE",
+        "TOSEM"
+      ]
+    }
+  },
+  "se-4-2-2": {
+    "nodeId": "se-4-2-2",
+    "title": "偶发失败诊断",
+    "englishTitle": "Flaky Test Detection & Diagnosis",
+    "breadcrumb": [
+      "软件工程",
+      "软件测试",
+      "回归测试"
+    ],
+    "analogy": "像一台接触不良的老电视，什么都没改，拍一下就好、再开一次又花屏；诊断偶发失败就是要查清究竟是测试顺序互相污染，还是异步等待时间太短惹的祸。",
+    "workflow": {
+      "input": "同一代码版本下时而通过、时而失败的测试套件与执行环境日志",
+      "action": "通过随机打乱执行顺序（如 iDFlakies）、注入时序扰动或静态代码特征定位根因",
+      "output": "偶发失败测试清单、根因分类（顺序依赖/异步等待）及状态污染源定位"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模重复执行实验",
+        "percentage": 50
+      },
+      {
+        "label": "根因分类与特征建模",
+        "percentage": 30
+      },
+      {
+        "label": "容器化测试环境工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ISSTA 论文：演化感知的顺序依赖偶发失败测试检测",
+        "url": "https://openalex.org/W4285490395",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "ISSTA 论文：系统化生成测试顺序以发现顺序依赖偶发失败",
+        "url": "https://openalex.org/W4384155715",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试与 JUnit/pytest",
+        "并发编程基础",
+        "Docker 容器使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "反复重跑测试耗费 CPU 时间，建议在多核机器或云服务器后台批量跑",
+      "topVenues": [
+        "ICSE",
+        "ISSTA",
+        "FSE",
+        "ICST"
+      ]
+    }
+  },
+  "se-5-1-1": {
+    "nodeId": "se-5-1-1",
+    "title": "并发死锁验证",
+    "englishTitle": "Concurrent Deadlock Verification",
+    "breadcrumb": [
+      "软件工程",
+      "形式化方法",
+      "模型检验"
+    ],
+    "analogy": "像把十字路口四辆互不相让的汽车抽象成棋盘状态，在电脑里穷举所有可能的起步先后顺序，提前证明是否存在“四车顶死谁也动不了”的僵局。",
+    "workflow": {
+      "input": "多线程程序、分布式锁协议或用 Petri 网/Promela 描述的并发模型",
+      "action": "在状态空间中执行可达性分析，结合偏序约简或符号化方法缓解状态爆炸问题",
+      "output": "无死锁的数学验证结论，或能精确复现死锁僵局的线程调度反例轨迹"
+    },
+    "researchStyle": [
+      {
+        "label": "状态空间搜索与约简",
+        "percentage": 45
+      },
+      {
+        "label": "形式化建模与逻辑证明",
+        "percentage": 40
+      },
+      {
+        "label": "模型检验器实验评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "基于 Petri 网的多线程程序死锁检测方法",
+        "url": "https://openalex.org/W7104440898",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "IEEE Access 论文：基于分支过程的工作流系统正确性检验",
+        "url": "https://openalex.org/W2489834867",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与自动机",
+        "操作系统并发与锁机制",
+        "Petri 网或 TLA+/SPIN 入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "复杂模型易遭遇状态爆炸，通常需要较大内存（32GB 以上）",
+      "topVenues": [
+        "CAV",
+        "TACAS",
+        "FM",
+        "SPIN"
+      ]
+    }
+  },
+  "se-5-1-2": {
+    "nodeId": "se-5-1-2",
+    "title": "协议活性检验",
+    "englishTitle": "Protocol Liveness Verification",
+    "breadcrumb": [
+      "软件工程",
+      "形式化方法",
+      "模型检验"
+    ],
+    "analogy": "安全性保证“电梯不会在开门时坠落”，活性则保证“只要你按了按钮，电梯最终一定会来”；检验活性就是排查系统会不会陷入光忙活不干正事的死循环。",
+    "workflow": {
+      "input": "通信或共识协议的形式化状态机模型与 LTL/CTL 时序逻辑活性规约",
+      "action": "构建 Büchi 自动机乘积并在公平性假设下搜索“套索状”无限反例路径",
+      "output": "协议满足活性的证明结果，或陷入饥饿/活锁的循环反例执行序列"
+    },
+    "researchStyle": [
+      {
+        "label": "时序逻辑与自动机理论",
+        "percentage": 55
+      },
+      {
+        "label": "协议建模与反例分析",
+        "percentage": 30
+      },
+      {
+        "label": "检验工具性能调优",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "TOPLAS 奠基论文：基于时序逻辑规约的有限状态并发系统自动验证",
+        "url": "https://openalex.org/W2117189826",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Model Checking（模型检验原理）",
+        "url": "https://en.wikipedia.org/wiki/Model_checking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理逻辑与时序逻辑",
+        "形式语言与自动机",
+        "计算机网络/分布式协议基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑可验证小型协议；大规模分布式协议需大内存服务器",
+      "topVenues": [
+        "CAV",
+        "POPL",
+        "TACAS",
+        "FM"
+      ]
+    }
+  },
+  "se-5-2-1": {
+    "nodeId": "se-5-2-1",
+    "title": "循环不变式推断",
+    "englishTitle": "Loop Invariant Inference",
+    "breadcrumb": [
+      "软件工程",
+      "形式化方法",
+      "程序验证"
+    ],
+    "analogy": "就像倒腾两个杯子里的水，不管循环倒多少次，“两杯水的总和不变”这条铁律始终成立；找到这条铁律，就能一口气证明循环跑一亿次也不会溢出。",
+    "workflow": {
+      "input": "包含循环结构的待验证程序代码及循环结束后的目标安全断言",
+      "action": "运用抽象解释（区间域/多面体域）、插值或数据驱动学习自动合成归纳不变式",
+      "output": "经 SMT 求解器验证成立的循环不变式公式及对应的程序安全性证明"
+    },
+    "researchStyle": [
+      {
+        "label": "抽象解释与逻辑推理",
+        "percentage": 55
+      },
+      {
+        "label": "SMT 求解与合成实验",
+        "percentage": 30
+      },
+      {
+        "label": "理论完备性分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CACM 奠基论文：计算机程序设计的公理化基础（Hoare 逻辑）",
+        "url": "https://openalex.org/W2987907651",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Loop Invariant（循环不变式）",
+        "url": "https://en.wikipedia.org/wiki/Loop_invariant",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散数学与一阶逻辑",
+        "霍尔逻辑与程序语义",
+        "Z3 等 SMT 求解器基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "大多数 SV-COMP 基准实验可在普通多核 CPU 机器上完成",
+      "topVenues": [
+        "POPL",
+        "PLDI",
+        "CAV",
+        "TACAS"
+      ]
+    }
+  },
+  "se-5-2-2": {
+    "nodeId": "se-5-2-2",
+    "title": "函数契约检查",
+    "englishTitle": "Design-by-Contract Verification",
+    "breadcrumb": [
+      "软件工程",
+      "形式化方法",
+      "程序验证"
+    ],
+    "analogy": "像外卖平台签的三方合约：只要顾客填对地址（前置条件），骑手就必须保证餐盒完好送达（后置条件）；检查器用数学公式逐行核验函数有没有违约。",
+    "workflow": {
+      "input": "带有前置条件、后置条件注解的函数源码（如 Dafny、ACSL/Frama-C）",
+      "action": "计算最弱前置条件生成验证条件（VC），交由 Z3 等 SMT 求解器自动判定可满足性",
+      "output": "契约通过验证的证明，或触发违约的具体输入变量反例模型"
+    },
+    "researchStyle": [
+      {
+        "label": "演绎验证与契约建模",
+        "percentage": 50
+      },
+      {
+        "label": "SMT 求解与反例调试",
+        "percentage": 35
+      },
+      {
+        "label": "验证工具链工程",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "FMCAD 论文：基于 SMT 技术扩展 Lustre 程序的形式化验证",
+        "url": "https://openalex.org/W2136705864",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Design by Contract（契约式设计）",
+        "url": "https://en.wikipedia.org/wiki/Design_by_contract",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "一阶谓词逻辑",
+        "离散数学",
+        "C/Java 或 Dafny 编程基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可流畅运行 Dafny、Frama-C 与 Z3 求解器",
+      "topVenues": [
+        "CAV",
+        "OOPSLA",
+        "PLDI",
+        "FM"
+      ]
+    }
+  },
+  "se-6-1-1": {
+    "nodeId": "se-6-1-1",
+    "title": "重复代码合并",
+    "englishTitle": "Code Clone Detection & Merging",
+    "breadcrumb": [
+      "软件工程",
+      "维护与演化",
+      "代码重构"
+    ],
+    "analogy": "像发现家里的五个抽屉里各抄了一份一模一样的菜谱，以后想改放盐量得翻五个地方；合并克隆就是把它们统一抽成一本公共菜谱，大家以后按页码查阅。",
+    "workflow": {
+      "input": "存在大量复制粘贴代码片段的软件仓库源代码",
+      "action": "利用 Token 序列、AST 或程序依赖图检测四类代码克隆，分析差异并自动提取公共方法",
+      "output": "聚类后的代码克隆报告及保持语义等价的抽取重构补丁"
+    },
+    "researchStyle": [
+      {
+        "label": "克隆检测与代码匹配",
+        "percentage": 40
+      },
+      {
+        "label": "自动重构与等价性验证",
+        "percentage": 35
+      },
+      {
+        "label": "大型代码库实证评测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "软件克隆检测与重构研究（ISRN Software Engineering）",
+        "url": "https://openalex.org/W2013199574",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：代码重复（Duplicate Code）",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BB%A3%E7%A0%81%E9%87%8D%E5%A4%8D",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与哈希/树匹配",
+        "编译原理/AST 基础",
+        "Java/C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可运行 BigCloneBench 等基准测试",
+      "topVenues": [
+        "ICSE",
+        "TSE",
+        "ICSME",
+        "SANER"
+      ]
+    }
+  },
+  "se-6-1-2": {
+    "nodeId": "se-6-1-2",
+    "title": "长方法拆分",
+    "englishTitle": "Extract Method Refactoring",
+    "breadcrumb": [
+      "软件工程",
+      "维护与演化",
+      "代码重构"
+    ],
+    "analogy": "好比把一篇一口气写完五百行、不分段也不加小标题的作文，按“起因、经过、结果”切成几个短小精悍的段落，读起来不费劲，改起来也不牵连全文。",
+    "workflow": {
+      "input": "圈复杂度高、长达数百行的单一函数及其变量读写依赖关系",
+      "action": "基于程序切片、控制依赖与数据流边界，筛选出低耦合、语义完整的连续语句块",
+      "output": "带参数列表与返回值的子函数提取建议及圈复杂度下降指标"
+    },
+    "researchStyle": [
+      {
+        "label": "程序切片与重构推荐",
+        "percentage": 45
+      },
+      {
+        "label": "开源重构历史实证评测",
+        "percentage": 35
+      },
+      {
+        "label": "IDE 重构插件原型",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：动态程序切片（Korel & Laski, 1988）",
+        "url": "https://openalex.org/W2110066339",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Program Slicing（程序切片）",
+        "url": "https://en.wikipedia.org/wiki/Program_slicing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "程序依赖图与程序切片概念",
+        "Java/Python 编程",
+        "软件重构基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可基于 JDeodorant 或 AST 解析器完成实验",
+      "topVenues": [
+        "TSE",
+        "ICSE",
+        "ICSME",
+        "FSE"
+      ]
+    }
+  },
+  "se-6-2-1": {
+    "nodeId": "se-6-2-1",
+    "title": "缺陷引入追溯",
+    "englishTitle": "Bug-Inducing Commit Identification (SZZ)",
+    "breadcrumb": [
+      "软件工程",
+      "维护与演化",
+      "缺陷修复"
+    ],
+    "analogy": "像法医破案一样，先找到修好漏洞的那次提交，再顺着 Git 历史记录倒推每一行代码的“出生证明”，揪出到底是谁、在什么时候把 Bug 种进来的。",
+    "workflow": {
+      "input": "代码仓库完整 Git 提交历史与关联的缺陷追踪系统（Issue）记录",
+      "action": "定位缺陷修复提交并过滤注释/格式化改动，用改进型 SZZ 算法逆向追溯最早修改行",
+      "output": "缺陷修复与缺陷引入提交的对应表及追溯准确率/误报分析"
+    },
+    "researchStyle": [
+      {
+        "label": "版本历史挖掘与算法改进",
+        "percentage": 40
+      },
+      {
+        "label": "人工基准集核验",
+        "percentage": 40
+      },
+      {
+        "label": "仓库解析脚本工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "LLM4SZZ：结合大语言模型上下文评估改进 SZZ 缺陷引入追溯",
+        "url": "https://arxiv.org/abs/2504.01404",
+        "tag": "最新研究"
+      },
+      {
+        "type": "paper",
+        "title": "WIA-SZZ：面向工作项感知的缺陷引入提交识别方法",
+        "url": "https://arxiv.org/abs/2411.12740",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Git 内部原理（git blame/diff）",
+        "Python 与 PyDriller",
+        "软件仓库挖掘基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 CPU 即可批量分析数百个 Git 仓库的提交历史",
+      "topVenues": [
+        "EMSE",
+        "MSR",
+        "TSE",
+        "ICSE"
+      ]
+    }
+  },
+  "se-6-2-2": {
+    "nodeId": "se-6-2-2",
+    "title": "补丁正确性评估",
+    "englishTitle": "Automated Patch Correctness Assessment",
+    "breadcrumb": [
+      "软件工程",
+      "维护与演化",
+      "缺陷修复"
+    ],
+    "analogy": "就像学生做题时专门背了三道模考题的答案（过拟合），虽然卷面满分却没真懂原理；评估补丁就是要加出几道没见过的附加题，拆穿“蒙混过关”的假修复。",
+    "workflow": {
+      "input": "自动程序修复（APR）工具生成的、已通过原有测试套件的候选补丁与源码",
+      "action": "利用独立生成的测试集、动态执行行为差异或语义表示模型判别补丁是否过拟合",
+      "output": "候选补丁的真实正确性概率分类与过拟合补丁拦截报告"
+    },
+    "researchStyle": [
+      {
+        "label": "补丁表征与分类评测",
+        "percentage": 40
+      },
+      {
+        "label": "独立测试与动态验证",
+        "percentage": 40
+      },
+      {
+        "label": "修复数据集标注分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EMSE 论文：面向大规模程序修复的自动化补丁评估",
+        "url": "https://arxiv.org/abs/1909.13694",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automatic Bug Fixing（自动程序修复）",
+        "url": "https://en.wikipedia.org/wiki/Automatic_bug_fixing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件测试与 Defects4J",
+        "机器学习/代码表示基础",
+        "Java/Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "运行动态测试需多核 CPU；若微调代码大模型判别器需单张 GPU",
+      "topVenues": [
+        "ICSE",
+        "ISSTA",
+        "FSE",
+        "TSE"
+      ]
+    }
+  },
+  "se-7-1-1": {
+    "nodeId": "se-7-1-1",
+    "title": "评审者推荐",
+    "englishTitle": "Code Reviewer Recommendation",
+    "breadcrumb": [
+      "软件工程",
+      "软件仓库挖掘",
+      "协作分析"
+    ],
+    "analogy": "像期刊编辑部收到一篇投稿，不能随便塞给路过的教授，而要结合大家过去改过哪些同类文件、和作者合作得熟不熟、手头忙不忙，挑出最懂行又空着手的审稿人。",
+    "workflow": {
+      "input": "新提交的拉取请求（PR）变更文件路径、历史评审记录与开发者合作网络",
+      "action": "综合计算文件所有权、路径相似度、社交图谱权重与工作负载均衡进行候选排序",
+      "output": "排名前 K 的推荐代码评审者名单及推荐准确率（Top-K / MRR）指标"
+    },
+    "researchStyle": [
+      {
+        "label": "图挖掘与推荐算法",
+        "percentage": 45
+      },
+      {
+        "label": "开源PR数据实证评估",
+        "percentage": 35
+      },
+      {
+        "label": "特征工程与冷启动分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "QRS 论文：基于变更的工业界代码评审流程分面分类方案",
+        "url": "https://openalex.org/W2528259852",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：代码审查（Code Review）",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与图网络基础",
+        "Git/GitHub PR 协作流程",
+        "推荐系统评测指标"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可处理 Gerrit/GitHub 公开评审数据集",
+      "topVenues": [
+        "ICSE",
+        "MSR",
+        "TSE",
+        "EMSE"
+      ]
+    }
+  },
+  "se-7-1-2": {
+    "nodeId": "se-7-1-2",
+    "title": "合并延迟预测",
+    "englishTitle": "Pull Request Merge Latency Prediction",
+    "breadcrumb": [
+      "软件工程",
+      "软件仓库挖掘",
+      "协作分析"
+    ],
+    "analogy": "像在火车站看大屏预估候车时间，结合这次行李多少（改动行数）、安检开了几条通道（活跃维护者）、有没有反复开箱复检（评审轮次），算出这趟 PR 还要等多久才能合入。",
+    "workflow": {
+      "input": "PR 创建及评审期间的元数据、讨论轮次、CI 构建状态与提交者资历",
+      "action": "处理未合并样本的右删失问题，应用生存分析或时序回归模型预测等待时长",
+      "output": "PR 合并时间分布曲线、关键拖延风险因素及超时预警信号"
+    },
+    "researchStyle": [
+      {
+        "label": "统计建模与生存分析",
+        "percentage": 50
+      },
+      {
+        "label": "开源生态实证研究",
+        "percentage": 30
+      },
+      {
+        "label": "数据采集与特征构造",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MSR 论文：GitHub 拉取请求评估延迟的决定因素",
+        "url": "https://openalex.org/W4251460506",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "EMSE 综述：拉取请求合并延迟的实证全景解析",
+        "url": "https://arxiv.org/abs/2108.09946",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与回归分析",
+        "Python（scikit-learn/lifelines）",
+        "GitHub API 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成特征提取与生存分析建模",
+      "topVenues": [
+        "MSR",
+        "EMSE",
+        "IST",
+        "TSE"
+      ]
+    }
+  },
+  "se-7-2-1": {
+    "nodeId": "se-7-2-1",
+    "title": "变更风险排序",
+    "englishTitle": "Just-In-Time Defect Prediction",
+    "breadcrumb": [
+      "软件工程",
+      "软件仓库挖掘",
+      "质量预测"
+    ],
+    "analogy": "好比快递分拣站的 X 光安检，趁着包裹刚递进来（代码刚提交），根据重量、寄件人历史和是否跨区拆装（增删行数与扩散度），立刻把最可能破损的件挑出来重点复查。",
+    "workflow": {
+      "input": "每次代码提交的增删量、修改文件扩散度、开发者经验及代码变动内容",
+      "action": "提取过程度量与语义特征，训练即时缺陷预测模型并按审查工作量性价比排序",
+      "output": "高风险提交预警清单及考虑代码行开销的 Recall@20%Effort 指标"
+    },
+    "researchStyle": [
+      {
+        "label": "分类排序与特征工程",
+        "percentage": 45
+      },
+      {
+        "label": "工作量感知实证评测",
+        "percentage": 30
+      },
+      {
+        "label": "提交特征提取管线",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "MSTDP：基于多尺度时序深度学习的即时缺陷预测框架",
+        "url": "https://openalex.org/W7124592699",
+        "tag": "最新研究"
+      },
+      {
+        "type": "paper",
+        "title": "IET Software：结合行标签融合与文件过滤的即时缺陷预测",
+        "url": "https://openalex.org/W4381094374",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习基础",
+        "Git 版本控制与提交度量",
+        "类别不平衡处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "传统表格特征可在 CPU 上秒级训练；若用深度代码模型需单卡 GPU",
+      "topVenues": [
+        "TSE",
+        "ICSE",
+        "FSE",
+        "EMSE"
+      ]
+    }
+  },
+  "se-7-2-2": {
+    "nodeId": "se-7-2-2",
+    "title": "跨项目迁移",
+    "englishTitle": "Cross-Project Defect Prediction",
+    "breadcrumb": [
+      "软件工程",
+      "软件仓库挖掘",
+      "质量预测"
+    ],
+    "analogy": "就像新开的连锁分店还没有自己的客流历史，先借用经营多年的老店经验来做备货预测，但得先扣除两家店地段、面积不同带来的统计差异，不能生搬硬套。",
+    "workflow": {
+      "input": "带有历史缺陷标签的多个源项目度量数据与缺乏标签的新目标项目数据",
+      "action": "严格按时间切分防泄漏，通过分布对齐（如 TCA+）或实例加权迁移源项目知识",
+      "output": "在冷启动目标项目上的缺陷风险预测结果与跨项目迁移增益评估"
+    },
+    "researchStyle": [
+      {
+        "label": "迁移学习与分布对齐",
+        "percentage": 50
+      },
+      {
+        "label": "跨项目基准实证验证",
+        "percentage": 35
+      },
+      {
+        "label": "统计检验与实验设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "基于实例过滤与迁移的跨项目缺陷预测方法",
+        "url": "https://openalex.org/W7104022769",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Software Metric（软件度量指标）",
+        "url": "https://en.wikipedia.org/wiki/Software_metric",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器学习与特征标准化",
+        "迁移学习基本概念",
+        "Python 数据科学栈"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典度量数据集体积小，普通笔记本即可跑完多项目交叉实验",
+      "topVenues": [
+        "TSE",
+        "EMSE",
+        "TOSEM",
+        "ICSE"
+      ]
+    }
+  },
+  "se-8-1-1": {
+    "nodeId": "se-8-1-1",
+    "title": "增量构建加速",
+    "englishTitle": "Incremental Build Acceleration",
+    "breadcrumb": [
+      "软件工程",
+      "持续交付",
+      "构建系统"
+    ],
+    "analogy": "就像拼好一艘乐高巨轮后只换了船头的一块积木，不用把整艘船拆成碎片重新拼一遍，而是精准复用旁边没动过的模块缓存，几秒钟就重新组装完毕。",
+    "workflow": {
+      "input": "大型代码仓库的构建依赖图（Bazel/Maven/Make）与历史 CI 构建日志",
+      "action": "分析任务级输入签名与远程缓存命中率，剪枝冗余依赖并优化并行调度顺序",
+      "output": "命中率提升的构建缓存策略及端到端编译耗时的加速比报告"
+    },
+    "researchStyle": [
+      {
+        "label": "构建系统工程与调度",
+        "percentage": 55
+      },
+      {
+        "label": "依赖图分析与缓存评测",
+        "percentage": 30
+      },
+      {
+        "label": "实证日志挖掘",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ISSTA 2024 论文：增量构建中的构建依赖错误检测",
+        "url": "https://arxiv.org/abs/2404.13295",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：组建自动化（Build Automation）",
+        "url": "https://zh.wikipedia.org/wiki/%E7%B5%84%E5%BB%BA%E8%87%AA%E5%8B%95%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "构建工具（Make/Bazel/Gradle）",
+        "有向无环图（DAG）算法",
+        "Linux 命令行"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "实测大型开源项目（如 Chromium/LLVM）编译需多核 CPU 与大硬盘",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ASE",
+        "TSE"
+      ]
+    }
+  },
+  "se-8-1-2": {
+    "nodeId": "se-8-1-2",
+    "title": "构建复现性",
+    "englishTitle": "Reproducible Builds",
+    "breadcrumb": [
+      "软件工程",
+      "持续交付",
+      "构建系统"
+    ],
+    "analogy": "像要求两家不同城市的烘焙坊按同一张配方烤蛋糕，不仅味道要一样，连每一颗芝麻的坐标和总克重都得完全一致（哈希值相同），才能证明没人中途偷加料。",
+    "workflow": {
+      "input": "同一份源码快照、依赖锁文件及在不同时间/路径/系统下构建出的二进制产物",
+      "action": "对比产物字节级差异，定位时间戳、随机顺序等非确定性源并锁定构建环境",
+      "output": "逐比特一致的可复现二进制包及非确定性根因消除补丁"
+    },
+    "researchStyle": [
+      {
+        "label": "系统环境与二进制分析",
+        "percentage": 55
+      },
+      {
+        "label": "开源生态大规模测量",
+        "percentage": 30
+      },
+      {
+        "label": "供应链安全与工具实现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Software 论文：可复现构建——提升软件供应链完整性",
+        "url": "https://arxiv.org/abs/2104.06020",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Reproducible Builds（构建复现性）",
+        "url": "https://en.wikipedia.org/wiki/Reproducible_builds",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Linux 与容器技术（Docker）",
+        "编译链接基础",
+        "哈希校验与软件供应链概念"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "多环境重复构建 Debian/PyPI 包需要较多磁盘空间与网络带宽",
+      "topVenues": [
+        "ICSE",
+        "IEEE S&P",
+        "CCS",
+        "MSR"
+      ]
+    }
+  },
+  "se-8-2-1": {
+    "nodeId": "se-8-2-1",
+    "title": "灰度异常判定",
+    "englishTitle": "Canary Release Anomaly Detection",
+    "breadcrumb": [
+      "软件工程",
+      "持续交付",
+      "发布工程"
+    ],
+    "analogy": "像以前矿工下井前先带一只金丝雀探路：新版本先只切 1% 的用户流量去试水，拿它的报错率和延迟跟旁边 99% 的老版本对照，一有不对劲立刻拉响警报。",
+    "workflow": {
+      "input": "灰度组（金丝雀）与基准组的实时 QPS、错误率、延迟分位数及业务指标流",
+      "action": "在流量波动背景下执行统计分布检验或因果对照分析，剔除季节性假阳性",
+      "output": "实时的版本健康评分、异常指标根因定位与“放量/暂停”决策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "时序统计与异常检测",
+        "percentage": 50
+      },
+      {
+        "label": "对照实验与误报评估",
+        "percentage": 30
+      },
+      {
+        "label": "流式监控管线原型",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "KDD 2022 论文：基于序贯检验的软件部署回归快速检测（Netflix）",
+        "url": "https://arxiv.org/abs/2205.14762",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：蓝绿部署与渐进式发布",
+        "url": "https://zh.wikipedia.org/wiki/%E8%93%9D%E7%BB%BF%E9%83%A8%E7%BD%B2",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与假设检验",
+        "时间序列基础",
+        "CI/CD 与微服务监控概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开运维指标数据集在普通电脑上即可完成离线仿真与检验",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "DSN",
+        "ISSRE"
+      ]
+    }
+  },
+  "se-8-2-2": {
+    "nodeId": "se-8-2-2",
+    "title": "回滚时机评估",
+    "englishTitle": "Automated Rollback Decision-Making",
+    "breadcrumb": [
+      "软件工程",
+      "持续交付",
+      "发布工程"
+    ],
+    "analogy": "好比登山遇到起雾，太早撤退会白跑一趟耽误发布，硬撑太久又可能遭遇暴风雪；评估回滚时机就是在“误回滚的成本”和“晚回滚的事故损失”之间找到最佳止损点。",
+    "workflow": {
+      "input": "发布后的多维服务指标曲线、SLA 违约代价、历史故障恢复时间（MTTR）",
+      "action": "结合序列决策、最优停止理论或代价敏感阈值模型，权衡继续观察与立即回滚的收益",
+      "output": "动态回滚触发策略及在不同故障烈度下的故障影响时间/误报率权衡图"
+    },
+    "researchStyle": [
+      {
+        "label": "决策建模与代价分析",
+        "percentage": 50
+      },
+      {
+        "label": "故障注入与仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "运维系统策略验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "系统综述：持续集成、持续交付与持续部署的方法、工具与挑战",
+        "url": "https://arxiv.org/abs/1703.07019",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Continuous Delivery（持续交付）",
+        "url": "https://en.wikipedia.org/wiki/Continuous_delivery",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与随机过程",
+        "Python 仿真编程",
+        "发布工程与 SLA/SLO 概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于历史事故日志或仿真环境在普通电脑上即可开展研究",
+      "topVenues": [
+        "ISSRE",
+        "ICSE",
+        "FSE",
+        "DSN"
+      ]
+    }
+  },
+  "se-9-1-1": {
+    "nodeId": "se-9-1-1",
+    "title": "调用瓶颈识别",
+    "englishTitle": "Microservice Bottleneck Localization",
+    "breadcrumb": [
+      "软件工程",
+      "云原生软件",
+      "微服务治理"
+    ],
+    "analogy": "像点一份外卖等了一小时，打开物流时间轴一查：商家出餐 5 分钟、骑手取餐 2 分钟，结果在小区门口登记堵了 50 分钟——分布式追踪专门揪出那段拖后腿的关键路径。",
+    "workflow": {
+      "input": "OpenTelemetry/Jaeger 采集的海量分布式调用链（Trace/Span）与节点指标",
+      "action": "重建请求有向无环图，抽取关键路径并对比正常/慢请求差异，定位根因瓶颈服务",
+      "output": "按延迟贡献排序的根因微服务列表及异常调用链可视化路径"
+    },
+    "researchStyle": [
+      {
+        "label": "图分析与根因定位",
+        "percentage": 40
+      },
+      {
+        "label": "微服务混沌实验评测",
+        "percentage": 40
+      },
+      {
+        "label": "分布式追踪数据处理",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Software 论文：自适应微服务系统的挑战与方向",
+        "url": "https://arxiv.org/abs/1910.07660",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Microservices（微服务架构）",
+        "url": "https://en.wikipedia.org/wiki/Microservices",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与 RPC",
+        "图论与 DAG 关键路径",
+        "Docker/Kubernetes 入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "用公开 Trace 数据集可单机运行；自建 TrainTicket/DeathStarBench 建议 32GB+ 内存",
+      "topVenues": [
+        "OSDI",
+        "SOSP",
+        "FSE",
+        "WWW"
+      ]
+    }
+  },
+  "se-9-1-2": {
+    "nodeId": "se-9-1-2",
+    "title": "服务拆分评估",
+    "englishTitle": "Monolith-to-Microservices Decomposition",
+    "breadcrumb": [
+      "软件工程",
+      "云原生软件",
+      "微服务治理"
+    ],
+    "analogy": "把一栋大通铺改成独立公寓，拆太粗还是互相吵闹，拆太碎又得天天敲门借酱油（跨服务网络调用）；拆分评估就是在业务独立性和通信开销之间找最舒服的切分线。",
+    "workflow": {
+      "input": "单体应用源码、静态调用图、运行时追踪及数据库表访问耦合关系",
+      "action": "结合领域驱动设计（DDD）语义与多目标优化，权衡服务内聚度、跨服务调用与数据隔离",
+      "output": "推荐的微服务边界划分方案及耦合度、粒度、调用延迟等多维评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "多目标优化与图聚类",
+        "percentage": 45
+      },
+      {
+        "label": "软件架构度量与实证",
+        "percentage": 35
+      },
+      {
+        "label": "代码/日志解析工具",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Software 论文：领域驱动微服务设计的挑战",
+        "url": "https://openalex.org/W2801779434",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Domain-Driven Design（领域驱动设计）",
+        "url": "https://en.wikipedia.org/wiki/Domain-driven_design",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件架构与微服务概念",
+        "面向对象编程",
+        "图划分与聚类算法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可在标准 Java 单体基准项目上完成算法对比",
+      "topVenues": [
+        "ICSA",
+        "ICSE",
+        "TSE",
+        "ICSOC"
+      ]
+    }
+  },
+  "se-9-2-1": {
+    "nodeId": "se-9-2-1",
+    "title": "超时传播建模",
+    "englishTitle": "Timeout Propagation & Retry Storm Modeling",
+    "breadcrumb": [
+      "软件工程",
+      "云原生软件",
+      "可靠性工程"
+    ],
+    "analogy": "像高速路最前面一辆车慢了半拍，后面每一辆车都急着踩刹车或不停变道按喇叭（盲目重试），结果把本来 5 秒的小拥堵放大成绵延十公里的雪崩大堵车。",
+    "workflow": {
+      "input": "微服务调用拓扑、各跳超时阈值、重试/熔断配置与请求服务时间分布",
+      "action": "构建排队网络或离散事件仿真模型，推演下游尾延迟与重试风暴沿调用链的放大效应",
+      "output": "端到端尾延迟分布预测、级联雪崩临界条件及安全超时参数配置建议"
+    },
+    "researchStyle": [
+      {
+        "label": "排队论与数学建模",
+        "percentage": 50
+      },
+      {
+        "label": "离散事件仿真与实验",
+        "percentage": 35
+      },
+      {
+        "label": "容错参数调优",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CACM 经典论文：The Tail at Scale（Dean & Barroso）",
+        "url": "https://openalex.org/W1982063824",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "自适应超时策略优化查询尾延迟",
+        "url": "https://openalex.org/W7160323182",
+        "tag": "最新研究"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与排队论基础",
+        "分布式系统容错概念",
+        "Python 仿真（SimPy）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真建模单机即可；在真实 K8s 集群复现级联故障需多核与大内存",
+      "topVenues": [
+        "SOSP",
+        "NSDI",
+        "SIGMETRICS",
+        "EuroSys"
+      ]
+    }
+  },
+  "se-9-2-2": {
+    "nodeId": "se-9-2-2",
+    "title": "弹性扩缩容",
+    "englishTitle": "Cloud-Native Autoscaling",
+    "breadcrumb": [
+      "软件工程",
+      "云原生软件",
+      "可靠性工程"
+    ],
+    "analogy": "好比超市收银台管理：等排起长队再叫人来开柜台（冷启动太慢），顾客早走光了；一直开满二十个柜台又白花工资。弹性扩缩容就是提前看清客流波峰波谷，精准增减人手。",
+    "workflow": {
+      "input": "历史请求负载曲线、容器冷启动耗时、CPU/内存利用率与尾延迟 SLO 目标",
+      "action": "结合短期负载预测、强化学习或控制论设计主动式与响应式混合扩缩容策略",
+      "output": "在满足 SLO 违约率约束下的最低资源成本方案与副本数调度轨迹"
+    },
+    "researchStyle": [
+      {
+        "label": "控制与预测算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "K8s 集群/仿真评测",
+        "percentage": 35
+      },
+      {
+        "label": "云原生系统工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICWS 2024 论文：FuncScaler——冷启动感知的无服务器弹性扩缩容",
+        "url": "https://openalex.org/W4403420900",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Autoscaling（自动弹性扩缩容）",
+        "url": "https://en.wikipedia.org/wiki/Autoscaling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Docker/Kubernetes 基础",
+        "时间序列预测或强化学习",
+        "操作系统资源调度"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基于真实云负载轨迹（如 Azure/Alibaba Trace）仿真可单机完成",
+      "topVenues": [
+        "NSDI",
+        "SoCC",
+        "EuroSys",
+        "USENIX ATC"
+      ]
+    }
+  },
+  "se-10-1-1": {
+    "nodeId": "se-10-1-1",
+    "title": "文档可用性",
+    "englishTitle": "Software Documentation Usability",
+    "breadcrumb": [
+      "软件工程",
+      "人因与协作",
+      "开发体验"
+    ],
+    "analogy": "就像买回一台新家电，说明书如果全是晦涩术语还没配图，大家宁愿上网搜视频；研究文档可用性就是测出哪种排版、示例和结构能让开发者最快上手、少走弯路。",
+    "workflow": {
+      "input": "API 文档或教程文本、对照版改写材料及受试开发者的编程任务",
+      "action": "设计受控用户实验，记录任务完成率、耗时、眼动/问卷认知负荷并进行统计检验",
+      "output": "文档缺陷类型归纳、可用性影响因素量化结论及编写改进指南"
+    },
+    "researchStyle": [
+      {
+        "label": "受控用户实验与访谈",
+        "percentage": 60
+      },
+      {
+        "label": "定性编码与统计分析",
+        "percentage": 25
+      },
+      {
+        "label": "文档质量评测指标",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "EMSE 论文：API 文档指示性条款的实证研究",
+        "url": "https://arxiv.org/abs/1205.6363",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Software Documentation（软件文档）",
+        "url": "https://en.wikipedia.org/wiki/Software_documentation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "实证软件工程方法",
+        "统计假设检验（t检验/ANOVA）",
+        "人机交互基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可；若涉及眼动或脑电测量则依赖实验室人因设备",
+      "topVenues": [
+        "ICSE",
+        "CHI",
+        "EMSE",
+        "TSE"
+      ]
+    }
+  },
+  "se-10-1-2": {
+    "nodeId": "se-10-1-2",
+    "title": "调试行为分析",
+    "englishTitle": "Developer Debugging Behavior Analysis",
+    "breadcrumb": [
+      "软件工程",
+      "人因与协作",
+      "开发体验"
+    ],
+    "analogy": "像请围棋复盘师记录棋手每一步落子的先后和犹豫时长，通过回放程序员在 IDE 里跳转文件、打断点、查日志的操作序列，看清高手和新手找 Bug 的思路差在哪里。",
+    "workflow": {
+      "input": "IDE 插件采集的细粒度交互事件流（编辑、跳转、断点、搜索）与调试结果",
+      "action": "清洗操作序列，运用过程挖掘、马尔可夫链或序列聚类提取典型调试模式与卡壳点",
+      "output": "高效与低效调试行为画像、状态转移图及 IDE 智能辅助设计启示"
+    },
+    "researchStyle": [
+      {
+        "label": "交互日志挖掘与序列分析",
+        "percentage": 45
+      },
+      {
+        "label": "开发者行为实证研究",
+        "percentage": 35
+      },
+      {
+        "label": "IDE 遥测插件开发",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access 论文：基于代码与命令交互联合建模的开发者活动识别",
+        "url": "https://openalex.org/W3107988886",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "FSE 经典论文：从程序中隔离因果缺陷链（Andreas Zeller）",
+        "url": "https://openalex.org/W3003620414",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 数据分析",
+        "序列分析/马尔可夫模型入门",
+        "IDE 使用与插件基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开 IDE 交互数据集（如 KaVE/FeedBaG）在普通笔记本上即可完成",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "CHI",
+        "ICPC"
+      ]
+    }
+  },
+  "se-10-2-1": {
+    "nodeId": "se-10-2-1",
+    "title": "新人任务匹配",
+    "englishTitle": "Newcomer Task Recommendation",
+    "breadcrumb": [
+      "软件工程",
+      "人因与协作",
+      "团队协作"
+    ],
+    "analogy": "像滑雪场给第一次穿雪板的新手挑道：既不能一上来就推去高级陡坡把人吓跑，也不能只让他在平地原地踏步；任务匹配就是把难度刚好够得着的“第一单”推到新人手里。",
+    "workflow": {
+      "input": "开源项目的 Issue 描述、标签、关联代码复杂度及新人的历史编程技能画像",
+      "action": "识别“适合新手”的低门槛任务并计算技能相似度与导师响应度，生成个性化推荐",
+      "output": "新手友好型任务排序列表及匹配成功率/新人留存率评估结果"
+    },
+    "researchStyle": [
+      {
+        "label": "文本匹配与推荐建模",
+        "percentage": 40
+      },
+      {
+        "label": "开源社区实证调查",
+        "percentage": 40
+      },
+      {
+        "label": "特征工程与数据集构建",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ASE 2023 论文：开源项目新人首个议题个性化推荐器 PFIRec",
+        "url": "https://arxiv.org/abs/2308.09038",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科（中文）：缺陷跟踪管理系统",
+        "url": "https://zh.wikipedia.org/wiki/%E7%BC%BA%E9%99%B7%E8%B7%9F%E8%B8%AA%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与基础 NLP",
+        "GitHub 开源协作流程",
+        "推荐系统基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可采集与分析开源社区的 good-first-issue 数据",
+      "topVenues": [
+        "ICSE",
+        "CSCW",
+        "MSR",
+        "EMSE"
+      ]
+    }
+  },
+  "se-10-2-2": {
+    "nodeId": "se-10-2-2",
+    "title": "知识集中度",
+    "englishTitle": "Knowledge Concentration & Truck Factor",
+    "breadcrumb": [
+      "软件工程",
+      "人因与协作",
+      "团队协作"
+    ],
+    "analogy": "业界常调侃“巴士系数”：如果团队里某个核心大神明天突然休长假（或被巴士挡住来不了），整个项目是不是直接瘫痪？量化知识集中度就是在提前体检有没有这种单点风险。",
+    "workflow": {
+      "input": "代码仓库的提交记录、代码评审参与度与文档编辑贡献分布",
+      "action": "基于作者贡献度模型（如 DOA）计算文件级知识归属，估算最小关键离职人数（巴士系数）",
+      "output": "各模块知识孤岛热力图、项目巴士系数及高风险核心开发者离职影响模拟"
+    },
+    "researchStyle": [
+      {
+        "label": "仓库贡献度量与建模",
+        "percentage": 45
+      },
+      {
+        "label": "多项目演化实证分析",
+        "percentage": 40
+      },
+      {
+        "label": "可视化与风险预警",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "WETSoM 论文：项目的巴士系数是否过低？理论与实证考量",
+        "url": "https://openalex.org/W2036555518",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bus Factor（巴士系数）",
+        "url": "https://en.wikipedia.org/wiki/Bus_factor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Git 历史解析",
+        "Python 数据分析",
+        "基础信息熵与统计指标"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 CPU 即可快速计算成百上千个开源仓库的贡献分布",
+      "topVenues": [
+        "ICSE",
+        "EMSE",
+        "MSR",
+        "FSE"
+      ]
+    }
+  },
+  "se-11-1-1": {
+    "nodeId": "se-11-1-1",
+    "title": "仓库上下文检索",
+    "englishTitle": "Repository-Level Code Context Retrieval",
+    "breadcrumb": [
+      "软件工程",
+      "智能软件工程",
+      "代码生成"
+    ],
+    "analogy": "让 AI 在几十万行的大项目里补全一个函数，不能把整本字典全塞进它脑子；上下文检索就像先查目录和引用索引，只把真正相关的几个接口定义和调用例子精准递到它手边。",
+    "workflow": {
+      "input": "整个代码仓库源码与当前待补全或待修改的目标文件及光标位置",
+      "action": "构建跨文件符号索引、调用图与依赖切片，结合稀疏/稠密检索筛选最相关的上下文片段",
+      "output": "压缩在上下文窗口内的高信噪比代码提示片段及补全准确率提升指标"
+    },
+    "researchStyle": [
+      {
+        "label": "检索管线与代码图分析",
+        "percentage": 45
+      },
+      {
+        "label": "大模型代码基准评测",
+        "percentage": 30
+      },
+      {
+        "label": "符号索引系统工程",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ESEC/FSE 论文：从示例中学习以改进代码补全系统",
+        "url": "https://openalex.org/W1970607969",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "ASE 论文：如何利用程序历史提升代码补全效果",
+        "url": "https://openalex.org/W2166597811",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 AST/Tree-sitter",
+        "信息检索（BM25/Embedding）",
+        "LLM API 使用"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "调用商用 API 可在普通电脑完成；本地部署 7B–32B 代码模型需单卡/双卡 GPU",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "ASE",
+        "EMNLP"
+      ]
+    }
+  },
+  "se-11-1-2": {
+    "nodeId": "se-11-1-2",
+    "title": "生成代码评测",
+    "englishTitle": "Code Generation Benchmarking & Evaluation",
+    "breadcrumb": [
+      "软件工程",
+      "智能软件工程",
+      "代码生成"
+    ],
+    "analogy": "批改编程题不能只看代码长得像不像标准答案，得把它放进沙盒里真刀真枪跑一遍测试用例；评测研究还要防着“漏测的边界题”和“背过题库的数据污染”。",
+    "workflow": {
+      "input": "自然语言编程需求、大语言模型生成的多个候选代码样本与参考实现",
+      "action": "在隔离沙盒中执行增强型单元测试集，计算 pass@k 指标并检测安全漏洞与性能退化",
+      "output": "模型多维度能力榜单、基准测试套件及测试用例充分性分析报告"
+    },
+    "researchStyle": [
+      {
+        "label": "基准设计与沙盒评测",
+        "percentage": 45
+      },
+      {
+        "label": "测试用例增强与防污染",
+        "percentage": 35
+      },
+      {
+        "label": "统计分析与错误归因",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "经典论文：Evaluating Large Language Models Trained on Code（HumanEval）",
+        "url": "https://arxiv.org/abs/2107.03374",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Unit Testing（单元测试）",
+        "url": "https://en.wikipedia.org/wiki/Unit_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与软件测试",
+        "Docker 沙盒隔离",
+        "基础概率（pass@k 估算）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "运行 Docker 沙盒需多核 CPU；批量推理开源模型需单张 24GB 以上 GPU 或 API",
+      "topVenues": [
+        "NeurIPS",
+        "ICSE",
+        "FSE",
+        "ICML"
+      ]
+    }
+  },
+  "se-11-2-1": {
+    "nodeId": "se-11-2-1",
+    "title": "注释一致性",
+    "englishTitle": "Code-Comment Inconsistency Detection",
+    "breadcrumb": [
+      "软件工程",
+      "智能软件工程",
+      "编程辅助"
+    ],
+    "analogy": "像超市货架上的价格牌，商品早就涨价改配方了（代码改了），牌子上却还写着去年的特价（注释没改）；一致性检测就是专门巡逻，抓出“货不对板”的过期注释。",
+    "workflow": {
+      "input": "函数源码、对应的文档注释（如 Javadoc/Docstring）及最近一次代码变更 diff",
+      "action": "借助代码摘要对比、自然语言推断（NLI）或跨模态模型判定注释语义是否与代码矛盾",
+      "output": "图文不符的过期注释告警列表及自动同步更新后的注释草稿"
+    },
+    "researchStyle": [
+      {
+        "label": "代码-文本对齐建模",
+        "percentage": 45
+      },
+      {
+        "label": "历史演化数据集评测",
+        "percentage": 35
+      },
+      {
+        "label": "误报与错误类型分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "ICSE 2025 论文：利用大语言模型检测与修复代码注释不一致",
+        "url": "https://openalex.org/W4411552084",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "TSE 2024 论文：基于置信学习的代码注释不一致检测",
+        "url": "https://openalex.org/W4391305812",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与 NLP 基础",
+        "代码解析基础",
+        "Git 版本变更提取"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "微调 CodeBERT/CodeT5 或调用 LLM API，单张消费级 GPU 即可胜任",
+      "topVenues": [
+        "ICSE",
+        "ASE",
+        "FSE",
+        "TSE"
+      ]
+    }
+  },
+  "se-11-2-2": {
+    "nodeId": "se-11-2-2",
+    "title": "评审建议采纳",
+    "englishTitle": "Code Review Comment Actionability & Adoption",
+    "breadcrumb": [
+      "软件工程",
+      "智能软件工程",
+      "编程辅助"
+    ],
+    "analogy": "好比请朋友帮你改简历，如果他只说“写得不太好”，你大概率懒得改；如果他说“第二段缺量化数据”，你立刻会采纳。这项研究专门评估 AI 或同事的评审意见到底实不实用。",
+    "workflow": {
+      "input": "PR 评审意见文本、模型生成的修改建议与开发者后续实际提交的代码 diff",
+      "action": "结合编辑距离、语义相似度与人工标注，判定建议是否可执行以及被采纳的真实比例",
+      "output": "评审意见有用性评分、采纳率统计及提升 AI 评审质量的提示/过滤策略"
+    },
+    "researchStyle": [
+      {
+        "label": "人工标注与实证分析",
+        "percentage": 50
+      },
+      {
+        "label": "自动化评估指标设计",
+        "percentage": 30
+      },
+      {
+        "label": "模型生成与对比实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "实践现状综述：代码评审流程的选择与演进",
+        "url": "https://openalex.org/W2765327902",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Automated Code Review（自动化代码审查）",
+        "url": "https://en.wikipedia.org/wiki/Automated_code_review",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "代码评审流程",
+        "Python 与文本相似度",
+        "标注一致性（Kappa）统计"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "离线统计单机即可；若评估或微调自动代码评审模型需单卡 GPU 或 API",
+      "topVenues": [
+        "ICSE",
+        "FSE",
+        "TSE",
+        "EMSE"
+      ]
+    }
+  },
+  "se-12-1-1": {
+    "nodeId": "se-12-1-1",
+    "title": "迭代工时预测",
+    "englishTitle": "Agile Effort & Story Point Estimation",
+    "breadcrumb": [
+      "软件工程",
+      "软件管理",
+      "成本估计"
+    ],
+    "analogy": "像装修前问包工头“这间房要装几天”，不能只报一个拍脑袋的平均值，而要结合过去类似户型的记录和手头工人的熟练度，给出一个“大概率 10 天、最慢 15 天”的靠谱区间。",
+    "workflow": {
+      "input": "历史敏捷任务的故事点、文本描述、团队速率及实际消耗工时记录",
+      "action": "利用文本嵌入、分位数回归或集成学习，预测新任务的工作量点估计与置信区间",
+      "output": "新迭代任务工时分布预测及 MAE/标准化准确度对比结果"
+    },
+    "researchStyle": [
+      {
+        "label": "回归建模与不确定性估计",
+        "percentage": 50
+      },
+      {
+        "label": "跨团队项目实证评测",
+        "percentage": 35
+      },
+      {
+        "label": "特征提取与数据清洗",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "JSS 经典综述：软件开发工时专家估计研究回顾",
+        "url": "https://openalex.org/W2139357103",
+        "tag": "综述论文"
+      },
+      {
+        "type": "paper",
+        "title": "基于深度注意力神经网络与议题报告的故事点估计",
+        "url": "https://openalex.org/W4317209494",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与回归",
+        "敏捷开发（Scrum/故事点）",
+        "Python 机器学习基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可基于公开 Jira 故事点数据集完成训练与评估",
+      "topVenues": [
+        "TSE",
+        "EMSE",
+        "IST",
+        "PROMISE"
+      ]
+    }
+  },
+  "se-12-1-2": {
+    "nodeId": "se-12-1-2",
+    "title": "进度偏差识别",
+    "englishTitle": "Schedule Variance & Delay Detection",
+    "breadcrumb": [
+      "软件工程",
+      "软件管理",
+      "成本估计"
+    ],
+    "analogy": "好比跑马拉松时盯着手表看配速：钱花了一半（时间过半），但如果里程碑才跑了三成，就得立刻察觉“要超时了”，赶紧调整配速或减负，而不是等撞线前才发慌。",
+    "workflow": {
+      "input": "项目计划基线、每日燃尽图数据、任务完成状态与实际投入成本",
+      "action": "运用挣值分析（EVA/EVM）与变点检测，量化进度绩效指数并识别隐蔽拖延趋势",
+      "output": "项目进度健康度仪表盘、完工尚需时间预测及早期延期预警"
+    },
+    "researchStyle": [
+      {
+        "label": "项目管理度量与建模",
+        "percentage": 40
+      },
+      {
+        "label": "时序趋势与变点检测",
+        "percentage": 40
+      },
+      {
+        "label": "真实项目案例验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scientific Reports：面向 AI 辅助软件项目的质量与安全敏感进度绩效指数",
+        "url": "https://openalex.org/W7203986793",
+        "tag": "最新研究"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Earned Value Management（挣值管理）",
+        "url": "https://en.wikipedia.org/wiki/Earned_value_management",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件项目管理基础",
+        "Excel/Python 数据分析",
+        "基础时间序列分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可完成挣值计算与趋势仿真实验",
+      "topVenues": [
+        "JSS",
+        "IST",
+        "EMSE",
+        "TSE"
+      ]
+    }
+  },
+  "se-12-2-1": {
+    "nodeId": "se-12-2-1",
+    "title": "债务注释分类",
+    "englishTitle": "Self-Admitted Technical Debt (SATD) Detection",
+    "breadcrumb": [
+      "软件工程",
+      "软件管理",
+      "技术债务"
+    ],
+    "analogy": "程序员赶工期时常在代码里偷偷留便签：“TODO: 这里先凑合写死，以后有空再改”。债务注释分类就像自动巡检机器，把这些“欠条”按设计、测试、文档等类别整理成账本。",
+    "workflow": {
+      "input": "代码注释、提交信息、代码评审讨论及 Issue 中的自然语言片段",
+      "action": "通过关键词模式或预训练文本分类模型，识别自承认技术债并细分为具体类型",
+      "output": "项目技术债“欠条”清单、各类债务占比统计及引入/偿还演化曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "文本分类与跨源迁移",
+        "percentage": 45
+      },
+      {
+        "label": "开源仓库标注与实证",
+        "percentage": 35
+      },
+      {
+        "label": "注释提取脚本工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "IEEE Access 系统综述：自承认技术债（SATD）自动化检测",
+        "url": "https://openalex.org/W7128308896",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Technical Debt（技术债务）",
+        "url": "https://en.wikipedia.org/wiki/Technical_debt",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python 与基础 NLP",
+        "正则表达式与 Git",
+        "软件维护与技术债概念"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用经典 SATD 标注数据集，单机或免费 Colab GPU 即可微调分类器",
+      "topVenues": [
+        "TSE",
+        "EMSE",
+        "TechDebt",
+        "ICSME"
+      ]
+    }
+  },
+  "se-12-2-2": {
+    "nodeId": "se-12-2-2",
+    "title": "偿还优先级",
+    "englishTitle": "Technical Debt Prioritization",
+    "breadcrumb": [
+      "软件工程",
+      "软件管理",
+      "技术债务"
+    ],
+    "analogy": "就像还多张信用卡，利息高、天天在刷的卡（高频修改的核心模块）必须先还清；而一张早已锁进抽屉不再动用的卡（常年不改的稳定代码），晚点处理反而更划算。",
+    "workflow": {
+      "input": "已识别的技术债清单（代码异味/SATD）、文件历史变更频率与缺陷密度",
+      "action": "估算每笔债务的“本金”（重构工时）与“利息”（额外维护成本），做多准则排序",
+      "output": "按投资回报率排列的债务偿还路线图及有限预算下的最优重构集合"
+    },
+    "researchStyle": [
+      {
+        "label": "成本效益与多准则决策",
+        "percentage": 50
+      },
+      {
+        "label": "演化成本实证评估",
+        "percentage": 35
+      },
+      {
+        "label": "优先级工具原型",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "CACM 经典论文：Managing Technical Debt（Kruchten 等）",
+        "url": "https://openalex.org/W2171970463",
+        "tag": "经典论文"
+      },
+      {
+        "type": "paper",
+        "title": "ESEM 论文：技术债务最常见成因与影响的全球工业界调研",
+        "url": "https://openalex.org/W2894779371",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "软件度量与仓库挖掘",
+        "基础运筹/多准则决策",
+        "Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本即可整合 SonarQube 度量与 Git 历史完成排序实验",
+      "topVenues": [
+        "TechDebt",
+        "TSE",
+        "JSS",
+        "EMSE"
+      ]
+    }
+  }
+}

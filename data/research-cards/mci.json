@@ -1,0 +1,2834 @@
+{
+  "mci-1-1-1": {
+    "nodeId": "mci-1-1-1",
+    "title": "校准链分析",
+    "englishTitle": "Calibration Chain & Traceability Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "计量基础",
+      "量值溯源"
+    ],
+    "analogy": "菜市场电子秤准不准，靠区里砝码校，区里砝码靠市里，一路追到国际千克原器与普朗克常数。校准链分析就是算清这场“接力赛”每交接一棒会丢掉多少精度，确保传到末端依然可信。",
+    "workflow": {
+      "input": "各级标准器的准确度等级、校准证书不确定度及待测仪器的允差要求",
+      "action": "绘制从国家基准到工作器具的量值传递树，逐级合成不确定度并计算测试不确定度比（TUR）",
+      "output": "完整的溯源链不确定度预算表、薄弱传递环节识别与校准周期优化建议"
+    },
+    "researchStyle": [
+      {
+        "label": "计量建模与不确定度核算",
+        "percentage": 50
+      },
+      {
+        "label": "标准器比对与实验验证",
+        "percentage": 30
+      },
+      {
+        "label": "统计分析与质量规范",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Expanding needs for metrological traceability and measurement uncertainty (2013)",
+        "url": "https://openalex.org/W2006622082",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Metrology",
+        "url": "https://en.wikipedia.org/wiki/Metrology",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "误差理论与数据处理",
+        "概率论与数理统计",
+        "ISO/IEC 17025 计量基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "理论分析只需电脑；实测验证需借助实验室标准器或计量院校准数据",
+      "topVenues": [
+        "Metrologia",
+        "Measurement",
+        "IEEE TIM",
+        "IMEKO World Congress"
+      ]
+    }
+  },
+  "mci-1-1-2": {
+    "nodeId": "mci-1-1-2",
+    "title": "实验室间比对",
+    "englishTitle": "Interlaboratory Comparison Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "计量基础",
+      "量值溯源"
+    ],
+    "analogy": "把同一把高精度游标卡尺寄给十家检测机构分别测量，谁偏高谁偏低不能只听一家之言。实验室间比对就是把各家报数和自称的误差范围放在一起算公认参考值，用“归一偏差”揪出暗中跑偏的仪器。",
+    "workflow": {
+      "input": "多家参比实验室对同一传递标准的测得值、声明不确定度及传递稳定性监测记录",
+      "action": "计算加权均值或稳健中位数作为关键比对参考值（KCRV），检验一致性并求解各家 En 值",
+      "output": "各实验室测量等效度评估报告、离群数据诊断结论及能力验证合格判定"
+    },
+    "researchStyle": [
+      {
+        "label": "稳健统计与一致性检验",
+        "percentage": 55
+      },
+      {
+        "label": "比对方案设计与组织",
+        "percentage": 25
+      },
+      {
+        "label": "传递标准漂移分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Participation of Accredited Laboratories in Proficiency Testing Schemes and Interlaboratory Comparisons (2015)",
+        "url": "https://openalex.org/W2032020106",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Round-robin test",
+        "url": "https://en.wikipedia.org/wiki/Round-robin_test",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与假设检验",
+        "测量不确定度评定（GUM）",
+        "Python 或 R 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于公开 BIPM 关键比对数据库或行业能力验证报告即可在普通电脑开展研究",
+      "topVenues": [
+        "Metrologia",
+        "Accreditation and Quality Assurance",
+        "Measurement",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "mci-1-2-1": {
+    "nodeId": "mci-1-2-1",
+    "title": "误差传播估计",
+    "englishTitle": "Measurement Uncertainty Propagation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "计量基础",
+      "不确定度"
+    ],
+    "analogy": "用长和宽算桌面面积时，尺子每边抖动一毫米，面积抖动会随边长被放大；若长宽用的是同一把偏短的尺子，误差还会同向叠加。误差传播估计就是用偏导和协方差，提前算准源头小抖动会如何祸及最终结果。",
+    "workflow": {
+      "input": "间接测量的物理数学模型、各输入量的标准不确定度及分量间相关系数矩阵",
+      "action": "对测量方程求一阶偏导得到灵敏度系数，依据 GUM 框架结合协方差项合成总标准不确定度",
+      "output": "各误差源贡献占比排序、合成扩展不确定度区间及最划算的降误差改造方向"
+    },
+    "researchStyle": [
+      {
+        "label": "数学推导与灵敏度建模",
+        "percentage": 50
+      },
+      {
+        "label": "相关性识别与数据分析",
+        "percentage": 30
+      },
+      {
+        "label": "仿真与实测校核",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Bayesian Surrogate Analysis and Uncertainty Propagation (2021)",
+        "url": "https://arxiv.org/abs/2101.04038",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Propagation of uncertainty",
+        "url": "https://en.wikipedia.org/wiki/Propagation_of_uncertainty",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "多元微积分与矩阵运算",
+        "概率论与协方差分析",
+        "误差理论基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本配合 MATLAB / Python（如 uncertainties 库）即可完成推导与仿真",
+      "topVenues": [
+        "Metrologia",
+        "IEEE TIM",
+        "Measurement Science and Technology",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-1-2-2": {
+    "nodeId": "mci-1-2-2",
+    "title": "非线性区间评定",
+    "englishTitle": "Nonlinear Uncertainty & Monte Carlo Evaluation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "计量基础",
+      "不确定度"
+    ],
+    "analogy": "遇到严重弯曲的函数（如接近零点的除法或三角函数），拿切线近似误差就像用直尺量蜿蜒山路，很容易把真实范围算歪。非线性区间评定改用“撒百万颗随机豆子”穿过公式，直接数出 95% 结果落脚的真实区间。",
+    "workflow": {
+      "input": "强非线性测量模型、各输入量的概率密度分布（正态、均匀、三角等）及置信概率",
+      "action": "在计算机中执行百万次蒙特卡洛抽样传播，构造输出经验分布并提取最短覆盖区间",
+      "output": "非对称置信区间估计、与传统 GUM 线性近似的偏差对比及收敛性检验结果"
+    },
+    "researchStyle": [
+      {
+        "label": "蒙特卡洛与数值仿真",
+        "percentage": 55
+      },
+      {
+        "label": "概率分布与贝叶斯统计",
+        "percentage": 30
+      },
+      {
+        "label": "实测案例对比验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Example of Monte Carlo uncertainty assessment in the field of radionuclide metrology (2015)",
+        "url": "https://openalex.org/W1528424533",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Measurement uncertainty",
+        "url": "https://en.wikipedia.org/wiki/Measurement_uncertainty",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率分布与随机模拟",
+        "Python / MATLAB 科学计算",
+        "JCGM 101 蒙特卡洛导则"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通多核 CPU 即可在数秒内完成百万次向量化采样，无需专用实验台",
+      "topVenues": [
+        "Metrologia",
+        "Measurement",
+        "IEEE TIM",
+        "Reliability Engineering & System Safety"
+      ]
+    }
+  },
+  "mci-2-1-1": {
+    "nodeId": "mci-2-1-1",
+    "title": "应变测力补偿",
+    "englishTitle": "Strain-Gauge Force Measurement Compensation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "传感原理",
+      "力学传感"
+    ],
+    "analogy": "金属应变片既会因受力拉长，也会因天热膨胀，若直接读数就像把发烧体重当成吃胖。应变测力补偿巧妙地把四片应变片搭成“跷跷板”惠斯通电桥，让温度带来的同向变化互相抵消，只留出真实的受力信号。",
+    "workflow": {
+      "input": "不同载荷与环境温度梯度下，半桥或全桥应变片的输出电压、电阻漂移及温度曲线",
+      "action": "设计对臂贴片与热补偿片结构，并在高低温箱中标定零点热漂与灵敏度温度系数进行软件修正",
+      "output": "全温区漂移大幅压低的力传感器标定模型与补偿电路设计方案"
+    },
+    "researchStyle": [
+      {
+        "label": "传感结构与桥路实验",
+        "percentage": 45
+      },
+      {
+        "label": "温漂建模与算法补偿",
+        "percentage": 35
+      },
+      {
+        "label": "材料力学与热变形分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Measurement of magnetostriction using a strain gauge bridge with alternating excitation (2025)",
+        "url": "https://openalex.org/W4413029635",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Strain gauge",
+        "url": "https://en.wikipedia.org/wiki/Strain_gauge",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传感器原理与检测技术",
+        "材料力学（应力应变关系）",
+        "模拟电路基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需标准砝码/测力机、应变仪和高低温温箱；算法补偿阶段可依托已有温漂数据集",
+      "topVenues": [
+        "Sensors and Actuators A: Physical",
+        "IEEE Sensors Journal",
+        "Measurement",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "mci-2-1-2": {
+    "nodeId": "mci-2-1-2",
+    "title": "电容位移测量",
+    "englishTitle": "Capacitive Displacement Sensing",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "传感原理",
+      "力学传感"
+    ],
+    "analogy": "两块平行金属板越靠近电容量越大，但板子边缘的电场线会像雨伞外缘一样向外鼓包，让原本漂亮的反比关系变弯曲。电容位移测量研究如何加装“等电位保护环”拉直电场，并用算法把弯曲刻度重新校直。",
+    "workflow": {
+      "input": "极板几何尺寸、保护环宽度、介质特性以及不同微米级间隙下的电容实测值",
+      "action": "用有限元仿真分析边缘电场畸变与倾斜误差，结合差动极板结构与非线性多项式拟合建立标定律",
+      "output": "线性度与分辨率显著提升的电容探头结构参数及纳米级位移解算公式"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁场仿真与结构优化",
+        "percentage": 40
+      },
+      {
+        "label": "微小电容读出与标定实验",
+        "percentage": 40
+      },
+      {
+        "label": "非线性误差建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Universal High-Sensitivity Area-Variation Capacitive Displacement Transducer (CDT) Based on Fringe Effect (2019)",
+        "url": "https://openalex.org/W2981009500",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Capacitive displacement sensor",
+        "url": "https://en.wikipedia.org/wiki/Capacitive_displacement_sensor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场与电磁波基础",
+        "传感器技术",
+        "COMSOL / ANSYS 有限元入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真可在电脑完成；纳米级实测标定需激光干涉仪、精密位移台和低噪声电桥",
+      "topVenues": [
+        "Sensors and Actuators A: Physical",
+        "IEEE TIM",
+        "Review of Scientific Instruments",
+        "Precision Engineering"
+      ]
+    }
+  },
+  "mci-2-2-1": {
+    "nodeId": "mci-2-2-1",
+    "title": "热电偶偏差修正",
+    "englishTitle": "Thermocouple Drift & Cold-Junction Compensation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "传感原理",
+      "热学传感"
+    ],
+    "analogy": "热电偶只报“测量端比接线端热多少度”，就像只告诉你楼顶比地面高十层；如果地面本身在山坡上（室温变化），读数就全乱了。偏差修正既要精准测出接线端室温，还要把丝材老化带来的刻度漂移纠回来。",
+    "workflow": {
+      "input": "热电偶热电动势微伏信号、冷端参考温度传感器读数及 ITS-90 标准分度表",
+      "action": "实施高精度冷端温度补偿，结合固定点或干体炉标定数据拟合长期热电势漂移与非线性分段插值",
+      "output": "宽温区内消除冷端误差与材料退化偏差的高准确度测温查表/修正算法"
+    },
+    "researchStyle": [
+      {
+        "label": "热工标定与老化实验",
+        "percentage": 40
+      },
+      {
+        "label": "插值拟合与补偿算法",
+        "percentage": 35
+      },
+      {
+        "label": "微小信号采集与电路设计",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Signal processing method with cold junction compensation for thermocouple (2009)",
+        "url": "https://openalex.org/W2129561973"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Thermocouple",
+        "url": "https://en.wikipedia.org/wiki/Thermocouple"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学与热工测量基础",
+        "数值分析（样条与多项式拟合）",
+        "微弱信号调理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "常规补偿实验仅需热电偶、高精度 ADC 与恒温槽；高温老化标定需计量级管式炉",
+      "topVenues": [
+        "Metrologia",
+        "Measurement Science and Technology",
+        "International Journal of Thermophysics",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "mci-2-2-2": {
+    "nodeId": "mci-2-2-2",
+    "title": "热响应时间估计",
+    "englishTitle": "Thermal Response Time Constant Estimation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "传感原理",
+      "热学传感"
+    ],
+    "analogy": "把体温计插进热水里，示数不会瞬间跳到 80 度，而是慢慢爬坡；套的金属保护套越厚，爬得越慢。热响应时间估计就是给传感器制造一次温度“陡坡”，测出它的迟钝程度，避免它在瞬态测温里永远慢半拍。",
+    "workflow": {
+      "input": "阶跃投入、激光脉冲或回路电流阶跃（LCSR）激励下采集的温度随时间上升曲线",
+      "action": "基于一阶/二阶集总热容模型进行非线性最小二乘辨识，并利用实测流速修正对流换热系数的影响",
+      "output": "传感器时间常数 τ、工况换算曲线以及用于在线还原真实瞬态温度的动态补偿器"
+    },
+    "researchStyle": [
+      {
+        "label": "瞬态阶跃实验与测试",
+        "percentage": 45
+      },
+      {
+        "label": "系统辨识与传热建模",
+        "percentage": 35
+      },
+      {
+        "label": "动态信号反演",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Response time testing of temperature sensors using loop current step response method (2013)",
+        "url": "https://openalex.org/W2014966141"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Time constant",
+        "url": "https://en.wikipedia.org/wiki/Time_constant"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "传热学（非稳态导热）",
+        "控制理论或系统辨识基础",
+        "Python / MATLAB 曲线拟合"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "水浴/风洞阶跃测试台为常见配置；原位 LCSR 方法可借助专用脉冲电流源完成",
+      "topVenues": [
+        "Review of Scientific Instruments",
+        "Measurement Science and Technology",
+        "IEEE TIM",
+        "Experimental Thermal and Fluid Science"
+      ]
+    }
+  },
+  "mci-3-1-1": {
+    "nodeId": "mci-3-1-1",
+    "title": "导轨直线度误差",
+    "englishTitle": "Guideway Straightness & Abbe Error Modeling",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "精密机械",
+      "仪器结构"
+    ],
+    "analogy": "拿着一把微微摇晃的长自拍杆拍照，手腕只偏转 0.01 度，远端镜头就会晃出好几毫米。精密导轨滑动时的微小角摆与阿贝偏置同理，这一方向专门测量导轨六自由度误差，并在结构布局或坐标里把它抠干净。",
+    "workflow": {
+      "input": "激光干涉仪或自准直仪沿导轨行程采集的俯仰、偏摆、滚转角及直线度偏差数据",
+      "action": "应用齐次变换矩阵（HTM）构建多轴几何误差传递模型，重点量化并补偿阿贝臂长放大效应",
+      "output": "导轨全行程误差映射表、阿贝原则结构改进方案及数控实时误差补偿文件"
+    },
+    "researchStyle": [
+      {
+        "label": "几何误差测量与标定",
+        "percentage": 45
+      },
+      {
+        "label": "多体运动学建模",
+        "percentage": 35
+      },
+      {
+        "label": "精密机械结构优化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Measurement Method of Straightness Error of a Long Ultra-precise Guideway with a Short Benchmark (2008)",
+        "url": "https://openalex.org/W2004285521",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Abbe error",
+        "url": "https://en.wikipedia.org/wiki/Abbe_error",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "精密机械设计基础",
+        "线性代数（齐次坐标变换）",
+        "互换性与测量技术"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需精密运动平台、激光干涉仪或电子水平仪；建模与软件补偿可基于已有标定数据",
+      "topVenues": [
+        "Precision Engineering",
+        "CIRP Annals",
+        "International Journal of Machine Tools and Manufacture",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-3-1-2": {
+    "nodeId": "mci-3-1-2",
+    "title": "柔性铰链设计",
+    "englishTitle": "Flexure Hinge & Compliant Mechanism Design",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "精密机械",
+      "仪器结构"
+    ],
+    "analogy": "普通门合页有间隙和摩擦，挪动一微米就会“卡顿回弹”；洗发水翻盖那条薄塑料靠自身弹性弯折，却丝滑无间隙。柔性铰链把这种思路搬进金属微雕，既要在目标方向足够软，又得防止它在侧向歪斜和断裂。",
+    "workflow": {
+      "input": "微定位台的行程需求、固有频率下限、承载载荷及金属材料屈服强度参数",
+      "action": "用卡氏定理或柔度矩阵推导圆弧/直梁铰链解析刚度，结合有限元拓扑优化压低寄生位移与应力集中",
+      "output": "无摩擦、无间隙的柔性机构 CAD 参数、多轴刚度矩阵及疲劳安全裕度评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "弹性力学与柔度矩阵建模",
+        "percentage": 40
+      },
+      {
+        "label": "有限元仿真与参数优化",
+        "percentage": 40
+      },
+      {
+        "label": "线切割样机加工与测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Three-Legged Compliant Parallel Mechanisms: Fundamental Design Criteria to Achieve Fully Decoupled Motion Characteristics and a State-of-the-Art Review (2022)",
+        "url": "https://openalex.org/W4224313432",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Flexure",
+        "url": "https://en.wikipedia.org/wiki/Flexure",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "材料力学与弹性力学基础",
+        "机械 CAD 建模",
+        "ANSYS / SolidWorks Simulation"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "设计与仿真仅需电脑；实物验证依赖慢走丝线切割外协加工与微位移传感器",
+      "topVenues": [
+        "Mechanism and Machine Theory",
+        "Precision Engineering",
+        "IEEE/ASME TMECH",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "mci-3-2-1": {
+    "nodeId": "mci-3-2-1",
+    "title": "压电迟滞补偿",
+    "englishTitle": "Piezoelectric Hysteresis Modeling & Compensation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "精密机械",
+      "微位移驱动"
+    ],
+    "analogy": "压电陶瓷通电会伸长纳米到微米，但它有点“记仇”——同样加 50 伏电压，从 0 升上去和从 100 降下来的长度不一样，像画出一个歪橄榄。迟滞补偿先摸清这只橄榄的形状，再提前发“反扭曲”电压让它走成笔直线。",
+    "workflow": {
+      "input": "多频三角波或正弦电压激励下，压电陶瓷执行器实测的非线性输入-位移迟滞环数据",
+      "action": "辨识 Prandtl-Ishlinskii 或 Bouc-Wen 迟滞模型参数，构造解析逆模型嵌入前馈控制通道",
+      "output": "开环线性误差从 15% 压降至 1% 以内的压电前馈逆补偿器与实时跟踪代码"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性迟滞建模与逆映射",
+        "percentage": 45
+      },
+      {
+        "label": "控制算法设计与实时实现",
+        "percentage": 35
+      },
+      {
+        "label": "压电平台跟踪实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Modeling and Compensation of Dynamic Hysteresis with Force-Voltage Coupling for Piezoelectric Actuators (2021)",
+        "url": "https://openalex.org/W3211706300",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Hysteresis Characteristics and MPI Compensation of Two-Dimensional Piezoelectric Positioning Stage (2022)",
+        "url": "https://openalex.org/W4214775628",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "非线性系统与最优化基础",
+        "MATLAB / Simulink"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法辨识可用公开迟滞数据集；闭环实测需压电陶瓷驱动器、高压放大器与实时控制卡",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TIE",
+        "Smart Materials and Structures",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "mci-3-2-2": {
+    "nodeId": "mci-3-2-2",
+    "title": "纳米定位稳定性",
+    "englishTitle": "Nanopositioning Stability & Creep Suppression",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "精密机械",
+      "微位移驱动"
+    ],
+    "analogy": "让针尖稳稳停在单个原子上方，不仅要防住地板震动，还要对抗陶瓷通电后像麦芽糖一样慢慢“溜车”的蠕变。纳米定位稳定性就是把隔振、阻尼和高带宽闭环拧成一股绳，既让针尖动得飞快，又停得纹丝不动。",
+    "workflow": {
+      "input": "纳米定位台扫频频响数据、恒定电压下的长时蠕变曲线及反馈传感器本底噪声",
+      "action": "设计正位置反馈（PPF）或积分谐振阻尼抑制轻阻尼谐振峰，并权衡闭环带宽与噪声放大",
+      "output": "高带宽、亚纳米定位噪声且长时无明显蠕变漂移的复合闭环控制系统"
+    },
+    "researchStyle": [
+      {
+        "label": "鲁棒控制与阻尼器设计",
+        "percentage": 45
+      },
+      {
+        "label": "纳米级闭环实验与噪声测试",
+        "percentage": 35
+      },
+      {
+        "label": "机电耦合动力学分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：High-bandwidth tracking control of piezo-actuated nanopositioning stages using closed-loop input shaper (2014)",
+        "url": "https://openalex.org/W2020127662",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Digital closed-loop nanopositioning using rectilinear flexure stage and laser interferometry (2004)",
+        "url": "https://openalex.org/W2079988808",
+        "tag": "经典论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "经典与现代控制理论",
+        "信号与系统（频响分析）",
+        "Simulink 或 FPGA/DSP 编程"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需隔振光学平台、纳米位移台（如 AFM 扫描台）及高分辨率电容/干涉传感器",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TCST",
+        "Precision Engineering",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "mci-4-1-1": {
+    "nodeId": "mci-4-1-1",
+    "title": "桥路微差放大",
+    "englishTitle": "Bridge Differential Signal Amplification",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测量电路",
+      "信号调理"
+    ],
+    "analogy": "站在 2.5 伏的大水面上量一道 1 微伏的小水波，稍微手抖就会把水波淹没，运放自己还会随温度产生“幻觉零点”。桥路微差放大就是用高共模抑制仪表放大器和斩波稳零技术，稳稳掐住这丝极微弱的电压差。",
+    "workflow": {
+      "input": "传感器电桥输出的微伏至毫伏级差分信号、共模直流偏置及工频电磁干扰",
+      "action": "选型仪表放大器或搭建斩波/交流激励调理电路，分析输入失调、温漂、热电动势与 1/f 噪声预算",
+      "output": "低零点漂移、高共模抑制比的精密前端调理 PCB 及噪声频谱实测报告"
+    },
+    "researchStyle": [
+      {
+        "label": "模拟电路设计与 PCB 布局",
+        "percentage": 45
+      },
+      {
+        "label": "噪声与漂移测试调试",
+        "percentage": 35
+      },
+      {
+        "label": "SPICE 仿真与误差预算",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：An instrumentation amplifier with low offset-error drift for radiometric applications (2016)",
+        "url": "https://openalex.org/W2433015749",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Instrumentation amplifier",
+        "url": "https://en.wikipedia.org/wiki/Instrumentation_amplifier",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "模拟电子技术（运算放大器）",
+        "电路噪声基础",
+        "LTspice 与 PCB 绘制入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "基础电路验证仅需万用表、示波器与直流电源；纳伏级测试需屏蔽盒与六位半表",
+      "topVenues": [
+        "IEEE JSSC",
+        "IEEE TCAS-I",
+        "IEEE TIM",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "mci-4-1-2": {
+    "nodeId": "mci-4-1-2",
+    "title": "高阻信号读出",
+    "englishTitle": "High-Impedance Signal Readout Circuits",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测量电路",
+      "信号调理"
+    ],
+    "analogy": "测量压电陶瓷或光电二极管的皮安级微弱电流，就像拿一个吸管喝一滴露水：电路板上一个没擦干净的指纹、运放漏掉的一丁点偏置电流，都会把露水瞬间吸干。高阻读出靠超高阻器件与等电位保护环把电流牢牢锁在通道里。",
+    "workflow": {
+      "input": "源阻抗高达吉欧级的压电/电离室/光电传感器微弱电荷或皮安电流信号",
+      "action": "设计跨阻放大或电荷放大电路，在 PCB 上布置保护环、特氟龙绝缘支柱并仿真寄生电容稳定性",
+      "output": "漏电流压至飞安级、无自激振荡的高阻抗低噪声前端读出模块与校准曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "低漏电电路与屏蔽工艺",
+        "percentage": 50
+      },
+      {
+        "label": "微弱电流实测与标定",
+        "percentage": 30
+      },
+      {
+        "label": "相位裕度与噪声仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Buffered Single-Supply Charge Amplifier for High-Impedance Piezoelectric Sensors (2018)",
+        "url": "https://openalex.org/W2852235924",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Charge amplifier",
+        "url": "https://en.wikipedia.org/wiki/Charge_amplifier",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "模拟电子技术",
+        "电磁屏蔽与接地基础",
+        "SPICE 稳定性仿真"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需静电屏蔽盒、低噪声同轴线及微电流源/静电计进行皮安级标定",
+      "topVenues": [
+        "IEEE TIM",
+        "Review of Scientific Instruments",
+        "IEEE Sensors Journal",
+        "Nuclear Instruments and Methods A"
+      ]
+    }
+  },
+  "mci-4-2-1": {
+    "nodeId": "mci-4-2-1",
+    "title": "锁相检测性能",
+    "englishTitle": "Lock-In Amplifier Weak Signal Detection",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测量电路",
+      "弱信号检测"
+    ],
+    "analogy": "在人声鼎沸的体育场里听清远处朋友的哨声，只要你提前知道他吹哨的固定频率和节拍，把注意力死死锁在这个节奏上，其余嘈杂声就会被自动滤空。锁相放大器正是靠相敏解调，把淹没在噪声海里的信号捞出来。",
+    "workflow": {
+      "input": "被强宽带噪声淹没的调制周期信号，以及与激励源严格同频的正交参考信号",
+      "action": "执行双相数字相敏解调（I/Q 混频），配置不同阶数与时间常数的低通滤波器权衡带宽与响应速度",
+      "output": "微弱信号的幅值与相位精确估计、等效噪声带宽（ENBW）与动态储备评估"
+    },
+    "researchStyle": [
+      {
+        "label": "数字信号处理与 FPGA/算法",
+        "percentage": 45
+      },
+      {
+        "label": "信噪比与动态储备建模",
+        "percentage": 30
+      },
+      {
+        "label": "光电/传感实测验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：An Integrated Low-Power Lock-In Amplifier and Its Application to Gas Detection (2014)",
+        "url": "https://openalex.org/W2007111602",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Lock-in amplifier",
+        "url": "https://en.wikipedia.org/wiki/Lock-in_amplifier",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（傅里叶变换）",
+        "数字信号处理",
+        "MATLAB / Python 或 Verilog"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "纯算法仿真可在普通电脑完成；硬件实测可用 FPGA 开发板或商用数字锁相放大器",
+      "topVenues": [
+        "Review of Scientific Instruments",
+        "IEEE TIM",
+        "Measurement Science and Technology",
+        "IEEE TSP"
+      ]
+    }
+  },
+  "mci-4-2-2": {
+    "nodeId": "mci-4-2-2",
+    "title": "重复波形提取",
+    "englishTitle": "Repetitive Waveform Extraction & Coherent Averaging",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测量电路",
+      "弱信号检测"
+    ],
+    "analogy": "晚上拍星空照片满屏雪花噪点，连拍一百张叠在一起取平均，随机噪点正负抵消变淡了，星星却因为每次都在原地而越来越亮。重复波形提取利用触发对齐做同步叠加，专门从噪声里复原瞬态重复波形的真实形状。",
+    "workflow": {
+      "input": "多周期触发采集的含噪重复瞬态信号（如脑电诱发电位、激光回波）及同步触发脉冲",
+      "action": "消除触发抖动与基线漂移后执行同步平均或加权平均，量化叠加次数与信噪比增益（√N）及波形失真",
+      "output": "高信噪比复原波形、允许的最大触发抖动界限及残留工频干扰抑制方案"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与去噪算法",
+        "percentage": 50
+      },
+      {
+        "label": "统计收敛与抖动误差分析",
+        "percentage": 30
+      },
+      {
+        "label": "采集触发实验验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Time Domain Synchronous Moving Average and its Application to Gear Fault Detection (2019)",
+        "url": "https://openalex.org/W2959128924",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Signal averaging",
+        "url": "https://en.wikipedia.org/wiki/Signal_averaging",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统",
+        "随机过程与噪声统计",
+        "Python / MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "电脑仿真与公开生理/雷达数据集即可入门；实测需普通示波器或同步触发采集卡",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TBME",
+        "Measurement",
+        "Digital Signal Processing"
+      ]
+    }
+  },
+  "mci-5-1-1": {
+    "nodeId": "mci-5-1-1",
+    "title": "混叠误差评估",
+    "englishTitle": "Aliasing Error Evaluation & Anti-Aliasing Filtering",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "数据采集",
+      "采样系统"
+    ],
+    "analogy": "电影里高速向前转的车轮有时看起来在慢慢倒转，是因为每秒 24 帧的快门跟不上转速。数据采集也是如此，一旦高频噪声没先被滤掉，就会“伪装”成低频假信号混进波形，混叠误差评估就是提前算清这份伪装有多严重。",
+    "workflow": {
+      "input": "被测信号的真实功率谱密度、目标采样率以及模拟抗混叠滤波器的阶数与截止频率",
+      "action": "计算奈奎斯特频率以上频带折叠回基带的残余能量，对比巴特沃斯/切比雪夫滤波与过采样方案",
+      "output": "全频段混叠均方根误差预算、滤波过渡带相位失真评估与最优采样率选型表"
+    },
+    "researchStyle": [
+      {
+        "label": "频域建模与误差计算",
+        "percentage": 45
+      },
+      {
+        "label": "滤波器设计与仿真",
+        "percentage": 35
+      },
+      {
+        "label": "采集卡实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Sampling Rate Selecting Algorithm for the Arbitrary Waveform Generator (2019)",
+        "url": "https://openalex.org/W2952126711",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Anti-aliasing filter",
+        "url": "https://en.wikipedia.org/wiki/Anti-aliasing_filter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（采样定理）",
+        "数字信号处理",
+        "模拟滤波器基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "仿真分析只需普通电脑；实测验证可用函数发生器搭配普通 USB 数据采集卡",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TSP",
+        "Measurement",
+        "Signal Processing"
+      ]
+    }
+  },
+  "mci-5-1-2": {
+    "nodeId": "mci-5-1-2",
+    "title": "通道同步测量",
+    "englishTitle": "Multi-Channel Synchronous Sampling & Phase Skew",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "数据采集",
+      "采样系统"
+    ],
+    "analogy": "百米赛跑如果八条跑道各由一名裁判用不同步的秒表掐表，哪怕只差几毫秒，第一名和第三名就可能对调。多通道采集测量电压与电流相位差或声源定位时，必须揪出纳秒级的时钟抖动与通道延时，把所有表盘校准到同一瞬。",
+    "workflow": {
+      "input": "多通道同时注入的同源标准正弦/脉冲信号、采样时钟源相位噪声及孔径抖动参数",
+      "action": "通过互相关或正弦拟合提取通道间时间偏斜与相位差，并用分数延迟滤波器或插值算法实时对齐",
+      "output": "亚纳秒级通道同步误差校准曲线、高频有效位数（ENOB）损失报告与补偿固件"
+    },
+    "researchStyle": [
+      {
+        "label": "高速采集实验与标定",
+        "percentage": 40
+      },
+      {
+        "label": "数字插值与校准算法",
+        "percentage": 40
+      },
+      {
+        "label": "时钟抖动统计分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Influence of jitter in ADC on precision of direction-finding by digital antenna arrays (2011)",
+        "url": "https://openalex.org/W2044719825",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clock skew",
+        "url": "https://en.wikipedia.org/wiki/Clock_skew",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理",
+        "高速 ADC 工作原理",
+        "FPGA 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需多通道同步采集卡、等长功分器与低相噪信号源；算法研究可基于已有标定波形",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TCAS-II",
+        "Measurement Science and Technology",
+        "Review of Scientific Instruments"
+      ]
+    }
+  },
+  "mci-5-2-1": {
+    "nodeId": "mci-5-2-1",
+    "title": "高速采集完整性",
+    "englishTitle": "High-Speed Data Acquisition Integrity & Buffering",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "数据采集",
+      "数据传输"
+    ],
+    "analogy": "瀑布般的水流冲进漏斗，如果下面桶不够大或管道偶尔堵一秒，水就会溢出一地。高速采集每秒涌来数 GB 数据，操作系统稍微卡顿就会丢帧，这门研究靠环形缓存、DMA 零拷贝与排队模型，保证海量波形一帧不漏地落盘。",
+    "workflow": {
+      "input": "ADC 突发与持续采样率、总线带宽（PCIe/USB3/万兆网）、DDR 缓存深度及主机调度延迟",
+      "action": "构建生产者-消费者排队模型，部署 FPGA+DMA 双缓冲与中断合并策略，注入计数测试码压测",
+      "output": "连续运行数小时零丢帧的吞吐极限曲线、最小安全缓存深度公式与硬件流盘驱动"
+    },
+    "researchStyle": [
+      {
+        "label": "嵌入式/FPGA 与驱动工程",
+        "percentage": 55
+      },
+      {
+        "label": "吞吐压测与丢帧排查",
+        "percentage": 30
+      },
+      {
+        "label": "队列与带宽理论建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Optimization design of high-speed data acquisition system based on DMA double cache mechanism (2022)",
+        "url": "https://openalex.org/W4296391430",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data acquisition",
+        "url": "https://en.wikipedia.org/wiki/Data_acquisition",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "C/C++ 与操作系统（DMA/线程）",
+        "FPGA 与数字逻辑基础",
+        "高速总线协议常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需 FPGA 开发板或 PCIe 高速采集卡配合 NVMe 固态硬盘进行长时间压力流盘测试",
+      "topVenues": [
+        "IEEE TNS",
+        "IEEE TIM",
+        "Review of Scientific Instruments",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-5-2-2": {
+    "nodeId": "mci-5-2-2",
+    "title": "多仪器时间对齐",
+    "englishTitle": "Multi-Instrument Time Synchronization & Alignment",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "数据采集",
+      "数据传输"
+    ],
+    "analogy": "大型风洞或电网监测把几十台仪器分散在几百米外，各走各的石英表就像一群没对过表的乐手，合奏全乱套。多仪器时间对齐借助 GPS 秒脉冲或 IEEE 1588 精密时间协议在网线里反复“核对回声”，把跨房间的时间偏差锁进纳秒级。",
+    "workflow": {
+      "input": "各分布式测控节点的本地硬件时间戳、网络往返报文时延以及链路非对称性测量记录",
+      "action": "部署 PTP（IEEE 1588）主从时钟伺服环路，用卡尔曼滤波抑制网络抖动并离线校正晶振频偏",
+      "output": "全网多台仪器的纳秒/微秒级同步偏差统计曲线及统一时基的融合数据流"
+    },
+    "researchStyle": [
+      {
+        "label": "网络同步协议与系统实现",
+        "percentage": 45
+      },
+      {
+        "label": "时钟频偏估计与滤波",
+        "percentage": 35
+      },
+      {
+        "label": "分布式实测与抖动评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems (2008)",
+        "url": "https://openalex.org/W4246314521",
+        "tag": "标准文献"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Precision Time Protocol",
+        "url": "https://en.wikipedia.org/wiki/Precision_Time_Protocol",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络基础",
+        "Linux 时间子系统或嵌入式开发",
+        "信号同步与滤波基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "软件级对齐可用普通局域网主机；亚微秒级测试需支持硬件时间戳的网卡或支持 PTP 的交换机",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE ISPCS",
+        "IEEE Communications Letters",
+        "Metrologia"
+      ]
+    }
+  },
+  "mci-6-1-1": {
+    "nodeId": "mci-6-1-1",
+    "title": "曲面采点优化",
+    "englishTitle": "Freeform Surface Sampling Strategy Optimization",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "几何量测量",
+      "坐标测量"
+    ],
+    "analogy": "画一座山峰的轮廓，平坦山坡隔很远点一个点就够，陡峭悬崖却得密密麻麻描点。三坐标测量机用探针戳航空叶片曲面非常耗时，曲面采点优化按局部弯曲程度动态分配测点，既省下一大半测量时间，又不漏掉关键形状误差。",
+    "workflow": {
+      "input": "自由曲面的 CAD 数模（NURBS 方程）、允许的重构误差阈值及探针可达性约束",
+      "action": "计算曲面高斯曲率与平均曲率分布，采用自适应曲率加密或哈默斯利采样规划最少测点与防碰撞路径",
+      "output": "兼顾高重构精度与短扫描路径的最优三维测点集及 CMM 检定程序代码"
+    },
+    "researchStyle": [
+      {
+        "label": "计算几何与采样算法",
+        "percentage": 50
+      },
+      {
+        "label": "曲面重构与仿真对比",
+        "percentage": 30
+      },
+      {
+        "label": "三坐标实测验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Point Cloud Registration Method Based on Point-to-Triangulation Estimation for Optical Window Free-Form Surfaces Testing by Coordinate Measuring Machine (2025)",
+        "url": "https://openalex.org/W4410299246",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Coordinate-measuring machine",
+        "url": "https://en.wikipedia.org/wiki/Coordinate-measuring_machine",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微分几何与曲线曲面（NURBS）",
+        "数值优化算法",
+        "Python / MATLAB 编程"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法与虚拟 CMM 仿真可在电脑完成；真机验证需使用课题组或工厂的三坐标测量机",
+      "topVenues": [
+        "Precision Engineering",
+        "CIRP Annals",
+        "Computer-Aided Design",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-6-1-2": {
+    "nodeId": "mci-6-1-2",
+    "title": "圆度误差评定",
+    "englishTitle": "Roundness Error Evaluation & Minimum Zone Method",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "几何量测量",
+      "坐标测量"
+    ],
+    "analogy": "检测一根精密轴承有多圆，好比找两只同心铁环把测出的一圈轮廓点夹在中间，谁能把两只环的间距挤到最窄，谁算出的圆度误差才最公道。最小区域法比传统最小二乘圆更严苛，不会把本来合格的零件冤枉成废品。",
+    "workflow": {
+      "input": "圆度仪或三坐标测量机采集的零件横截面离散极坐标或直角坐标轮廓点集",
+      "action": "分别实现最小二乘圆（LSC）与最小区域圆（MZC，基于凸包或计算几何/非线性优化）求解圆心与径差",
+      "output": "符合 ISO 12181 标准的最小区域圆度误差值、圆心偏移量及收敛速度对比分析"
+    },
+    "researchStyle": [
+      {
+        "label": "计算几何与最优化算法",
+        "percentage": 55
+      },
+      {
+        "label": "数值精度与鲁棒性测试",
+        "percentage": 30
+      },
+      {
+        "label": "标准环规实测比对",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Progressive Search Method for Roundness Evaluation Based on Minimum Zone Criterion (2025)",
+        "url": "https://openalex.org/W4409459523",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Roundness",
+        "url": "https://en.wikipedia.org/wiki/Roundness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "互换性与技术测量",
+        "计算几何（凸包/Voronoi 图）",
+        "最优化方法与编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可用 PTB/NIST 公开标准校验点集在普通电脑上完成算法开发与严格比对",
+      "topVenues": [
+        "Precision Engineering",
+        "Measurement",
+        "IEEE TIM",
+        "Metrologia"
+      ]
+    }
+  },
+  "mci-6-2-1": {
+    "nodeId": "mci-6-2-1",
+    "title": "粗糙度分离",
+    "englishTitle": "Surface Roughness Filtering & Separation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "几何量测量",
+      "表面形貌"
+    ],
+    "analogy": "一片海面同时叠着地球的弧度（形状）、缓慢涌动的长浪（波纹度）和风吹起的细碎涟漪（粗糙度）。粗糙度分离就是挑一把合适尺度的数学“滤网”（截止波长），把这三层起伏干净拆开，既不把细纹当成弯曲，也不在边界扭曲变形。",
+    "workflow": {
+      "input": "探针轮廓仪或白光干涉仪测得的二维/三维原始表面高度点云数据",
+      "action": "施加 ISO 16610 高斯滤波、稳健高斯回归或小波/样条滤波，对比不同截止波长对深沟槽与边缘的抑制效果",
+      "output": "分离后的形状、波纹度与粗糙度分量，以及 Ra/Rq/Sa 等表面纹理评定参数"
+    },
+    "researchStyle": [
+      {
+        "label": "数字滤波与小波分析",
+        "percentage": 50
+      },
+      {
+        "label": "表面形貌参数统计",
+        "percentage": 30
+      },
+      {
+        "label": "光学/触针实测数据验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Discrepancies between roughness measurements obtained with phase-shifting and white-light interferometry (2005)",
+        "url": "https://zenodo.org/record/1235636",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Surface roughness",
+        "url": "https://en.wikipedia.org/wiki/Surface_roughness",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号处理（卷积与滤波）",
+        "线性代数（矩阵稀疏求解）",
+        "表面计量学基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑配合 NIST/NIST Surface 等公开形貌数据或仿真粗糙面即可深入开展研究",
+      "topVenues": [
+        "Surface Topography: Metrology and Properties",
+        "Precision Engineering",
+        "CIRP Annals",
+        "Wear"
+      ]
+    }
+  },
+  "mci-6-2-2": {
+    "nodeId": "mci-6-2-2",
+    "title": "台阶高度估计",
+    "englishTitle": "Step Height Measurement & Edge Extraction",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "几何量测量",
+      "表面形貌"
+    ],
+    "analogy": "测量芯片上一级几十纳米高的微台阶，仪器总把样品放得微微倾斜，台阶拐角处还常因为光学衍射鼓起一根假“蝙蝠耳”。台阶高度估计先自动削掉拐角伪影，再把上下两个歪斜平台同时拉平拟合，算出最真实的垂直落差。",
+    "workflow": {
+      "input": "原子力显微镜（AFM）或白光干涉仪扫描的微纳台阶三维高度图",
+      "action": "识别台阶边界并剔除过渡区“蝙蝠耳”畸变点，按 ISO 5436 或直方图双峰/双平行平面最小二乘拟合高度差",
+      "output": "带不确定度评定的亚纳米级台阶高度值及边缘剔除宽度敏感性曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "点云拟合与稳健估计",
+        "percentage": 50
+      },
+      {
+        "label": "光学/探针伪影机理分析",
+        "percentage": 25
+      },
+      {
+        "label": "标准台阶样板实测",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Atomic Force Microscope (1986)",
+        "url": "https://openalex.org/W3150248096",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Profilometer",
+        "url": "https://en.wikipedia.org/wiki/Profilometer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "误差理论与最小二乘拟合",
+        "图像处理基础",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可基于课题组既有 AFM/干涉仪扫描数据或仿真台阶开展算法研究；标定需标准微台阶片",
+      "topVenues": [
+        "Measurement Science and Technology",
+        "Metrologia",
+        "Optics Express",
+        "Ultramicroscopy"
+      ]
+    }
+  },
+  "mci-7-1-1": {
+    "nodeId": "mci-7-1-1",
+    "title": "相移误差校正",
+    "englishTitle": "Phase-Shifting Interferometry Error Correction",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "光学测量",
+      "干涉计量"
+    ],
+    "analogy": "用光波干涉条纹测镜片平整度，好比请压电陶瓷分四步各挪动四分之一波长拍四张照；一旦陶瓷每步迈得不匀，算出的镜面就会出现周期性的假波浪。相移误差校正就是反推出每步真实的步长，再把被折断的相位无缝拼接还原。",
+    "workflow": {
+      "input": "存在未知随机相移步距偏差与环境振动干扰的多帧二维干涉条纹灰度图像",
+      "action": "运行主成分分析（PCA）或高级迭代算法（AIA）盲估计真实相移量，再通过相位解包裹恢复连续波前",
+      "output": "消除双倍频波纹伪影的高精度包裹/连续相位图与纳米级面形重建结果"
+    },
+    "researchStyle": [
+      {
+        "label": "计算光学与反演算法",
+        "percentage": 55
+      },
+      {
+        "label": "干涉条纹仿真与噪声测试",
+        "percentage": 25
+      },
+      {
+        "label": "斐索/泰曼干涉仪实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "经典论文",
+        "title": "论文：Phase Shifting Interferometry (2006)",
+        "url": "https://openalex.org/W1509810591"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Phase-shifting interferometry",
+        "url": "https://en.wikipedia.org/wiki/Phase-shifting_interferometry"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学（光的干涉）",
+        "线性代数与最优化",
+        "MATLAB / Python 图像处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法仿真仅需电脑；真机实验需光学平台、激光干涉仪及压电相移器",
+      "topVenues": [
+        "Optics Express",
+        "Optics and Lasers in Engineering",
+        "Applied Optics",
+        "Optics Letters"
+      ]
+    }
+  },
+  "mci-7-1-2": {
+    "nodeId": "mci-7-1-2",
+    "title": "位移环境补偿",
+    "englishTitle": "Refractive Index Compensation in Laser Interferometry",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "光学测量",
+      "干涉计量"
+    ],
+    "analogy": "激光干涉仪拿光波波长当尺子，但这把“尺子”在空气里会随温度、气压和湿度热胀冷缩——室温每差一度，一米行程就悄悄偏掉近一微米。位移环境补偿实时追踪空气折射率，把随天气伸缩的虚拟尺子重新锁定在真空基准上。",
+    "workflow": {
+      "input": "激光干涉仪原始光程差读数，以及沿光路布设的高精度温度、气压、湿度传感器阵列数据",
+      "action": "代入修正的 Edlén 或 Ciddor 公式计算空气折射率，或对比双波长色散法实时剔除空气扰动",
+      "output": "消除环境折射率漂移的真实几何位移序列及长行程亚微米级不确定度预算"
+    },
+    "researchStyle": [
+      {
+        "label": "物理模型与误差预算",
+        "percentage": 40
+      },
+      {
+        "label": "多传感器同步实验",
+        "percentage": 40
+      },
+      {
+        "label": "折射率漂移滤波补偿",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "经典论文",
+        "title": "论文：Refractive index of air: new equations for the visible and near infrared (1996)",
+        "url": "https://openalex.org/W2036818315"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Refractive index",
+        "url": "https://en.wikipedia.org/wiki/Refractive_index"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "物理光学基础",
+        "热力学与气体状态方程",
+        "传感器与数据采集"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "需双频激光干涉仪、精密温湿压气象站及恒温或可控气流测试环境",
+      "topVenues": [
+        "Metrologia",
+        "Applied Optics",
+        "Precision Engineering",
+        "Measurement Science and Technology"
+      ]
+    }
+  },
+  "mci-7-2-1": {
+    "nodeId": "mci-7-2-1",
+    "title": "镜头畸变标定",
+    "englishTitle": "Camera Lens Distortion Calibration",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "光学测量",
+      "视觉测量"
+    ],
+    "analogy": "用猫眼或广角镜头拍方格瓷砖，边缘直线会弯成胖胖的桶或瘪掉的枕头；不拉直就拿照片测零件，误差大得离谱。镜头畸变标定让相机从几十个角度拍一张高精度棋盘格，反解出镜头的弯曲规律，把歪掉的像素全部拽回正轨。",
+    "workflow": {
+      "input": "多姿态拍摄的高精度棋盘格或圆点阵标定板图像序列及已知物理角点间距",
+      "action": "亚像素提取特征点，基于张正友方法与 Brown-Conrady 径向/切向畸变模型执行非线性最小二乘优化",
+      "output": "相机内参矩阵、各阶畸变系数、亚像素级重投影误差分布图及去畸变映射表"
+    },
+    "researchStyle": [
+      {
+        "label": "计算机视觉与非线性优化",
+        "percentage": 45
+      },
+      {
+        "label": "标定实验与误差分析",
+        "percentage": 35
+      },
+      {
+        "label": "光学成像与特征提取",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：CALIBRATING A LENS WITH A “LOCAL” DISTORTION MODEL (2020)",
+        "url": "https://openalex.org/W3048879332",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Camera resectioning",
+        "url": "https://en.wikipedia.org/wiki/Camera_resectioning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与射影几何",
+        "OpenCV / MATLAB 图像处理",
+        "非线性最小二乘（LM 算法）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通工业相机与玻璃/陶瓷棋盘格标定板即可上手，也可使用公开标定图像集",
+      "topVenues": [
+        "IEEE TPAMI",
+        "IEEE TIM",
+        "Optics and Lasers in Engineering",
+        "ISPRS Journal of Photogrammetry"
+      ]
+    }
+  },
+  "mci-7-2-2": {
+    "nodeId": "mci-7-2-2",
+    "title": "尺寸亚像素估计",
+    "englishTitle": "Sub-Pixel Edge Detection & Dimensional Measurement",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "光学测量",
+      "视觉测量"
+    ],
+    "analogy": "数码照片由一个个方块像素拼成，硬数格子最多精确到 1 像素；但黑白交界处的像素往往是深浅不一的灰色，像露出半个身子的尺刻度。亚像素估计通过分析这段灰度的平滑过渡曲线，把零件边缘锁定到 0.05 个像素的精细度。",
+    "workflow": {
+      "input": "背光或远心镜头下拍摄的工业零件高对比度灰度图像及标定好的像素当量",
+      "action": "对边缘法向灰度剖面应用 Zernike 矩、灰度矩或高斯/erf 函数拟合，测试光照波动对重复性的影响",
+      "output": "微米级零件直径/宽度测量值、亚像素重复性标准差及抗光照变化鲁棒性报告"
+    },
+    "researchStyle": [
+      {
+        "label": "图像处理与亚像素算法",
+        "percentage": 50
+      },
+      {
+        "label": "照明与重复性对比实验",
+        "percentage": 35
+      },
+      {
+        "label": "误差建模与尺度标定",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Orthogonal moment operators for subpixel edge detection (1993)",
+        "url": "https://openalex.org/W1983272054",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Edge detection",
+        "url": "https://en.wikipedia.org/wiki/Edge_detection",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字图像处理（边缘与梯度）",
+        "数值拟合方法",
+        "Python（OpenCV / SciPy）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通工业相机、远心镜头、LED 背光源和标准量块即可在桌面搭建高精度视觉平台",
+      "topVenues": [
+        "IEEE TIM",
+        "Optics and Lasers in Engineering",
+        "Measurement",
+        "Machine Vision and Applications"
+      ]
+    }
+  },
+  "mci-8-1-1": {
+    "nodeId": "mci-8-1-1",
+    "title": "传感器安装影响",
+    "englishTitle": "Accelerometer Mounting & Mass Loading Effects",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "动态测试",
+      "振动测试"
+    ],
+    "analogy": "想知道一根细竹竿晃动的固有频率，却在竿梢绑了块大砖头，测出来的早就不是竹竿原本的节奏；要是只用双面胶粘，高频一抖还会像果冻一样松垮。传感器安装影响专门量化附加质量与粘贴刚度带来的失真，并把它修正回来。",
+    "workflow": {
+      "input": "不同质量加速度计及螺钉/蜂蜡/磁座安装方式下，轻质薄板或悬臂梁的频响函数数据",
+      "action": "对比非接触激光测振仪基准，建立质量负载与接触刚度修正模型（如结构修改逆方法）评估频偏",
+      "output": "安装谐振频率上限表、质量负载频移修正公式及高频振动测量的规范化选型指南"
+    },
+    "researchStyle": [
+      {
+        "label": "振动敲击与扫频实验",
+        "percentage": 50
+      },
+      {
+        "label": "结构动力学与修正建模",
+        "percentage": 30
+      },
+      {
+        "label": "频响数据对比分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Detection of faulty accelerometer mounting from response measurements (2020)",
+        "url": "https://openalex.org/W3011046099"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Piezoelectric accelerometer",
+        "url": "https://en.wikipedia.org/wiki/Piezoelectric_accelerometer"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动基础",
+        "测试技术与传感器",
+        "频响函数与傅里叶分析"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需力锤或激振器、多型号加速度计及动态信号分析仪；高精度基准需激光多普勒测振仪",
+      "topVenues": [
+        "Mechanical Systems and Signal Processing",
+        "Journal of Sound and Vibration",
+        "Experimental Mechanics",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-8-1-2": {
+    "nodeId": "mci-8-1-2",
+    "title": "结构模态识别",
+    "englishTitle": "Experimental Modal Analysis & Parameter Identification",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "动态测试",
+      "振动测试"
+    ],
+    "analogy": "轻敲一只青铜钟，它会发出特定音高且余音悠长，这几个“音高”和“衰减快慢”就是结构的固有频率与阻尼。结构模态识别用小力锤敲遍机翼或车身，从回传的振动回声里听出它的全套振型，提前避开会震散架的共振区。",
+    "workflow": {
+      "input": "多点力锤敲击激励力时域信号与结构各测点加速度响应信号",
+      "action": "估计频响函数（H1/H2）与相干系数，运用峰值拾取、PolyMAX 或随机子空间法提取模态并绘制稳定图",
+      "output": "结构各阶固有频率、阻尼比、三维振型动画及模态置信准则（MAC）校验矩阵"
+    },
+    "researchStyle": [
+      {
+        "label": "模态参数识别算法",
+        "percentage": 45
+      },
+      {
+        "label": "多通道振动测试实验",
+        "percentage": 35
+      },
+      {
+        "label": "有限元模型相关性校核",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Damage Detection and Quantification Using Transmissibility Coherence Analysis (2015)",
+        "url": "https://openalex.org/W2031337377",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Frequency response",
+        "url": "https://en.wikipedia.org/wiki/Frequency_response",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机械振动与结构动力学",
+        "信号处理（FFT 与频响估计）",
+        "MATLAB / Python"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开模态测试基准数据集练习算法；实测需力锤、多只加速度计与多通道采集仪",
+      "topVenues": [
+        "Mechanical Systems and Signal Processing",
+        "Journal of Sound and Vibration",
+        "IMAC",
+        "Smart Materials and Structures"
+      ]
+    }
+  },
+  "mci-8-2-1": {
+    "nodeId": "mci-8-2-1",
+    "title": "频率响应辨识",
+    "englishTitle": "Dynamic Sensor Frequency Response Identification",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "动态测试",
+      "动态校准"
+    ],
+    "analogy": "一台音响在低音、中音和高音区音量可能忽大忽小，只听一个固定单音根本测不出毛病。频率响应辨识就是让振动台或压力源从低到高连续扫频，摸清传感器在不同快慢变化下的放大倍数和延迟角度，画出它的“体检曲线”。",
+    "workflow": {
+      "input": "正弦步进扫频、线性调频或随机白噪声激励下的参考标准信号与待校传感器输出",
+      "action": "计算复频响估计并抑制频谱泄漏，拟合有理传递函数（极点-零点模型）提取幅频与相频特性",
+      "output": "传感器平坦工作带宽（±3dB）、谐振峰频率、相位滞后曲线及离散传递函数模型"
+    },
+    "researchStyle": [
+      {
+        "label": "系统辨识与频域估计",
+        "percentage": 45
+      },
+      {
+        "label": "动态激励校准实验",
+        "percentage": 35
+      },
+      {
+        "label": "传递函数拟合与验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Dynamic Pressure Transducer Calibration – Traceable? (2017)",
+        "url": "https://openalex.org/W2755556770"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：System identification",
+        "url": "https://en.wikipedia.org/wiki/System_identification"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（拉普拉斯/Z 变换）",
+        "系统辨识基础",
+        "自动控制原理（伯德图）"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需标准振动台/动态压力发生器与参考传感器；建模辨识可依托标准动态校准数据",
+      "topVenues": [
+        "Metrologia",
+        "IEEE TIM",
+        "Mechanical Systems and Signal Processing",
+        "Measurement Science and Technology"
+      ]
+    }
+  },
+  "mci-8-2-2": {
+    "nodeId": "mci-8-2-2",
+    "title": "动态误差修正",
+    "englishTitle": "Dynamic Measurement Error Compensation & Deconvolution",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "动态测试",
+      "动态校准"
+    ],
+    "analogy": "用快门略慢的相机拍飞奔的猎豹，画面会拖出长长残影；如果强行把残影反向锐化，原本细小的雪花噪点又会被放大成满屏马赛克。动态误差修正就是在“反卷积还原真波形”和“正则化压住噪声爆炸”之间找到精妙平衡点。",
+    "workflow": {
+      "input": "受传感器惯性滞后与振铃失真的瞬态实测波形，以及已标定的传感器冲激/频率响应",
+      "action": "设计 Tikhonov 正则化反卷积或零极点配置逆滤波器，用 L 曲线或广义交叉验证选定最优正则参数",
+      "output": "展宽有效工作带宽后的复原瞬态输入波形及动态误差与噪声放大权衡曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "逆滤波与正则化数学",
+        "percentage": 50
+      },
+      {
+        "label": "瞬态波形反演仿真",
+        "percentage": 30
+      },
+      {
+        "label": "冲击/激波管实验验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Calibration of Measuring Systems Based on Maximum Dynamic Error (2012)",
+        "url": "https://openalex.org/W2115665490"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Deconvolution",
+        "url": "https://en.wikipedia.org/wiki/Deconvolution"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理",
+        "线性代数（奇异值分解 SVD）",
+        "反问题与正则化入门"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "核心反演算法可在普通电脑上完成；实测通常使用激波管压力或霍普金森杆冲击波形",
+      "topVenues": [
+        "IEEE TIM",
+        "Metrologia",
+        "Inverse Problems",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-9-1-1": {
+    "nodeId": "mci-9-1-1",
+    "title": "板材厚度反演",
+    "englishTitle": "Ultrasonic Plate Thickness Inversion",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "无损检测",
+      "超声测量"
+    ],
+    "analogy": "对着山谷喊一嗓子，听见回声隔了两秒就能算出山崖距离；测高温化工管道壁厚也是靠超声波打到底面再弹回来。但金属一发热、一受力，声速就会悄悄变慢，板材厚度反演就是同步纠偏声速，隔着钢板算出精准剩余壁厚。",
+    "workflow": {
+      "input": "超声脉冲回波 A-scan 时域波形、表面温度及耦合剂厚度与声学参数",
+      "action": "用希尔伯特包络或互相关提取多次底面回波精确渡越时间差，结合温度-声速关系模型反演真实厚度",
+      "output": "微米至十微米级板材厚度分布及高温/腐蚀工况下的剩余寿命评估数据"
+    },
+    "researchStyle": [
+      {
+        "label": "回波信号处理与反演",
+        "percentage": 45
+      },
+      {
+        "label": "超声探伤实验与标定",
+        "percentage": 35
+      },
+      {
+        "label": "声学传播与温度修正建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Design and Evaluation of a Capacitive Micromachined Ultrasonic Transducer(CMUT) Linear Array System for Thickness Measurement of Marine Structures Under Varying Environmental Conditions (2025)",
+        "url": "https://openalex.org/W4413265257",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ultrasonic thickness measurement",
+        "url": "https://en.wikipedia.org/wiki/Ultrasonic_thickness_measurement",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "声学与超声波基础",
+        "信号处理（相关与包络解调）",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需超声脉冲收发仪、压电探头与阶梯标准试块；信号反演可用公开超声波形数据",
+      "topVenues": [
+        "NDT & E International",
+        "Ultrasonics",
+        "IEEE TUFFC",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-9-1-2": {
+    "nodeId": "mci-9-1-2",
+    "title": "缺陷回波分离",
+    "englishTitle": "Overlapping Ultrasonic Flaw Echo Separation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "无损检测",
+      "超声测量"
+    ],
+    "analogy": "两块紧挨着的礁石回声撞在一起，耳朵里听成一片浑浊的嗡嗡声；粗晶粒焊缝里的微小裂纹回波，常和表面波、材料杂波叠成一团。缺陷回波分离借用雷达常用的匹配滤波与稀疏分解，把粘连的回声脉冲一刀刀利落切开。",
+    "workflow": {
+      "input": "存在近表面盲区混叠或粗晶散射结构噪声的超声 A-scan / B-scan 原始波形",
+      "action": "构造高斯/Chirplet 原子字典，运行匹配滤波、小波变换或稀疏表示（OMP/L1）拆分重叠回波",
+      "output": "纵向分辨力显著提高的分离回波序列、微小缺陷深度定位及回波幅值定量结果"
+    },
+    "researchStyle": [
+      {
+        "label": "稀疏分解与匹配滤波算法",
+        "percentage": 55
+      },
+      {
+        "label": "超声人工缺陷试块实验",
+        "percentage": 25
+      },
+      {
+        "label": "时频分析与信噪比评估",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Wavelet based harmonics decomposition of ultrasonic signal in assessment of plastic strain in aluminum (2017)",
+        "url": "https://openalex.org/W2605703577",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Ultrasonic testing",
+        "url": "https://en.wikipedia.org/wiki/Ultrasonic_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字信号处理",
+        "时频分析与稀疏表示基础",
+        "MATLAB / Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "算法开发与合成波形验证可在电脑完成；实测需超声收发仪与含微小人工裂纹试块",
+      "topVenues": [
+        "NDT & E International",
+        "Ultrasonics",
+        "IEEE TUFFC",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "mci-9-2-1": {
+    "nodeId": "mci-9-2-1",
+    "title": "涂层厚度评价",
+    "englishTitle": "Eddy Current Coating Thickness Evaluation",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "无损检测",
+      "电磁检测"
+    ],
+    "analogy": "把通着交流电的线圈贴近飞机蒙皮，金属里会感应出打转的涡流并反推线圈阻抗；隔着一层油漆越厚，反推越弱。但只要手稍微抬高一毫米（提离效应），读数就像油漆突然变厚，这一方向专门在复平面上把“漆厚”和“手抖”分开。",
+    "workflow": {
+      "input": "单频或多频涡流探头在不同漆层厚度与探头提离高度下的复阻抗（实部/虚部）曲线",
+      "action": "利用 Dodd-Deeds 解析模型或有限元求解阻抗平面轨迹，提取对提离不敏感的相位角或交点特征",
+      "output": "不受轻微抖动与表面粗糙干扰的涂层厚度反演模型及手持/在线涡流探头标定曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "电磁场解析与有限元仿真",
+        "percentage": 40
+      },
+      {
+        "label": "涡流阻抗扫频实验",
+        "percentage": 35
+      },
+      {
+        "label": "特征提取与厚度反演",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Methods of Controlling Lift-Off in Conductivity Invariance Phenomenon for Eddy Current Testing (2020)",
+        "url": "https://openalex.org/W3031218234",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "论文：Thickness evaluation of Cr coating fuel rod using encircling ECT sensor (2022)",
+        "url": "https://openalex.org/W4225140803",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁场与电磁感应",
+        "COMSOL / ANSYS Maxwell 入门",
+        "复变函数与拟合基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真可在电脑进行；实测需阻抗分析仪、涡流线圈探头及标准厚度聚酯膜/涂层试片",
+      "topVenues": [
+        "NDT & E International",
+        "IEEE Transactions on Magnetics",
+        "IEEE TIM",
+        "Sensors and Actuators A"
+      ]
+    }
+  },
+  "mci-9-2-2": {
+    "nodeId": "mci-9-2-2",
+    "title": "材质差异识别",
+    "englishTitle": "Multi-Frequency Electromagnetic Material Sorting",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "无损检测",
+      "电磁检测"
+    ],
+    "analogy": "两枚外观一模一样的硬币或铝合金螺栓，肉眼分不出材质好坏和热处理是否偷工减料；但不同金属的导电和导磁脾气截然不同。像做彩色 X 光一样用多组频率电磁波透视，浅层深层一起摸底，就能瞬间认出混入的“冒牌货”。",
+    "workflow": {
+      "input": "多频正弦或脉冲涡流激励下，不同牌号或热处理状态金属样品的感应电压幅相频谱",
+      "action": "利用趋肤效应分离表层与深层响应，反演电导率/磁导率并结合 PCA 或 SVM 进行材质分类识别",
+      "output": "多金属牌号高精度无损分选模型、热处理硬度退化特征谱与在线分选策略"
+    },
+    "researchStyle": [
+      {
+        "label": "多频电磁实验与特征谱",
+        "percentage": 40
+      },
+      {
+        "label": "机器学习分类与反演",
+        "percentage": 35
+      },
+      {
+        "label": "趋肤效应与场路建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Surface Profiling and Core Evaluation of Aluminum Honeycomb Sandwich Aircraft Panels Using Multi-Frequency Eddy Current Testing (2017)",
+        "url": "https://openalex.org/W2745510169",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Eddy-current testing",
+        "url": "https://en.wikipedia.org/wiki/Eddy-current_testing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "电磁学基础",
+        "机器学习分类入门",
+        "Python / MATLAB 数据处理"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需多频涡流检测仪或阻抗分析仪及多牌号已知电导率金属样块；分类算法在电脑完成",
+      "topVenues": [
+        "NDT & E International",
+        "IEEE Sensors Journal",
+        "IEEE TIM",
+        "Journal of Nondestructive Evaluation"
+      ]
+    }
+  },
+  "mci-10-1-1": {
+    "nodeId": "mci-10-1-1",
+    "title": "陀螺随机漂移",
+    "englishTitle": "Gyroscope Random Drift & Allan Variance Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "惯性与导航",
+      "惯性器件"
+    ],
+    "analogy": "把手机里的陀螺仪静静放桌上，它报出的转速却像醉汉走路一样微微乱晃；这股乱晃其实是量化、白噪声、零偏不稳定性等五种“脾气”混在一起。阿伦方差像一台时间滤镜，把短到几毫秒、长到几小时的噪声拆成不同斜率，逐一揪出元凶。",
+    "workflow": {
+      "input": "陀螺仪在恒温静止转台上连续采集数小时的高频原始角速度零偏时间序列",
+      "action": "计算重叠阿伦方差并绘制双对数曲线，依据 -1/2、0、+1/2 等特征斜率分离拟合五项随机误差系数",
+      "output": "角随机游走（ARW）、零偏不稳定性（BI）等核心指标报告及卡尔曼滤波噪声协方差参数"
+    },
+    "researchStyle": [
+      {
+        "label": "随机误差建模与统计",
+        "percentage": 50
+      },
+      {
+        "label": "静止长时采集与温漂测试",
+        "percentage": 30
+      },
+      {
+        "label": "噪声参数拟合与验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Some aspects of the theory and measurement of frequency fluctuations in frequency standards (1966)",
+        "url": "https://openalex.org/W2083710745",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Allan variance",
+        "url": "https://en.wikipedia.org/wiki/Allan_variance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "随机信号分析",
+        "惯性导航基础",
+        "Python / MATLAB（含 allantools）"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "几十元的 MEMS IMU 模块静置数小时即可获取实测数据；高精度光纤陀螺需依托实验室",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE Sensors Journal",
+        "IEEE TAES",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-10-1-2": {
+    "nodeId": "mci-10-1-2",
+    "title": "加速度计校准",
+    "englishTitle": "Tri-Axial Accelerometer Multi-Position Calibration",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "惯性与导航",
+      "惯性器件"
+    ],
+    "analogy": "三轴加速度计里的 X、Y、Z 轴出厂时总有一点点没焊成绝对直角，刻度也各有长短，就像一把歪歪扭扭的尺子。巧妙的是地球重力加速度的大小处处相等——把传感器像魔方一样翻十几个静态朝向，就能把歪掉的椭球捏回完美圆球。",
+    "workflow": {
+      "input": "传感器在 12 至 24 个均匀覆盖三维空间的静态姿态下采集的三轴加速度输出均值",
+      "action": "以重力矢量模长恒定为约束，建立 12 参数（零偏、标度因数、非正交角）非线性方程并用椭球拟合求解",
+      "output": "无需昂贵转台即可获得的 3×3 校准矩阵、零偏向量及校准前后比力残差对比"
+    },
+    "researchStyle": [
+      {
+        "label": "参数估计与椭球拟合",
+        "percentage": 50
+      },
+      {
+        "label": "多姿态标定实验",
+        "percentage": 30
+      },
+      {
+        "label": "温漂与安装误差分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Calibration of MEMS Accelerometer Using Kaiser Filter and the Ellipsoid Fitting Method (2018)",
+        "url": "https://openalex.org/W2896256578"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Accelerometer",
+        "url": "https://en.wikipedia.org/wiki/Accelerometer"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵分解",
+        "非线性最小二乘优化",
+        "Python / MATLAB"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通手机或廉价 IMU 模块搭配桌面手工翻转（无转台法）即可完成完整研究与验证",
+      "topVenues": [
+        "IEEE Sensors Journal",
+        "IEEE TIM",
+        "IEEE TAES",
+        "Navigation"
+      ]
+    }
+  },
+  "mci-10-2-1": {
+    "nodeId": "mci-10-2-1",
+    "title": "室内轨迹修正",
+    "englishTitle": "Indoor Pedestrian Dead Reckoning & ZUPT",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "惯性与导航",
+      "组合导航"
+    ],
+    "analogy": "蒙着眼在商场走路，光靠把加速计积分两次算位置，走十秒就能歪出几百米。聪明的办法是把传感器绑在鞋尖——每迈一步脚掌贴地的半秒钟速度一定是零！趁这瞬间把漂走的速度强行清零（零速更新），再顺手纠偏航向，就能画出精准轨迹。",
+    "workflow": {
+      "input": "足部或手持 IMU 采集的三轴加速度与角速度流，以及室内走廊参考真值轨迹",
+      "action": "用广义似然比检测（GLRT）判定脚掌触地零速区间，在误差状态卡尔曼滤波中注入零速与航向约束",
+      "output": "闭环漂移误差小于行走总里程 1% 的室内三维行人重建轨迹及航向修正效果评估"
+    },
+    "researchStyle": [
+      {
+        "label": "滤波融合与状态估计",
+        "percentage": 50
+      },
+      {
+        "label": "步态检测与误差建模",
+        "percentage": 30
+      },
+      {
+        "label": "室内实走采集验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Real-Time Pedestrian Tracking Terminal Based on Adaptive Zero Velocity Update (2021)",
+        "url": "https://openalex.org/W3164314891",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Dead reckoning",
+        "url": "https://en.wikipedia.org/wiki/Dead_reckoning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "惯性导航解算（四元数）",
+        "卡尔曼滤波原理",
+        "Python / MATLAB / C++"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一枚绑在鞋上的无线 MEMS IMU 即可在教学楼走廊自采数据，也可使用公开行人导航集",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE IoT Journal",
+        "IPIN",
+        "Navigation"
+      ]
+    }
+  },
+  "mci-10-2-2": {
+    "nodeId": "mci-10-2-2",
+    "title": "卫惯融合精度",
+    "englishTitle": "GNSS/INS Integration & Accuracy Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "惯性与导航",
+      "组合导航"
+    ],
+    "analogy": "卫星导航（GNSS）长期极准但进隧道就瞎、更新还慢；惯性导航（INS）一秒报几百次且不怕遮挡，却会越走越偏。卫惯融合就像让两只性格互补的眼睛搭档：平时用卫星给惯导纠偏，钻进隧道靠刚校好的惯导丝滑顶上。",
+    "workflow": {
+      "input": "车载或无人机同步采集的 GNSS 位置/速度（或伪距）与 IMU 高频角速度/比力数据",
+      "action": "搭建误差状态扩展卡尔曼滤波（ESKF）松/紧组合架构，模拟不同时长卫星遮挡评估发散速度",
+      "output": "连续平滑的高频位置、速度与姿态轨迹，以及隧道失锁期间的定位漂移误差曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "状态估计与组合导航算法",
+        "percentage": 50
+      },
+      {
+        "label": "公开数据集/仿真评测",
+        "percentage": 30
+      },
+      {
+        "label": "车载/实测场景验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：TIGHTLY-COUPLED RTK/INS INTEGRATED NAVIGATION USING A LOW-COST GNSS RECEIVER AND A MEMS IMU (2022)",
+        "url": "https://openalex.org/W4224316669",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Inertial navigation system",
+        "url": "https://en.wikipedia.org/wiki/Inertial_navigation_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "卡尔曼滤波与最优估计",
+        "坐标系变换与捷联惯导",
+        "C++ / Python / MATLAB"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可直接依托 KITTI、UrbanNav、Kaist 等公开卫惯数据集开展研究；真机需 RTK+IMU 套件",
+      "topVenues": [
+        "Navigation",
+        "GPS Solutions",
+        "IEEE TAES",
+        "IEEE TITS"
+      ]
+    }
+  },
+  "mci-11-1-1": {
+    "nodeId": "mci-11-1-1",
+    "title": "自动测试编排",
+    "englishTitle": "Automated Test Equipment (ATE) Orchestration",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "智能仪器",
+      "虚拟仪器"
+    ],
+    "analogy": "产线上每块电路板都要用电源、示波器、信号源和频谱仪轮番测上百项，人工拧旋钮抄数字又慢又易错。自动测试编排像乐团总谱，用统一的 SCPI 指令把各家品牌的仪器串起来，一键按顺序发号施令、抓图判合格并生成报告。",
+    "workflow": {
+      "input": "被测件（DUT）测试规范、多台程控仪器的 SCPI 指令集及 VISA 通信接口配置",
+      "action": "封装硬件抽象层（HAL）驱动，编排支持并行测试、异常重试与动态路由的状态机/任务流引擎",
+      "output": "可复用的自动测试序列框架、单件测试节拍缩短比例报告及结构化质量追溯日志"
+    },
+    "researchStyle": [
+      {
+        "label": "软件架构与测控工程",
+        "percentage": 55
+      },
+      {
+        "label": "仪器互联与联调测试",
+        "percentage": 30
+      },
+      {
+        "label": "测试调度与节拍优化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Automated Test Equipment and Virtual Instrumentation (2023)",
+        "url": "https://openalex.org/W4387052256",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Standard Commands for Programmable Instruments",
+        "url": "https://en.wikipedia.org/wiki/Standard_Commands_for_Programmable_Instruments",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python（PyVISA）或 LabVIEW",
+        "常用电子仪表操作",
+        "并发编程与状态机基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "实验室常见带 USB/LAN 口的电源、万用表与示波器即可搭建原型，也可先用模拟仪表验证",
+      "topVenues": [
+        "IEEE AUTOTESTCON",
+        "IEEE TIM",
+        "Measurement",
+        "IEEE I2MTC"
+      ]
+    }
+  },
+  "mci-11-1-2": {
+    "nodeId": "mci-11-1-2",
+    "title": "远程测量延迟",
+    "englishTitle": "Remote Instrumentation Latency & Buffering",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "智能仪器",
+      "虚拟仪器"
+    ],
+    "analogy": "远程操控千里之外的望远镜或在线看示波器波形，如果每采一个点就发一封快递，网络拥堵会让画面卡成幻灯片；打包太大又会让人等得心焦。远程测量延迟研究如何调配发送队列、压缩打包与刷新率，兼顾实时跟手与流畅不丢数。",
+    "workflow": {
+      "input": "仪器采样流速率、网络带宽与往返抖动（RTT）、应用层传输协议（TCP/UDP/WebSocket）",
+      "action": "建立端到端队列延迟模型，设计自适应打包分帧、背压流控与前端降采样渲染策略并做弱网注入",
+      "output": "端到端延迟与抖动分布（P50/P99）、刷新流畅度评测及高实时远程测控传输方案"
+    },
+    "researchStyle": [
+      {
+        "label": "网络传输与系统编程",
+        "percentage": 50
+      },
+      {
+        "label": "弱网仿真与延迟评测",
+        "percentage": 30
+      },
+      {
+        "label": "排队论与流控建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：A Comprehensive Laboratory Platform for Remote Control of Electronic Experiments Through Virtual Instrumentation (2025)",
+        "url": "https://openalex.org/W4417445734",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Virtual instrumentation",
+        "url": "https://en.wikipedia.org/wiki/Virtual_instrumentation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络（TCP/UDP）",
+        "Python / C++ / Web 编程",
+        "数据结构（队列与缓冲）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "两台主机或一台电脑配合 Linux tc 弱网模拟与虚拟数据源即可完成全流程延迟测试",
+      "topVenues": [
+        "IEEE TIM",
+        "IEEE TII",
+        "Computer Communications",
+        "IEEE I2MTC"
+      ]
+    }
+  },
+  "mci-11-2-1": {
+    "nodeId": "mci-11-2-1",
+    "title": "零点漂移预测",
+    "englishTitle": "Instrument Zero-Drift Prediction & Online Correction",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "智能仪器",
+      "仪器自校正"
+    ],
+    "analogy": "电子天平放久了空盘也会慢慢显示 0.02 克，这是因为温度、湿度和元器件老化在暗中推它；但野外监测站不能天天派人去按归零键。零点漂移预测一边盯着环境参数，一边在线学习仪器的“跑偏习惯”，提前算出漂移量并悄悄扣掉。",
+    "workflow": {
+      "input": "仪器长期运行的历史零点读数、内部温湿度/供电电压记录及累计通电老化时长",
+      "action": "提取环境滞后相关性特征，训练递推最小二乘（RLS）、高斯过程或轻量级时序模型进行在线自校正",
+      "output": "带置信区间的零点漂移实时预测曲线、自校准触发阈值与延长停机检定周期的量化收益"
+    },
+    "researchStyle": [
+      {
+        "label": "在线回归与机器学习",
+        "percentage": 50
+      },
+      {
+        "label": "长时漂移数据分析",
+        "percentage": 30
+      },
+      {
+        "label": "嵌入式部署与实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Online Inertial Machine Learning for Sensor Array Long-Term Drift Compensation (2021)",
+        "url": "https://openalex.org/W4200117686"
+      },
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Bias corrections and prediction intervals for time-series measurements with fouling and calibration drift (2026)",
+        "url": "https://openalex.org/W7203626881"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与回归分析",
+        "机器学习 / 时序预测基础",
+        "Python 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开气体传感器漂移（如 UCI Gas Sensor Drift）或环境监测数据集直接开展研究",
+      "topVenues": [
+        "Sensors and Actuators B: Chemical",
+        "IEEE TIM",
+        "IEEE Sensors Journal",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-11-2-2": {
+    "nodeId": "mci-11-2-2",
+    "title": "量程自动选择",
+    "englishTitle": "Autoranging Strategy & Hysteresis Control",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "智能仪器",
+      "仪器自校正"
+    ],
+    "analogy": "给自动挡汽车爬坡，如果换挡线只画在 20 码，车速在 19 和 21 之间一晃，变速箱就会“啪嗒啪嗒”反复切挡。数字万用表自动换量程也一样，必须设置一高一低两条“迟滞门限”，并抚平换挡瞬间的电容充放电尖峰，保证读数既准又稳。",
+    "workflow": {
+      "input": "跨越数个数量级的宽动态被测信号、各档位 PGA 增益/噪声底及继电器切换建立时间",
+      "action": "设计上下限迟滞比较门限与防抖延时，标定相邻量程间的增益衔接误差并优化瞬态恢复算法",
+      "output": "无乒乓振荡的自动量程状态机、相邻档位无缝平滑校准表及全量程动态信噪比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "前端电路与状态机设计",
+        "percentage": 45
+      },
+      {
+        "label": "跨档校准与瞬态测试",
+        "percentage": 35
+      },
+      {
+        "label": "门限优化与仿真建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Fast dc amplifier with autoranging over six decades (1972)",
+        "url": "https://openalex.org/W2053147706",
+        "tag": "经典论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multimeter",
+        "url": "https://en.wikipedia.org/wiki/Multimeter",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "模拟电路（PGA/模拟开关）",
+        "单片机或 FPGA 编程",
+        "信号采样与噪声基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "MCU 开发板、可编程增益放大器芯片（PGA）与示波器即可完成完整硬件原型与测试",
+      "topVenues": [
+        "IEEE TIM",
+        "Review of Scientific Instruments",
+        "Measurement",
+        "IEEE I2MTC"
+      ]
+    }
+  },
+  "mci-12-1-1": {
+    "nodeId": "mci-12-1-1",
+    "title": "恒温平台稳定性",
+    "englishTitle": "Ultra-Stable Thermal Platform Control",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测控系统",
+      "闭环测量"
+    ],
+    "analogy": "光刻机和激光器对温度极其娇气，哪怕晃动百分之一摄氏度，金属都会热胀冷缩几十纳米。恒温平台像给仪器盖了一座多层保温的“恒温温室”：既要靠水冷、半导体制冷片和多层隔热盾稳住时间波动，还要防止桌面东头比西头热。",
+    "workflow": {
+      "input": "平台多点高精度热敏电阻温度序列、环境室温扰动及加热片/TEC 驱动功率记录",
+      "action": "建立热容-热阻网络模型，设计前馈+串级 PID 或自抗扰控制，并结合均温板与热仿真优化空间均匀性",
+      "output": "达到毫开尔文（mK）级稳态波动与空间温差的恒温控制架构及长时稳定性曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "热设计与控制算法",
+        "percentage": 45
+      },
+      {
+        "label": "高精度控温实验调试",
+        "percentage": 35
+      },
+      {
+        "label": "热场有限元仿真",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "tag": "代表论文",
+        "title": "论文：Design and Implementation of a High Stability Laser Diode Driver and Precision TEC Controller for Tunable Diode Laser Absorption Spectroscopy (2025)",
+        "url": "https://openalex.org/W4416401358"
+      },
+      {
+        "type": "demo",
+        "tag": "百科词条",
+        "title": "Wikipedia：Thermoelectric heat pump",
+        "url": "https://en.wikipedia.org/wiki/Thermoelectric_heat_pump"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理（PID/前馈）",
+        "传热学基础",
+        "模拟测温电桥与 ADC"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需半导体制冷片（TEC）、24 位 ADC、高精度 NTC/PT100 及简易隔热罩搭建控温台",
+      "topVenues": [
+        "Review of Scientific Instruments",
+        "Precision Engineering",
+        "IEEE TIM",
+        "Applied Thermal Engineering"
+      ]
+    }
+  },
+  "mci-12-1-2": {
+    "nodeId": "mci-12-1-2",
+    "title": "精密跟踪误差",
+    "englishTitle": "Precision Servo Tracking Error Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测控系统",
+      "闭环测量"
+    ],
+    "analogy": "拿激光笔紧紧追着一辆拐急弯的遥控车，如果你只等车偏了才去追，总会慢半拍且在弯道甩出偏差；如果手里的光栅尺刻度太粗，手还会一顿一顿发抖。精密跟踪误差研究如何用前馈“预判走位”与细分高分辨反馈，把残余偏差压到极致。",
+    "workflow": {
+      "input": "期望轨迹指令（速度/加速度/加加速度）、编码器反馈分辨率、采样周期及执行器动态特性",
+      "action": "设计零相位误差跟踪控制（ZPETC）或重复控制，量化量化噪声、摩擦换向死区与伺服滞后的误差占比",
+      "output": "跟踪误差频谱分解报告、速度/加速度前馈整定参数及亚微米级轮廓跟踪性能验证"
+    },
+    "researchStyle": [
+      {
+        "label": "运动控制与前馈算法",
+        "percentage": 50
+      },
+      {
+        "label": "误差源分解与仿真",
+        "percentage": 30
+      },
+      {
+        "label": "精密伺服平台实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Performance improvement of AC servo motor PID control with backlash compensation using a Hybrid Genetic Algorithm–Grey Wolf Optimization approach (2026)",
+        "url": "https://openalex.org/W7203635166",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Rotary encoder",
+        "url": "https://en.wikipedia.org/wiki/Rotary_encoder",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数字控制与自动控制原理",
+        "机电传动与伺服系统",
+        "MATLAB / Simulink"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真可在电脑完成；真机验证需直线电机或音圈电机平台配合高分辨率光栅尺",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TCST",
+        "IEEE TIE",
+        "Precision Engineering"
+      ]
+    }
+  },
+  "mci-12-2-1": {
+    "nodeId": "mci-12-2-1",
+    "title": "长期重复性",
+    "englishTitle": "Long-Term Repeatability & Control Chart Monitoring",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测控系统",
+      "系统评价"
+    ],
+    "analogy": "一台新买的标准仪器今天测 10 次准得惊人，不代表半年后依然靠谱。就像每天早上称同一个标准哑铃并画在走势图上，一旦点位连续飘出警戒线或悄悄斜着往上爬，就能在仪器真正测错大批产品之前及时拦下送修。",
+    "workflow": {
+      "input": "数月甚至数年内定期对核查标准（Check Standard）采集的重复测量序列及环境记录",
+      "action": "绘制均值-极差（X-bar/R）与 EWMA/CUSUM 控制图，运用回归与变点检测估计长期漂移率",
+      "output": "测量过程统计受控判定、仪器年漂移率估计及基于风险的动态校准间隔调整策略"
+    },
+    "researchStyle": [
+      {
+        "label": "统计过程控制（SPC）",
+        "percentage": 55
+      },
+      {
+        "label": "时序漂移与变点分析",
+        "percentage": 30
+      },
+      {
+        "label": "核查标准跟踪记录",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Stochastic Inequalities for the Run Length of the EWMA Chart for Long-Memory Processes (2019)",
+        "url": "https://openalex.org/W2888340326",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Control chart",
+        "url": "https://en.wikipedia.org/wiki/Control_chart",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与质量管理",
+        "时间序列基础",
+        "Python / R 统计绘图"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "依托计量院或工厂历史期间核查台账与标准统计软件包即可在普通电脑开展分析",
+      "topVenues": [
+        "Journal of Quality Technology",
+        "Quality Engineering",
+        "Metrologia",
+        "Measurement"
+      ]
+    }
+  },
+  "mci-12-2-2": {
+    "nodeId": "mci-12-2-2",
+    "title": "量具能力分析",
+    "englishTitle": "Gage R&R & Measurement System Capability Analysis",
+    "breadcrumb": [
+      "测控技术与仪器",
+      "测控系统",
+      "系统评价"
+    ],
+    "analogy": "如果同一批零件测出来忽大忽小，究竟是机床真的加工歪了，还是这把卡尺不稳，抑或是三位检验员捏的力气不同？量具能力分析（Gage R&R）像一场三方盲测，用方差分析把“尺子抖、人手差、零件真差异”三笔账算得明明白白。",
+    "workflow": {
+      "input": "多名操作员对多个典型零件按随机顺序重复测量多次得到的交叉实验矩阵数据",
+      "action": "执行双因素随机效应方差分析（ANOVA），拆解重复性、再现性、人机交互与零件间方差分量",
+      "output": "%GRR（%SV/%Tolerance）占比、可区分分类数（ndc）及测量系统是否合格的改进结论"
+    },
+    "researchStyle": [
+      {
+        "label": "实验设计与方差分析",
+        "percentage": 55
+      },
+      {
+        "label": "现场盲测与数据采集",
+        "percentage": 25
+      },
+      {
+        "label": "误差溯源与工艺改进",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "论文：Improving measurement system fidelity through the optimization of preventive maintenance and operating conditions: a comparative study of measurement system analysis approaches (2025)",
+        "url": "https://openalex.org/W4406363777",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：ANOVA gauge R&R",
+        "url": "https://en.wikipedia.org/wiki/ANOVA_gauge_R%26R",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计（ANOVA）",
+        "实验设计（DOE）基础",
+        "Python / R / Minitab"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "用实验室普通千分尺/卡尺组织同学盲测十个零件即可产出真实数据，计算仅需电脑",
+      "topVenues": [
+        "Journal of Quality Technology",
+        "Quality Engineering",
+        "Quality and Reliability Engineering International",
+        "Measurement"
+      ]
+    }
+  }
+}

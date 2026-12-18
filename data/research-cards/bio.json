@@ -1,0 +1,592 @@
+{
+  "bio-1-1-1": {
+    "nodeId": "bio-1-1-1",
+    "title": "CRISPR 基因编辑工具",
+    "englishTitle": "CRISPR Genome Editing Tools",
+    "breadcrumb": [
+      "生物科学",
+      "分子生物学与基因工程",
+      "基因编辑与合成生物学"
+    ],
+    "analogy": "把人体 30 亿个 DNA 字母当成一本超厚 Word 文档，早期的 CRISPR-Cas9 像一把剪刀，咔嚓剪断再等细胞自己修补；新一代碱基编辑和先导编辑则升级成“查找替换”与精准橡皮擦，不剪断双链就能改掉单个错别字。",
+    "workflow": {
+      "input": "致病突变位点序列、向导 RNA（gRNA）设计以及待改造的 Cas 蛋白或脱氨酶变体",
+      "action": "通过蛋白工程改造编辑器，转染细胞或导入模式动物，用深度测序评估编辑效率与全基因组脱靶率",
+      "output": "体积更小、编辑更准、脱靶更低的新一代基因编辑工具或遗传病治疗验证方案"
+    },
+    "researchStyle": [
+      {
+        "label": "分子克隆与细胞实验",
+        "percentage": 50
+      },
+      {
+        "label": "测序与脱靶生信分析",
+        "percentage": 30
+      },
+      {
+        "label": "蛋白工程与递送设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Genome editing with CRISPR–Cas nucleases, base editors, transposases and prime editors (2020)",
+        "url": "https://openalex.org/W3035764705",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：CRISPR gene editing",
+        "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分子生物学与遗传学",
+        "基础细胞培养与 PCR 技术",
+        "Python/R 高通量测序数据分析入门"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "依赖标准分子生物学与细胞实验室、二代测序服务；动物实验需 SPF 级动物房",
+      "topVenues": [
+        "Nature",
+        "Science",
+        "Cell",
+        "Nature Biotechnology"
+      ]
+    }
+  },
+  "bio-1-1-2": {
+    "nodeId": "bio-1-1-2",
+    "title": "合成生物学与代谢工程",
+    "englishTitle": "Synthetic Biology and Metabolic Engineering",
+    "breadcrumb": [
+      "生物科学",
+      "分子生物学与基因工程",
+      "基因编辑与合成生物学"
+    ],
+    "analogy": "就像程序员给电脑写代码、工程师搭电路板，合成生物学家把启动子、酶基因当作标准生物零件，重新“编程”大肠杆菌或酵母菌。喂它们便宜的葡萄糖甚至二氧化碳，这些微型细胞工厂就能批量吐出青蒿素、香料或生物塑料。",
+    "workflow": {
+      "input": "目标高值化合物合成通路、标准化基因元件库与底盘微生物（大肠杆菌/酵母等）",
+      "action": "遵循“设计-构建-测试-学习”循环，敲除竞争代谢支路、引入外源酶基因线路，通过发酵罐与色谱监测产量",
+      "output": "产量和转化率大幅提升的工程菌株，或具备逻辑感知与响应功能的人工基因线路"
+    },
+    "researchStyle": [
+      {
+        "label": "菌株构建与发酵测试",
+        "percentage": 50
+      },
+      {
+        "label": "代谢通路建模与设计",
+        "percentage": 30
+      },
+      {
+        "label": "产物色谱/质谱定量",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Programmable synthetic biology tools for developing microbial cell factories (2023)",
+        "url": "https://openalex.org/W4313535135",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Synthetic biology",
+        "url": "https://en.wikipedia.org/wiki/Synthetic_biology",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微生物学与生物化学",
+        "基因工程与代谢调控",
+        "基础编程或生物信息学工具"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "需无菌发酵与分子实验台面、摇床/发酵罐及 HPLC/GC-MS 定量分析设备",
+      "topVenues": [
+        "Nature Biotechnology",
+        "Nature Communications",
+        "Metabolic Engineering",
+        "ACS Synthetic Biology"
+      ]
+    }
+  },
+  "bio-1-2-1": {
+    "nodeId": "bio-1-2-1",
+    "title": "染色质调控与表观修饰",
+    "englishTitle": "Chromatin Regulation and Epigenetic Modifications",
+    "breadcrumb": [
+      "生物科学",
+      "分子生物学与基因工程",
+      "表观遗传与非编码 RNA"
+    ],
+    "analogy": "你身上的神经元和皮肤细胞装着一模一样的 DNA 剧本，为什么演出的角色天差地别？因为表观遗传修饰就像导演贴在剧本上的“便利贴”和“回形针”——决定哪些页码摊开高声朗读，哪些页码被紧紧折起静音。",
+    "workflow": {
+      "input": "不同发育阶段或疾病状态的细胞/组织样品，以及 DNA 甲基化/组蛋白修饰抗体",
+      "action": "开展 ChIP-seq、ATAC-seq、Hi-C 或 m6A 测序，结合生物信息学分析与基因敲除实验，定位关键调控开关",
+      "output": "全基因组表观修饰与三维染色质互作图谱，揭示细胞命运决定或肿瘤发生的新型调控机制"
+    },
+    "researchStyle": [
+      {
+        "label": "表观组学湿实验",
+        "percentage": 45
+      },
+      {
+        "label": "多组学生信挖掘",
+        "percentage": 35
+      },
+      {
+        "label": "功能敲除机制验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Modern epigenetics methods in biological research (2020)",
+        "url": "https://openalex.org/W3041644183",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Epigenetics",
+        "url": "https://en.wikipedia.org/wiki/Epigenetics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "分子生物学与基因组学",
+        "Linux 与 R/Python 生信基础",
+        "统计学基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "湿实验需标准分子细胞室与测序经费；Hi-C/ChIP-seq 数据分析需大内存 Linux 服务器",
+      "topVenues": [
+        "Nature Genetics",
+        "Molecular Cell",
+        "Cell",
+        "Nature Structural & Molecular Biology"
+      ]
+    }
+  },
+  "bio-2-1-1": {
+    "nodeId": "bio-2-1-1",
+    "title": "亚细胞动态与相分离",
+    "englishTitle": "Subcellular Dynamics and Phase Separation",
+    "breadcrumb": [
+      "生物科学",
+      "细胞生物学与发育生物学",
+      "细胞器互作与细胞命运"
+    ],
+    "analogy": "以前人们以为细胞里必须用脂质“围墙”才能隔出车间，后来发现许多蛋白质和 RNA 会像沙拉酱里的油滴一样，自己聚成没有外膜的微型液滴（相分离），干完活就瞬间散开；如果液滴硬化结块，就可能诱发渐冻症等疾病。",
+    "workflow": {
+      "input": "荧光标记的重组蛋白、活细胞系以及线粒体/溶酶体或细胞死亡诱导模型",
+      "action": "在体外观察液滴融合与 FRAP 荧光漂白恢复，用超高分辨显微镜追踪活细胞内细胞器互作与铁死亡/焦亡过程",
+      "output": "阐明无膜细胞器组装规律、细胞器质量控制或程序性细胞死亡信号通路的高清显微证据与机制"
+    },
+    "researchStyle": [
+      {
+        "label": "活细胞超高分辨成像",
+        "percentage": 45
+      },
+      {
+        "label": "蛋白纯化与生化实验",
+        "percentage": 35
+      },
+      {
+        "label": "遗传敲除与表型分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Biomolecular condensates: organizers of cellular biochemistry (2017)",
+        "url": "https://openalex.org/W2590568317",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Biomolecular condensate",
+        "url": "https://en.wikipedia.org/wiki/Biomolecular_condensate",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "细胞生物学与生物化学",
+        "荧光显微成像基础",
+        "分子克隆与细胞培养"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖激光共聚焦/超高分辨显微镜（如 SIM/STED）、蛋白纯化仪及活细胞培养箱",
+      "topVenues": [
+        "Cell",
+        "Nature Cell Biology",
+        "Molecular Cell",
+        "Developmental Cell"
+      ]
+    }
+  },
+  "bio-2-2-1": {
+    "nodeId": "bio-2-2-1",
+    "title": "类器官与重编程",
+    "englishTitle": "Organoids and Cellular Reprogramming",
+    "breadcrumb": [
+      "生物科学",
+      "细胞生物学与发育生物学",
+      "干细胞与再生医学"
+    ],
+    "analogy": "把人体一块普通的皮肤细胞“时间倒流”变回万能的诱导多能干细胞，再在培养皿里滴入特定的生长信号，它就能长出一颗米粒大小的“迷你大脑”“迷你肝脏”或患者专属“迷你肿瘤”，用来安全试药而不必直接拿人冒险。",
+    "workflow": {
+      "input": "人体体细胞、干细胞（ESC/iPSC）或患者活检组织，以及基质胶与定向诱导因子配方",
+      "action": "在三维培养体系中按时间顺序调控信号通路诱导自组装，通过免疫荧光、单细胞测序与药敏实验评估拟真度",
+      "output": "高仿真的人源正常/疾病类器官模型、优化的细胞重编程方案或个性化药物筛选结果"
+    },
+    "researchStyle": [
+      {
+        "label": "三维干细胞培养实验",
+        "percentage": 50
+      },
+      {
+        "label": "组织成像与功能鉴定",
+        "percentage": 30
+      },
+      {
+        "label": "单细胞谱系与生信分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Organogenesis in a dish: Modeling development and disease using organoid technologies (2014)",
+        "url": "https://openalex.org/W2044928246",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Organoid",
+        "url": "https://en.wikipedia.org/wiki/Organoid",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "发育生物学与细胞生物学",
+        "严格的无菌细胞培养技能",
+        "免疫染色与基础生物信息学"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖高标准细胞房、较昂贵的生长因子与基质胶耗材，以及共聚焦显微与测序平台",
+      "topVenues": [
+        "Cell Stem Cell",
+        "Nature",
+        "Cell",
+        "Nature Methods"
+      ]
+    }
+  },
+  "bio-3-1-1": {
+    "nodeId": "bio-3-1-1",
+    "title": "神经调控与认知记忆",
+    "englishTitle": "Neural Modulation, Cognition, and Memory",
+    "breadcrumb": [
+      "生物科学",
+      "神经科学与免疫微生物学",
+      "神经环路与脑科学"
+    ],
+    "analogy": "大脑里有近千亿个神经元交织成超复杂电网，想知道哪根电线管“害怕”、哪根电线管“睡眠”，光遗传学给特定神经元装上“光控开关”——蓝光一照，小鼠立刻进入睡眠或唤起某段记忆，从而精准绘制行为的电路图。",
+    "workflow": {
+      "input": "转基因模式小鼠、病毒示踪/光遗传载体以及定制化的学习记忆或情绪行为学范式",
+      "action": "通过脑立体定位注射病毒并埋置光纤或电极，在动物自由活动时同步开展光调控、钙成像记录与行为量化",
+      "output": "特定脑区神经环路与记忆/睡眠/情绪之间的因果证据，揭示神经精神疾病的环路机制"
+    },
+    "researchStyle": [
+      {
+        "label": "动物手术与行为学实验",
+        "percentage": 45
+      },
+      {
+        "label": "钙成像/电生理记录",
+        "percentage": 35
+      },
+      {
+        "label": "神经信号编码分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optogenetics: Illuminating neuronal circuits of memory formation (2020)",
+        "url": "https://openalex.org/W3000465949",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Optogenetics",
+        "url": "https://en.wikipedia.org/wiki/Optogenetics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "神经生物学与生理学",
+        "实验动物操作与伦理规范",
+        "MATLAB/Python 信号与视频分析"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖 SPF 级动物房、脑立体定位仪、双光子显微镜/光纤记录及多通道电生理系统",
+      "topVenues": [
+        "Nature Neuroscience",
+        "Neuron",
+        "Science",
+        "Nature"
+      ]
+    }
+  },
+  "bio-3-2-1": {
+    "nodeId": "bio-3-2-1",
+    "title": "肿瘤免疫与自身免疫",
+    "englishTitle": "Tumor Immunology and Autoimmunity",
+    "breadcrumb": [
+      "生物科学",
+      "神经科学与免疫微生物学",
+      "免疫学与微生物组"
+    ],
+    "analogy": "免疫系统是人体自带的特种部队：面对狡猾的癌细胞时，肿瘤会伪装信号让 T 细胞陷入“精疲力竭”而罢工；面对自身免疫病时，部队又认错敌我误伤好人。研究者就像教官，负责帮 T 细胞重新识别敌军、精准停火。",
+    "workflow": {
+      "input": "外周血或肿瘤浸润免疫细胞、工程化 CAR-T 载体以及荷瘤/自身免疫小鼠模型",
+      "action": "利用多色流式细胞术、单细胞测序与基因编辑解析 T 细胞耗竭或先天免疫通路，在体内外测试联合免疫疗法",
+      "output": "逆转 T 细胞耗竭的新靶点、更安全持久的 CAR-T 改造策略或自身免疫病精准调控方案"
+    },
+    "researchStyle": [
+      {
+        "label": "免疫细胞与动物实验",
+        "percentage": 50
+      },
+      {
+        "label": "流式与单细胞分析",
+        "percentage": 30
+      },
+      {
+        "label": "信号通路分子机制",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Unlocking Apoptotic Pathways: Overcoming Tumor Resistance in CAR‐T‐Cell Therapy (2024)",
+        "url": "https://openalex.org/W4403216233",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cancer immunotherapy",
+        "url": "https://en.wikipedia.org/wiki/Cancer_immunotherapy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "医学/基础免疫学",
+        "细胞生物学与分子生物学",
+        "流式分析软件（FlowJo）与统计基础"
+      ],
+      "hardwareLevel": 4,
+      "hardwareNote": "依赖多色流式细胞分选仪、细胞房与 SPF 级动物实验中心",
+      "topVenues": [
+        "Immunity",
+        "Nature Immunology",
+        "Science Immunology",
+        "Cancer Cell"
+      ]
+    }
+  },
+  "bio-3-2-2": {
+    "nodeId": "bio-3-2-2",
+    "title": "肠道菌群与宿主互作",
+    "englishTitle": "Gut Microbiota-Host Interactions",
+    "breadcrumb": [
+      "生物科学",
+      "神经科学与免疫微生物学",
+      "免疫学与微生物组"
+    ],
+    "analogy": "你的肠道里住着约百万亿个微生物，它们不是白吃白住的房客，而是人体隐藏的“第二器官”：帮我们消化食物、训练免疫系统，甚至能分泌化学信使沿着“肠-脑轴”悄悄影响你的胖瘦、情绪与抗癌药效。",
+    "workflow": {
+      "input": "人群或动物粪便样品、宏基因组/代谢组测序数据以及单菌株或噬菌体分离库",
+      "action": "通过生信关联锁定关键差异菌与代谢物，再在无菌小鼠中进行粪菌移植（FMT）或单菌定植验证因果效应",
+      "output": "揭示菌群调控宿主代谢、免疫或神经功能的关键菌株与代谢分子，开发益生菌或噬菌体疗法"
+    },
+    "researchStyle": [
+      {
+        "label": "宏基因组与代谢组分析",
+        "percentage": 40
+      },
+      {
+        "label": "厌氧培养与菌株筛选",
+        "percentage": 30
+      },
+      {
+        "label": "无菌/动物因果验证",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Mind-altering microorganisms: the impact of the gut microbiota on brain and behaviour (2012)",
+        "url": "https://openalex.org/W1981500982",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Gut microbiota",
+        "url": "https://en.wikipedia.org/wiki/Gut_microbiota",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "微生物学与生理学",
+        "生物信息学与 R/Python 统计",
+        "基础免疫与代谢知识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纯生信挖掘只需服务器；因果验证依赖厌氧培养箱、质谱代谢组及无菌/SPF 动物房",
+      "topVenues": [
+        "Cell Host & Microbe",
+        "Nature Microbiology",
+        "Gut",
+        "Microbiome"
+      ]
+    }
+  },
+  "bio-4-1-1": {
+    "nodeId": "bio-4-1-1",
+    "title": "计算生物学分析",
+    "englishTitle": "Computational Biology and Multi-Omics Analysis",
+    "breadcrumb": [
+      "生物科学",
+      "生物信息学与生态演化",
+      "单细胞与空间多组学"
+    ],
+    "analogy": "以前的测序像把一盘水果打成奶昔，只能尝出大概甜度；单细胞与空间多组学则能把盘里每颗草莓、蓝莓的味道和它们摆在盘子里的精确坐标全拍下来。计算生物学用算法从这堆海量数字里拼出生命的动态高清地图。",
+    "workflow": {
+      "input": "公开或课题组产出的单细胞 RNA 测序、空间转录组或蛋白质序列与结构数据库",
+      "action": "在 Linux 服务器上编写 Python/R 管线或图神经网络，完成去噪、细胞分群、发育轨迹推断与结构预测",
+      "output": "开源生物信息分析算法/工具包，或全新的细胞亚群图谱与疾病分子分型洞察"
+    },
+    "researchStyle": [
+      {
+        "label": "算法开发与建模",
+        "percentage": 45
+      },
+      {
+        "label": "多组学大数据挖掘",
+        "percentage": 40
+      },
+      {
+        "label": "生物学解释与验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Integrating single-cell and spatial transcriptomics to elucidate intercellular tissue dynamics (2021)",
+        "url": "https://openalex.org/W3171692328",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Single-cell sequencing",
+        "url": "https://en.wikipedia.org/wiki/Single-cell_sequencing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Python / R 与 Linux 命令行",
+        "概率统计与机器学习基础",
+        "分子生物学与基因组学常识"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "纯干实验，依赖大内存 CPU 服务器；若训练蛋白质/单细胞大模型需中高端 GPU",
+      "topVenues": [
+        "Nature Methods",
+        "Nature Biotechnology",
+        "Genome Biology",
+        "Bioinformatics"
+      ]
+    }
+  },
+  "bio-4-2-1": {
+    "nodeId": "bio-4-2-1",
+    "title": "生物多样性与全球变化",
+    "englishTitle": "Biodiversity and Global Change",
+    "breadcrumb": [
+      "生物科学",
+      "生物信息学与生态演化",
+      "生态学与进化生物学"
+    ],
+    "analogy": "把地球生态系统想象成一张由千万物种编织的巨网，气候变暖和人类活动正在不断抽走或拉紧网线。生态与进化研究者一边翻山越岭采样、一边读基因组和卫星遥感图，弄清物种如何迁徙演化，以及森林海洋能否继续稳住碳平衡。",
+    "workflow": {
+      "input": "野外样方调查记录、物种 DNA 序列、历史气候数据及卫星遥感影像",
+      "action": "运用物种分布模型（SDM）、群体基因组选择分析与生态系统碳氮通量统计，预测不同升温情景下的生态响应",
+      "output": "物种濒危与迁徙风险评估图、生物适应性进化证据，以及面向自然保护区的科学决策建议"
+    },
+    "researchStyle": [
+      {
+        "label": "生态统计与空间建模",
+        "percentage": 45
+      },
+      {
+        "label": "野外调查与样品采集",
+        "percentage": 35
+      },
+      {
+        "label": "进化基因组分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "How many species will Earth lose to climate change? (2024)",
+        "url": "https://openalex.org/W4390584620",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Species distribution modelling",
+        "url": "https://en.wikipedia.org/wiki/Species_distribution_modelling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "生态学与进化生物学",
+        "R 语言统计与 GIS 空间分析",
+        "野外调查基本素养"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "模型分析用普通电脑或小型服务器即可；部分课题需野外样地经费与遥感/测序数据",
+      "topVenues": [
+        "Nature Ecology & Evolution",
+        "Ecology Letters",
+        "Global Change Biology",
+        "PNAS"
+      ]
+    }
+  }
+}

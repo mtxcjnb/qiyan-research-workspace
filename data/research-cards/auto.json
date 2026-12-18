@@ -1,0 +1,2834 @@
+{
+  "auto-1-1-1": {
+    "nodeId": "auto-1-1-1",
+    "title": "系统稳定裕度",
+    "englishTitle": "System Stability Margin",
+    "breadcrumb": [
+      "自动化",
+      "经典控制",
+      "频域分析"
+    ],
+    "analogy": "走山路时你不会紧贴悬崖边，总会多留半米空当；稳定裕度就是控制系统离“发散失控”这道悬崖还有多远的安全缓冲，用幅值裕度和相位裕度来衡量抗折腾的底气。",
+    "workflow": {
+      "input": "被控对象的开环传递函数、频响实测数据及延迟与增益变化范围",
+      "action": "绘制伯德图与奈奎斯特曲线，计算相位裕度、幅值裕度及向量裕度，分析相位滞后对临界点(-1,0)的距离",
+      "output": "满足安全余量指标的频域稳定边界图与串联超前/滞后校正方案"
+    },
+    "researchStyle": [
+      {
+        "label": "频域理论分析",
+        "percentage": 45
+      },
+      {
+        "label": "仿真绘图验证",
+        "percentage": 40
+      },
+      {
+        "label": "实物扫频实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Graphical Nonlinear System Analysis (IEEE TAC, 2023)",
+        "url": "https://arxiv.org/abs/2107.11272",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：相位裕度",
+        "url": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E4%BD%8D%E8%A3%95%E5%BA%A6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "复变函数与拉普拉斯变换",
+        "MATLAB/Simulink 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本运行 MATLAB 或 Python Control 库即可完成绝大多数分析",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE CDC",
+        "ACC"
+      ]
+    }
+  },
+  "auto-1-1-2": {
+    "nodeId": "auto-1-1-2",
+    "title": "扰动抑制能力",
+    "englishTitle": "Disturbance Rejection Capability",
+    "breadcrumb": [
+      "自动化",
+      "经典控制",
+      "频域分析"
+    ],
+    "analogy": "戴降噪耳机听歌时，低频地铁轰鸣要压下去，但高频人声提示不能糊成一团；扰动抑制就是在各个频段精细塑形灵敏度函数，挡住外界噪声又不把传感器毛刺放大。",
+    "workflow": {
+      "input": "闭环系统模型、负载扰动与测量噪声的典型频谱分布",
+      "action": "推导灵敏度与补灵敏度函数，利用水床效应权衡低频抑制带宽与高频噪声衰减，调整控制器开环增益形状",
+      "output": "各频段扰动衰减增益曲线、最大灵敏度峰值及抗扰优化控制器参数"
+    },
+    "researchStyle": [
+      {
+        "label": "频域环路成形",
+        "percentage": 45
+      },
+      {
+        "label": "仿真性能评估",
+        "percentage": 35
+      },
+      {
+        "label": "物理平台抗扰测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Respect the unstable (IEEE Control Systems, 2003)",
+        "url": "https://openalex.org/W2002122824",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Bode's sensitivity integral",
+        "url": "https://en.wikipedia.org/wiki/Bode%27s_sensitivity_integral",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "经典控制理论",
+        "信号与系统",
+        "MATLAB 控制系统工具箱"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯仿真仅需普通电脑；若做台架验证需配备小型电机或倒立摆套件",
+      "topVenues": [
+        "IEEE TCST",
+        "Automatica",
+        "Control Engineering Practice",
+        "IFAC WC"
+      ]
+    }
+  },
+  "auto-1-2-1": {
+    "nodeId": "auto-1-2-1",
+    "title": "PID参数整定",
+    "englishTitle": "PID Controller Tuning",
+    "breadcrumb": [
+      "自动化",
+      "经典控制",
+      "反馈校正"
+    ],
+    "analogy": "调宿舍淋浴水温时，嫌冷拧大是比例P，一直不够热慢慢加码是积分I，手快预判烫手提前回拧是微分D；参数整定就是找到这三股力道的黄金配比，既快准热又不忽冷忽热。",
+    "workflow": {
+      "input": "对象阶跃响应或继电反馈辨识模型，以及超调量、调节时间、IAE 等指标",
+      "action": "对比齐格勒-尼科尔斯、内模控制与智能优化等整定方法，针对执行器饱和与微分滤波进行参数细调",
+      "output": "兼顾响应速度与鲁棒性的 Kp/Ki/Kd 参数表及抗饱和实现逻辑"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真与参数寻优",
+        "percentage": 45
+      },
+      {
+        "label": "工程整定与调试",
+        "percentage": 35
+      },
+      {
+        "label": "理论解析推导",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparison Performances of PSO and GA to Tuning PID Controller for the DC Motor (2019)",
+        "url": "https://openalex.org/W2898855966",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：PID 控制器",
+        "url": "https://zh.wikipedia.org/wiki/PID%E6%8E%A7%E5%88%B6%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "微积分与微分方程",
+        "Simulink 建模基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可仿真；工业或教学实验可用低成本单片机与温控/电机模块",
+      "topVenues": [
+        "Control Engineering Practice",
+        "IEEE TIE",
+        "IEEE TCST",
+        "IFAC PID"
+      ]
+    }
+  },
+  "auto-1-2-2": {
+    "nodeId": "auto-1-2-2",
+    "title": "时滞补偿效果",
+    "englishTitle": "Time-Delay Compensation Performance",
+    "breadcrumb": [
+      "自动化",
+      "经典控制",
+      "反馈校正"
+    ],
+    "analogy": "和火星车视频遥控时画面晚到十几分钟，你不能等撞墙了才踩刹车；时滞补偿就像在脑中跑一个快进模型，提前算出当前位置并下达指令，同时防备脑中模型和现实对不上号。",
+    "workflow": {
+      "input": "含纯滞后环节的对象模型（如一阶加纯滞后）、实际时滞漂移边界",
+      "action": "搭建史密斯预估器或改进滤波预估结构，在模型增益与时滞失配条件下测试闭环超调量与稳定性退化",
+      "output": "可容忍的最大时滞失配区间、鲁棒滤波参数及对比响应波形"
+    },
+    "researchStyle": [
+      {
+        "label": "仿真对比实验",
+        "percentage": 45
+      },
+      {
+        "label": "时滞系统分析",
+        "percentage": 35
+      },
+      {
+        "label": "过程台架验证",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fractional-Order Predictive PI Controller for Dead-Time Processes With Set-Point and Noise Filtering (IEEE Access, 2020)",
+        "url": "https://openalex.org/W3092550000",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Smith predictor",
+        "url": "https://en.wikipedia.org/wiki/Smith_predictor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "拉普拉斯变换",
+        "化工/过程控制基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成全部仿真；实物验证常用双容水箱或加热炉实验装置",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "IEEE TAC",
+        "Automatica"
+      ]
+    }
+  },
+  "auto-2-1-1": {
+    "nodeId": "auto-2-1-1",
+    "title": "系统可控性",
+    "englishTitle": "System Controllability",
+    "breadcrumb": [
+      "自动化",
+      "现代控制",
+      "状态空间"
+    ],
+    "analogy": "推一辆四个轮子里有两个卡死的购物车，有些角落你怎么用力都推不到；系统可控性不仅判断油门方向盘能不能把系统开到任意状态，还算清楚要花多少控制能量才够省力。",
+    "workflow": {
+      "input": "线性或线性化后的状态空间矩阵 (A, B) 及期望的状态转移任务",
+      "action": "检验卡尔曼可控性矩阵秩与 PBH 判据，计算可控性格拉姆矩阵特征值以量化最小控制能量与难控模态",
+      "output": "可控子空间分解结果、执行器选址建议及控制能量代价分布"
+    },
+    "researchStyle": [
+      {
+        "label": "线性代数与理论推导",
+        "percentage": 60
+      },
+      {
+        "label": "数值计算与验证",
+        "percentage": 30
+      },
+      {
+        "label": "复杂网络/工程应用",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Collective Steering in Finite Time: Controllability on GL+(n,R) (IEEE TAC, 2025)",
+        "url": "https://arxiv.org/abs/2411.18766",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：可控制性",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8F%AF%E6%8E%A7%E5%88%B6%E6%80%A7",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵论",
+        "现代控制理论",
+        "MATLAB/Python 数值计算"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯数学与数值计算方向，普通个人电脑即可满足全部需求",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "SIAM J. Control Optim.",
+        "IEEE CDC"
+      ]
+    }
+  },
+  "auto-2-1-2": {
+    "nodeId": "auto-2-1-2",
+    "title": "观测器设计",
+    "englishTitle": "State Observer Design",
+    "breadcrumb": [
+      "自动化",
+      "现代控制",
+      "状态空间"
+    ],
+    "analogy": "开车时你看不到发动机缸内瞬时压力，但靠转速表、水温表和声音就能反推出工况；状态观测器就是用便宜易测的外部信号，在软件里实时“脑补”出测不到或传感器太贵的内部状态。",
+    "workflow": {
+      "input": "系统状态空间模型、传感器输出向量及测量噪声统计特性",
+      "action": "验证可观性后构造龙伯格或降维观测器，通过极点配置或优化方法确定增益矩阵，权衡收敛速度与噪声敏感度",
+      "output": "实时状态估计器算法、误差收敛时间曲线及结合反馈的分离原理验证"
+    },
+    "researchStyle": [
+      {
+        "label": "理论建模与证明",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与噪声测试",
+        "percentage": 40
+      },
+      {
+        "label": "嵌入式部署验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Linearization by output injection and nonlinear observers (Systems & Control Letters, 1983)",
+        "url": "https://openalex.org/W2093352963",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: State observer",
+        "url": "https://en.wikipedia.org/wiki/State_observer",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "线性代数",
+        "常微分方程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "常规电脑即可仿真；若做无传感器电机控制验证需课题组驱动板",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE TCST",
+        "ACC"
+      ]
+    }
+  },
+  "auto-2-2-1": {
+    "nodeId": "auto-2-2-1",
+    "title": "跟踪代价权衡",
+    "englishTitle": "Tracking Cost Trade-off (LQR)",
+    "breadcrumb": [
+      "自动化",
+      "现代控制",
+      "最优控制"
+    ],
+    "analogy": "打车赶高铁时，开得飞快准点但油费飙升，开得太省油又怕误车；LQR 的权重矩阵 Q 和 R 就是你的算盘，一边给“偏离目标的焦急度”标价，一边给“猛踩油门的能耗”标价。",
+    "workflow": {
+      "input": "线性系统状态方程、参考轨迹及状态误差与控制输入的物理量纲",
+      "action": "设定并扫描二次型代价函数的权重矩阵 Q/R，求解代数黎卡提方程，绘制跟踪精度与控制能量之间的权衡前沿",
+      "output": "最优状态反馈增益矩阵 K 及不同 Q/R 配比下的性能-能耗帕累托图"
+    },
+    "researchStyle": [
+      {
+        "label": "最优化与理论推导",
+        "percentage": 45
+      },
+      {
+        "label": "数值仿真与参数扫描",
+        "percentage": 40
+      },
+      {
+        "label": "实验台架调参",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Formulas for Discrete Time LQR, LQG, LEQG and Minimax LQG Optimal Control Problems (IFAC, 2008)",
+        "url": "https://openalex.org/W1990910969",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：LQR 控制器",
+        "url": "https://zh.wikipedia.org/wiki/LQR%E6%8E%A7%E5%88%B6%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "矩阵论",
+        "最优控制基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可毫秒级求解黎卡提方程，非常适合本科生起步",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE CDC",
+        "IEEE TCST"
+      ]
+    }
+  },
+  "auto-2-2-2": {
+    "nodeId": "auto-2-2-2",
+    "title": "约束轨迹优化",
+    "englishTitle": "Constrained Trajectory Optimization",
+    "breadcrumb": [
+      "自动化",
+      "现代控制",
+      "最优控制"
+    ],
+    "analogy": "火箭垂直回收时既不能歪出着陆垫，推力又不能超过发动机上限，还得把燃料省到最少；约束轨迹优化就是把连续飞行切成几十个时间切片，用非线性规划一口气算准整条黄金航线。",
+    "workflow": {
+      "input": "非线性动力学方程、起终点状态约束、避障边界与执行器幅值限制",
+      "action": "采用直接配点或多重打靶法将连续问题离散为非线性规划，调用 IPOPT 等求解器迭代优化并检验动力学残差",
+      "output": "满足全部硬约束的光滑状态-控制轨迹序列及终端误差评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "数值优化算法",
+        "percentage": 50
+      },
+      {
+        "label": "仿真与求解器调优",
+        "percentage": 35
+      },
+      {
+        "label": "动力学建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Rate of convergence for the Legendre pseudospectral optimal control (2010)",
+        "url": "https://arxiv.org/abs/0904.0833",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Trajectory optimization",
+        "url": "https://en.wikipedia.org/wiki/Trajectory_optimization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "最优控制理论",
+        "数值最优化",
+        "MATLAB/Python (CasADi)"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "中高端 CPU 笔记本即可快速运行 CasADi/IPOPT 离线优化",
+      "topVenues": [
+        "IEEE TRO",
+        "IEEE TAC",
+        "Journal of Guidance, Control, and Dynamics",
+        "ICRA"
+      ]
+    }
+  },
+  "auto-3-1-1": {
+    "nodeId": "auto-3-1-1",
+    "title": "吸引域估计",
+    "englishTitle": "Region of Attraction Estimation",
+    "breadcrumb": [
+      "自动化",
+      "非线性控制",
+      "稳定性分析"
+    ],
+    "analogy": "把弹珠放进一只碗里，碗壁以内怎么滚都会回到碗底，一旦推出碗沿就再也回不来；吸引域估计就是在高维非线性系统里精确勾勒出这只“安全碗”的最大边界，防止机器人一晃就彻底翻车。",
+    "workflow": {
+      "input": "非线性自治或闭环动力学微分方程及其平衡点位置",
+      "action": "构造李雅普诺夫候选函数，结合相平面采样或平方和规划（SOS）迭代扩大满足能量严格递减的最大水平集",
+      "output": "经过严格数学认证的保守吸引域边界及与真实吸引域的覆盖率对比"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性理论与证明",
+        "percentage": 55
+      },
+      {
+        "label": "凸优化与数值求解",
+        "percentage": 35
+      },
+      {
+        "label": "仿真验证",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Region of attraction estimation using invariant sets and rational Lyapunov functions (Automatica, 2016)",
+        "url": "https://arxiv.org/abs/1604.01084",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：李雅普诺夫稳定性",
+        "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E9%9B%85%E6%99%AE%E8%AF%BA%E5%A4%AB%E7%A8%B3%E5%AE%9A%E6%80%A7",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "非线性系统理论",
+        "常微分方程",
+        "凸优化与半定规划基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "低维系统普通电脑可算；高维多项式 SOS 规划需要较大内存",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "SIAM J. Control Optim.",
+        "IEEE CDC"
+      ]
+    }
+  },
+  "auto-3-1-2": {
+    "nodeId": "auto-3-1-2",
+    "title": "极限环分析",
+    "englishTitle": "Limit Cycle Analysis",
+    "breadcrumb": [
+      "自动化",
+      "非线性控制",
+      "稳定性分析"
+    ],
+    "analogy": "老式机械节拍器不需要人一直推，就能以固定幅度和节奏自己摆下去；极限环分析就是揪出系统里这种由死区、继电或饱和引发的自持振荡，搞清楚它有多晃、多快，以及会不会越来越糟。",
+    "workflow": {
+      "input": "含典型静态非线性环节与线性动态部分的反馈系统结构",
+      "action": "推导非线性环节的描述函数，在复平面上叠加负倒描述函数与线性奈奎斯特曲线，求解交点并判别振荡稳定性",
+      "output": "自持振荡的预测幅值、频率及消除或维持极限环的参数修正区间"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性解析分析",
+        "percentage": 50
+      },
+      {
+        "label": "相平面与时域仿真",
+        "percentage": 35
+      },
+      {
+        "label": "物理电路/机构实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Designing Limit-Cycle Suppressor Using Dithering and Dual-Input Describing Function Methods (Mathematics, 2020)",
+        "url": "https://openalex.org/W3094981049",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：描述函数",
+        "url": "https://zh.wikipedia.org/wiki/%E6%8F%8F%E8%BF%B0%E5%87%BD%E6%95%B8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "非线性控制基础",
+        "傅里叶级数与谐波分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行仿真软件即可完成描述函数与谐波平衡验证",
+      "topVenues": [
+        "Nonlinear Dynamics",
+        "Automatica",
+        "IEEE TAC",
+        "IEEE TCAS-I"
+      ]
+    }
+  },
+  "auto-3-2-1": {
+    "nodeId": "auto-3-2-1",
+    "title": "滑模抖振抑制",
+    "englishTitle": "Sliding Mode Chattering Suppression",
+    "breadcrumb": [
+      "自动化",
+      "非线性控制",
+      "非线性调节"
+    ],
+    "analogy": "滑模控制像拿两块硬木板把小球死死夹在滑槽里，哪怕狂风大作也不跑偏，缺点是高频来回拍打把木板震得嗡嗡响；抖振抑制就是给木板贴上缓冲软垫或换柔顺的趋近律，在稳准与安静之间找平衡。",
+    "workflow": {
+      "input": "含不确定性与匹配外扰的非线性系统模型及执行器带宽限制",
+      "action": "设计滑模面，对比饱和函数边界层、高阶滑模与超螺旋趋近律，分析抖振幅值、跟踪稳态误差与抗扰性的折中",
+      "output": "低抖振滑模控制律、李雅普诺夫稳定证明及控制量高频频谱对比图"
+    },
+    "researchStyle": [
+      {
+        "label": "控制律设计与证明",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与对比实验",
+        "percentage": 40
+      },
+      {
+        "label": "机电平台验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Genetic algorithm automated approach to the design of sliding mode control systems (IJC, 1996)",
+        "url": "https://openalex.org/W2066049754",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：滑动模式控制",
+        "url": "https://zh.wikipedia.org/wiki/%E6%BB%91%E5%8B%95%E6%A8%A1%E5%BC%8F%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "非线性控制",
+        "李雅普诺夫稳定性理论"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可做仿真；电机或机械臂验证需使用实验室半实物平台",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE TAC",
+        "Automatica",
+        "IEEE/ASME TMECH"
+      ]
+    }
+  },
+  "auto-3-2-2": {
+    "nodeId": "auto-3-2-2",
+    "title": "反馈线性化误差",
+    "englishTitle": "Feedback Linearization Error",
+    "breadcrumb": [
+      "自动化",
+      "非线性控制",
+      "非线性调节"
+    ],
+    "analogy": "反馈线性化像给一只偏心的轮子精准配上一块反方向配重，让它转起来像完美正圆；可一旦称重差了一点，或者隐藏的内部“零动态”暗自晃动，整套抵消就会露馅甚至失稳。",
+    "workflow": {
+      "input": "仿射非线性系统方程、参数建模偏差范围及输出跟踪函数",
+      "action": "计算李导数与系统相对阶，构造微分同胚与非线性抵消律，检验内部零动态稳定性并评估模型失配引发的残余误差",
+      "output": "精确/输入-输出线性化控制器、零动态稳定条件及误差上界分析"
+    },
+    "researchStyle": [
+      {
+        "label": "微分几何与理论推导",
+        "percentage": 55
+      },
+      {
+        "label": "数值仿真评估",
+        "percentage": 35
+      },
+      {
+        "label": "鲁棒性补偿实验",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust Feedback Linearization for Full Relative Degree Input-Affine Nonlinear Systems (ECC, 2024)",
+        "url": "https://openalex.org/W4400945938",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Feedback linearization",
+        "url": "https://en.wikipedia.org/wiki/Feedback_linearization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "非线性系统",
+        "多元微积分与线性代数",
+        "李导数基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "符号计算（如 MATLAB/SymPy）与仿真在普通电脑上即可运行",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "Int. J. Robust Nonlinear Control",
+        "IEEE CDC"
+      ]
+    }
+  },
+  "auto-4-1-1": {
+    "nodeId": "auto-4-1-1",
+    "title": "参数摄动容限",
+    "englishTitle": "Parameter Perturbation Tolerance (H-infinity)",
+    "breadcrumb": [
+      "自动化",
+      "鲁棒与自适应控制",
+      "鲁棒控制"
+    ],
+    "analogy": "造一座桥不能只按晴天刚好过一辆车算，得按最糟糕的台风加满载卡车做底线防守；H∞ 鲁棒控制就是给系统参数划定允许漂移的误差盒，保证最坏情况下整套闭环依然稳如泰山。",
+    "workflow": {
+      "input": "标称系统模型、结构化/非结构化不确定性边界及性能加权函数",
+      "action": "构建广义被控对象，通过 LMI 或黎卡提方程求解 H∞ 控制器，并利用结构奇异值 μ 分析测算最大可容忍参数摄动",
+      "output": "满足鲁棒稳定与性能指标的控制器及参数摄动安全容限表"
+    },
+    "researchStyle": [
+      {
+        "label": "鲁棒控制理论与 LMI",
+        "percentage": 50
+      },
+      {
+        "label": "频域与蒙特卡洛仿真",
+        "percentage": 35
+      },
+      {
+        "label": "工程模型降阶与验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Feedback and optimal sensitivity: Model reference transformations (IEEE TAC, 1981)",
+        "url": "https://openalex.org/W1968315580",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: H-infinity methods in control theory",
+        "url": "https://en.wikipedia.org/wiki/H-infinity_methods_in_control_theory",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "矩阵论与范数理论",
+        "线性矩阵不等式基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 MATLAB Robust Control Toolbox 或 YALMIP 即可",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "Int. J. Robust Nonlinear Control",
+        "IEEE TCST"
+      ]
+    }
+  },
+  "auto-4-1-2": {
+    "nodeId": "auto-4-1-2",
+    "title": "外扰补偿",
+    "englishTitle": "External Disturbance Compensation",
+    "breadcrumb": [
+      "自动化",
+      "鲁棒与自适应控制",
+      "鲁棒控制"
+    ],
+    "analogy": "顺风骑车突然遇上侧风，老骑手不等车身歪斜很多就凭感觉往反方向压车；扰动观测器就是帮控制器练出这种“听风辨力”的直觉，把看不见的未知外力估算出来后直接在前馈里抵消。",
+    "workflow": {
+      "input": "标称逆模型、控制输入与系统输出测量信号、扰动与噪声频带",
+      "action": "设计扰动观测器（DOB）或扩张状态观测器（ESO），优化 Q 滤波器阶次与截止频率以平衡抗扰带宽与鲁棒稳定性",
+      "output": "复合抗扰控制结构、阶跃/正弦扰动下的峰值抑制率与恢复时间"
+    },
+    "researchStyle": [
+      {
+        "label": "控制算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与抗扰评测",
+        "percentage": 35
+      },
+      {
+        "label": "电机/无人机台架实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Disturbance Observer Based Tracking Control of Quadrotor With High-Order Disturbances (IEEE Access, 2020)",
+        "url": "https://openalex.org/W2999418972",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：自抗扰控制",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E6%8A%97%E6%89%B0%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "经典与现代控制理论",
+        "频域滤波基础",
+        "Simulink 仿真"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实物验证常在伺服电机或四旋翼平台上进行",
+      "topVenues": [
+        "IEEE TIE",
+        "IEEE/ASME TMECH",
+        "IEEE TCST",
+        "Automatica"
+      ]
+    }
+  },
+  "auto-4-2-1": {
+    "nodeId": "auto-4-2-1",
+    "title": "变负载跟踪",
+    "englishTitle": "Adaptive Tracking under Varying Loads",
+    "breadcrumb": [
+      "自动化",
+      "鲁棒与自适应控制",
+      "自适应控制"
+    ],
+    "analogy": "端起一杯以为装满水其实只剩半杯的纸杯，手臂第一瞬间会猛抬一下，但下一秒就会立刻调整力气稳住；模型参考自适应控制让系统一边跟踪理想参考模型，一边在线修正自己对未知重量的猜测。",
+    "workflow": {
+      "input": "含未知慢变参数的被控对象、理想参考模型及跟踪误差信号",
+      "action": "基于李雅普诺夫法推导参数自适应更新律，引入投影算子或 σ 修正防止噪声漂移，测试负载突变下的跟踪表现",
+      "output": "在线参数收敛曲线、跟踪误差界及闭环信号有界性证明"
+    },
+    "researchStyle": [
+      {
+        "label": "自适应理论与证明",
+        "percentage": 45
+      },
+      {
+        "label": "变工况仿真测试",
+        "percentage": 40
+      },
+      {
+        "label": "实验平台验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Adaptive Control Design and Stability Analysis of Robotic Manipulators (Actuators, 2018)",
+        "url": "https://openalex.org/W2904625613",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：自适应控制",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E9%80%82%E5%BA%94%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "非线性与自适应控制",
+        "李雅普诺夫方法"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可完成全部仿真；负载切换实验需机械臂或伺服台架",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "Int. J. Adaptive Control Signal Process.",
+        "ACC"
+      ]
+    }
+  },
+  "auto-4-2-2": {
+    "nodeId": "auto-4-2-2",
+    "title": "在线增益调整",
+    "englishTitle": "Online Gain Scheduling",
+    "breadcrumb": [
+      "自动化",
+      "鲁棒与自适应控制",
+      "自适应控制"
+    ],
+    "analogy": "飞机从低空低速起飞爬升到高空超音速，空气稀薄得完全像两个世界，舵面灵敏度差了十倍；增益调度就像随身带一本按高度和速度编好的参数手册，随着工况滑移平滑切换最顺手的控制器。",
+    "workflow": {
+      "input": "非线性对象在多个典型工作点的线性化模型及可测调度变量",
+      "action": "在各工作点独立设计局部控制器，采用多项式插值或 LPV 框架平滑衔接，校验快速工况切换时的稳定与无扰过渡",
+      "output": "全局增益调度表/LPV 控制器及跨工况连续变参跟踪响应曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "多工况建模与综合",
+        "percentage": 40
+      },
+      {
+        "label": "仿真与切换验证",
+        "percentage": 40
+      },
+      {
+        "label": "飞行/动力工程应用",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Improved Gain Scheduling Control and Its Application to Aero-Engine LPV Synthesis (Energies, 2020)",
+        "url": "https://openalex.org/W3102619342",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Gain scheduling",
+        "url": "https://en.wikipedia.org/wiki/Gain_scheduling",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "鲁棒控制基础",
+        "MATLAB/Simulink 建模"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成 LPV 综合与全包线仿真",
+      "topVenues": [
+        "IEEE TCST",
+        "Automatica",
+        "Control Engineering Practice",
+        "IEEE TAC"
+      ]
+    }
+  },
+  "auto-5-1-1": {
+    "nodeId": "auto-5-1-1",
+    "title": "动态阶次选择",
+    "englishTitle": "Model Order Selection in Identification",
+    "breadcrumb": [
+      "自动化",
+      "系统辨识",
+      "模型估计"
+    ],
+    "analogy": "用曲线连起散点图时，直线太粗糙抓不住弯曲，十次多项式又把每个噪声点都死背下来；动态阶次选择就是用 AIC/BIC 这些裁判，在“拟合够准”和“模型够简洁”之间判出最恰当的阶数。",
+    "workflow": {
+      "input": "带充分激励的输入输出采集数据（训练集与独立验证集）",
+      "action": "拟合不同阶次的 ARX/ARMAX/OE 模型，对比 AIC、BIC 信息准则、交叉验证拟合度与残差自相关白化检验",
+      "output": "最优模型阶次与延迟结构、参数置信区间及一步/多步预测精度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "统计建模与辨识",
+        "percentage": 45
+      },
+      {
+        "label": "数据分析与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "实验激励设计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A new look at the statistical model identification (IEEE TAC, 1974)",
+        "url": "https://openalex.org/W2142635246",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Akaike information criterion",
+        "url": "https://en.wikipedia.org/wiki/Akaike_information_criterion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "线性代数",
+        "系统辨识基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 MATLAB System Identification Toolbox 或 Python 即可",
+      "topVenues": [
+        "Automatica",
+        "IEEE TAC",
+        "IFAC SYSID",
+        "IEEE TIM"
+      ]
+    }
+  },
+  "auto-5-1-2": {
+    "nodeId": "auto-5-1-2",
+    "title": "多变量建模",
+    "englishTitle": "Multivariable Subspace Identification",
+    "breadcrumb": [
+      "自动化",
+      "系统辨识",
+      "模型估计"
+    ],
+    "analogy": "面对十几根阀门互相串气的化工精馏塔，一条条列传递函数会写到怀疑人生；子空间辨识直接把所有输入输出数据叠成大矩阵做奇异值分解，像透视一样把核心主导模态直接抽出来变成状态空间。",
+    "workflow": {
+      "input": "多输入多输出（MIMO）系统的同步采样激励与响应序列",
+      "action": "构造块汉克尔矩阵，运用 N4SID/MOESP 子空间投影与 SVD 截断提取系统阶次，再以最小二乘回归出 (A,B,C,D)",
+      "output": "降阶多变量状态空间模型、奇异值衰减谱及多通道耦合预测曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "矩阵分析与算法",
+        "percentage": 45
+      },
+      {
+        "label": "数值仿真与数据验证",
+        "percentage": 40
+      },
+      {
+        "label": "工业数据应用",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "N4SID: Subspace algorithms for the identification of combined deterministic-stochastic systems (Automatica, 1994)",
+        "url": "https://openalex.org/W2130212796",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Subspace identification method",
+        "url": "https://en.wikipedia.org/wiki/Subspace_identification_method",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "矩阵论（SVD 与投影）",
+        "现代控制理论",
+        "系统辨识"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可处理常规维度 MIMO 数据的汉克尔矩阵分解",
+      "topVenues": [
+        "Automatica",
+        "IEEE TAC",
+        "Journal of Process Control",
+        "IFAC SYSID"
+      ]
+    }
+  },
+  "auto-5-2-1": {
+    "nodeId": "auto-5-2-1",
+    "title": "非线性滤波比较",
+    "englishTitle": "Comparison of Nonlinear Filters",
+    "breadcrumb": [
+      "自动化",
+      "系统辨识",
+      "状态估计"
+    ],
+    "analogy": "浓雾里猜一只拐弯小船的位置：UKF 派几个精挑细选的“侦察点”去试探概率云的形状，粒子滤波则撒出一大群随机小船按雷达回波优胜劣汰；这方向研究不同迷雾和算力下谁猜得更准更快。",
+    "workflow": {
+      "input": "非线性状态转移与观测方程、过程/测量噪声分布（高斯或非高斯）",
+      "action": "同台实现 EKF、UKF 与粒子滤波（PF），在强非线性、多峰噪声与粒子退化场景下开展蒙特卡洛仿真对比",
+      "output": "均方根误差（RMSE）、一致性检验（NEES）与单步计算耗时对比表"
+    },
+    "researchStyle": [
+      {
+        "label": "算法实现与评测",
+        "percentage": 45
+      },
+      {
+        "label": "概率统计与贝叶斯推断",
+        "percentage": 35
+      },
+      {
+        "label": "导航/目标跟踪实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A new method for the nonlinear transformation of means and covariances in filters and estimators (IEEE TAC, 2000)",
+        "url": "https://openalex.org/W2121990344",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Unscented transform",
+        "url": "https://en.wikipedia.org/wiki/Unscented_transform",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与随机过程",
+        "卡尔曼滤波基础",
+        "Python/MATLAB 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "大量粒子蒙特卡洛仿真推荐多核 CPU，基础实验普通电脑即可",
+      "topVenues": [
+        "IEEE TSP",
+        "IEEE TAES",
+        "Automatica",
+        "Information Fusion"
+      ]
+    }
+  },
+  "auto-5-2-2": {
+    "nodeId": "auto-5-2-2",
+    "title": "多速率融合",
+    "englishTitle": "Multi-Rate Sensor Fusion",
+    "breadcrumb": [
+      "自动化",
+      "系统辨识",
+      "状态估计"
+    ],
+    "analogy": "惯导像眨眼频率极高的短跑选手但容易跑偏，GPS 和视觉像偶尔回头看路标的慢跑者但方向准确；多速率融合把快慢不一、甚至偶尔迟到的观测拼到同一根时间轴上，输出又顺滑又精准的位姿。",
+    "workflow": {
+      "input": "不同采样频率、带异步延迟或乱序的多源传感器测量流",
+      "action": "建立状态增广或异步卡尔曼滤波/因子图框架，在高频预测间插入低频量测更新并传播误差协方差矩阵",
+      "output": "时间对齐的高频融合状态估计序列及异步延迟容忍边界"
+    },
+    "researchStyle": [
+      {
+        "label": "滤波与图优化设计",
+        "percentage": 40
+      },
+      {
+        "label": "仿真与数据集评测",
+        "percentage": 40
+      },
+      {
+        "label": "多传感器标定与实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Survey on Multisensor Fusion and Consensus Filtering for Sensor Networks (2015)",
+        "url": "https://openalex.org/W2138376863",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Sensor fusion",
+        "url": "https://en.wikipedia.org/wiki/Sensor_fusion",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "随机过程与卡尔曼滤波",
+        "状态空间建模",
+        "C++/Python 或 ROS 基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用公开导航数据集（如 EuRoC）在笔记本完成开发与测试",
+      "topVenues": [
+        "IEEE TAES",
+        "IEEE TIM",
+        "Information Fusion",
+        "IEEE TRO"
+      ]
+    }
+  },
+  "auto-6-1-1": {
+    "nodeId": "auto-6-1-1",
+    "title": "预测时域选择",
+    "englishTitle": "Prediction Horizon Selection in MPC",
+    "breadcrumb": [
+      "自动化",
+      "预测控制",
+      "滚动优化"
+    ],
+    "analogy": "下象棋时只看一步容易踩坑，想算十步又会超时判负；预测控制里每次都要在毫秒内重算未来几步的棋谱，选好预测时域就是找到“既看得够远不撞墙，又算得够快不卡顿”的甜点区间。",
+    "workflow": {
+      "input": "离散预测模型、采样周期、终端代价/集合及嵌入式求解器算力预算",
+      "action": "系统性改变预测时域 Np 与控制时域 Nc，统计闭环跟踪代价、可行域大小与在线 QP/NLP 求解延迟",
+      "output": "兼顾实时性与渐近性能的时域配置曲线及计算延迟补偿方案"
+    },
+    "researchStyle": [
+      {
+        "label": "优化建模与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "控制理论分析",
+        "percentage": 35
+      },
+      {
+        "label": "实时求解器部署",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Linear Tracking MPC for Nonlinear Systems—Part I: The Model-Based Case (IEEE TAC, 2022)",
+        "url": "https://arxiv.org/abs/2105.08560",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：模型预测控制",
+        "url": "https://zh.wikipedia.org/wiki/%E6%A8%A1%E5%9E%8B%E9%A0%90%E6%B8%AC%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "凸优化与二次规划",
+        "模型预测控制基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑可仿真；验证毫秒级求解延迟需在目标 MCU 或工控机实测",
+      "topVenues": [
+        "IEEE TCST",
+        "Automatica",
+        "IEEE TAC",
+        "Journal of Process Control"
+      ]
+    }
+  },
+  "auto-6-1-2": {
+    "nodeId": "auto-6-1-2",
+    "title": "约束违反分析",
+    "englishTitle": "Constraint Violation Analysis in MPC",
+    "breadcrumb": [
+      "自动化",
+      "预测控制",
+      "滚动优化"
+    ],
+    "analogy": "开车遇上突发大坑时，死守“绝不压白线”的硬规矩可能直接让算法报错罢工；给非安全底线的规矩改成“越线重罚”的软约束，就能允许短暂借道避险，再迅速把车拉回正轨。",
+    "workflow": {
+      "input": "含状态与输入约束的 MPC 问题、突发扰动幅值与物理安全红线",
+      "action": "引入松弛变量及精确 L1/二次惩罚权重，分析递归可行性、最大越界量与不同权重对恢复速度的影响",
+      "output": "无不可解死机的软约束 MPC 公式、越界概率分布与惩罚权重选取准则"
+    },
+    "researchStyle": [
+      {
+        "label": "约束优化与理论",
+        "percentage": 45
+      },
+      {
+        "label": "极端工况仿真测试",
+        "percentage": 40
+      },
+      {
+        "label": "安全控制应用",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Learning Soft Constrained MPC Value Functions: Stability and Safety Guarantees (arXiv, 2024)",
+        "url": "https://arxiv.org/abs/2401.07780",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Model predictive control",
+        "url": "https://en.wikipedia.org/wiki/Model_predictive_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "模型预测控制",
+        "凸优化（罚函数法）",
+        "MATLAB/Python (OSQP/CVXPY)"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成大量扰动场景的 QP 求解与统计分析",
+      "topVenues": [
+        "Automatica",
+        "IEEE TAC",
+        "IEEE TCST",
+        "European Journal of Control"
+      ]
+    }
+  },
+  "auto-6-2-1": {
+    "nodeId": "auto-6-2-1",
+    "title": "无模型预测",
+    "englishTitle": "Data-Driven Predictive Control (DeePC)",
+    "breadcrumb": [
+      "自动化",
+      "预测控制",
+      "数据驱动控制"
+    ],
+    "analogy": "传统预测控制得先背熟一套物理公式再做题；基于行为系统理论的无模型预测，则是直接把历史上所有“怎么操作、系统怎么反应”的真题卷拼成汉克尔字典，现场线性组合出未来最优走法。",
+    "workflow": {
+      "input": "离线采集的持续激励历史输入输出轨迹及在线当前窗口测量值",
+      "action": "构造轨迹汉克尔矩阵，加入正则化项抑制测量噪声并求解 DeePC 滚动优化问题，与经典辨识+MPC 方案对比",
+      "output": "无需显式参数模型的预测控制器、抗噪正则化调参规律及跟踪对比图"
+    },
+    "researchStyle": [
+      {
+        "label": "数据驱动控制理论",
+        "percentage": 45
+      },
+      {
+        "label": "优化算法与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "含噪平台验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A computationally efficient reformulation for Data-Enabled Predictive Control (IEEE CDC, 2024)",
+        "url": "https://openalex.org/W4394737605",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Data-driven control system",
+        "url": "https://en.wikipedia.org/wiki/Data-driven_control_system",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与现代控制",
+        "凸优化与正则化",
+        "MPC 与系统辨识基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "数据窗口较长时 QP 维度较高，建议 16GB 以上内存电脑",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE TCST",
+        "L4DC"
+      ]
+    }
+  },
+  "auto-6-2-2": {
+    "nodeId": "auto-6-2-2",
+    "title": "迭代学习跟踪",
+    "englishTitle": "Iterative Learning Control (ILC)",
+    "breadcrumb": [
+      "自动化",
+      "预测控制",
+      "数据驱动控制"
+    ],
+    "analogy": "射箭运动员反复射同一个靶子，第一箭偏左两厘米，第二箭就往右微调一点，练上十轮就能百步穿杨；迭代学习控制专门对付机械臂焊接、光刻机扫描这类重复干活的任务，靠“上一轮的错题本”越跑越准。",
+    "workflow": {
+      "input": "固定周期的期望轨迹、各批次跟踪误差与控制输入历史记录",
+      "action": "设计 P/D 型或范数最优 ILC 更新律，引入低通 Q 滤波器抵抗非重复噪声，证明沿迭代轴的单调收敛条件",
+      "output": "逐批次递减的均方根误差收敛曲线及前馈-反馈复合控制策略"
+    },
+    "researchStyle": [
+      {
+        "label": "收敛性理论分析",
+        "percentage": 40
+      },
+      {
+        "label": "重复任务仿真实验",
+        "percentage": 40
+      },
+      {
+        "label": "精密平台实物测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bettering operation of Robots by learning (J. Robotic Systems, 1984)",
+        "url": "https://openalex.org/W2146396918",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：迭代学习控制",
+        "url": "https://zh.wikipedia.org/wiki/%E8%BF%AD%E4%BB%A3%E5%AD%A6%E4%B9%A0%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "线性代数与矩阵范数",
+        "数字信号滤波基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可仿真；精密运动台验证需依托课题组实验室",
+      "topVenues": [
+        "IEEE TCST",
+        "Automatica",
+        "IEEE TAC",
+        "IEEE/ASME TMECH"
+      ]
+    }
+  },
+  "auto-7-1-1": {
+    "nodeId": "auto-7-1-1",
+    "title": "液位耦合调节",
+    "englishTitle": "Coupled Liquid Level Regulation",
+    "breadcrumb": [
+      "自动化",
+      "过程自动化",
+      "连续过程"
+    ],
+    "analogy": "上下叠放两个漏水桶，只盯着底桶水位拧水龙头总要慢半拍，若让副管家紧盯上桶或进水流量、主管家发号施令盯底桶，就能把水压波动拦在半路，避免两桶水位来回打架。",
+    "workflow": {
+      "input": "串联或交互式双容水箱非线性机理方程、进水阀特性与扰动流量",
+      "action": "设计串级控制或静态解耦矩阵，先整定快速副回路再整定主回路，对比单回路在二次扰动下的波动幅值",
+      "output": "主副回路整定参数、相对增益阵（RGA）分析结果与抗扰响应曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "过程建模与仿真",
+        "percentage": 45
+      },
+      {
+        "label": "控制结构设计",
+        "percentage": 35
+      },
+      {
+        "label": "水箱台架实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Cascade Fuzzy Self-Tuning PID Control for the Liquid-Level Control of Double Water-Tank (2011)",
+        "url": "https://openalex.org/W2007129438",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：先进过程控制",
+        "url": "https://zh.wikipedia.org/wiki/%E5%85%88%E9%80%B2%E9%81%8E%E7%A8%8B%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "过程控制系统",
+        "流体质量守恒基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；实物验证常用高校标配双容/四容水箱实验台",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "Ind. Eng. Chem. Res.",
+        "IEEE TCST"
+      ]
+    }
+  },
+  "auto-7-1-2": {
+    "nodeId": "auto-7-1-2",
+    "title": "温度滞后补偿",
+    "englishTitle": "Temperature Lag Compensation",
+    "breadcrumb": [
+      "自动化",
+      "过程自动化",
+      "连续过程"
+    ],
+    "analogy": "给一大锅冷水煲汤，等温度计降下来再调大火，汤早就凉透了；如果提前看见加进来一勺冰水就立刻同步拧大火力，这种“见苗头就动手”的前馈控制就能大大抵消热惯性滞后。",
+    "workflow": {
+      "input": "加热炉或换热器阶跃响应数据、可测进料流量/温度扰动通道模型",
+      "action": "辨识对象与扰动通道的时间常数，推导静态与动态前馈补偿器并与反馈 PID 复合，检验物理可实现性与滤波效应",
+      "output": "前馈-反馈复合控制框图、超调削减比例及动态滞后补偿曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "阶跃响应辨识",
+        "percentage": 35
+      },
+      {
+        "label": "复合控制仿真",
+        "percentage": 40
+      },
+      {
+        "label": "热工实验验证",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Process Control Strategy of Amine-Based Post-Combustion CO2 Capture Systems (2019)",
+        "url": "https://openalex.org/W3081067884",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：前馈控制",
+        "url": "https://zh.wikipedia.org/wiki/%E5%89%8D%E9%A6%88%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "过程控制工程",
+        "传热学基础",
+        "PID 与前馈原理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "普通电脑可仿真；实验验证需配备电加热炉或温控箱装置",
+      "topVenues": [
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "ISA Transactions",
+        "Computers & Chemical Engineering"
+      ]
+    }
+  },
+  "auto-7-2-1": {
+    "nodeId": "auto-7-2-1",
+    "title": "多工况切换",
+    "englishTitle": "Multi-Mode Switching and Bumpless Transfer",
+    "breadcrumb": [
+      "自动化",
+      "过程自动化",
+      "生产优化"
+    ],
+    "analogy": "炼油厂从生产高标号汽油切换到柴油，就像高速行车时从手动档切进巡航模式；如果不把两个控制器的内部积分状态对齐，阀门会在切换瞬间猛抽一下，把整条产线震出废品。",
+    "workflow": {
+      "input": "不同负荷/牌号下的分段线性模型、局部控制器及过渡期质量约束",
+      "action": "构建状态跟踪或双向无扰切换电路，规划平滑的设定值过渡轨迹，分析最小驻留时间与瞬态冲击峰值",
+      "output": "无扰切换控制逻辑、工况迁移时间最短方案及瞬态超调评估"
+    },
+    "researchStyle": [
+      {
+        "label": "切换系统仿真",
+        "percentage": 45
+      },
+      {
+        "label": "稳定与无扰设计",
+        "percentage": 35
+      },
+      {
+        "label": "工业过程案例研究",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Bumpless transfer for discrete-time switched systems (ACC, 2009)",
+        "url": "https://openalex.org/W2150590615",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Robust Bumpless Transfer Control for Switched Systems with Unmatched Uncertainties (Mathematics, 2024)",
+        "url": "https://openalex.org/W4404242790",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "过程控制",
+        "现代控制理论",
+        "Simulink/PLC 逻辑建模"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可在田纳西-伊斯曼（TE）等公开过程基准上完成验证",
+      "topVenues": [
+        "Journal of Process Control",
+        "Computers & Chemical Engineering",
+        "Control Engineering Practice",
+        "IEEE TIE"
+      ]
+    }
+  },
+  "auto-7-2-2": {
+    "nodeId": "auto-7-2-2",
+    "title": "产品指标估计",
+    "englishTitle": "Soft Sensing of Product Quality",
+    "breadcrumb": [
+      "自动化",
+      "过程自动化",
+      "生产优化"
+    ],
+    "analogy": "化工厂测一次产品纯度要取样送去实验室等两小时，等结果出来一池原料早变质了；软测量像经验老道的老师傅，只靠每秒刷新的温度、压力、流量读数，就能实时推算出难以在线测量的质量指标。",
+    "workflow": {
+      "input": "高频易测过程变量历史记录（温度、压力等）与低频稀疏化验室标签",
+      "action": "清洗异常值与处理采样延迟对齐，利用偏最小二乘（PLS）、核回归或时序网络建立映射模型并设计在线漂移更新机制",
+      "output": "实时质量软测量模型、预测决定系数 R² 及抗工况漂移性能报告"
+    },
+    "researchStyle": [
+      {
+        "label": "统计学习与建模",
+        "percentage": 45
+      },
+      {
+        "label": "工业数据清洗与特征",
+        "percentage": 35
+      },
+      {
+        "label": "在线自适应维护",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Data-driven Soft Sensors in the process industry (Computers & Chemical Engineering, 2009)",
+        "url": "https://openalex.org/W2000651380",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Soft sensor",
+        "url": "https://en.wikipedia.org/wiki/Soft_sensor",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数理统计与多元分析",
+        "机器学习基础",
+        "Python/MATLAB 数据处理"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "传统 PLS 普通电脑即可；深度时序软测量建议入门级 GPU",
+      "topVenues": [
+        "IEEE TII",
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "Chemometrics and Intelligent Laboratory Systems"
+      ]
+    }
+  },
+  "auto-8-1-1": {
+    "nodeId": "auto-8-1-1",
+    "title": "摩擦误差补偿",
+    "englishTitle": "Friction Error Compensation in Servo Systems",
+    "breadcrumb": [
+      "自动化",
+      "运动控制",
+      "伺服系统"
+    ],
+    "analogy": "在糙木桌上推一只重箱子，刚起步得使大劲，一动起来又突然变轻滑出去，慢推时还会一顿一顿；伺服系统在低速换向时也会因为静动摩擦切换出现死区和爬行，需要提前注入一笔“破冰力矩”。",
+    "workflow": {
+      "input": "伺服轴低速匀速与正弦换向时的电流（力矩）、位置及速度采样",
+      "action": "辨识 Stribeck 曲线或 LuGre 动态摩擦模型参数，设计前馈补偿或摩擦观测器，削弱过零象限突跳与低速爬行",
+      "output": "摩擦模型参数、换向过零误差尖峰对比图及低速平稳度指标"
+    },
+    "researchStyle": [
+      {
+        "label": "非线性摩擦辨识",
+        "percentage": 35
+      },
+      {
+        "label": "控制补偿仿真",
+        "percentage": 35
+      },
+      {
+        "label": "伺服台架实测",
+        "percentage": 30
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Adaptive Friction Compensation for a Novel Two-Axis Differential Microfeed System (2022)",
+        "url": "https://openalex.org/W4225266654",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Stick–slip phenomenon",
+        "url": "https://en.wikipedia.org/wiki/Stick%E2%80%93slip_phenomenon",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运动控制基础",
+        "自动控制原理",
+        "参数辨识与曲线拟合"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真仅需普通电脑；精密换向实验需带高分辨率编码器的伺服平台",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TIE",
+        "Mechatronics",
+        "Control Engineering Practice"
+      ]
+    }
+  },
+  "auto-8-1-2": {
+    "nodeId": "auto-8-1-2",
+    "title": "高速定位整定",
+    "englishTitle": "High-Speed Positioning Tuning",
+    "breadcrumb": [
+      "自动化",
+      "运动控制",
+      "伺服系统"
+    ],
+    "analogy": "贴片机一秒钟要把几十颗芯片甩到头发丝精度的焊盘上，急停太猛会晃个不停，刹车太温柔又拖慢产能；高速定位整定用速度与加速度前馈配合陷波滤波，让电机“指哪打哪、落地即停”。",
+    "workflow": {
+      "input": "三环（电流/速度/位置）伺服模型、机械谐振频响与点位步进指令",
+      "action": "设计零相位误差跟踪或加速度前馈，配合陷波滤波器抑制机械柔性共振，联合整定位置环带宽与阻尼",
+      "output": "整定时间（Settling Time）最短的伺服参数组与残余振动频谱"
+    },
+    "researchStyle": [
+      {
+        "label": "伺服环路整定",
+        "percentage": 40
+      },
+      {
+        "label": "频响测试与仿真",
+        "percentage": 35
+      },
+      {
+        "label": "精密平台实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "H∞ Optimal Inversion Feedforward and Robust Feedback for High Speed-Precision Positioning (2016)",
+        "url": "https://openalex.org/W2288396689",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Servomechanism",
+        "url": "https://en.wikipedia.org/wiki/Servomechanism",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "自动控制原理",
+        "电机拖动与伺服控制",
+        "频域分析基础"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真可在电脑完成；高速点位验证通常依赖课题组直线电机或工业伺服台",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TIE",
+        "Mechatronics",
+        "Precision Engineering"
+      ]
+    }
+  },
+  "auto-8-2-1": {
+    "nodeId": "auto-8-2-1",
+    "title": "轮廓误差抑制",
+    "englishTitle": "Contour Error Suppression",
+    "breadcrumb": [
+      "自动化",
+      "运动控制",
+      "多轴协调"
+    ],
+    "analogy": "两个人分别拉左右两根绳子画正圆，就算各自分别都很听话，只要一人慢了半拍，画出来的圆就会变扁；交叉耦合控制把两轴的偏差绑在一起互相照应，死死守住实际轨迹到理想轮廓的垂直距离。",
+    "workflow": {
+      "input": "两轴或多轴联动伺服模型及直线、圆弧或自由曲线插补参考轨迹",
+      "action": "推导实时轮廓误差几何估计公式，构建交叉耦合控制器（CCC）将补偿量按法向分解回各单轴驱动环",
+      "output": "最大与均方根轮廓误差（RMSE）对比曲线及高速圆弧转角精度报告"
+    },
+    "researchStyle": [
+      {
+        "label": "多轴协调控制设计",
+        "percentage": 40
+      },
+      {
+        "label": "几何估计与仿真",
+        "percentage": 40
+      },
+      {
+        "label": "XY 平台/CNC 实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multi-Axis Motion Control Based on Time-Varying Norm Optimal Cross-Coupled Iterative Learning (IEEE Access, 2020)",
+        "url": "https://openalex.org/W3038414697",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Motion control",
+        "url": "https://en.wikipedia.org/wiki/Motion_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运动控制",
+        "高等数学（平面与空间曲线几何）",
+        "Simulink 建模"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "算法可在电脑仿真；真机验证需双轴 XY 运动平台或开放式数控系统",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "IEEE TIE",
+        "Int. J. Mach. Tools Manuf.",
+        "Mechatronics"
+      ]
+    }
+  },
+  "auto-8-2-2": {
+    "nodeId": "auto-8-2-2",
+    "title": "平滑速度规划",
+    "englishTitle": "Smooth Velocity Planning (S-Curve)",
+    "breadcrumb": [
+      "自动化",
+      "运动控制",
+      "多轴协调"
+    ],
+    "analogy": "坐梯形加减速的电梯像被猛踹一脚再猛踩刹车，因为加速度瞬间跳变；七段 S 曲线规划把“加速度的变化率（加加速度）”也按住，让起步和停靠丝滑柔顺，既保护精密机械又不激发抖动。",
+    "workflow": {
+      "input": "路径长度、起终速度，以及速度、加速度和加加速度（Jerk）物理上限",
+      "action": "推导七段非对称或对称 S 型加减速时间分配公式，处理短线段无法达速的退化情形并前瞻衔接多段拐角",
+      "output": "时间最优的平滑位置/速度/加速度/加加速度规划曲线及周期插补代码"
+    },
+    "researchStyle": [
+      {
+        "label": "解析规划算法",
+        "percentage": 50
+      },
+      {
+        "label": "边界条件与数值仿真",
+        "percentage": 35
+      },
+      {
+        "label": "实时插补代码实现",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Time-Optimal Asymmetric S-Curve Trajectory Planning of Redundant Manipulators (Sensors, 2023)",
+        "url": "https://openalex.org/W4324148862",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Jerk (physics)",
+        "url": "https://en.wikipedia.org/wiki/Jerk_(physics)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "高等数学与运动学",
+        "C/C++ 或 Python 编程",
+        "数值求解基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与仿真方向，普通电脑即可完成全套边界用例验证",
+      "topVenues": [
+        "IEEE/ASME TMECH",
+        "Robotics and Computer-Integrated Manufacturing",
+        "Mechatronics",
+        "IEEE TASE"
+      ]
+    }
+  },
+  "auto-9-1-1": {
+    "nodeId": "auto-9-1-1",
+    "title": "冗余关节规划",
+    "englishTitle": "Redundant Manipulator Planning",
+    "breadcrumb": [
+      "自动化",
+      "机器人控制",
+      "机械臂"
+    ],
+    "analogy": "你的手指死死按住桌面某一点时，手肘依然可以上下自由摆动——这就是多余的自由度；冗余机械臂利用雅可比矩阵的“零空间”，在手爪纹丝不动抓紧目标的同时，悄悄甩开手肘避开障碍物和关节死角。",
+    "workflow": {
+      "input": "多于 6 自由度机械臂的 URDF 运动学模型、末端轨迹与关节限位/障碍物",
+      "action": "计算雅可比伪逆与零空间投影矩阵，在次级任务中注入关节避限、可操作度最大化或避障梯度进行速度级求解",
+      "output": "平滑无奇异的各关节角轨迹、可操作度变化曲线及避障可视化演示"
+    },
+    "researchStyle": [
+      {
+        "label": "运动学与矩阵算法",
+        "percentage": 45
+      },
+      {
+        "label": "机器人仿真验证",
+        "percentage": 35
+      },
+      {
+        "label": "真机机械臂实验",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Kinematics and Singularity Analysis of a 7-DOF Redundant Manipulator (Sensors, 2021)",
+        "url": "https://openalex.org/W3208120986",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Inverse kinematics",
+        "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器人学导论（DH/雅可比）",
+        "线性代数（伪逆与零空间）",
+        "Python/C++ 或 ROS"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用 MuJoCo/PyBullet/ROS 在普通电脑仿真；真机需 7 轴机械臂",
+      "topVenues": [
+        "IEEE TRO",
+        "ICRA",
+        "IROS",
+        "IEEE RA-L"
+      ]
+    }
+  },
+  "auto-9-1-2": {
+    "nodeId": "auto-9-1-2",
+    "title": "接触力调节",
+    "englishTitle": "Contact Force Regulation (Impedance Control)",
+    "breadcrumb": [
+      "自动化",
+      "机器人控制",
+      "机械臂"
+    ],
+    "analogy": "机械臂擦玻璃时如果死硬地按位置指令往前顶，玻璃稍微厚一毫米就会被戳碎；阻抗控制用软件把僵硬的钢铁手臂伪装成一套可控软硬的虚拟弹簧-阻尼器，碰到硬物自动顺从卸力，既贴得紧又压不坏。",
+    "workflow": {
+      "input": "机械臂动力学模型、六维力传感器读数、参考位置与目标接触力",
+      "action": "构建阻抗或导纳控制律，整定虚拟质量-阻尼-刚度参数，在刚性突变与未知环境位置下测试接触稳定性",
+      "output": "稳定贴合的接触力跟踪曲线、无弹跳柔顺参数域及装配/打磨仿真"
+    },
+    "researchStyle": [
+      {
+        "label": "力位控制算法设计",
+        "percentage": 40
+      },
+      {
+        "label": "物理接触仿真",
+        "percentage": 35
+      },
+      {
+        "label": "带力控真机实验",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "sEMG-Based Gain-Tuned Compliance Control for Lower Limb Rehabilitation Robot (Sensors, 2022)",
+        "url": "https://openalex.org/W4306761152",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：阻抗控制",
+        "url": "https://zh.wikipedia.org/wiki/%E9%98%BB%E6%8A%97%E6%8E%A7%E5%88%B6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "机器人动力学与控制",
+        "自动控制原理",
+        "MuJoCo/Gazebo 仿真"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "仿真需中等电脑；真机验证需带关节力矩或腕部六维力传感器的机械臂",
+      "topVenues": [
+        "IEEE TRO",
+        "IJRR",
+        "ICRA",
+        "IEEE/ASME TMECH"
+      ]
+    }
+  },
+  "auto-9-2-1": {
+    "nodeId": "auto-9-2-1",
+    "title": "路径跟踪精度",
+    "englishTitle": "Path Tracking Accuracy for Mobile Robots",
+    "breadcrumb": [
+      "自动化",
+      "机器人控制",
+      "移动机器人"
+    ],
+    "analogy": "开车盯路面时，视线离车头太近方向盘会左右画龙，盯太远又会在急弯处抄近道切弯；纯追踪算法里的“前视距离”就是司机的目光落点，必须随车速和弯道曲率动态伸缩才能稳稳咬住车道线。",
+    "workflow": {
+      "input": "差速或阿克曼小车运动学模型、参考离散路径点与车速曲线",
+      "action": "实现纯追踪（Pure Pursuit）、Stanley 与 LQR/MPC 跟踪器，分析前视距离、曲率与转向执行延迟对横向误差的影响",
+      "output": "不同车速与急弯工况下的横向/航向误差统计及自适应前视律"
+    },
+    "researchStyle": [
+      {
+        "label": "跟踪算法实现",
+        "percentage": 40
+      },
+      {
+        "label": "仿真场景对比",
+        "percentage": 35
+      },
+      {
+        "label": "无人小车实车调试",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Finite-Time Pure Pursuit Guidance Control of a Four Mecanum Wheeled Mobile Robot (IEEE Access, 2025)",
+        "url": "https://openalex.org/W4408047647",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "Experimental Evaluation of Nav2 Regulated Pure Pursuit Path-Tracking Robustness (Robotics, 2026)",
+        "url": "https://openalex.org/W7223680139",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "车辆/机器人运动学",
+        "C++/Python 与 ROS 2",
+        "经典与最优控制基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在普通电脑即可；实车可用低成本开源 ROS 移动小车完成",
+      "topVenues": [
+        "IEEE RA-L",
+        "IEEE TITS",
+        "ICRA",
+        "IROS"
+      ]
+    }
+  },
+  "auto-9-2-2": {
+    "nodeId": "auto-9-2-2",
+    "title": "室内地图构建",
+    "englishTitle": "Indoor SLAM and Loop Closure",
+    "breadcrumb": [
+      "自动化",
+      "机器人控制",
+      "移动机器人"
+    ],
+    "analogy": "蒙着眼走进陌生迷宫，只能靠记步数和摸墙轮廓画草图，走久了步数误差累积，画出来的走廊就歪了；直到摸到一处熟悉的柱子触发“回环检测”，你才猛然把整张歪掉的草图一把拉直闭合。",
+    "workflow": {
+      "input": "激光雷达点云或双目/RGB-D 图像序列、IMU 与轮式里程计数据",
+      "action": "运行前端扫描匹配/特征跟踪估算出局部轨迹，利用词袋或子图检索触发回环检测，经位姿图非线性优化消除累计漂移",
+      "output": "全局一致的二维栅格或三维点云地图及绝对轨迹误差（ATE）评估"
+    },
+    "researchStyle": [
+      {
+        "label": "系统工程与 C++ 实现",
+        "percentage": 40
+      },
+      {
+        "label": "几何与非线性优化",
+        "percentage": 35
+      },
+      {
+        "label": "数据集与真机建图",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A BigBiGAN-Based Loop Closure Detection Algorithm for Indoor Visual SLAM (2021)",
+        "url": "https://openalex.org/W3186700674",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：同时定位与地图构建 (SLAM)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%90%8C%E6%97%B6%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%9C%B0%E5%9B%BE%E6%9E%84%E5%BB%BA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Linux 与 C++/ROS",
+        "线性代数与李群李代数基础",
+        "概率机器人/图优化"
+      ],
+      "hardwareLevel": 3,
+      "hardwareNote": "可用公开数据集在 16GB+ 内存电脑开发；大规模点云建议独立显卡",
+      "topVenues": [
+        "IEEE TRO",
+        "IJRR",
+        "ICRA",
+        "IROS"
+      ]
+    }
+  },
+  "auto-10-1-1": {
+    "nodeId": "auto-10-1-1",
+    "title": "顺序控制验证",
+    "englishTitle": "Sequential Control Verification (PLC)",
+    "breadcrumb": [
+      "自动化",
+      "工业自动化",
+      "离散事件系统"
+    ],
+    "analogy": "写完电梯或自动洗车机的 PLC 梯形图后，靠人眼去猜“万一两个按钮同时按下会不会夹人”极易漏网；把程序翻译成有限状态机并用模型检验工具穷举所有路径，就像在投产前请机器人把几百万种故障全演练一遍。",
+    "workflow": {
+      "input": "PLC 梯形图/结构化文本代码、传感器输入约束与安全时序规约",
+      "action": "将控制逻辑抽象为有限状态机或时间自动机，采用 NuSMV/UPPAAL 等模型检验器验证死锁、互斥与活性属性",
+      "output": "形式化验证报告、触发违背安全属性的反例执行序列及程序修正版"
+    },
+    "researchStyle": [
+      {
+        "label": "形式化建模与验证",
+        "percentage": 45
+      },
+      {
+        "label": "PLC 逻辑工程",
+        "percentage": 35
+      },
+      {
+        "label": "反例调试与测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Automatic PLC Control Logic Generation Method Based on SysML System Design Model (Actuators, 2025)",
+        "url": "https://openalex.org/W4409686507",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：可编程逻辑控制器 (PLC)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E6%8E%A7%E5%88%B6%E5%99%A8",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "PLC 编程基础",
+        "离散数学与自动机理论",
+        "时序逻辑（LTL/CTL）入门"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "模型检验软件（UPPAAL/NuSMV）在普通电脑上即可流畅运行",
+      "topVenues": [
+        "IEEE TASE",
+        "IEEE TII",
+        "Control Engineering Practice",
+        "ETFA"
+      ]
+    }
+  },
+  "auto-10-1-2": {
+    "nodeId": "auto-10-1-2",
+    "title": "生产线阻塞分析",
+    "englishTitle": "Production Line Blocking Analysis",
+    "breadcrumb": [
+      "自动化",
+      "工业自动化",
+      "离散事件系统"
+    ],
+    "analogy": "两台机器之间如果缓存区太小，下游一卡壳上游就被迫憋着停机，反之两头互相占着资源不放手就会彻底死锁；Petri 网像一张带筹码流转的棋盘，能一眼看穿哪段缓存不够用、哪种抢占会把产线卡死。",
+    "workflow": {
+      "input": "制造单元工艺顺序、加工时间分布、共享资源与工位间缓冲容量",
+      "action": "建立赋时或随机 Petri 网模型，分析可达图、虹吸（Siphon）与阻塞/饥饿概率，设计无死锁监控器或调整缓冲分配",
+      "output": "产线吞吐量-缓存容量敏感度曲线、死锁预防策略与瓶颈诊断报告"
+    },
+    "researchStyle": [
+      {
+        "label": "Petri 网与离散建模",
+        "percentage": 45
+      },
+      {
+        "label": "事件仿真与优化",
+        "percentage": 40
+      },
+      {
+        "label": "工厂产线案例",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Petri net (Scholarpedia, 2008)",
+        "url": "https://openalex.org/W4244074832",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Petri net",
+        "url": "https://en.wikipedia.org/wiki/Petri_net",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "离散事件系统基础",
+        "概率论与排队论",
+        "图论与组合优化"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "大规模状态空间可达性分析需较大内存，常规实验普通电脑即可",
+      "topVenues": [
+        "IEEE TASE",
+        "IEEE TSMC: Systems",
+        "Automatica",
+        "Int. J. Prod. Res."
+      ]
+    }
+  },
+  "auto-10-2-1": {
+    "nodeId": "auto-10-2-1",
+    "title": "周期通信确定性",
+    "englishTitle": "Deterministic Periodic Communication",
+    "breadcrumb": [
+      "自动化",
+      "工业自动化",
+      "工业通信"
+    ],
+    "analogy": "普通家用 Wi-Fi 像没红绿灯的菜市场，平均很快但偶尔卡半秒；工厂里几十个同步运动的伺服轴需要的是高铁时刻表——实时以太网和时间敏感网络（TSN）把时延抖动死死锁在微秒级，保证报文绝不迟到。",
+    "workflow": {
+      "input": "工业网络拓扑、周期性控制流与非实时背景流的带宽和截止期",
+      "action": "配置 EtherCAT/PROFINET 或 TSN 门控列表调度，结合网络演算或 OMNeT++ 仿真测算最坏端到端时延与抖动分布",
+      "output": "确定性门控调度表、最坏情况时延上界及高负载抖动直方图"
+    },
+    "researchStyle": [
+      {
+        "label": "网络仿真与调度算法",
+        "percentage": 45
+      },
+      {
+        "label": "通信协议与实时分析",
+        "percentage": 35
+      },
+      {
+        "label": "交换机/网卡实测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Network Calculus Results for TSN: An Introduction (arXiv/ICTC)",
+        "url": "https://arxiv.org/abs/2508.18855",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Time-Sensitive Networking",
+        "url": "https://en.wikipedia.org/wiki/Time-Sensitive_Networking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络基础",
+        "实时系统调度",
+        "OMNeT++/Linux 网络编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "仿真在普通电脑即可；微秒级硬件时间戳实测需支持 PTP/TSN 的网卡",
+      "topVenues": [
+        "IEEE TII",
+        "IEEE TIE",
+        "IEEE/ACM ToN",
+        "RTSS"
+      ]
+    }
+  },
+  "auto-10-2-2": {
+    "nodeId": "auto-10-2-2",
+    "title": "设备信息集成",
+    "englishTitle": "Industrial Device Information Integration",
+    "breadcrumb": [
+      "自动化",
+      "工业自动化",
+      "工业通信"
+    ],
+    "analogy": "老工厂里德国机床、日本机器人和国产传感器各讲各的方言，连名字和单位都不统一；OPC UA 就像给车间定下一套带字典和目录的世界语，不仅能把数据传出去，还清楚写明这个数字到底是谁的温度、单位是摄氏度。",
+    "workflow": {
+      "input": "异构 PLC/数控/传感器寄存器表及车间监控与 MES 数据需求",
+      "action": "依据 OPC UA 规范设计统一地址空间与伴随信息模型，部署边缘网关完成语义映射、安全认证与发布/订阅通信测试",
+      "output": "标准 XML 节点集（NodeSet）模型、跨品牌读写接口与端到端延迟测试"
+    },
+    "researchStyle": [
+      {
+        "label": "信息建模与标准",
+        "percentage": 40
+      },
+      {
+        "label": "系统集成与开发",
+        "percentage": 40
+      },
+      {
+        "label": "协议性能测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Performance Analysis of OPC UA for Industrial Interoperability towards Industry 4.0 (IoT, 2022)",
+        "url": "https://openalex.org/W4313410978",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：OPC UA",
+        "url": "https://zh.wikipedia.org/wiki/OPC_UA",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "工业通信协议基础",
+        "XML/JSON 与面向对象建模",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "可用开源 open62541/asyncua 在普通电脑搭建多节点虚拟产线验证",
+      "topVenues": [
+        "IEEE TII",
+        "Computers in Industry",
+        "J. Industrial Information Integration",
+        "ETFA"
+      ]
+    }
+  },
+  "auto-11-1-1": {
+    "nodeId": "auto-11-1-1",
+    "title": "事件触发更新",
+    "englishTitle": "Event-Triggered Control Update",
+    "breadcrumb": [
+      "自动化",
+      "网络化控制",
+      "资源受限控制"
+    ],
+    "analogy": "传统定时控制像每隔一秒就打电话问孩子“到家没”，既费话费又占线路；事件触发控制改成“只要偏离路线超过阈值再发消息”，平时静默省电省带宽，关键还必须证明不会在零点几秒内疯狂连打（排除 Zeno 现象）。",
+    "workflow": {
+      "input": "受无线带宽或电池受限的被控系统模型及允许的稳态跟踪误差",
+      "action": "构造静态或动态事件触发条件，联合设计反馈增益并证明最小事件间隔严格为正，对比不同阈值下的通信次数与控制代价",
+      "output": "无 Zeno 现象的触发机制、通信节约率曲线及李雅普诺夫稳定证明"
+    },
+    "researchStyle": [
+      {
+        "label": "理论推导与证明",
+        "percentage": 50
+      },
+      {
+        "label": "数值仿真与对比",
+        "percentage": 40
+      },
+      {
+        "label": "无线传感/小车测试",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Model-based periodic event-triggered control for linear systems (Automatica, 2013)",
+        "url": "https://openalex.org/W2142072309",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：网络化控制系统",
+        "url": "https://zh.wikipedia.org/wiki/%E7%B6%B2%E7%B5%A1%E5%8C%96%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论",
+        "非线性稳定性（Lyapunov）",
+        "MATLAB/Simulink"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯理论与数值仿真为主，普通电脑即可完成全套实验",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE TCNS",
+        "IEEE CDC"
+      ]
+    }
+  },
+  "auto-11-1-2": {
+    "nodeId": "auto-11-1-2",
+    "title": "丢包系统稳定性",
+    "englishTitle": "Stability under Packet Dropouts",
+    "breadcrumb": [
+      "自动化",
+      "网络化控制",
+      "资源受限控制"
+    ],
+    "analogy": "用信号时断时续的对讲机指挥盲人过马路，偶尔漏听一句还能按原方向稳走，连漏十句就可能撞车；这方向把随机丢包建模成伯努利或马尔可夫跳变过程，算清网络丢包率最高能飙到多少系统还不发散。",
+    "workflow": {
+      "input": "离散被控对象模型、丢包概率或马尔可夫转移矩阵及补偿保持策略",
+      "action": "构建随机跳变闭环系统，通过随机李雅普诺夫函数与 LMI 推导均方稳定判据与临界最大丢包率",
+      "output": "均方稳定最大允许丢包率边界、丢包补偿控制器与蒙特卡洛轨迹包络"
+    },
+    "researchStyle": [
+      {
+        "label": "随机控制理论",
+        "percentage": 55
+      },
+      {
+        "label": "LMI 求解与蒙特卡洛仿真",
+        "percentage": 35
+      },
+      {
+        "label": "网络化半实物测试",
+        "percentage": 10
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Robust stability of packetized predictive control with Markovian packet losses (Automatica, 2012)",
+        "url": "https://openalex.org/W2086011274",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "A Survey of Recent Results in Networked Control Systems (Proc. IEEE, 2007)",
+        "url": "https://openalex.org/W2052334067",
+        "tag": "综述论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "随机过程与马尔可夫链",
+        "现代控制理论",
+        "LMI 优化基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 MATLAB/YALMIP 与蒙特卡洛仿真即可",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE TCNS",
+        "Systems & Control Letters"
+      ]
+    }
+  },
+  "auto-11-2-1": {
+    "nodeId": "auto-11-2-1",
+    "title": "协同一致性",
+    "englishTitle": "Multi-Agent Cooperative Consensus",
+    "breadcrumb": [
+      "自动化",
+      "网络化控制",
+      "多智能体"
+    ],
+    "analogy": "一群没有头雁的大雁，每只只看左右邻居的飞行速度和朝向，慢慢向邻居靠拢，很快整群就能步调一致地排成队列；图拉普拉斯矩阵的代数连通度就像群里的传话效率，直接决定大家多快达成共识。",
+    "workflow": {
+      "input": "智能体动力学模型（一阶/二阶/高阶）及有向或无向通信拓扑图",
+      "action": "设计分布式一致性协议，计算图拉普拉斯矩阵特征值分布，分析拓扑连通性、切换与通信延迟对收敛速率的影响",
+      "output": "分布式协同控制律、收敛速度定量下界及编队/共识轨迹动画"
+    },
+    "researchStyle": [
+      {
+        "label": "代数图论与理论证明",
+        "percentage": 50
+      },
+      {
+        "label": "群体仿真与可视化",
+        "percentage": 35
+      },
+      {
+        "label": "无人机/小车集群实验",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Consensus and Cooperation in Networked Multi-Agent Systems (Proc. IEEE, 2007)",
+        "url": "https://openalex.org/W2160643434",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Consensus dynamics",
+        "url": "https://en.wikipedia.org/wiki/Consensus_dynamics",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "线性代数与矩阵论",
+        "图论基础",
+        "现代控制理论"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "数十至数百节点仿真在普通电脑即可；真机集群需动捕实验室",
+      "topVenues": [
+        "IEEE TAC",
+        "Automatica",
+        "IEEE TCNS",
+        "IEEE TSMC: Systems"
+      ]
+    }
+  },
+  "auto-11-2-2": {
+    "nodeId": "auto-11-2-2",
+    "title": "分布式任务分配",
+    "englishTitle": "Distributed Task Allocation",
+    "breadcrumb": [
+      "自动化",
+      "网络化控制",
+      "多智能体"
+    ],
+    "analogy": "仓库里几十台搬运机器人没有总调度大脑，怎么分派满地包裹最省总路程？拍卖算法让每台机器根据自己离包裹的远近“举牌出价”，谁成本最低谁中标，只靠局部互通消息就能免冲突地分完活。",
+    "workflow": {
+      "input": "异构智能体位置与能力、任务集合收益/约束及有限通信邻接图",
+      "action": "实现分布式拍卖（如 CBBA）或共识匹配算法，迭代执行本地出价与邻居冲突消解，对比与集中式最优解的差距",
+      "output": "无冲突任务分配序列、总行程/收益最优率及收敛通信轮数统计"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式优化算法",
+        "percentage": 45
+      },
+      {
+        "label": "多场景仿真评测",
+        "percentage": 40
+      },
+      {
+        "label": "多机器人协同演示",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparative Analysis of Centralized and Distributed Multi-UAV Task Allocation Algorithms (Drones, 2025)",
+        "url": "https://openalex.org/W4412699268",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Auction algorithm",
+        "url": "https://en.wikipedia.org/wiki/Auction_algorithm",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构与算法",
+        "图论与组合优化",
+        "Python/C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑可快速模拟上百个智能体与动态新任务的在线分配",
+      "topVenues": [
+        "IEEE TRO",
+        "IEEE TASE",
+        "IEEE TAES",
+        "AAMAS"
+      ]
+    }
+  },
+  "auto-12-1-1": {
+    "nodeId": "auto-12-1-1",
+    "title": "异常工况识别",
+    "englishTitle": "Abnormal Operating Condition Detection",
+    "breadcrumb": [
+      "自动化",
+      "智能运维",
+      "状态监测"
+    ],
+    "analogy": "正常体检时身高体重血压之间有固定默契，PCA 就像把这几十项指标的默契画成一个“健康椭圆”；新数据落进椭圆里就安心，一旦跳出 T² 或 SPE 控制限，哪怕单项都没超标也能第一时间拉响警报。",
+    "workflow": {
+      "input": "工业过程正常工况下的多变量高维历史运行数据及带故障测试集",
+      "action": "标准化后执行主成分分析（PCA）或核 PCA，构建 T² 与 SPE（Q）统计量及核密度控制限，评测故障检测率与误报率",
+      "output": "在线监控统计量趋势图、FDR/FAR 指标矩阵及变量贡献图定位结果"
+    },
+    "researchStyle": [
+      {
+        "label": "多元统计与机器学习",
+        "percentage": 45
+      },
+      {
+        "label": "基准数据评测分析",
+        "percentage": 40
+      },
+      {
+        "label": "工程误报抑制",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Survey on data-driven industrial process monitoring and diagnosis (Annual Reviews in Control, 2012)",
+        "url": "https://openalex.org/W1966863755",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Statistical process control",
+        "url": "https://en.wikipedia.org/wiki/Statistical_process_control",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与数理统计",
+        "线性代数（PCA/SVD）",
+        "Python/MATLAB 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑使用田纳西-伊斯曼（TE）等公开数据集即可快速复现",
+      "topVenues": [
+        "IEEE TII",
+        "Journal of Process Control",
+        "Control Engineering Practice",
+        "RESS"
+      ]
+    }
+  },
+  "auto-12-1-2": {
+    "nodeId": "auto-12-1-2",
+    "title": "传感器偏移定位",
+    "englishTitle": "Sensor Bias Fault Isolation",
+    "breadcrumb": [
+      "自动化",
+      "智能运维",
+      "状态监测"
+    ],
+    "analogy": "仪表盘显示水温突然飙高，到底是发动机真开锅了，还是温度计自己坏了漂移？利用物理方程带来的“结构冗余”交叉比对多个读数，生成只对特定传感器敏感的残差，就能像破案一样揪出说谎的那块表。",
+    "workflow": {
+      "input": "系统解析冗余模型或观测器组、多通道传感器含偏置/漂移观测值",
+      "action": "构建专用观测器或奇偶空间残差生成器，建立故障特征矩阵并结合结构化残差阈值实现故障检测、隔离与幅值估计",
+      "output": "可隔离性结构矩阵、残差报警响应时间与传感器偏移量估计曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "解析冗余与残差设计",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与注入故障测试",
+        "percentage": 40
+      },
+      {
+        "label": "机电/过程系统验证",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fault detection and isolation of PEM fuel cell system via parity space approach (2011)",
+        "url": "https://openalex.org/W2018006695",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Fault detection and isolation",
+        "url": "https://en.wikipedia.org/wiki/Fault_detection_and_isolation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "现代控制理论（观测器）",
+        "故障诊断基础",
+        "线性代数与信号处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑即可完成解析冗余设计与多类型故障注入测试",
+      "topVenues": [
+        "Control Engineering Practice",
+        "IEEE TIE",
+        "IEEE TCST",
+        "Automatica"
+      ]
+    }
+  },
+  "auto-12-2-1": {
+    "nodeId": "auto-12-2-1",
+    "title": "退化轨迹拟合",
+    "englishTitle": "Degradation Trajectory Modeling (RUL)",
+    "breadcrumb": [
+      "自动化",
+      "智能运维",
+      "预测维护"
+    ],
+    "analogy": "轴承磨损和电池老化像一场带着随机颠簸的爬坡赛，终点线是失效阈值；维纳过程把“平均越走越慢的趋势”和“每天时好时坏的抖动”写进同一个随机方程，再结合个体最新体检值实时推算还能撑多久。",
+    "workflow": {
+      "input": "同批次设备的全生命周期退化监测序列及当前在役个体在线数据",
+      "action": "建立带随机效应的维纳或伽马退化过程，用极大似然估计先验参数，再以贝叶斯更新在线修正并推导首达时间分布",
+      "output": "剩余使用寿命（RUL）概率密度函数、置信区间及预测误差评分"
+    },
+    "researchStyle": [
+      {
+        "label": "随机过程与统计推断",
+        "percentage": 50
+      },
+      {
+        "label": "全寿命数据集验证",
+        "percentage": 35
+      },
+      {
+        "label": "不确定性量化分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Remaining Useful Life Prediction for Two-Phase Deteriorating Lithium-Ion Batteries Using Wiener Process (2024)",
+        "url": "https://openalex.org/W4392543859",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia: Wiener process",
+        "url": "https://en.wikipedia.org/wiki/Wiener_process",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与随机过程",
+        "贝叶斯统计基础",
+        "Python/MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑使用 NASA C-MAPSS 或 XJTU-SY 公开退化数据集即可",
+      "topVenues": [
+        "RESS",
+        "IEEE TR",
+        "IEEE TII",
+        "Mechanical Systems and Signal Processing"
+      ]
+    }
+  },
+  "auto-12-2-2": {
+    "nodeId": "auto-12-2-2",
+    "title": "维护窗口优化",
+    "englishTitle": "Maintenance Window Optimization",
+    "breadcrumb": [
+      "自动化",
+      "智能运维",
+      "预测维护"
+    ],
+    "analogy": "给风力发电机换齿轮箱，换得太早浪费零件剩余寿命，等它刮台风半路炸了再修，停电损失和吊车费直接翻十倍；基于更新过程的维护优化就是算好这笔经济账，挑一个刚好又省钱又不耽误生产的检修日。",
+    "workflow": {
+      "input": "设备退化/故障分布、预防性与事后维修成本、停机损失与备件提前期",
+      "action": "基于更新报酬定理或马尔可夫决策过程（MDP）构建长期期望成本率模型，求解最优预防性维修阈值与最佳停机窗口",
+      "output": "单位时间期望总成本最低的检修阈值策略、可用度曲线与敏感性分析"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹优化与随机决策",
+        "percentage": 50
+      },
+      {
+        "label": "数值求解与仿真",
+        "percentage": 35
+      },
+      {
+        "label": "成本参数敏感度分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimal Condition-Based Maintenance Strategy via an Availability-Cost Hybrid Factor (IEEE Access, 2021)",
+        "url": "https://openalex.org/W3137786984",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "中文维基百科：预测性维护",
+        "url": "https://zh.wikipedia.org/wiki/%E9%A2%84%E6%B5%8B%E6%80%A7%E7%BB%B4%E6%8A%A4",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率论与随机过程",
+        "运筹学与动态规划",
+        "可靠性工程基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑运行 Python/MATLAB 即可完成数值积分与策略迭代",
+      "topVenues": [
+        "RESS",
+        "European Journal of Operational Research",
+        "IEEE TR",
+        "IEEE TASE"
+      ]
+    }
+  }
+}

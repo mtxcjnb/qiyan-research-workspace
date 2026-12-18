@@ -1,0 +1,2834 @@
+{
+  "ne-1-1-1": {
+    "nodeId": "ne-1-1-1",
+    "title": "园区拓扑比较",
+    "englishTitle": "Campus Network Topology Comparison",
+    "breadcrumb": [
+      "网络工程",
+      "网络体系结构",
+      "分层组网"
+    ],
+    "analogy": "给一所大学修校园路网，三层架构就像宿舍小路汇入主干道再通向校门环岛，而扁平化大二层则像广场直通车；前者隔离拥堵且好扩容，后者少绕路却更考验交通信号控制。",
+    "workflow": {
+      "input": "园区楼宇分布、终端接入规模、业务流量矩阵与核心设备预算约束",
+      "action": "在仿真器中搭建传统三层与简化二层/全光拓扑，注入突发流量并对比链路利用率与单点故障切换耗时",
+      "output": "不同园区规模下的最优分层拓扑选型方案、冗余配置清单及成本-性能权衡报告"
+    },
+    "researchStyle": [
+      {
+        "label": "网络仿真与建模",
+        "percentage": 45
+      },
+      {
+        "label": "拓扑设计与评估",
+        "percentage": 35
+      },
+      {
+        "label": "图论与成本分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Network Topology Design to Optimize Link and Switching Costs (2007)",
+        "url": "https://openalex.org/W2096639085",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Hierarchical internetworking model",
+        "url": "https://en.wikipedia.org/wiki/Hierarchical_internetworking_model",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络基础（VLAN/STP/OSPF）",
+        "基础图论与概率统计",
+        "Mininet 或 eNSP/EVE-NG 使用"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通笔记本电脑运行开源网络仿真器即可完成大多数拓扑对比实验",
+      "topVenues": [
+        "IEEE/ACM ToN",
+        "Computer Networks",
+        "IEEE Communications Magazine",
+        "LCN"
+      ]
+    }
+  },
+  "ne-1-1-2": {
+    "nodeId": "ne-1-1-2",
+    "title": "数据中心扩展",
+    "englishTitle": "Data Center Network Scaling",
+    "breadcrumb": [
+      "网络工程",
+      "网络体系结构",
+      "分层组网"
+    ],
+    "analogy": "当云端机房从几百台服务器暴增到数万台，传统树形立交桥的顶层路口必然堵死；叶脊架构就像把立交桥改造成四通八达的网格高架，任意两台机柜之间都只隔相同步数且有多条平行车道。",
+    "workflow": {
+      "input": "机柜服务器数量、AI 训练或微服务东西向流量特征及交换机端口基数",
+      "action": "构建 Fat-Tree、Leaf-Spine 或 Dragonfly 拓扑模型，测算对分带宽、布线复杂度与增量扩容时的收敛比变化",
+      "output": "支持平滑横向扩展的数据中心互联蓝图、交换机端口规划及微突发拥塞缓解指标"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模拓扑仿真",
+        "percentage": 45
+      },
+      {
+        "label": "系统架构与路由设计",
+        "percentage": 35
+      },
+      {
+        "label": "组合图论与容量分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A Study of Non-Blocking Switching Networks (1953)",
+        "url": "https://openalex.org/W2096313289",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Clos network",
+        "url": "https://en.wikipedia.org/wiki/Clos_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络与路由交换原理",
+        "Python/C++ 编程基础",
+        "ns-3 或 OMNeT++ 仿真工具"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "中等内存服务器适合跑大规模包级或流级仿真，无需真实万卡机房硬件",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-1-2-1": {
+    "nodeId": "ne-1-2-1",
+    "title": "内容寻址转发",
+    "englishTitle": "Content-Centric Forwarding",
+    "breadcrumb": [
+      "网络工程",
+      "网络体系结构",
+      "新型网络"
+    ],
+    "analogy": "传统互联网寄快递必须写清收件人门牌号，即使邻居刚买过同一本书也得再去仓库发；内容寻址则直接喊“我要那本教材”，沿途哪个路由器顺手缓存了副本，就当场递给你。",
+    "workflow": {
+      "input": "命名数据网络（NDN）拓扑、分层内容命名空间与遵循 Zipf 分布的用户请求序列",
+      "action": "在 ndnSIM 中实现兴趣包聚合与不同网内缓存替换策略（如 LCE、LCD），测量缓存命中率与转发跳数",
+      "output": "兼顾缓存收益与查表开销的转发平面策略及端到端内容获取时延对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "协议原型与仿真",
+        "percentage": 50
+      },
+      {
+        "label": "缓存算法设计",
+        "percentage": 30
+      },
+      {
+        "label": "性能统计与分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "NDN-RTC: Real-Time Videoconferencing over Named Data Networking (2015)",
+        "url": "https://openalex.org/W1975951122",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Named data networking",
+        "url": "https://en.wikipedia.org/wiki/Named_data_networking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络体系结构",
+        "C++ 与 Linux 基础",
+        "数据结构（Trie 树与哈希表）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "个人电脑安装 Linux 与 ndnSIM 即可复现经典内容中心网络实验",
+      "topVenues": [
+        "ACM ICN",
+        "SIGCOMM",
+        "IEEE/ACM ToN",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ne-1-2-2": {
+    "nodeId": "ne-1-2-2",
+    "title": "标识位置分离",
+    "englishTitle": "Identifier-Locator Separation",
+    "breadcrumb": [
+      "网络工程",
+      "网络体系结构",
+      "新型网络"
+    ],
+    "analogy": "如今的 IP 地址既当身份证又当家庭住址，人一搬家或手机换基站，通话就得中断重连；标识位置分离把两者拆开，身份证号终身不变，只有住址标签随移动更新，查表即可无缝投递。",
+    "workflow": {
+      "input": "移动终端切换轨迹、自治域映射系统拓扑（如 LISP/ILNP）及控制面查询负载",
+      "action": "模拟终端跨子网高频漫游，量化映射解析缓存命中率、信令更新开销与切换期间的数据包丢失量",
+      "output": "低映射开销的分布式解析架构参数与移动会话无缝切换延迟评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "协议架构与信令仿真",
+        "percentage": 45
+      },
+      {
+        "label": "分布式系统与缓存",
+        "percentage": 30
+      },
+      {
+        "label": "排队论与性能建模",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 9300 - The Locator/ID Separation Protocol (LISP)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9300",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Locator/Identifier Separation Protocol",
+        "url": "https://en.wikipedia.org/wiki/Locator/Identifier_Separation_Protocol",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IP 路由与 DNS 解析原理",
+        "Linux 网络命名空间基础",
+        "Python 或 C 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 OpenLISP/Mininet 在单机虚拟机中即可构建映射系统测试床",
+      "topVenues": [
+        "IEEE/ACM ToN",
+        "ICNP",
+        "CoNEXT",
+        "Computer Communications"
+      ]
+    }
+  },
+  "ne-2-1-1": {
+    "nodeId": "ne-2-1-1",
+    "title": "路由收敛评估",
+    "englishTitle": "Routing Convergence Evaluation",
+    "breadcrumb": [
+      "网络工程",
+      "路由与交换",
+      "域内路由"
+    ],
+    "analogy": "一条跨江大桥突然封闭，全城导航软件需要逐个路口传话并重新算路；路由收敛评估就是掐表测量从断桥到所有路由器达成新共识的瞬间，并揪出中途绕圈兜风的短暂黑洞。",
+    "workflow": {
+      "input": "企业网或骨干网 IGP 拓扑（OSPF/IS-IS）、链路权重表与定时注入的链路断开事件",
+      "action": "利用 FRRouting 或容器仿真触发拓扑变化，抓取 LSA 泛洪时间戳并统计 SPF 重算耗时与微环路持续时间",
+      "output": "收敛时间分解直方图、定时器（Hello/Dead/SPF-delay）调优建议及无环路切换验证结果"
+    },
+    "researchStyle": [
+      {
+        "label": "控制面实验与抓包",
+        "percentage": 50
+      },
+      {
+        "label": "图算法与状态分析",
+        "percentage": 30
+      },
+      {
+        "label": "自动化脚本工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 2328 - OSPF Version 2",
+        "url": "https://datatracker.ietf.org/doc/html/rfc2328",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Open Shortest Path First",
+        "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "OSPF/IS-IS 链路状态路由原理",
+        "最短路径算法（Dijkstra）",
+        "Wireshark 抓包与 Docker 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 Containerlab/Kathará 在普通 PC 上可运行数十台 FRRouting 虚拟路由器",
+      "topVenues": [
+        "INFOCOM",
+        "ICNP",
+        "IEEE/ACM ToN",
+        "IMC"
+      ]
+    }
+  },
+  "ne-2-1-2": {
+    "nodeId": "ne-2-1-2",
+    "title": "等价路径分流",
+    "englishTitle": "Equal-Cost Multi-Path Load Balancing",
+    "breadcrumb": [
+      "网络工程",
+      "路由与交换",
+      "域内路由"
+    ],
+    "analogy": "高速收费站开了四条一样快的车道，如果只按车牌尾号分配，碰巧几辆巨型货车都被分到同一条道就会瞬间堵死；等价路径分流研究如何拆散哈希碰撞，让大象流与老鼠流均匀铺满每条链路。",
+    "workflow": {
+      "input": "多路径拓扑、真实数据中心流大小分布及路由器五元组哈希种子配置",
+      "action": "对比静态 ECMP、Flowlet 切片与加权 ECMP 在非对称链路故障下的流分布，记录链路最大利用率与乱序包比例",
+      "output": "流量偏斜度（极化效应）定量评估曲线及兼顾保序与均衡的分流改进机制"
+    },
+    "researchStyle": [
+      {
+        "label": "包级仿真与实验",
+        "percentage": 50
+      },
+      {
+        "label": "哈希与调度算法",
+        "percentage": 30
+      },
+      {
+        "label": "统计分析与可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 2992 - Analysis of an Equal-Cost Multi-Path Algorithm",
+        "url": "https://datatracker.ietf.org/doc/html/rfc2992",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Equal-cost multi-path routing",
+        "url": "https://en.wikipedia.org/wiki/Equal-cost_multi-path_routing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络转发与哈希基础",
+        "TCP 乱序重传机制",
+        "ns-3 或 Python 数据分析"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机即可运行 ns-3 或 Mininet 流分流实验，深入数据面可选用 BMv2 软件交换机",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ne-2-2-1": {
+    "nodeId": "ne-2-2-1",
+    "title": "路径变化统计",
+    "englishTitle": "Inter-Domain Routing Path Churn Analysis",
+    "breadcrumb": [
+      "网络工程",
+      "路由与交换",
+      "域间路由"
+    ],
+    "analogy": "全球数万个运营商网络像彼此结盟的航空公司，每天通过 BGP 广播中转路线；路径变化统计就像翻阅全网航班调度日志，追踪哪些航线频繁改道、绕远路，甚至发现异常的路由震荡。",
+    "workflow": {
+      "input": "RIPE RIS 或 RouteViews 公开的长期 BGP RIB 快照与 UPDATE 增量更新流",
+      "action": "编写脚本解析 AS_PATH 属性与撤回报文，统计路径长度演变、路由翻动频率及海缆中断后的全局波及范围",
+      "output": "互联网域间路由稳定性画像、异常震荡事件定位报告及路径膨胀原因归因分析"
+    },
+    "researchStyle": [
+      {
+        "label": "大规模日志数据挖掘",
+        "percentage": 55
+      },
+      {
+        "label": "网络测量与统计建模",
+        "percentage": 30
+      },
+      {
+        "label": "分布式协议理解",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 4271 - A Border Gateway Protocol 4 (BGP-4)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4271",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Border Gateway Protocol",
+        "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "BGP 域间路由基础概念",
+        "Python 数据处理（Pandas/BGPStream）",
+        "概率统计与时间序列基础"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "需要较大硬盘空间和充足内存以解压和扫描 GB 级公开 BGP 历史存档",
+      "topVenues": [
+        "IMC",
+        "PAM",
+        "SIGCOMM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-2-2-2": {
+    "nodeId": "ne-2-2-2",
+    "title": "多出口选择",
+    "englishTitle": "Multi-Homed Egress Selection",
+    "breadcrumb": [
+      "网络工程",
+      "路由与交换",
+      "域间路由"
+    ],
+    "analogy": "校园网同时接了电信、联通和教育网三条宽带，且各自按月峰值计费；多出口选择就像精明的物流管家，既要把访客送往延迟最低的出口，又得卡在月底 95 计费线之下省下昂贵带宽费。",
+    "workflow": {
+      "input": "各上游 ISP 的 95 百分位计费合同、目的前缀往返时延探测记录及历史出口流量曲线",
+      "action": "建立融合时延与账单成本的优化模型，动态调整 BGP Local-Preference 属性并模拟流量跨出口迁移",
+      "output": "兼顾访问体验与月度支出的动态选路策略及多出口成本节省百分比评估"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹优化与建模",
+        "percentage": 45
+      },
+      {
+        "label": "策略路由仿真",
+        "percentage": 30
+      },
+      {
+        "label": "实测数据驱动分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Scalable Support for Multi-homed Multi-provider Connectivity (1998)",
+        "url": "https://openalex.org/W2099781081",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multihoming",
+        "url": "https://en.wikipedia.org/wiki/Multihoming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "BGP 选路属性（LP/MED/AS-Prepend）",
+        "线性规划与凸优化基础",
+        "Python 与优化求解器（CVXPY）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法建模与回放仿真在普通电脑上几分钟即可出结果",
+      "topVenues": [
+        "SIGCOMM",
+        "INFOCOM",
+        "CoNEXT",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-3-1-1": {
+    "nodeId": "ne-3-1-1",
+    "title": "高时延大带宽链路吞吐",
+    "englishTitle": "High-BDP Link Throughput Optimization",
+    "breadcrumb": [
+      "网络工程",
+      "传输协议",
+      "拥塞控制"
+    ],
+    "analogy": "从上海拉一根极粗的水管到纽约，水刚进管子要流很久才能到对岸；传统 TCP 一见滴水就猛关阀门，导致管道常年空荡荡，而 BBR 等算法会先摸清管径与水程，把管道刚好灌满却不溢出。",
+    "workflow": {
+      "input": "跨洲骨干网或低轨卫星链路参数（高 RTT、高带宽、随机浅丢包率）与大文件传输任务",
+      "action": "使用 Linux tc/netem 或 Mahimahi 搭建高 BDP 环境，对比 CUBIC、BBR 与 BBRv3 的拥塞窗口演化与排队时延",
+      "output": "不同丢包率与缓冲区大小下的有效吞吐量对比图及改进的发包速率探测策略"
+    },
+    "researchStyle": [
+      {
+        "label": "内核/仿真实验调优",
+        "percentage": 50
+      },
+      {
+        "label": "控制理论与协议建模",
+        "percentage": 30
+      },
+      {
+        "label": "流量追踪与数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 5681 - TCP Congestion Control",
+        "url": "https://datatracker.ietf.org/doc/html/rfc5681",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bandwidth-delay product",
+        "url": "https://en.wikipedia.org/wiki/Bandwidth-delay_product",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TCP 拥塞控制与滑动窗口",
+        "Linux 网络协议栈与 tc 工具",
+        "C/C++ 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单台 Linux 主机结合 Mahimahi/Mininet 即可模拟跨洋或卫星高 BDP 链路",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "IMC",
+        "ICNP"
+      ]
+    }
+  },
+  "ne-3-1-2": {
+    "nodeId": "ne-3-1-2",
+    "title": "多流公平性",
+    "englishTitle": "Multi-Flow Congestion Fairness",
+    "breadcrumb": [
+      "网络工程",
+      "传输协议",
+      "拥塞控制"
+    ],
+    "analogy": "宿舍几个人共用一条百兆宽带，如果有人开着激进下载器抢走九成网速，别人连网页都刷不开；多流公平性研究不同版本协议、不同距离的用户狭路相逢时，如何避免弱者饿死并把蛋糕分匀。",
+    "workflow": {
+      "input": "哑铃型瓶颈链路、混合接入的异构拥塞控制流（如 CUBIC 与 BBR 并存）及差异化 RTT 设置",
+      "action": "在不同队列管理机制（DropTail/FQ-CoDel）下运行并发传输，实时计算 Jain 公平性指数与吞吐量占比波动",
+      "output": "异构协议共存时的吞吐压制图谱、RTT 偏置定量分析及公平性改进参数方案"
+    },
+    "researchStyle": [
+      {
+        "label": "可控网络实验",
+        "percentage": 50
+      },
+      {
+        "label": "统计学与公平性度量",
+        "percentage": 25
+      },
+      {
+        "label": "动力学稳定性分析",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 9438 - CUBIC for Fast and Long-Distance Networks",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9438",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：CUBIC TCP",
+        "url": "https://en.wikipedia.org/wiki/CUBIC_TCP",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TCP/QUIC 拥塞控制机制",
+        "概率统计（Jain 指数与方差）",
+        "Linux tc/iperf3 与 ns-3"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通 Linux 环境运行 ns-3 或 Mininet 哑铃拓扑即可完成全套并发公平性测试",
+      "topVenues": [
+        "IMC",
+        "CoNEXT",
+        "ICNP",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-3-2-1": {
+    "nodeId": "ne-3-2-1",
+    "title": "丢包恢复效率",
+    "englishTitle": "Packet Loss Recovery Efficiency",
+    "breadcrumb": [
+      "网络工程",
+      "传输协议",
+      "可靠传输"
+    ],
+    "analogy": "寄一套十册连环画，中途弄丢了第 3 册和第 7 册；笨办法是从第 3 册开始全部重寄，而高效丢包恢复像收件人发回精准缺页清单（SACK），快递员只补寄两本并提前预警尾巴上的包裹，绝不干等超时。",
+    "workflow": {
+      "input": "含突发丢包与乱序特征的无线/广域网链路追踪日志及短流 RPC 请求负载",
+      "action": "对比经典快速重传、RACK-TLP 与前向纠错（FEC）辅助机制，测量重传触发延迟、虚假重传率与尾流完成时间",
+      "output": "高丢包场景下的恢复时延-冗余开销帕累托前沿及协议状态机优化实现"
+    },
+    "researchStyle": [
+      {
+        "label": "协议栈实现与抓包分析",
+        "percentage": 50
+      },
+      {
+        "label": "概率建模与仿真",
+        "percentage": 30
+      },
+      {
+        "label": "系统性能基准测试",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 2018 - TCP Selective Acknowledgment Options",
+        "url": "https://datatracker.ietf.org/doc/html/rfc2018",
+        "tag": "官方标准"
+      },
+      {
+        "type": "paper",
+        "title": "RFC 8985 - The RACK-TLP Loss Detection Algorithm for TCP",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8985",
+        "tag": "官方标准"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TCP 可靠传输与重传定时器",
+        "Wireshark 序列号时间图分析",
+        "C/C++ 与 Python 基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "可使用 packetdrill 或 ns-3 在本地精准注入单个丢包与乱序事件",
+      "topVenues": [
+        "SIGCOMM",
+        "CoNEXT",
+        "ICNP",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ne-3-2-2": {
+    "nodeId": "ne-3-2-2",
+    "title": "多流阻塞比较",
+    "englishTitle": "Head-of-Line Blocking Comparison",
+    "breadcrumb": [
+      "网络工程",
+      "传输协议",
+      "可靠传输"
+    ],
+    "analogy": "打开网页要同时拉取文字、图片和脚本；HTTP/2 跑在 TCP 上就像把多条队伍塞进单行安检口，排头一人漏带证件全队干等，而 QUIC 给每条流开了独立安检通道，互不拖累。",
+    "workflow": {
+      "input": "多对象网页资源依赖树、模拟丢包与抖动的移动网络链路及 HTTP/2 vs HTTP/3 (QUIC) 客户端",
+      "action": "在受控丢包环境下并发抓取多条流，抓取 qlog 与 pcap 记录，对比独立流完成时间（FCT）与页面首屏渲染速度",
+      "output": "队头阻塞引发的额外尾延迟量化报告及不同丢包率下 QUIC 相对 TCP 的收益边界"
+    },
+    "researchStyle": [
+      {
+        "label": "协议实测与日志剖析",
+        "percentage": 55
+      },
+      {
+        "label": "统计可视化分析",
+        "percentage": 25
+      },
+      {
+        "label": "流调度策略设计",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 9000 - QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9000",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Head-of-line blocking",
+        "url": "https://en.wikipedia.org/wiki/Head-of-line_blocking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "HTTP/2、HTTP/3 与 QUIC 基础",
+        "Linux 命令行与抓包工具",
+        "Python 脚本与绘图"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机部署开源 QUIC 实现（如 quiche/aioquic）与 netem 即可开展端到端对比",
+      "topVenues": [
+        "SIGCOMM",
+        "IMC",
+        "CoNEXT",
+        "WWW"
+      ]
+    }
+  },
+  "ne-4-1-1": {
+    "nodeId": "ne-4-1-1",
+    "title": "高密接入效率",
+    "englishTitle": "High-Density WLAN Access Efficiency",
+    "breadcrumb": [
+      "网络工程",
+      "无线局域网",
+      "接入控制"
+    ],
+    "analogy": "几百人在大礼堂同时抢着举手发言，如果没人控制停顿间隔，大家只会喊成一团谁也听不清；高密接入控制就是动态调大或调小随机退避的等待时间，尽量减少撞车又不让礼堂冷场。",
+    "workflow": {
+      "input": "阶梯教室或体育馆规模的终端节点数（50–500 台）、业务包长与信道竞争窗口参数",
+      "action": "在 ns-3 中仿真 IEEE 802.11 EDCA/DCF 机制，结合 Bianchi 马尔可夫链模型分析碰撞率与有效信道吞吐量",
+      "output": "自适应竞争窗口退避策略及高密度场景下的接入时延与吞吐提升曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "无线 MAC 层仿真",
+        "percentage": 45
+      },
+      {
+        "label": "随机过程与理论建模",
+        "percentage": 35
+      },
+      {
+        "label": "参数调优与实验分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Distributed coordination function",
+        "url": "https://en.wikipedia.org/wiki/Distributed_coordination_function",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Carrier-sense multiple access with collision avoidance",
+        "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_avoidance",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IEEE 802.11 CSMA/CA 协议基础",
+        "概率论与马尔可夫链",
+        "ns-3 或 MATLAB 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于 ns-3 wifi 模块或 MATLAB 在普通电脑上即可完成百节点级 MAC 层仿真",
+      "topVenues": [
+        "MobiCom",
+        "MobiSys",
+        "INFOCOM",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "ne-4-1-2": {
+    "nodeId": "ne-4-1-2",
+    "title": "多用户资源分配",
+    "englishTitle": "Multi-User OFDMA Resource Allocation",
+    "breadcrumb": [
+      "网络工程",
+      "无线局域网",
+      "接入控制"
+    ],
+    "analogy": "老式 Wi-Fi 像大货车，哪怕只送一张明信片也得独占整条车道发车；Wi-Fi 6/7 的 OFDMA 则把大货车隔成多个尺寸可调的快递格（RU），一趟同时装下几十个用户的小包裹和视频流。",
+    "workflow": {
+      "input": "各终端的信道状态信息（CSI/SNR）、缓存队列积压量与业务时延敏感度标签",
+      "action": "设计资源单元（RU）划分与上下行触发帧调度算法，在满足 IEEE 802.11ax/be 频谱规则下最大化系统吞吐或公平性",
+      "output": "低复杂度多用户调度器原型、频谱利用率增益数据及短包排队时延对比"
+    },
+    "researchStyle": [
+      {
+        "label": "调度优化与算法设计",
+        "percentage": 45
+      },
+      {
+        "label": "物理/MAC 跨层仿真",
+        "percentage": 40
+      },
+      {
+        "label": "无线通信理论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Resource Unit Allocation in Coordinated OFDMA Multi-User Wi-Fi Systems (2025)",
+        "url": "https://openalex.org/W4409310632",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wi-Fi 6",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi_6",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "OFDM/OFDMA 基本原理",
+        "优化理论（整数规划/启发式）",
+        "MATLAB 或 ns-3 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "主要依赖仿真平台，若做真机验证可借助支持 802.11ax 的商用 AP 或软件无线电",
+      "topVenues": [
+        "MobiCom",
+        "INFOCOM",
+        "IEEE TWC",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "ne-4-2-1": {
+    "nodeId": "ne-4-2-1",
+    "title": "室内覆盖预测",
+    "englishTitle": "Indoor Wireless Coverage Prediction",
+    "breadcrumb": [
+      "网络工程",
+      "无线局域网",
+      "无线覆盖"
+    ],
+    "analogy": "给一栋装满玻璃隔断和承重墙的办公楼装 Wi-Fi，就像在迷宫里摆台灯；室内覆盖预测借助墙体材质和射线反射规律，提前画出一张信号明暗热图，避免装完才发现会议室成了死角。",
+    "workflow": {
+      "input": "建筑 CAD 平面图、墙体介电衰减参数、AP 候选坐标与少量实地采集的 RSSI 校准点",
+      "action": "融合对数距离路径损耗模型、射线追踪或轻量级神经网络，预测全屋各格点的接收信号强度并反推 AP 最佳布点",
+      "output": "高精度三维/二维室内信号覆盖热图、预测均方根误差评估及 AP 部署建议方案"
+    },
+    "researchStyle": [
+      {
+        "label": "传播建模与算法",
+        "percentage": 40
+      },
+      {
+        "label": "现场实测与数据校准",
+        "percentage": 35
+      },
+      {
+        "label": "空间可视化与优化",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Comparative Analysis of Major Machine-Learning-Based Path Loss Models for Enclosed Indoor Channels (2022)",
+        "url": "https://openalex.org/W4283737541",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Path loss",
+        "url": "https://en.wikipedia.org/wiki/Path_loss",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "无线电波传播与分贝（dBm）概念",
+        "Python 数据处理与绘图",
+        "基础机器学习或射线几何"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "一部安卓手机或笔记本配合开源扫描工具即可在教学楼采集真实 RSSI 验证数据",
+      "topVenues": [
+        "IEEE TMC",
+        "INFOCOM",
+        "IEEE TAP",
+        "MobiSys"
+      ]
+    }
+  },
+  "ne-4-2-2": {
+    "nodeId": "ne-4-2-2",
+    "title": "漫游连续性",
+    "englishTitle": "Seamless WLAN Roaming Continuity",
+    "breadcrumb": [
+      "网络工程",
+      "无线局域网",
+      "无线覆盖"
+    ],
+    "analogy": "打着视频电话从走廊这头走到那头，如果手机死抱住身后微弱的路由器不放，画面就会冻住；如果换得太勤，又会像左右横跳一样反复卡顿。漫游研究就是找准恰到好处的交接棒时机。",
+    "workflow": {
+      "input": "多 AP 重叠覆盖走廊环境、行人移动轨迹及 802.11k/v/r 协议配置参数",
+      "action": "调整 RSSI 切换阈值与滞后裕量，借助无线网卡监听模式抓取重关联管理帧，记录语音/UDP 流的中断时长与丢包数",
+      "output": "消除“乒乓效应”与“粘滞客户端”的漫游门限策略及毫秒级切换耗时评测报告"
+    },
+    "researchStyle": [
+      {
+        "label": "真机实验与帧级抓包",
+        "percentage": 55
+      },
+      {
+        "label": "切换策略与阈值设计",
+        "percentage": 25
+      },
+      {
+        "label": "信号滤波与数据分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Seamless handover in industrial WLAN using IEEE 802.11k (2017)",
+        "url": "https://openalex.org/W2742772918",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Handover",
+        "url": "https://en.wikipedia.org/wiki/Handover",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IEEE 802.11 管理帧与认证流程",
+        "Wireshark 无线抓包分析",
+        "Linux/OpenWrt 基础配置"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "两到三台支持 OpenWrt 的家用路由器加一台支持监听模式的 USB 网卡即可搭实验床",
+      "topVenues": [
+        "MobiSys",
+        "MobiCom",
+        "IMC",
+        "IEEE TMC"
+      ]
+    }
+  },
+  "ne-5-1-1": {
+    "nodeId": "ne-5-1-1",
+    "title": "控制器选址",
+    "englishTitle": "SDN Controller Placement Problem",
+    "breadcrumb": [
+      "网络工程",
+      "软件定义网络",
+      "控制平面"
+    ],
+    "analogy": "给一座城市的各个路口建交通指挥中心，建得太少或太偏，路口遇到突发事故汇报和领命都会迟到；控制器选址就是在地图上挑出几个黄金坐标，既让最远路口响应够快，又不至于累垮某个中心。",
+    "workflow": {
+      "input": "广域网拓扑（如 Internet2/Topology Zoo）、链路传播时延矩阵与各交换机流请求速率",
+      "action": "将问题建模为多目标图划分或整数规划，利用聚类、启发式算法或求解器对比最坏时延、负载均衡度与容灾覆盖",
+      "output": "不同控制器数量下的最优部署坐标、交换机归属映射表及帕累托权衡前沿曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹优化与图算法",
+        "percentage": 55
+      },
+      {
+        "label": "多目标仿真评估",
+        "percentage": 30
+      },
+      {
+        "label": "SDN 架构分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Optimisation Methods for the Controller Placement Problem in SDN: A Survey (2022)",
+        "url": "https://openalex.org/W4207034976",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Software-defined networking",
+        "url": "https://en.wikipedia.org/wiki/Software-defined_networking",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "SDN 控制/数据面分离架构",
+        "图论与组合优化（k-center/k-median）",
+        "Python（NetworkX/Gurobi 或 PuLP）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用公开 Topology Zoo 数据集在普通笔记本上即可完成求解与多目标对比",
+      "topVenues": [
+        "INFOCOM",
+        "IEEE/ACM ToN",
+        "IEEE TNSM",
+        "ICNP"
+      ]
+    }
+  },
+  "ne-5-1-2": {
+    "nodeId": "ne-5-1-2",
+    "title": "状态同步代价",
+    "englishTitle": "Distributed Controller State Synchronization Overhead",
+    "breadcrumb": [
+      "网络工程",
+      "软件定义网络",
+      "控制平面"
+    ],
+    "analogy": "多个交警指挥官分管不同片区，必须靠对讲机不断互通全城路况；如果每过一辆车都通报全员，频道会被彻底占满，通报太慢又会各自下达互相打架的绕行指令。",
+    "workflow": {
+      "input": "多节点分布式控制器集群（如 ONOS）、全网链路状态变更频率与一致性协议配置",
+      "action": "对比强一致性（Raft/Atomix）与最终一致性同步策略，测量东西向同步报文带宽占比、路由视图陈旧窗口及黑洞概率",
+      "output": "一致性级别与控制面通信开销的量化关系模型及按需异步同步优化机制"
+    },
+    "researchStyle": [
+      {
+        "label": "分布式系统实验",
+        "percentage": 45
+      },
+      {
+        "label": "一致性协议分析",
+        "percentage": 30
+      },
+      {
+        "label": "开销建模与仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Towards adaptive state consistency in distributed SDN control plane (2017)",
+        "url": "https://arxiv.org/abs/1902.02573",
+        "tag": "代表论文"
+      },
+      {
+        "type": "paper",
+        "title": "DQ Scheduler: Deep Reinforcement Learning Based Controller Synchronization in Distributed SDN (2019)",
+        "url": "https://arxiv.org/abs/1812.00852",
+        "tag": "代表论文"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "SDN 控制器原理（ONOS/Ryu）",
+        "分布式一致性基础（Raft/CAP）",
+        "Docker 与 Linux 抓包"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "运行 3–5 节点 ONOS 集群加 Mininet 建议配备 16GB 以上内存的主机",
+      "topVenues": [
+        "NSDI",
+        "INFOCOM",
+        "ICNP",
+        "IEEE TNSM"
+      ]
+    }
+  },
+  "ne-5-2-1": {
+    "nodeId": "ne-5-2-1",
+    "title": "流表空间优化",
+    "englishTitle": "SDN Flow Table Space Optimization",
+    "breadcrumb": [
+      "网络工程",
+      "软件定义网络",
+      "数据平面"
+    ],
+    "analogy": "交换机里负责秒速查表的 TCAM 芯片就像书桌最顺手的小便签区，极快却又贵又小；流表优化就是把意思相近、出口相同的几十条碎纸条合并成一条通配规则，腾出空间还能保证转发绝不出错。",
+    "workflow": {
+      "input": "大规模 OpenFlow/ACL 转发规则集、优先级依赖图与实时流表命中计数统计",
+      "action": "运用前缀聚合、前缀树（Trie）压缩或基于空闲超时的冷热表项淘汰算法，验证压缩前后转发语义的严格等价性",
+      "output": "压缩率提升后的精简流表集合、TCAM 占用峰值曲线及规则更新时的查表开销评估"
+    },
+    "researchStyle": [
+      {
+        "label": "数据结构与压缩算法",
+        "percentage": 50
+      },
+      {
+        "label": "语义等价性验证",
+        "percentage": 25
+      },
+      {
+        "label": "追踪数据驱动仿真",
+        "percentage": 25
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "OpenFlow: enabling innovation in campus networks (2008)",
+        "url": "https://openalex.org/W2147118406",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：OpenFlow",
+        "url": "https://en.wikipedia.org/wiki/OpenFlow",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "OpenFlow 匹配-动作表机制",
+        "TCAM 与前缀树/BDD 数据结构",
+        "C++ 或 Python 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "借助 ClassBench 生成规则集和开源 CAIDA 流量包即可在个人电脑上测试",
+      "topVenues": [
+        "INFOCOM",
+        "ICNP",
+        "IEEE/ACM ToN",
+        "ANCS"
+      ]
+    }
+  },
+  "ne-5-2-2": {
+    "nodeId": "ne-5-2-2",
+    "title": "可编程转发",
+    "englishTitle": "Programmable Data Plane Forwarding",
+    "breadcrumb": [
+      "网络工程",
+      "软件定义网络",
+      "数据平面"
+    ],
+    "analogy": "传统交换机像出厂就焊死工序的流水线，想加个新功能得等厂家换整台机器；P4 可编程转发就像给流水线换上可写程序的机械臂，工程师自己定义包头解析和动作逻辑，在线速下实现新协议。",
+    "workflow": {
+      "input": "自定义报文格式规范、带内遥测或轻量级防御逻辑需求与硬件流水线阶段（Stage）约束",
+      "action": "用 P4 语言编写 Parser、匹配-动作表与 Deparser，在 BMv2 软件交换机中编译测试并统计 ALU/SRAM 资源占用",
+      "output": "可部署的 P4 转发程序、流水线资源映射报告及端到端转发吞吐与延迟验证结果"
+    },
+    "researchStyle": [
+      {
+        "label": "数据面编程与工程",
+        "percentage": 55
+      },
+      {
+        "label": "协议与算法硬件化",
+        "percentage": 30
+      },
+      {
+        "label": "资源约束评估",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Programmable Data Planes for AI Infrastructure Readiness: Abstractions, Accelerators, and Systems—A Survey (2026)",
+        "url": "https://openalex.org/W7202111735",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：P4 (programming language)",
+        "url": "https://en.wikipedia.org/wiki/P4_(programming_language)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络协议封装格式",
+        "P4 语言基础与匹配-动作架构",
+        "Linux、Mininet 与 Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "官方 BMv2/Mininet 虚拟机即可免费入门；若测 Tbps 线速需课题组 Tofino 交换机或智能网卡",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "SOSR"
+      ]
+    }
+  },
+  "ne-6-1-1": {
+    "nodeId": "ne-6-1-1",
+    "title": "虚拟链路映射",
+    "englishTitle": "Virtual Network Embedding",
+    "breadcrumb": [
+      "网络工程",
+      "网络虚拟化",
+      "虚拟网络"
+    ],
+    "analogy": "云平台要在一张物理铁路网上同时出租多条定制专线，每条专线既要求站点算力又要求车厢带宽；虚拟链路映射就像拼俄罗斯方块，既要塞进更多租户订单，又不能把底层的任何一段铁轨压超载。",
+    "workflow": {
+      "input": "底层物理网络（节点算力、链路带宽）与按泊松过程动态到达的虚拟网络租户请求",
+      "action": "设计节点排序与 k-最短路径协同映射算法，或引入强化学习决策，统计长期请求接纳率与收益-成本比",
+      "output": "在线虚拟网络嵌入算法实现、底层资源碎片化分析及多算法接纳率对比曲线"
+    },
+    "researchStyle": [
+      {
+        "label": "组合优化与启发式算法",
+        "percentage": 55
+      },
+      {
+        "label": "离散事件仿真",
+        "percentage": 30
+      },
+      {
+        "label": "图神经网络/强化学习",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Wireless Network Virtualization: A Survey, Some Research Issues and Challenges (2014)",
+        "url": "https://openalex.org/W2080555506",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Network virtualization",
+        "url": "https://en.wikipedia.org/wiki/Network_virtualization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与 NP-难问题基础",
+        "网络虚拟化基本概念",
+        "Python（NetworkX/PyTorch）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "启发式与整数规划在普通 CPU 上即可运行；若引入深度强化学习建议配备入门级 GPU",
+      "topVenues": [
+        "IEEE/ACM ToN",
+        "INFOCOM",
+        "IEEE TNSM",
+        "Computer Networks"
+      ]
+    }
+  },
+  "ne-6-1-2": {
+    "nodeId": "ne-6-1-2",
+    "title": "租户性能隔离",
+    "englishTitle": "Multi-Tenant Network Performance Isolation",
+    "breadcrumb": [
+      "网络工程",
+      "网络虚拟化",
+      "虚拟网络"
+    ],
+    "analogy": "合租同一栋公寓共用一根总水管，最怕隔壁租客突然打开十个水龙头洗车，导致自己这边停水；租户性能隔离就是在虚拟交换机里给每户装上智能限流阀与独立水箱，确保互不干扰还能共享闲置水压。",
+    "workflow": {
+      "input": "共享物理网卡与虚拟交换机（OVS）的多租户环境，混合良性稳态流与突发 UDP 攻击/喧闹邻居流",
+      "action": "配置 HTB、DRR 或软硬件结合的层级队列调度与速率限制器，测量受保护租户的吞吐波动与尾延迟抬升幅度",
+      "output": "不同隔离机制的抗干扰能力评分、CPU 开销对比及多租户 SLA 违约率报告"
+    },
+    "researchStyle": [
+      {
+        "label": "虚拟化系统实验",
+        "percentage": 50
+      },
+      {
+        "label": "队列调度与限速机制",
+        "percentage": 30
+      },
+      {
+        "label": "尾延迟统计分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "gPerfIsol: GNN-Based Rate-Limits Allocation for Performance Isolation in Multi-Tenant Cloud (2024)",
+        "url": "https://openalex.org/W4393329459",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multitenancy",
+        "url": "https://en.wikipedia.org/wiki/Multitenancy",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "Linux 虚拟网络（veth/OVS/tc）",
+        "队列调度算法（WFQ/DRR/令牌桶）",
+        "容器/虚拟机与 Shell 脚本"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "单台多核 Linux 服务器运行 Docker/KVM 与 OVS 即可复现喧闹邻居干扰实验",
+      "topVenues": [
+        "NSDI",
+        "SIGCOMM",
+        "USENIX ATC",
+        "EuroSys"
+      ]
+    }
+  },
+  "ne-6-2-1": {
+    "nodeId": "ne-6-2-1",
+    "title": "服务链部署",
+    "englishTitle": "Service Function Chaining Deployment",
+    "breadcrumb": [
+      "网络工程",
+      "网络虚拟化",
+      "网络功能"
+    ],
+    "analogy": "一封涉密邮件寄出前必须依次经过安检、杀毒和加密三道工序；NFV 服务链部署就是在云端服务器上合理安排这三个软件工位，让流量按严格顺序打卡且少走冤枉路，同时不挤爆任何一台主机。",
+    "workflow": {
+      "input": "物理服务器节点 CPU/内存容量、VNF 有序功能链需求及各业务端到端时延上限",
+      "action": "建立混合整数规划或启发式部署模型，联合决定 VNF 实例放置、复用共享与链间路由路径，评估部署成本与时延达标率",
+      "output": "低时延高复用率的服务链编排方案、实例弹性扩缩容阈值及仿真对比数据"
+    },
+    "researchStyle": [
+      {
+        "label": "运筹建模与算法设计",
+        "percentage": 55
+      },
+      {
+        "label": "仿真与敏感性分析",
+        "percentage": 30
+      },
+      {
+        "label": "NFV 编排系统理解",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multiple instances mapping of Service Function Chain with parallel Virtual Network Functions (2019)",
+        "url": "https://openalex.org/W2973039638",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Network function virtualization",
+        "url": "https://en.wikipedia.org/wiki/Network_function_virtualization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NFV 与 SDN 基本架构",
+        "运筹学（MILP/贪心/元启发式）",
+        "Python 与求解器基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "算法仿真可在普通 PC 完成；若搭建真实容器化服务链可用 OpenStack/Kubernetes 集群",
+      "topVenues": [
+        "INFOCOM",
+        "IEEE JSAC",
+        "IEEE/ACM ToN",
+        "IEEE TNSM"
+      ]
+    }
+  },
+  "ne-6-2-2": {
+    "nodeId": "ne-6-2-2",
+    "title": "功能迁移成本",
+    "englishTitle": "Virtual Network Function Migration Cost",
+    "breadcrumb": [
+      "网络工程",
+      "网络虚拟化",
+      "网络功能"
+    ],
+    "analogy": "把正在营业的银行柜台搬到隔壁大厅，难点不在搬空桌子，而在把记满流水账的账本（连接状态）完好无损地交接过去，还得保证搬家途中来办业务的客户不被漏掉或反复排队。",
+    "workflow": {
+      "input": "运行中的有状态 VNF（如 NAT/防火墙）、活跃会话状态大小、实时发包速率及控制面切换时延",
+      "action": "在容器/虚拟机或 OpenNF 架构下对比停机拷贝与预拷贝增量迁移，测量总迁移时间、数据包乱序与业务中断窗口",
+      "output": "状态规模与中断时长的定量关系模型及面向低丢包场景的轻量级状态迁移触发准则"
+    },
+    "researchStyle": [
+      {
+        "label": "系统原型与迁移实测",
+        "percentage": 50
+      },
+      {
+        "label": "状态同步协议设计",
+        "percentage": 30
+      },
+      {
+        "label": "成本建模与权衡分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Live Migration of Virtual Machine and Container Based Mobile Core Network Components: A Comprehensive Study (2021)",
+        "url": "https://arxiv.org/abs/2108.12509",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "维基百科：網路功能虛擬化",
+        "url": "https://zh.wikipedia.org/wiki/%E7%B6%B2%E8%B7%AF%E5%8A%9F%E8%83%BD%E8%99%9B%E6%93%AC%E5%8C%96",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "NFV 有状态/无状态功能区别",
+        "Docker CRIU 或 KVM 实时迁移基础",
+        "Linux 网络与 C/Python"
+      ],
+      "hardwareLevel": 2,
+      "hardwareNote": "双节点虚拟机或一台配置较好的 Linux 主机即可搭建 VNF 实时状态迁移环境",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "IEEE/ACM ToN",
+        "IEEE TNSM"
+      ]
+    }
+  },
+  "ne-7-1-1": {
+    "nodeId": "ne-7-1-1",
+    "title": "单向时延估计",
+    "englishTitle": "One-Way Delay Estimation",
+    "breadcrumb": [
+      "网络工程",
+      "网络测量",
+      "性能测量"
+    ],
+    "analogy": "想测快递从北京到广州单程走了多久，如果两地寄收件人的手表本身快慢不一（时钟偏移），直接相减就会算出负数或假延迟；单向时延估计就是从一堆往返记录里把表差干净地剥离出来。",
+    "workflow": {
+      "input": "未严格同步的收发端主动探测包（OWAMP/ICMP）或 TCP 时间戳原始采样序列",
+      "action": "利用线性规划（凸包法）、Paxson 分段斜率或最小包滤波剥离时钟偏斜与漂移，对比 NTP/GPS 同步下的真实单向时延",
+      "output": "去除时钟误差后的单向时延演化曲线、路径非对称性诊断及估计误差边界报告"
+    },
+    "researchStyle": [
+      {
+        "label": "信号处理与统计估计",
+        "percentage": 45
+      },
+      {
+        "label": "主动/被动探测实验",
+        "percentage": 35
+      },
+      {
+        "label": "数据清洗与可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 7679 - A One-Way Delay Metric for IP Performance Metrics (IPPM)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7679",
+        "tag": "官方标准"
+      },
+      {
+        "type": "paper",
+        "title": "RFC 4656 - A One-way Active Measurement Protocol (OWAMP)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4656",
+        "tag": "官方标准"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TCP/IP 报文与时间戳选项",
+        "概率统计与线性回归基础",
+        "Python 科学计算（NumPy/SciPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 RIPE Atlas 公开数据或两台租用云服务器即可采集真实跨地域时间戳",
+      "topVenues": [
+        "IMC",
+        "PAM",
+        "IEEE/ACM ToN",
+        "SIGMETRICS"
+      ]
+    }
+  },
+  "ne-7-1-2": {
+    "nodeId": "ne-7-1-2",
+    "title": "可用带宽推断",
+    "englishTitle": "Available Bandwidth Inference",
+    "breadcrumb": [
+      "网络工程",
+      "网络测量",
+      "性能测量"
+    ],
+    "analogy": "想知道前方高速还剩多少空余通行能力，又不能自己开一百辆车去把路堵死测试；可用带宽推断就像紧挨着放出几辆探测小车，通过观察它们到达终点时车距是否被拉大，悄悄推算出路上的剩余容量。",
+    "workflow": {
+      "input": "不同交叉流量负载下的被动流量快照或包对/包列（Packet Train）到达时间间隔序列",
+      "action": "实现基于间隙模型（IGI/Spruce）或被动 TCP 到达特征的推断算法，计算不同探测窗口下的估计偏差与置信区间",
+      "output": "低侵入式可用带宽实时估计器、突发背景流量下的鲁棒性评估及探针开销对比"
+    },
+    "researchStyle": [
+      {
+        "label": "统计推断与排队建模",
+        "percentage": 45
+      },
+      {
+        "label": "受控链路探测实验",
+        "percentage": 35
+      },
+      {
+        "label": "误差与置信区间分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Passive Available Bandwidth Estimation Based on Collision Probability and Node State Synchronization in Wireless Networks (2017)",
+        "url": "https://openalex.org/W2753031385",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Measuring network throughput",
+        "url": "https://en.wikipedia.org/wiki/Measuring_network_throughput",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络排队与转发延迟",
+        "概率论与置信区间估计",
+        "Python/C 与 Linux tc 工具"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "单机 Mininet/netem 即可构造已知交叉流量的基准链路用于精确校验误差",
+      "topVenues": [
+        "IMC",
+        "PAM",
+        "INFOCOM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-7-2-1": {
+    "nodeId": "ne-7-2-1",
+    "title": "大流统计误差",
+    "englishTitle": "Heavy-Hitter Sketch Estimation Error",
+    "breadcrumb": [
+      "网络工程",
+      "网络测量",
+      "流量分析"
+    ],
+    "analogy": "骨干网每秒涌过数千万个数据包，根本没内存给每条流单独建账本；Sketch 就像用几张共享计数网格（Count-Min Sketch），多条流哈希到同一格时取最小值估算，重点研究如何用极小内存精准揪出流量巨兽。",
+    "workflow": {
+      "input": "真实骨干网匿名化流迹（如 CAIDA）与极受限的高速片上内存预算（几十 KB 至数 MB）",
+      "action": "实现 Count-Min、Elastic Sketch 与传统随机采样（sFlow），量化不同内存/哈希行数下的相对误差、假阳性率与吞吐",
+      "output": "大流识别（Heavy Hitter）精度-内存权衡曲线及降低哈希碰撞高估误差的改进数据结构"
+    },
+    "researchStyle": [
+      {
+        "label": "概率数据结构与算法",
+        "percentage": 50
+      },
+      {
+        "label": "大规模流迹实验评测",
+        "percentage": 30
+      },
+      {
+        "label": "理论误差界证明",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "An improved data stream summary: the count-min sketch and its applications (2004)",
+        "url": "https://openalex.org/W2080234606",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Count–min sketch",
+        "url": "https://en.wikipedia.org/wiki/Count%E2%80%93min_sketch",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "数据结构（哈希函数与布隆过滤器）",
+        "概率论与马尔可夫/切尔诺夫不等式",
+        "C/C++ 高性能编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "用公开或合成流迹在普通 PC 上即可跑完数千万包级的 Sketch 精度基准测试",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "INFOCOM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-7-2-2": {
+    "nodeId": "ne-7-2-2",
+    "title": "周期负载分解",
+    "englishTitle": "Periodic Traffic Load Decomposition",
+    "breadcrumb": [
+      "网络工程",
+      "网络测量",
+      "流量分析"
+    ],
+    "analogy": "运营商全天的网速曲线像一首混合交响乐：白天办公晚间追剧是平稳的昼夜主旋律，周末变化是慢节奏，抢票直播则是突然炸响的鼓点；周期分解把这些成分剥离开，方便精准运维与异常检测。",
+    "workflow": {
+      "input": "连续数周至数月的校园网或骨干网接口字节速率/包速率多粒度时间序列",
+      "action": "应用小波变换、STL 季节趋势分解或经验模态分解（EMD），分离长期趋势、周期分量与突发残差并度量 Hurst 自相似参数",
+      "output": "多尺度流量成分频谱图、突发性特征指标及基于残差波动的异常流量预警基线"
+    },
+    "researchStyle": [
+      {
+        "label": "时间序列与信号处理",
+        "percentage": 55
+      },
+      {
+        "label": "真实流量数据挖掘",
+        "percentage": 30
+      },
+      {
+        "label": "异常识别与可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Network traffic measurement",
+        "url": "https://en.wikipedia.org/wiki/Network_traffic_measurement",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Wavelet transform",
+        "url": "https://en.wikipedia.org/wiki/Wavelet_transform",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "信号与系统（傅里叶/小波变换）",
+        "时间序列分析与统计学",
+        "Python（PyWavelets/statsmodels）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "公开网络流量数据集（如 Abilene/MAWI）体积适中，普通电脑即可流畅分析",
+      "topVenues": [
+        "IMC",
+        "PAM",
+        "IEEE/ACM ToN",
+        "Computer Networks"
+      ]
+    }
+  },
+  "ne-8-1-1": {
+    "nodeId": "ne-8-1-1",
+    "title": "峰值负载均衡",
+    "englishTitle": "Peak-Load Traffic Engineering",
+    "breadcrumb": [
+      "网络工程",
+      "流量工程",
+      "路径优化"
+    ],
+    "analogy": "晚高峰时全城车流如果只走导航默认的最短路线，主干道早就堵成停车场；峰值负载均衡把车流按比例分摊到几条备选干道上，核心目标是尽量压低全城最拥堵那一条路的饱和度（MLU）。",
+    "workflow": {
+      "input": "骨干网拓扑、各链路容量上限与时变源-目的流量矩阵（及单链路故障场景集合）",
+      "action": "建立多商品流（MCF）线性规划模型并对比 ECMP 与 Oblivious 路由，求解各隧道分流权重并检验矩阵预测误差下的鲁棒性",
+      "output": "最大链路利用率（MLU）最优分流方案、求解耗时扩展曲线及抗单链路故障韧性报告"
+    },
+    "researchStyle": [
+      {
+        "label": "线性规划与运筹优化",
+        "percentage": 55
+      },
+      {
+        "label": "鲁棒性与仿真验证",
+        "percentage": 30
+      },
+      {
+        "label": "骨干网流量分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 3272 - Overview and Principles of Internet Traffic Engineering",
+        "url": "https://datatracker.ietf.org/doc/html/rfc3272",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-commodity flow problem",
+        "url": "https://en.wikipedia.org/wiki/Multi-commodity_flow_problem",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "运筹学（线性规划与多商品流）",
+        "MPLS/SR-TE 隧道分流概念",
+        "Python 与优化器（Gurobi/HiGHS）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "学术版求解器在普通多核 CPU 上可快速求解百节点级骨干网流量工程问题",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-8-1-2": {
+    "nodeId": "ne-8-1-2",
+    "title": "跨域传输调度",
+    "englishTitle": "Inter-Datacenter Bulk Transfer Scheduling",
+    "breadcrumb": [
+      "网络工程",
+      "流量工程",
+      "路径优化"
+    ],
+    "analogy": "跨国云厂商每晚要把 PB 级备份数据传到海外灾备中心，有些必须在天亮前到货，有些可错峰慢行；跨域调度像货运统筹系统，趁半夜便宜的闲置链路把急件和缓件拼车发完，既不逾期又省路费。",
+    "workflow": {
+      "input": "跨数据中心多时间片链路剩余带宽、分时电价/带宽费率及带截止时间的大流量传输任务集",
+      "action": "构建存储-转发（Store-and-Forward）与截止期感知调度模型，仿真对比 EDF、SRPT 与全局时间扩展图优化的错峰收益",
+      "output": "按时完成率（DDR）提升方案、广域网带宽账单削减比例及中转缓存占用评估"
+    },
+    "researchStyle": [
+      {
+        "label": "调度算法与时间扩展图",
+        "percentage": 55
+      },
+      {
+        "label": "离散事件仿真实验",
+        "percentage": 30
+      },
+      {
+        "label": "经济成本建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Online Deadline-Aware Bulk Transfer Over Inter-Datacenter WANs (2018)",
+        "url": "https://openalex.org/W2792267725",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Teletraffic engineering",
+        "url": "https://en.wikipedia.org/wiki/Teletraffic_engineering",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与网络流基础",
+        "广域网流量工程与计费模型",
+        "Python 编程与优化求解器"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "纯算法与流级仿真任务，个人笔记本即可完成大规模合成任务集评测",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "INFOCOM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-8-2-1": {
+    "nodeId": "ne-8-2-1",
+    "title": "排队延迟控制",
+    "englishTitle": "Active Queue Management and Delay Control",
+    "breadcrumb": [
+      "网络工程",
+      "流量工程",
+      "队列管理"
+    ],
+    "analogy": "路由器为了不丢包把缓存做得极大，结果像饭店门口排了三小时长队却不劝退新人，这就是缓冲膨胀；CoDel 等主动队列管理会盯紧每道菜在队列里呆的时间，一旦持续积压就果断丢弃或标记少数包提醒源端减速。",
+    "workflow": {
+      "input": "混合大文件下载长流与交互式游戏/RPC 短流的瓶颈链路及多组缓冲区容量设定",
+      "action": "在 Linux tc 或 ns-3 中部署 DropTail、RED、CoDel 与 PIE，测量稳态排队时延、短流完成时间与长流吞吐量损失",
+      "output": "不同负载强度下的时延-吞吐折中曲线及参数自适应主动队列管理评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "协议栈/仿真实验",
+        "percentage": 50
+      },
+      {
+        "label": "控制论与排队分析",
+        "percentage": 30
+      },
+      {
+        "label": "指标对比与可视化",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 8289 - Controlled Delay Active Queue Management",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8289",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Bufferbloat",
+        "url": "https://en.wikipedia.org/wiki/Bufferbloat",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TCP 拥塞反馈与 ECN 标记",
+        "Linux tc 队列规则（qdisc）基础",
+        "ns-3 或 Mininet 使用"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用 Linux 开源工具 Flent 与 tc-netem 在单机或两台虚拟机即可复现经典缓冲膨胀实验",
+      "topVenues": [
+        "SIGCOMM",
+        "CoNEXT",
+        "INFOCOM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-8-2-2": {
+    "nodeId": "ne-8-2-2",
+    "title": "业务优先级保障",
+    "englishTitle": "Traffic Priority and QoS Scheduling",
+    "breadcrumb": [
+      "网络工程",
+      "流量工程",
+      "队列管理"
+    ],
+    "analogy": "机场安检口把急着登机的 VIP、普通旅客和托运大件分开排队：如果永远只放 VIP，普通人会彻底饿死；加权公平队列（WFQ）与时间敏感调度则在保障急救语音低抖动的同时，给普通下载留出保底通道。",
+    "workflow": {
+      "input": "带 DSCP 标记的多等级业务流（工业控制、VoIP、视频、后台同步）与共享拥塞出口链路",
+      "action": "对比严格优先级（SP）、加权公平队列（WFQ/DRR）与 PIFO/CBS 调度器，采集高优业务抖动与低优业务饥饿程度",
+      "output": "端到端时延抖动分布直方图、队列权重配置公式及混合负载下的 QoS 保障边界分析"
+    },
+    "researchStyle": [
+      {
+        "label": "排队论与调度算法",
+        "percentage": 45
+      },
+      {
+        "label": "仿真与实验测试",
+        "percentage": 40
+      },
+      {
+        "label": "QoS 指标统计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 8290 - The Flow Queue CoDel Packet Scheduler and Active Queue Management Algorithm",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8290",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Weighted fair queueing",
+        "url": "https://en.wikipedia.org/wiki/Weighted_fair_queueing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "QoS 分类与队列调度基础",
+        "概率论与排队论入门",
+        "ns-3/OMNeT++ 或 Linux tc"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源仿真器或 Linux 内核 qdisc 即可完成多优先级流调度实验",
+      "topVenues": [
+        "SIGCOMM",
+        "INFOCOM",
+        "RTSS",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-9-1-1": {
+    "nodeId": "ne-9-1-1",
+    "title": "热点内容放置",
+    "englishTitle": "Edge CDN Content Placement",
+    "breadcrumb": [
+      "网络工程",
+      "云边网络",
+      "内容分发"
+    ],
+    "analogy": "全国连锁便利店货架空间有限，不可能把仓库里所有商品都摆上去；热点内容放置就像根据各社区最近的消费习惯，把最火的短视频和安装包提前放到离用户最近的 CDN 边缘节点，大幅减少回源拉货。",
+    "workflow": {
+      "input": "真实 CDN 访问日志（含请求局部性与流行度漂移）、边缘节点存储容量与回源链路带宽成本",
+      "action": "在缓存仿真器中对比 LRU、LFU、TinyLFU 与基于流行度预测的协同放置策略，统计字节命中率与回源流量削减量",
+      "output": "面向动态热点的边缘缓存准入与替换算法、多节点协作收益曲线及写放大开销评估"
+    },
+    "researchStyle": [
+      {
+        "label": "缓存算法与系统建模",
+        "percentage": 45
+      },
+      {
+        "label": "大规模日志回放仿真",
+        "percentage": 40
+      },
+      {
+        "label": "流行度预测分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Akamai network: a platform for high-performance internet applications (2010)",
+        "url": "https://openalex.org/W1976986662",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Content delivery network",
+        "url": "https://en.wikipedia.org/wiki/Content_delivery_network",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "CDN 架构与 HTTP 缓存机制",
+        "数据结构（链表/哈希/堆）",
+        "Python 或 C++（libCacheSim）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用开源 CDN 公开日志与 libCacheSim 在普通电脑上即可快速评估百万级请求",
+      "topVenues": [
+        "NSDI",
+        "SIGCOMM",
+        "INFOCOM",
+        "IMC"
+      ]
+    }
+  },
+  "ne-9-1-2": {
+    "nodeId": "ne-9-1-2",
+    "title": "视频码率适配",
+    "englishTitle": "Adaptive Bitrate Video Streaming",
+    "breadcrumb": [
+      "网络工程",
+      "云边网络",
+      "内容分发"
+    ],
+    "analogy": "坐高铁刷高清视频，进隧道网速骤降如果还死磕 4K 就会疯狂转圈卡顿；码率适配（ABR）像机灵的放映员，盯着手机里还剩几秒缓冲和实时网速，趁没播完前悄无声息地在高清与标清之间平滑切换。",
+    "workflow": {
+      "input": "真实 4G/5G 移动带宽波动轨迹（FCC/Norway）、视频分段码率清单与用户主观体验（QoE）权重函数",
+      "action": "对比基于吞吐量、基于缓冲区（BOLA/BBA）、MPC 及强化学习（Pensieve）算法，评测平均画质、卡顿率与切换频繁度",
+      "output": "高 QoE 得分的自适应码率控制器代码、极端弱网下的卡顿对比图及泛化性评估报告"
+    },
+    "researchStyle": [
+      {
+        "label": "控制算法与强化学习",
+        "percentage": 45
+      },
+      {
+        "label": "带宽轨迹回放实验",
+        "percentage": 40
+      },
+      {
+        "label": "QoE 建模与统计",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multiple description-DASH: Pragmatic video streaming maximizing end-users' quality of experience (2016)",
+        "url": "https://openalex.org/W2480003162",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Adaptive bitrate streaming",
+        "url": "https://en.wikipedia.org/wiki/Adaptive_bitrate_streaming",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "DASH/HLS 流媒体分片原理",
+        "控制理论或强化学习基础",
+        "Python 与开源仿真器（Sabre/Pensieve）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "经典轨迹回放在 CPU 上几秒完成；训练深度强化学习 ABR 模型使用单张入门 GPU 即可",
+      "topVenues": [
+        "SIGCOMM",
+        "MMSys",
+        "MobiCom",
+        "INFOCOM"
+      ]
+    }
+  },
+  "ne-9-2-1": {
+    "nodeId": "ne-9-2-1",
+    "title": "边缘节点选择",
+    "englishTitle": "Edge Server Selection and Offloading",
+    "breadcrumb": [
+      "网络工程",
+      "云边网络",
+      "边缘互联"
+    ],
+    "analogy": "中午点外卖或去医院挂号，不能只挑地图上直线距离最近的那家，万一那家排了长队反而不如稍微远一点的空店快；边缘节点选择把网络往返时延和服务器排队算力余量合并计算，挑出真正最快的落脚点。",
+    "workflow": {
+      "input": "地理分布的边缘微数据中心拓扑、实时往返时延（RTT）、各节点 GPU/CPU 队列负载及用户卸载任务",
+      "action": "设计分布式负载均衡与双因素选路策略（如 Power-of-Two-Choices 改进或在线优化），仿真突发请求下的任务总响应时间",
+      "output": "兼顾通信时延与计算排队的节点调度算法、超时任务比例下降曲线及信令探测开销分析"
+    },
+    "researchStyle": [
+      {
+        "label": "优化与博弈/调度算法",
+        "percentage": 50
+      },
+      {
+        "label": "边缘计算仿真实验",
+        "percentage": 35
+      },
+      {
+        "label": "排队论性能建模",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Joint Server Selection, Cooperative Offloading and Handover in Multi-access Edge Computing Wireless Network: A Deep Reinforcement Learning Approach (2020)",
+        "url": "https://openalex.org/W3112548650",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Multi-access edge computing",
+        "url": "https://en.wikipedia.org/wiki/Multi-access_edge_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "边缘计算与排队论基础",
+        "网络时延与负载均衡概念",
+        "Python 或 Java（EdgeCloudSim）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于开源上海电信基站数据集与 Python 仿真即可完成真实地理分布的节点选择评测",
+      "topVenues": [
+        "INFOCOM",
+        "IEEE TMC",
+        "SEC",
+        "MobiSys"
+      ]
+    }
+  },
+  "ne-9-2-2": {
+    "nodeId": "ne-9-2-2",
+    "title": "移动会话迁移",
+    "englishTitle": "Mobile Edge Session Migration",
+    "breadcrumb": [
+      "网络工程",
+      "云边网络",
+      "边缘互联"
+    ],
+    "analogy": "开着联网自动驾驶车穿越城区，如果一直连着十公里外出发点的边缘服务器，延迟会越来越高；移动会话迁移就像边开车边把云端副驾驶的实时记忆搬到前方基站旁的机房，无缝衔接且尽量少传脏数据。",
+    "workflow": {
+      "input": "车辆/行人真实移动轨迹、边缘容器内存镜像与脏页生成速率、基站间回传带宽",
+      "action": "利用马尔可夫决策过程（MDP）结合轨迹预测权衡迁移收益与传输代价，对比不同触发阈值下的累计服务延迟与迁移次数",
+      "output": "轨迹预测驱动的会话迁移决策模型、容器增量拷贝中断时长及跨节点传输带宽开销报告"
+    },
+    "researchStyle": [
+      {
+        "label": "决策优化与轨迹预测",
+        "percentage": 50
+      },
+      {
+        "label": "系统迁移仿真/实测",
+        "percentage": 35
+      },
+      {
+        "label": "通信与成本权衡分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Multitier Service Migration Framework Based on Mobility Prediction in Mobile Edge Computing (2021)",
+        "url": "https://arxiv.org/abs/2402.13529",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Edge computing",
+        "url": "https://en.wikipedia.org/wiki/Edge_computing",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "边缘计算与容器迁移概念",
+        "概率论与马尔可夫决策过程",
+        "Python 编程与数据处理"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "决策建模可在普通电脑完成；若结合 CRIU 测真实容器迁移中断需两台 Linux 节点",
+      "topVenues": [
+        "INFOCOM",
+        "MobiCom",
+        "IEEE TMC",
+        "IEEE JSAC"
+      ]
+    }
+  },
+  "ne-10-1-1": {
+    "nodeId": "ne-10-1-1",
+    "title": "冗余链路规划",
+    "englishTitle": "Redundant Link Topology Planning",
+    "breadcrumb": [
+      "网络工程",
+      "网络可靠性",
+      "拓扑韧性"
+    ],
+    "analogy": "山区只有一条盘山公路进城，一旦塌方全镇断联；但如果每两个村子之间都修双车道高速又根本掏不起钱。冗余链路规划就是算出在有限预算内，补修哪几条关键备选光缆能让整张网最抗挖断。",
+    "workflow": {
+      "input": "现有骨干网拓扑、候选新增光缆地理距离与铺设报价、共享风险链路组（SRLG）约束",
+      "action": "以提升边连通度、代数连通度或抗多点故障能力为目标，求解带预算上限的增边整数规划或贪心启发式算法",
+      "output": "最优冗余链路增补清单、建设成本-连通度提升帕累托曲线及抗毁性压力测试对比"
+    },
+    "researchStyle": [
+      {
+        "label": "图论与组合优化",
+        "percentage": 55
+      },
+      {
+        "label": "拓扑鲁棒性仿真",
+        "percentage": 30
+      },
+      {
+        "label": "谱图理论分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "The Two-Edge Connectivity Survivable-Network Design Problem in Planar Graphs (2016)",
+        "url": "https://arxiv.org/abs/1302.2184",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Survivability",
+        "url": "https://en.wikipedia.org/wiki/Survivability",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论（连通度、最小割与矩阵特征值）",
+        "整数规划与贪心算法",
+        "Python（NetworkX/SciPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "利用真实骨干网拓扑库在普通 PC 上即可运行连通度计算与增边优化",
+      "topVenues": [
+        "INFOCOM",
+        "DRCN",
+        "IEEE/ACM ToN",
+        "IEEE TR"
+      ]
+    }
+  },
+  "ne-10-1-2": {
+    "nodeId": "ne-10-1-2",
+    "title": "故障影响评估",
+    "englishTitle": "Network Failure Impact Assessment",
+    "breadcrumb": [
+      "网络工程",
+      "网络可靠性",
+      "拓扑韧性"
+    ],
+    "analogy": "如果某条跨海光缆或核心机房突然断电，不仅直接断线的网页打不开，涌向邻近线路的绕行车流还可能引发连环大堵车；故障影响评估就像在数字孪生网络里提前演练各种灾难剧本，找出最致命的脆弱点。",
+    "workflow": {
+      "input": "仿真骨干网拓扑、基线流量矩阵、链路故障概率模型及区域性灾害（如地震/台风）波及范围",
+      "action": "执行蒙特卡洛随机故障与级联过载仿真，统计各节点对可达比例、丢包流量占比及关键瓶颈链路介数中心性",
+      "output": "全网脆弱性热力图、高风险单/双点故障排名清单及级联失效风险缓解建议"
+    },
+    "researchStyle": [
+      {
+        "label": "蒙特卡洛与级联仿真",
+        "percentage": 50
+      },
+      {
+        "label": "复杂网络与统计分析",
+        "percentage": 35
+      },
+      {
+        "label": "风险量化与可视化",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fault tolerance",
+        "url": "https://en.wikipedia.org/wiki/Fault_tolerance",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Cascading failure",
+        "url": "https://en.wikipedia.org/wiki/Cascading_failure",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "计算机网络路由重收敛基础",
+        "复杂网络指标与蒙特卡洛模拟",
+        "Python（NetworkX/NumPy）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通多核电脑即可并行跑数千次随机故障抽样仿真",
+      "topVenues": [
+        "SIGCOMM",
+        "IMC",
+        "INFOCOM",
+        "IEEE/ACM ToN"
+      ]
+    }
+  },
+  "ne-10-2-1": {
+    "nodeId": "ne-10-2-1",
+    "title": "备份路径选择",
+    "englishTitle": "Disjoint Backup Path Selection",
+    "breadcrumb": [
+      "网络工程",
+      "网络可靠性",
+      "恢复机制"
+    ],
+    "analogy": "给应急救护车准备主备两条路线，如果两条路都必须经过同一座老桥，那备选方案就形同虚设；备份路径选择专门寻找不共用同一段光缆或管道的不相交路径，同时尽量别绕得太远。",
+    "workflow": {
+      "input": "带链路时延与共享风险链路组（SRLG）标签的网络图，以及需高可用保护的源-宿业务对",
+      "action": "实现 Suurballe 边/点不相交最短路径对算法与 SRLG 规避启发式算法，统计绕行率、保护覆盖率与备份容量共享度",
+      "output": "兼顾独立性与低绕行延迟的主备隧道方案、快速重路由（FRR）切换开销评估"
+    },
+    "researchStyle": [
+      {
+        "label": "图算法设计与证明",
+        "percentage": 55
+      },
+      {
+        "label": "大规模拓扑仿真",
+        "percentage": 30
+      },
+      {
+        "label": "容量共享效率分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Fast ReRoute Model with Realization of Path and Bandwidth Protection Scheme in SDN (2020)",
+        "url": "https://openalex.org/W3014102661",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Fast Reroute",
+        "url": "https://en.wikipedia.org/wiki/Fast_Reroute",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "最短路径与最小费用流算法",
+        "MPLS-FRR/TI-LFA 保护概念",
+        "Python 或 C++ 编程"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "算法实现与数百节点拓扑的回放测试均可在个人电脑轻松完成",
+      "topVenues": [
+        "INFOCOM",
+        "ICNP",
+        "IEEE/ACM ToN",
+        "DRCN"
+      ]
+    }
+  },
+  "ne-10-2-2": {
+    "nodeId": "ne-10-2-2",
+    "title": "业务恢复排序",
+    "englishTitle": "Progressive Network Recovery Scheduling",
+    "breadcrumb": [
+      "网络工程",
+      "网络可靠性",
+      "恢复机制"
+    ],
+    "analogy": "强台风刮断了城市几十条通信光缆，抢修队人手有限不可能同时修好；业务恢复排序就像灾后总调度，优先打通能最快连通医院、指挥中心和最多受灾居民的那几条主干线，最大化每小时的抢修价值。",
+    "workflow": {
+      "input": "受损节点/链路清单、各构件预计修复耗时、抢修小队数量及受影响业务的优先级权重",
+      "action": "将灾后逐步修复建模为带资源约束的调度优化问题，对比按度数贪心、按流量加权与整数规划求解的累计恢复曲线",
+      "output": "分阶段抢修顺序表、累计恢复业务量（韧性三角面积）对比及关键优先节点识别"
+    },
+    "researchStyle": [
+      {
+        "label": "调度优化与运筹建模",
+        "percentage": 55
+      },
+      {
+        "label": "韧性仿真与场景评估",
+        "percentage": 30
+      },
+      {
+        "label": "图连通性与优先级分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：IT disaster recovery",
+        "url": "https://en.wikipedia.org/wiki/IT_disaster_recovery",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：High availability",
+        "url": "https://en.wikipedia.org/wiki/High_availability",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "图论与网络流基础",
+        "组合优化与启发式调度",
+        "Python（NetworkX/OR-Tools）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "无需特殊硬件，普通笔记本使用开源 OR-Tools 即可求解中小型灾后恢复调度",
+      "topVenues": [
+        "INFOCOM",
+        "IEEE/ACM ToN",
+        "IEEE TNSM",
+        "DRCN"
+      ]
+    }
+  },
+  "ne-11-1-1": {
+    "nodeId": "ne-11-1-1",
+    "title": "权限配置审计",
+    "englishTitle": "Network Access Policy Auditing",
+    "breadcrumb": [
+      "网络工程",
+      "网络防护",
+      "访问治理"
+    ],
+    "analogy": "大型企业防火墙里积累了上万条访问规则，有的早就过期，有的互相打架甚至暗藏“全放行”后门；权限配置审计像自动化的合规体检仪，用数学逻辑扫一遍规则集，揪出冗余、冲突和越权放行。",
+    "workflow": {
+      "input": "多台防火墙/路由器导出的 ACL、安全组规则与企业预设的最小权限意图矩阵",
+      "action": "将规则编码为等价类或 SMT 逻辑约束（如 Z3/Batfish），自动检测规则遮蔽、策略冲突、影子规则与过度宽松的通配授权",
+      "output": "策略异常诊断报告、最小权限收紧改写建议及跨设备策略一致性验证结果"
+    },
+    "researchStyle": [
+      {
+        "label": "形式化验证与逻辑推理",
+        "percentage": 45
+      },
+      {
+        "label": "策略解析工具开发",
+        "percentage": 35
+      },
+      {
+        "label": "规则集安全评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Principle of least privilege",
+        "url": "https://en.wikipedia.org/wiki/Principle_of_least_privilege",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Access-control list",
+        "url": "https://en.wikipedia.org/wiki/Access-control_list",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "防火墙 ACL 与子网掩码基础",
+        "离散数学与布尔逻辑入门",
+        "Python 与 Batfish/Z3 求解器"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 Batfish 容器或 Python-Z3 在个人电脑即可审计数千条合成/真实网络策略",
+      "topVenues": [
+        "IEEE S&P",
+        "CCS",
+        "SIGCOMM",
+        "NDSS"
+      ]
+    }
+  },
+  "ne-11-1-2": {
+    "nodeId": "ne-11-1-2",
+    "title": "设备身份管理",
+    "englishTitle": "Network Device Identity and Certificate Lifecycle",
+    "breadcrumb": [
+      "网络工程",
+      "网络防护",
+      "访问治理"
+    ],
+    "analogy": "公司几千台服务器和路由器靠数字证书当工牌互认，一旦忘记续期导致工牌过期，全网业务瞬间瘫痪；设备身份管理研究如何实现全自动的短周期签发、轮换与吊销，既防盗用又不怕漏换。",
+    "workflow": {
+      "input": "大规模网络设备清单、PKI 证书有效期策略及公开/企业内部证书透明度（CT）日志",
+      "action": "分析短周期自动化签发（如 ACME/SPIFFE）与吊销检查（OCSP/CRL）的握手开销，模拟网络分区下的轮换更新覆盖率",
+      "output": "自动化证书生命周期管理架构、过期故障风险预警模型及吊销状态同步时延评估"
+    },
+    "researchStyle": [
+      {
+        "label": "安全协议与系统工程",
+        "percentage": 45
+      },
+      {
+        "label": "实证日志测量分析",
+        "percentage": 35
+      },
+      {
+        "label": "密码学应用基础",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 5280 - Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+        "url": "https://datatracker.ietf.org/doc/html/rfc5280",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Public key infrastructure",
+        "url": "https://en.wikipedia.org/wiki/Public_key_infrastructure",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "非对称加密、PKI 与 X.509 证书",
+        "TLS/HTTPS 握手基础",
+        "Linux、OpenSSL 与 Python"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用开源 Step-CA/SPIRE 与 Docker 在单机即可模拟大规模设备证书自动轮换",
+      "topVenues": [
+        "USENIX Security",
+        "IMC",
+        "CCS",
+        "IEEE S&P"
+      ]
+    }
+  },
+  "ne-11-2-1": {
+    "nodeId": "ne-11-2-1",
+    "title": "日志脱敏评估",
+    "englishTitle": "Network Trace Anonymization Evaluation",
+    "breadcrumb": [
+      "网络工程",
+      "网络防护",
+      "隐私保护"
+    ],
+    "analogy": "想把校园网流量日志公开给科研人员分析，但直接发会暴露谁看了什么网页；如果全打厚马赛克，数据又没法研究拓扑结构。日志脱敏评估就是在隐私保护和统计可用性之间找到最稳妥的平衡点。",
+    "workflow": {
+      "input": "原始/合成 NetFlow 或 PCAP 流量日志与下游分析任务（如大流检测、子网聚合、异常识别）",
+      "action": "施加前缀保留匿名化（Crypto-PAn）、哈希截断或差分隐私噪声，一方面测试重识别攻击成功率，另一方面量化统计保真度损失",
+      "output": "隐私-效用权衡曲线、不同脱敏算法的抗指纹注入能力评测及合规发布参数指南"
+    },
+    "researchStyle": [
+      {
+        "label": "隐私算法与攻防评测",
+        "percentage": 45
+      },
+      {
+        "label": "流量数据分析与统计",
+        "percentage": 35
+      },
+      {
+        "label": "差分隐私理论建模",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A brief survey on anonymization techniques for privacy preserving publishing of social network data (2008)",
+        "url": "https://openalex.org/W1977843657",
+        "tag": "综述论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Data anonymization",
+        "url": "https://en.wikipedia.org/wiki/Data_anonymization",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "IP 地址结构与网络日志格式",
+        "信息安全与差分隐私基础",
+        "Python 编程与统计学"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "在公开已脱敏或本地合成流量集上即可安全开展二次脱敏与保真度对比实验",
+      "topVenues": [
+        "PETS",
+        "IMC",
+        "CCS",
+        "USENIX Security"
+      ]
+    }
+  },
+  "ne-11-2-2": {
+    "nodeId": "ne-11-2-2",
+    "title": "加密传输开销",
+    "englishTitle": "Encrypted Transport Protocol Overhead",
+    "breadcrumb": [
+      "网络工程",
+      "网络防护",
+      "隐私保护"
+    ],
+    "analogy": "给明信片套上带密码锁的铁盒再寄出，安全性拉满了，但每次寄信前对暗号（握手）耗时、加解锁消耗 CPU 且盒子变重；该方向精确测量 TLS 1.3 与后量子加密在真实网络里究竟多花了多少时间和算力。",
+    "workflow": {
+      "input": "不同密钥交换算法（ECDHE、后量子 ML-KEM）、对称加密套件及多档 RTT/丢包率测试链路",
+      "action": "使用 OpenSSL/oqs-provider 与受控网络抓包，测量 TLS 1.3 全握手、0-RTT 与 QUIC 集成的建连时延、证书分片及 CPU 周期",
+      "output": "各类加密套件的握手延迟与吞吐开销对比表、后量子迁移带来的 MTU 分片风险报告"
+    },
+    "researchStyle": [
+      {
+        "label": "协议基准实测与抓包",
+        "percentage": 55
+      },
+      {
+        "label": "系统性能剖析（Profiling）",
+        "percentage": 25
+      },
+      {
+        "label": "应用密码学分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "RFC 8446 - The Transport Layer Security (TLS) Protocol Version 1.3",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8446",
+        "tag": "官方标准"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Transport Layer Security",
+        "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "TLS 1.3 握手与密码学基础",
+        "Wireshark 与 Linux perf/tc 工具",
+        "C/Python 脚本基础"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "普通电脑编译运行 OpenSSL 与 liboqs 即可测试传统与后量子 TLS 握手开销",
+      "topVenues": [
+        "IMC",
+        "CCS",
+        "USENIX Security",
+        "PAM"
+      ]
+    }
+  },
+  "ne-12-1-1": {
+    "nodeId": "ne-12-1-1",
+    "title": "多设备配置核对",
+    "englishTitle": "Multi-Device Network Configuration Verification",
+    "breadcrumb": [
+      "网络工程",
+      "智能运维",
+      "配置管理"
+    ],
+    "analogy": "机房里几十台不同品牌的路由器各自写着上千行命令行配置，像不同语种的剧本；多设备配置核对把它们翻译成统一的声明式模型，自动比对哪台机器的接口、路由或策略悄悄漂移出了设计蓝图。",
+    "workflow": {
+      "input": "多厂商路由器/交换机原始文本配置快照与预期网络意图（可达性、隔离性、对称路由）",
+      "action": "借助 Batfish 或 YANG 统一数据模型解析配置，生成控制面与数据面图谱，执行跨设备差异分析与黑洞/环路静态检查",
+      "output": "配置漂移与不一致缺陷清单、跨设备可达性断言验证报告及自动化修复补丁草案"
+    },
+    "researchStyle": [
+      {
+        "label": "形式化/静态验证",
+        "percentage": 45
+      },
+      {
+        "label": "配置解析与工具工程",
+        "percentage": 40
+      },
+      {
+        "label": "网络运维案例分析",
+        "percentage": 15
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Declarative Network Verification (2008)",
+        "url": "https://openalex.org/W1749713674",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Network management",
+        "url": "https://en.wikipedia.org/wiki/Network_management",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "路由器基本配置与 BGP/OSPF",
+        "图论与基础逻辑验证",
+        "Python 与 Batfish/Docker"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "开源 Batfish 支持离线解析多厂商配置文件，在普通笔记本即可完整运行",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "CoNEXT",
+        "ICNP"
+      ]
+    }
+  },
+  "ne-12-1-2": {
+    "nodeId": "ne-12-1-2",
+    "title": "变更影响预测",
+    "englishTitle": "Network Change Impact Prediction",
+    "breadcrumb": [
+      "网络工程",
+      "智能运维",
+      "配置管理"
+    ],
+    "analogy": "运维工程师最怕“改完一行路由配置，全公司断网两小时”；变更影响预测像手术前的全息沙盘推演，结合设备依赖图和历史工单记录，在敲下回车键前算出这次改动会波及哪些业务和路径。",
+    "workflow": {
+      "input": "待执行的网络配置变更工单、全网拓扑与服务依赖图及历史变更成功/回滚日志",
+      "action": "融合控制面差分仿真（如 Minesweeper/Batfish）与图特征风险分类模型，预测变更后的转发路径漂移与高风险告警概率",
+      "output": "变更波及范围可视化报告、风险等级评分及高危操作前置拦截/灰度放行建议"
+    },
+    "researchStyle": [
+      {
+        "label": "差分仿真与依赖分析",
+        "percentage": 45
+      },
+      {
+        "label": "机器学习与数据挖掘",
+        "percentage": 35
+      },
+      {
+        "label": "运维系统工程",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "demo",
+        "title": "Wikipedia：Configuration management",
+        "url": "https://en.wikipedia.org/wiki/Configuration_management",
+        "tag": "百科词条"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Change management (ITSM)",
+        "url": "https://en.wikipedia.org/wiki/Change_management_(ITSM)",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "网络路由协议与配置基础",
+        "图数据结构与分类模型入门",
+        "Python 与运维自动化工具"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "基于开源配置验证器与公开/合成工单数据集即可在个人电脑开展原型实验",
+      "topVenues": [
+        "SIGCOMM",
+        "NSDI",
+        "IEEE TNSM",
+        "KDD"
+      ]
+    }
+  },
+  "ne-12-2-1": {
+    "nodeId": "ne-12-2-1",
+    "title": "告警去重",
+    "englishTitle": "Network Alarm Deduplication and Correlation",
+    "breadcrumb": [
+      "网络工程",
+      "智能运维",
+      "运维分析"
+    ],
+    "analogy": "一台核心交换机断电，瞬间会引发下游几百台服务器同时尖叫报警，把真正的原因淹没在告警风暴里；告警去重像冷静的值班医生，把同一时间爆发、彼此关联的症状打包归类，一眼锁定源头病灶。",
+    "workflow": {
+      "input": "高并发 Syslog/SNMP 原始告警流、告警文本模板及网络物理/逻辑拓扑连接关系",
+      "action": "结合时间滑窗、文本语义聚类（如 Drain）与拓扑因果图关联，将海量重复与衍生告警压缩为精简事件组并排序根因",
+      "output": "告警压缩率评估报告、根因定位 Top-K 准确率对比及实时在线聚类处理流水线"
+    },
+    "researchStyle": [
+      {
+        "label": "日志挖掘与聚类算法",
+        "percentage": 50
+      },
+      {
+        "label": "图关联与因果推理",
+        "percentage": 30
+      },
+      {
+        "label": "流式处理与工程评测",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "Alarm correlation (1993)",
+        "url": "https://openalex.org/W2294465279",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Event correlation",
+        "url": "https://en.wikipedia.org/wiki/Event_correlation",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "网络运维日志与告警基础",
+        "机器学习聚类与文本处理",
+        "Python（scikit-learn/NetworkX）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "使用开源 AIOps 告警/日志数据集（如 Loghub）在普通电脑即可完成算法验证",
+      "topVenues": [
+        "IEEE TNSM",
+        "KDD",
+        "ICSE",
+        "ASE"
+      ]
+    }
+  },
+  "ne-12-2-2": {
+    "nodeId": "ne-12-2-2",
+    "title": "容量扩建预测",
+    "englishTitle": "Network Capacity Expansion Forecasting",
+    "breadcrumb": [
+      "网络工程",
+      "智能运维",
+      "运维分析"
+    ],
+    "analogy": "给运营商升级骨干光缆就像提前给孩子买换季衣服：买早买大浪费钱，买晚买小撑爆拥堵；容量扩建预测不只看平均流量，更盯着 95/99 分位尖峰，结合扩容采购周期算出哪条链路该在几个月后升级。",
+    "workflow": {
+      "input": "多年期骨干网流量矩阵、链路额定带宽上限、新业务上线计划与设备扩容前置周期",
+      "action": "采用分位数回归、SARIMA 或轻量级时序模型预测未来尖峰需求区间，结合单链路故障冗余要求计算各链路饱和倒计时",
+      "output": "带不确定性置信带的扩容预警清单、分阶段带宽升级投资计划及过配/欠配成本分析"
+    },
+    "researchStyle": [
+      {
+        "label": "时序预测与分位数建模",
+        "percentage": 55
+      },
+      {
+        "label": "不确定性与成本优化",
+        "percentage": 25
+      },
+      {
+        "label": "真实流量实证分析",
+        "percentage": 20
+      }
+    ],
+    "media": [
+      {
+        "type": "paper",
+        "title": "A MapReduce Approach for Traffic Matrix Estimation in SDN (2020)",
+        "url": "https://openalex.org/W3048867978",
+        "tag": "代表论文"
+      },
+      {
+        "type": "demo",
+        "title": "Wikipedia：Capacity planning",
+        "url": "https://en.wikipedia.org/wiki/Capacity_planning",
+        "tag": "百科词条"
+      }
+    ],
+    "threshold": {
+      "prerequisites": [
+        "概率统计与时间序列预测",
+        "骨干网流量矩阵与扩容概念",
+        "Python（Prophet/PyTorch/statsmodels）"
+      ],
+      "hardwareLevel": 1,
+      "hardwareNote": "统计与轻量级深度学习预测模型在普通笔记本或单张入门 GPU 上即可高效训练",
+      "topVenues": [
+        "IMC",
+        "IEEE TNSM",
+        "SIGMETRICS",
+        "IEEE/ACM ToN"
+      ]
+    }
+  }
+}
