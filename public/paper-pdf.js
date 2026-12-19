@@ -16,7 +16,7 @@ import {
   reconstructInlineMath
 } from './paper-math.js';
 
-export const layoutVersion = 9;
+export const layoutVersion = 10;
 let database;
 const tasks = new WeakMap();
 
@@ -182,7 +182,9 @@ export function shouldBreakParagraph(prev, curr, colLeft = null) {
     return endsSentence || indented || listStart;
   }
   if (gap > Math.max(curr.h, prev.h) * 1.65) return true;
-  if (curr.x - prev.x > curr.h * 0.9 && !/[A-Za-z]-$/.test(prevText)) return true;
+  const prevIsListStart = /^(?:\d+[.)]\s+|[a-z]\)\s+|[•●▪\-–—]\s+|\[\d+\]\s+)/.test(prevText);
+  const hangingIndent = prevIsListStart && !endsSentence && curr.x > prev.x && (curr.x - prev.x) <= curr.h * 2.8;
+  if (curr.x - prev.x > curr.h * 0.9 && !/[A-Za-z]-$/.test(prevText) && !hangingIndent) return true;
   if (endsSentence && prev.end - curr.end < -curr.h * 2) return true;
   return false;
 }

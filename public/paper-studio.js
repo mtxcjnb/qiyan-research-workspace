@@ -477,12 +477,16 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     try{
       const file=await getPdf(doc.id);if(!file)throw Error('原 PDF 不在当前浏览器中。');
       const updated=await parsePdf(file);
+      const oldVersion = Number(doc.layoutVersion || 0);
       const translations=paperState(doc).translations;
       const bySentence=new Map();
-      for(const oldSec of doc.sections){
-        for(const line of linesOf(oldSec)){
-          const zh=translations[line.key];
-          if(zh && !brokenText(zh))bySentence.set(line.text.trim(),zh);
+      // Only carry over sentence-matched translations from v10+ (older positional-key upgrades could misalign section IDs)
+      if(oldVersion>=10){
+        for(const oldSec of doc.sections){
+          for(const line of linesOf(oldSec)){
+            const zh=translations[line.key];
+            if(zh && !brokenText(zh))bySentence.set(line.text.trim(),zh);
+          }
         }
       }
       const nextTranslations={};
@@ -494,10 +498,12 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
             if(cached?.captionZh){f.captionZh=cached.captionZh;f.done=true;}
           }
         }
-        for(const line of linesOf(s)){
-          if(protectedLine(line.text).terms.length || isNoTranslateRow(s,line.i,line.text))continue;
-          const prevZh=translations[line.key] || bySentence.get(line.text.trim());
-          if(prevZh && !brokenText(prevZh))nextTranslations[line.key]=prevZh;
+        if(oldVersion>=10){
+          for(const line of linesOf(s)){
+            if(protectedLine(line.text).terms.length || isNoTranslateRow(s,line.i,line.text))continue;
+            const prevZh=bySentence.get(line.text.trim());
+            if(prevZh && !brokenText(prevZh))nextTranslations[line.key]=prevZh;
+          }
         }
       });
       const activeSec=currentSection(doc);

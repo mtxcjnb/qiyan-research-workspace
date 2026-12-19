@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { connectionConfig, completionPayload, extractJsonObject } from '../lib/model-provider.mjs';
 import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms, detectDisplayEquations, isValidLatex } from '../public/paper-math.js';
-import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome } from '../public/paper-layout.js';
-import { pageLines } from '../public/paper-pdf.js';
+import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome, joinPdfLine } from '../public/paper-layout.js';
+import { pageLines, shouldBreakParagraph } from '../public/paper-pdf.js';
 import { heading } from '../public/paper-content.js';
 import katex from 'katex';
 import { modelTask } from '../lib/model-tasks.mjs';
@@ -411,6 +411,18 @@ test('2D equation detection, inline fractions, summation limits, subscript line 
   assert.equal(parseCaptionLabel('Table 2. We present a detailed analysis of the overheads of'), null);
   assert.ok(heading('1 Introduction'), 'true numbered section heading still matches');
   assert.ok(heading('2.1 Chunked-Prefills'), 'true subsection heading still matches');
+
+  // Hanging-indent numbered list lines stay in the same paragraph instead of splitting after line 1
+  const listL1 = { x: 325.4, end: 559.2, y: 375.1, h: 10, text: '4. Extensive evaluation over multiple models, hardware,' };
+  const listL2 = { x: 337.8, end: 558.0, y: 363.1, h: 10.2, text: 'and parallelism strategies demonstrating up to 1.91×' };
+  assert.equal(shouldBreakParagraph(listL1, listL2, 317.9), false);
+
+  // De-hyphenation merges syllable-split words (pro-cesses, re-sults, in-crease, de-codes) while keeping real compounds (low-pass, chunked-prefills)
+  assert.equal(joinPdfLine('the prefill phase that pro-', 'cesses all the input tokens'), 'the prefill phase that processes all the input tokens');
+  assert.equal(joinPdfLine('and re-', 'sults in a 1.25× speedup'), 'and results in a 1.25× speedup');
+  assert.equal(joinPdfLine('allows inefficient de-', 'codes to piggyback'), 'allows inefficient decodes to piggyback');
+  assert.equal(joinPdfLine('is to in-', 'crease batch size'), 'is to increase batch size');
+  assert.equal(joinPdfLine('uses chunked-', 'prefills for batching'), 'uses chunked-prefills for batching');
 
   // Inline prose item containing "4.25×" must stay translatable plain text rather than wrapping prose inside $...$
   const multRow = {
