@@ -5,6 +5,7 @@ import { connectionConfig, completionPayload, extractJsonObject } from '../lib/m
 import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms, detectDisplayEquations, isValidLatex } from '../public/paper-math.js';
 import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome } from '../public/paper-layout.js';
 import { pageLines } from '../public/paper-pdf.js';
+import { heading } from '../public/paper-content.js';
 import katex from 'katex';
 import { modelTask } from '../lib/model-tasks.mjs';
 import { figureHtml } from '../public/paper-figure.js';
@@ -386,10 +387,32 @@ test('2D equation detection, inline fractions, summation limits, subscript line 
   const inlineLatex = reconstructInlineMath(assembled);
   assert.match(inlineLatex, /\$x_\{i\}\^\{2\}\$/);
 
-  // 2) False-positive guards: hyphenated model names, URLs, dates, citations are NOT display equations
-  for (const nonEq of ['GPT-4', 'ResNet-50', 'k-NN', 'F1-score', 'self-attention', 'and/or', '2024-05-01', 'https://github.com/org/repo', 'Smith (2020)', 'where x denotes the hidden representation.']) {
+  // 2) False-positive guards: hyphenated model names, URLs, dates, citations, and inline speedup/multiplier prose (4.25×, 1.91×) are NOT display equations
+  for (const nonEq of [
+    'GPT-4', 'ResNet-50', 'k-NN', 'F1-score', 'self-attention', 'and/or', '2024-05-01',
+    'https://github.com/org/repo', 'Smith (2020)', 'where x denotes the hidden representation.',
+    'on A100, our decode throughput improves by 4.25×,',
+    'and results in a 1.25× end-to-end throughput',
+    '6.29×, resulting in end-to-end speedup of 1.91×.',
+    'and parallelism strategies demonstrating up to 1.91×'
+  ]) {
     assert.equal(isDisplayEquationLine({ text: nonEq }), false, `Should NOT classify "${nonEq}" as display equation`);
   }
+
+  // Numbered list items in body prose must NOT be mistaken for section headings
+  assert.equal(heading('1. We introduce chunked-prefills, which splits a prefill request into'), null);
+  assert.equal(heading('2. We propose decode-maximal batching which allows de-'), null);
+  assert.equal(heading('3) Evaluating our method on pipeline parallelism'), null);
+  assert.ok(heading('1 Introduction'), 'true numbered section heading still matches');
+  assert.ok(heading('2.1 Chunked-Prefills'), 'true subsection heading still matches');
+
+  // Inline prose item containing "4.25×" must stay translatable plain text rather than wrapping prose inside $...$
+  const multRow = {
+    x: 50, end: 290, y: 500, h: 10, baseY: 500, baseH: 10,
+    text: 'improves by 4.25×, and results in a 1.25×',
+    items: [{ str: 'improves by 4.25×, and results in a 1.25×', width: 240, height: 10, transform: [10, 0, 0, 10, 50, 500] }]
+  };
+  assert.equal(reconstructInlineMath([multRow]), 'improves by 4.25×, and results in a 1.25×');
 
   // 3) 2D inline fraction inside a wider equation: Attention(Q, K, V) = softmax( QK^T / sqrt(d_k) ) V (1)
   const eqRows = [

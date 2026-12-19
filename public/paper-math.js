@@ -34,7 +34,8 @@ const SYMBOL_TO_LATEX = {
 const SUP_SUB_RE = /^([0-9A-Za-zα-ωΑ-Ω+\-=(),.*′'⊤T†∞∈∉⊂⊆∪∩]+)$/;
 const MATH_ALLOWED_WORD_RE = /^(?:softmax|argmax|argmin|where|with|such|that|for|and|all|else|otherwise|subject|minimize|maximize|loss|norm|diag|sign|relu|gelu|silu|tanh|exp|log|sin|cos|tan|sec|csc|cot|lim|sup|inf|min|max|std|var|cov|true|false|prob|grad|rank|trace|span|null|proj|clip|mean|mode|layer|head|attn|attention|query|key|val|value|concat|pool|conv|mlp|ffn|layernorm|batchnorm|dropout|sigmoid|entropy|kl|ce|mse|mae|rmse|iou|auc|sim|cos|dist|init|step|iter|epoch|batch|input|output|feat|mask|pos|neg|real|fake|pred|target|prior|post|const|subject|s\.t\.)$/i;
 const HYPHENATED_PROSE_ONLY_RE = /^(?:[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+|[A-Za-z]+\/[A-Za-z]+)[.,;:]?$/;
-const PROSE_STARTER_RE = /^(?:where|here|note\s+that|in\s+which|with\s+(?:the|a|an|our)|for\s+(?:each|every|all|any)\s+[a-z]{3,}|this\s+|that\s+|the\s+[a-z]{3,}|we\s+|our\s+|thus|therefore|hence|however|moreover|specifically|finally|next|then)\b/i;
+const PROSE_STARTER_RE = /^(?:where|here|note\s+that|in\s+which|with\s+(?:the|a|an|our)|for\s+(?:each|every|all|any)\s+[a-z]{3,}|this\s+|that\s+|the\s+[a-z]{3,}|we\s+|our\s+|thus|therefore|hence|however|moreover|specifically|finally|next|then|and\s+[a-z]{2,}|or\s+[a-z]{2,}|but\s+[a-z]{2,}|on\s+[A-Za-z0-9]|in\s+[a-z]{2,}|of\s+[a-z]{2,}|by\s+[a-z]{2,}|to\s+[a-z]{2,}|from\s+[a-z]{2,}|used\s+|using\s+|resulting\s+|demonstrating\s+|improving\s+|reducing\s+|showing\s+|allowing\s+)/i;
+const NARRATIVE_PROSE_WORD_RE = /\b(?:the|and|for|that|with|this|from|are|was|were|have|has|had|not|but|our|can|will|may|into|onto|upon|over|under|also|than|then|when|where|which|while|each|both|such|more|most|less|only|very|just|well|even|still|much|many|some|any|its|their|they|them|these|those|been|being|used|using|based|shows?|shown|results?|resulting|improves?|improvement|reduces?|reducing|speedup|throughput|latency|memory|model|models|paper|method|methods|approach|system|systems|pipeline|parallelism|batching|strategies|demonstrating|similarly|however|therefore|thus|hence|since|because|although|between|through|across|within|without|about|after|before|during|above|below|decode|prefill|prefills|bubbles|uniform|compute|efficient|significantly)\b/gi;
 
 export function isMathFontName(fontName) {
   return MATH_FONT_RE.test(String(fontName || ''));
@@ -113,7 +114,7 @@ export function isValidLatex(latex) {
   return true;
 }
 
-// Distinguish true standalone display equations from regular prose, hyphenated tokens, citations, and headings.
+// Distinguish true standalone display equations from regular prose, inline multipliers (4.25×), hyphenated tokens, citations, and headings.
 export function isDisplayEquationLine(line, medianH = 10, context = null) {
   const s = String(line?.text ?? line ?? '').trim();
   if (!s || s.length > 280) return false;
@@ -126,38 +127,53 @@ export function isDisplayEquationLine(line, medianH = 10, context = null) {
   // Exclude bare hyphenated words/model names like "GPT-4", "ResNet-50", "k-NN", "self-attention", "F1-score", "and/or"
   if (HYPHENATED_PROSE_ONLY_RE.test(s)) return false;
 
+  // Strip inline numeric multipliers ("4.25×", "1.91 ×") and inline ± tolerances ("92.1 ± 0.4") so prose metrics don't look like math operators
+  const strippedInlineMetrics = s
+    .replace(/\b\d+(?:\.\d+)?\s*×/g, ' ')
+    .replace(/\b\d+(?:\.\d+)?\s*±\s*\d+(?:\.\d+)?%?/g, ' ');
+
   const proseWords = (s.match(/\b[A-Za-z]{4,}\b/g) || []).filter(w => !MATH_ALLOWED_WORD_RE.test(w));
+  const narrativeWords = (s.match(NARRATIVE_PROSE_WORD_RE) || []);
   const hanCount = (s.match(/\p{Script=Han}/gu) || []).length;
 
-  // Running prose sentences should NOT be ripped out as display equations
-  if (proseWords.length >= 5 || hanCount >= 10) return false;
-  if (proseWords.length >= 3 && /[.!?。！？]$/.test(s) && !/\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s)) return false;
-  if (PROSE_STARTER_RE.test(s) && proseWords.length >= 2) return false;
+  // Running prose sentences / fragments should NEVER be ripped out as display equations
+  if (proseWords.length >= 4 || narrativeWords.length >= 3 || hanCount >= 10) return false;
+  if ((proseWords.length >= 2 || narrativeWords.length >= 2) && /[.!?。！？,]$/.test(s) && !/\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s)) return false;
+  if (PROSE_STARTER_RE.test(s) && (proseWords.length >= 1 || narrativeWords.length >= 2)) return false;
 
   const hasEqNumber = /(?:^|\s)\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s) && !/^\(\d+(?:\.\d+)?[a-z]?\)$/.test(s);
-  const hasMathOp = /[=≈≡≤≥≠∑∏∫∬∮√∂∇∈∉⊂⊆⊃⊇∪∩∀∃→←↔⇒⇔↦×±∓∞∝⊕⊗⟨⟩‖]/.test(s) || mathGlyph.test(s);
+  const hasStrongMathOp = /[=≈≡≤≥≠∑∏∫∬∮√∂∇∈∉⊂⊆⊃⊇∪∩∀∃⇒⇔∝⊕⊗⟨⟩‖]/.test(strippedInlineMetrics) || mathGlyph.test(strippedInlineMetrics);
+  const hasWeakMathOp = /[×±∓→←↔↦]/.test(strippedInlineMetrics);
   const hasBrokenGlyph = /[\uFFFD\uE000-\uF8FF]/.test(s);
   const mathFontRatio = Number(line?.mathFontRatio || 0);
-  const hasGenuineAsciiMath = /(?:[=+*^_]|(?:\s[-−/]\s)|(?:\b[a-zA-Z]\([a-zA-Z0-9,\s_+-]+\)))/.test(s);
+  const hasGenuineAsciiMath = /(?:[=+*^_]|(?:\s[-−/]\s)|(?:\b[a-zA-Z]\([a-zA-Z0-9,\s_+-]+\)))/.test(strippedInlineMetrics);
 
-  if (hasMathOp && proseWords.length <= 3) return true;
-  if (hasEqNumber && (hasMathOp || hasGenuineAsciiMath || mathFontRatio >= 0.25) && proseWords.length <= 4) return true;
-  if (hasBrokenGlyph && proseWords.length <= 2 && s.length < 150) return true;
-  if (mathFontRatio >= 0.45 && proseWords.length <= 2 && s.length >= 2 && /[A-Za-zα-ωΑ-Ω0-9]/.test(s)) return true;
+  // Flush-left wide prose line in a column with narrative words and no equation number is inline text, not a display equation
+  if (context && line?.x != null && line?.end != null && !hasEqNumber && narrativeWords.length >= 2) {
+    const colW = Math.max(1, context.colRight - context.colLeft);
+    const flushLeft = (line.x - context.colLeft) <= Math.max(10, medianH);
+    const wide = (line.end - line.x) >= colW * 0.65;
+    if (flushLeft && wide) return false;
+  }
 
-  // Short symbolic expressions like "f(x) + g(x)", "W_Q K^T / d_k" (must NOT be plain hyphenated words)
-  if (proseWords.length === 0 && hanCount === 0 && hasGenuineAsciiMath && /[A-Za-zα-ωΑ-Ω]/.test(s) && s.length >= 3) {
-    // Guard against citation fragments like "Smith (2020)" or "(a) (b)"
+  if (hasStrongMathOp && proseWords.length <= 3 && narrativeWords.length <= 2) return true;
+  if (hasWeakMathOp && proseWords.length <= 1 && narrativeWords.length === 0 && !/[,.;:!?]$/.test(s)) return true;
+  if (hasEqNumber && (hasStrongMathOp || hasGenuineAsciiMath || mathFontRatio >= 0.25) && proseWords.length <= 3) return true;
+  if (hasBrokenGlyph && proseWords.length <= 2 && narrativeWords.length <= 1 && s.length < 150) return true;
+  if (mathFontRatio >= 0.45 && proseWords.length <= 2 && narrativeWords.length <= 1 && s.length >= 2 && /[A-Za-zα-ωΑ-Ω0-9]/.test(s)) return true;
+
+  // Short symbolic expressions like "f(x) + g(x)", "W_Q K^T / d_k" (must NOT be plain hyphenated words or prose)
+  if (proseWords.length === 0 && narrativeWords.length === 0 && hanCount === 0 && hasGenuineAsciiMath && /[A-Za-zα-ωΑ-Ω]/.test(strippedInlineMetrics) && s.length >= 3) {
     if (/^[A-Z][a-z]+\s*\(\d{4}\)$/.test(s)) return false;
     return true;
   }
 
   // Indented/centered symbolic line inside column bounds
-  if (context && line?.x != null && line?.end != null && proseWords.length <= 1 && hanCount === 0) {
+  if (context && line?.x != null && line?.end != null && proseWords.length <= 1 && narrativeWords.length === 0 && hanCount === 0) {
     const colW = Math.max(1, context.colRight - context.colLeft);
     const indented = (line.x - context.colLeft) > Math.max(18, medianH * 1.6);
     const shortLine = (line.end - line.x) < colW * 0.78;
-    if (indented && shortLine && (hasGenuineAsciiMath || mathFontRatio >= 0.25) && /[A-Za-zα-ωΑ-Ω]/.test(s)) {
+    if (indented && shortLine && (hasGenuineAsciiMath || mathFontRatio >= 0.25) && /[A-Za-zα-ωΑ-Ω]/.test(strippedInlineMetrics)) {
       return true;
     }
   }
@@ -687,13 +703,26 @@ export function reconstructInlineMath(rows) {
         out += ' ';
       }
       if (mathGlyph.test(raw) || /[α-ωΑ-Ω]/.test(raw)) {
-        const latex = unicodeMathToLatex(trimmed);
-        if (latex) {
-          if (out.endsWith('$ ')) out = out.slice(0, -2) + ' ' + latex + '$';
-          else if (out.endsWith('$')) out = out.slice(0, -1) + latex + '$';
-          else out += `$${latex}$`;
+        // Keep inline speedup/multiplier "4.25×" as plain text so surrounding prose translates cleanly
+        const isMultiplierSign = trimmed === '×' && /\d$/.test(out.trimEnd());
+        const hasProseChunk = (trimmed.match(/\b[A-Za-z]{4,}\b/g) || []).some(w => !MATH_ALLOWED_WORD_RE.test(w));
+        if (isMultiplierSign) {
+          out += '×';
+        } else if (hasProseChunk || trimmed.length > 28) {
+          // Only wrap isolated Greek/math symbols inside a multi-word PDF text item, never the whole prose chunk
+          out += raw.replace(/([\u{1D400}-\u{1D7FF}α-ωΑ-Ω∑∏√∫∂∇≤≥≠≈≡∈∉⊂⊆∪∩∀∃→←↔⇒⇔∞∝⊕⊗ℝℕℤℚℂ𝔼ℙ]+)/gu, m => {
+            const sym = unicodeMathToLatex(m);
+            return sym ? `$${sym}$` : m;
+          });
         } else {
-          out += raw;
+          const latex = unicodeMathToLatex(trimmed);
+          if (latex) {
+            if (out.endsWith('$ ')) out = out.slice(0, -2) + ' ' + latex + '$';
+            else if (out.endsWith('$')) out = out.slice(0, -1) + latex + '$';
+            else out += `$${latex}$`;
+          } else {
+            out += raw;
+          }
         }
       } else {
         out += raw;

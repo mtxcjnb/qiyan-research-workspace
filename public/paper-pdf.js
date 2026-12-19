@@ -16,7 +16,7 @@ import {
   reconstructInlineMath
 } from './paper-math.js';
 
-export const layoutVersion = 7;
+export const layoutVersion = 8;
 let database;
 const tasks = new WeakMap();
 
@@ -268,10 +268,13 @@ export async function parsePdf(file) {
         if(list)for(const h of list)start(h,i);
         const isFm=Boolean(l && frontmatterLines.has(l));
         const isEq=Boolean(l && eqMap.has(l));
-        const h=l && !isFm && !isEq && !isAuthorOrAffiliationText(l.text) && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
+        const rawHeading=l && !isFm && !isEq && !isAuthorOrAffiliationText(l.text) && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
+        // Only split into a new section when the heading is genuinely a body heading (avoid swallowing numbered list items!)
+        const h=rawHeading && (isBodyTitle(rawHeading.title,false,outline.size>0) || (l.h>median*1.15 && !/[.,;:-]$/.test(rawHeading.title.trim()))) ? rawHeading : null;
         if(!list && h)start(h,i);
         if(!cur)start({title:'第 '+n+' 页',level:1},i);
-        if(!l || ((list||h) && norm(l.text)===norm(cur.title)))continue;
+        // Never drop a line unless its text is actually rendered as cur.title (cur.isHeading === true)
+        if(!l || ((list||h) && cur.isHeading && norm(l.text)===norm(cur.title)))continue;
 
         // Emit display equation as its own isolated LaTeX block (never merged into prose)
         if(isEq){

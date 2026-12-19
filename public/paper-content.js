@@ -8,12 +8,24 @@ export function sentences(text) {
 }
 export const english = text => (text.match(/[A-Za-z]{2,}/g)||[]).length >= 2 && (text.match(/\p{Script=Han}/gu)||[]).length < text.length * .12;
 export function heading(line) {
-  const md = line.match(/^\s*(#{1,6})\s+(.+)/);
+  const s = String(line || '').trim();
+  if (!s) return null;
+  const md = s.match(/^(#{1,6})\s+(.+)/);
   if (md) return {level:md[1].length,title:md[2].trim()};
-  if (line.length > 100) return null;
-  const num = line.match(/^(\d+(?:\.\d+)*)(?:[.、)]\s*|\s+)(\p{L}.*)$/u);
-  if (num && !/[。；;!?]$/.test(line)) return {level:num[1].split('.').length,title:line};
-  if (/^(abstract|introduction|methods?|materials and methods|results?|discussion|references|conclusions?|摘要|引言|实验方法|实验结果|结论|参考文献)$/i.test(line.trim())) return {level:1,title:line.trim()};
+  if (s.length > 82) return null;
+  if (/^(abstract|introduction|methods?|materials and methods|results?|discussion|references|conclusions?|acknowledg(?:e)?ments?|related work|background|evaluation|limitations?|appendix|摘要|引言|实验方法|实验结果|结论|参考文献)$/i.test(s)) return {level:1,title:s};
+  // Match numbered section headings (e.g. "1 Introduction", "2.1 Baseline"), but NOT prose list items ("1. We propose...", "2) Decode-maximal...")
+  const num = s.match(/^(\d+(?:\.\d+)*)(?:[.、]\s*|\s+)(\p{L}.*)$/u);
+  if (num && !/[。；;!?,-]$/.test(s)) {
+    const rest = num[2].trim();
+    const words = rest.split(/\s+/);
+    const endsDangling = /\b(?:a|an|the|to|of|in|on|for|with|by|and|or|into|onto|that|which|from|as|at|is|are|was|were|be|can|will|our|their)$/i.test(rest);
+    const startsSentenceProse = /^(?:We|Our|This|That|These|Those|Here|It|They|First|Second|Third|Finally|Note)\s+[a-z]{2,}\b/.test(rest);
+    const hasTrailingPeriodSentence = /\.$/.test(rest) && words.length >= 6;
+    if (words.length <= 9 && !endsDangling && !startsSentenceProse && !hasTrailingPeriodSentence) {
+      return {level:num[1].split('.').length,title:s};
+    }
+  }
   return null;
 }
 export function textSections(text) {
