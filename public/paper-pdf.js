@@ -16,7 +16,7 @@ import {
   reconstructInlineMath
 } from './paper-math.js';
 
-export const layoutVersion = 11;
+export const layoutVersion = 12;
 let database;
 const tasks = new WeakMap();
 
@@ -239,7 +239,8 @@ export async function parsePdf(file) {
 
       const entries=outline.get(n)||[], anchors=new Map();
       const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
-      const stripSecNum=s=>String(s||'').replace(/^(?:§\s*)?(?:\d+(?:\.\d+)*|[IVXLCM]+)[.、)]?\s*/i,'').toLowerCase().replace(/\s+/g,'');
+      // Require whitespace or section punctuation after section numbers / uppercase Roman numerals so words starting with I/V/X/L/C/D/M are never corrupted!
+      const stripSecNum=s=>String(s||'').replace(/^(?:§\s*)?(?:\d+(?:\.\d+)*[.、)]?\s+|[IVXLCM]+[.、)]\s*|[IVXLCM]+\s+)/,'').toLowerCase().replace(/\s+/g,'');
       const midX=vp.width*0.5;
       const twoColPage=orderedLines.some(l=>l.end<midX-4) && orderedLines.some(l=>l.x>midX+4);
       for(const entry of entries){
@@ -295,6 +296,20 @@ export async function parsePdf(file) {
         if(list)for(const h of list)start(h,i);
         const isFm=Boolean(l && frontmatterLines.has(l));
         const isEq=Boolean(l && eqMap.has(l));
+        // Support IEEE/ACM inline abstract line: "Abstract—Large language models..." or "Abstract. ..."
+        const inlineAbs=l && !isFm && !isEq && !list && n<=2 ? l.text.trim().match(/^(abstract|摘要)\s*[—–\-.:：]\s*(.+)$/i) : null;
+        if(inlineAbs){
+          start({title:inlineAbs[1],level:1},i);
+          const restText=inlineAbs[2].trim();
+          if(restText){
+            cur.text=restText;
+            const syntheticLine={...l,text:restText,items:[]};
+            rowLines.set(cur.id+':0',{section:cur,index:0,rows:[syntheticLine]});
+            prev=l;afterSpecial=false;inFrontmatterPara=false;
+            length+=restText.length;
+          }
+          continue;
+        }
         const rawHeading=l && !isFm && !isEq && !isAuthorOrAffiliationText(l.text) && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
         // Only split into a new section when the heading is genuinely a body heading (avoid swallowing numbered list items!)
         const h=rawHeading && (isBodyTitle(rawHeading.title,false,outline.size>0) || (l.h>median*1.15 && !/[.,;:-]$/.test(rawHeading.title.trim()))) ? rawHeading : null;
@@ -485,7 +500,41 @@ export function mergeCrossPageSections(sections) {
     out.push(sec);
   }
 
-  if (out.length > 1 && !out[0].isHeading && /^第\s*1\s*页$/.test(String(out[0].title || '').trim())) {
+  // If section 0 is a non-heading Page-1 frontmatter preamble (title + authors/affiliations) right before Abstract,
+  // fold its frontmatter rows neatly onto the top of Abstract so Abstract is the first section in the TOC.
+  if (out.length >= 2 && !out[0].isHeading && (out[0].page || 1) === 1 && /^(?:abstract|summary|摘要)$/i.test(String(out[1].title || '').trim())) {
+    const pre = out[0];
+    const abs = out[1];
+    const preParas = paragraphs(pre);
+    const hasBodyProse = preParas.some((p, idx) =>
+      !pre.frontmatterRows?.includes(idx)
+      && !pre.noTranslateRows?.includes(idx)
+      && p.length > 140
+      && /[.!?。！？]/.test(p)
+    );
+    if (!hasBodyProse) {
+      const shift = preParas.length;
+      if (shift > 0) {
+        const absParas = paragraphs(abs);
+        abs.text = [...preParas, ...absParas].join('\n\n');
+        const shiftObj = obj => obj ? Object.fromEntries(Object.entries(obj).map(([k, v]) => [Number(k) + shift, v])) : undefined;
+        const shiftArr = arr => arr ? arr.map(idx => idx + shift) : [];
+        if (abs.equations) abs.equations = shiftObj(abs.equations);
+        if (abs.facsimiles) abs.facsimiles = shiftObj(abs.facsimiles);
+        if (abs.facsimilePages) abs.facsimilePages = shiftObj(abs.facsimilePages);
+        if (abs.mathRows) abs.mathRows = shiftObj(abs.mathRows);
+        abs.hiddenRows = [...(pre.hiddenRows || []), ...shiftArr(abs.hiddenRows)];
+        abs.noTranslateRows = [...new Set([...(pre.noTranslateRows || []), ...shiftArr(abs.noTranslateRows)])];
+        abs.frontmatterRows = [...new Set([...(pre.frontmatterRows || []), ...shiftArr(abs.frontmatterRows)])];
+      }
+      if (pre.visuals?.length) abs.visuals = [...pre.visuals, ...(abs.visuals || [])];
+      if (pre.footnotes?.length) abs.footnotes = [...pre.footnotes, ...(abs.footnotes || [])];
+      abs.page = Math.min(pre.page || 1, abs.page || 1);
+      out.shift();
+    }
+  }
+
+  if (out.length > 1 && !out[0].isHeading) {
     out[0].title = '论文信息与摘要';
     out[0].isHeading = true;
     out[0].level = 1;

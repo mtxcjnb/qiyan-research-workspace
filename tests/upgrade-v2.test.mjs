@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { connectionConfig, completionPayload, extractJsonObject } from '../lib/model-provider.mjs';
 import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms, detectDisplayEquations, isValidLatex } from '../public/paper-math.js';
-import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome, joinPdfLine } from '../public/paper-layout.js';
+import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome, joinPdfLine, isBodyTitle } from '../public/paper-layout.js';
 import { pageLines, shouldBreakParagraph, mergeCrossPageSections } from '../public/paper-pdf.js';
 import { heading } from '../public/paper-content.js';
 import katex from 'katex';
@@ -548,4 +548,18 @@ test('2D equation detection, inline fractions, summation limits, subscript line 
   assert.equal(mergedSecs[1].visuals[0].page, 2);
   assert.equal(mergedSecs[1].visuals[1].page, 3);
   assert.equal(mergedSecs[1].footnotes.length, 1);
+
+  // Abstract must always remain a TOC body heading even when a PDF outline starts at Introduction
+  assert.equal(isBodyTitle('Abstract', false, true), true);
+  assert.equal(isBodyTitle('摘要', false, true), true);
+  const foldedAbs = mergeCrossPageSections([
+    { id: 's0', title: 'Paper Title', level: 2, page: 1, isHeading: false, text: 'Paper Title\n\nAlice Smith, Bob Lee\nStanford University', frontmatterRows: [1], noTranslateRows: [1] },
+    { id: 's1', title: 'Abstract', level: 1, page: 1, isHeading: true, text: 'Large language models require efficient serving.' },
+    { id: 's2', title: 'Introduction', level: 1, page: 1, isHeading: true, text: 'In this paper we study inference.' }
+  ]);
+  assert.equal(foldedAbs.length, 2);
+  assert.equal(foldedAbs[0].title, 'Abstract');
+  assert.equal(foldedAbs[0].isHeading, true);
+  assert.ok(foldedAbs[0].frontmatterRows.includes(1));
+  assert.match(foldedAbs[0].text, /Large language models require efficient serving\./);
 });

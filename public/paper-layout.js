@@ -1026,6 +1026,7 @@ export async function pageLayout(page,lines,lib,vpArg=null) {
 
 export function isBodyTitle(title,bookmarked,hasOutline){
   if(nonBody.test(title) || /^[\d\s:.]+$/.test(title))return false;
+  if(/^(?:abstract|summary|摘要)$/i.test(String(title||'').trim()))return true;
   if(bookmarked)return true;
   if(hasOutline)return false;
   if(/^(?:literature review|related work[s]?|background|methodology|experiments?(?: and results)?|evaluation|limitations?|future work|supplementary material|文献综述|相关工作|研究背景|研究方法|讨论|研究局限)$/i.test(title))return true;
