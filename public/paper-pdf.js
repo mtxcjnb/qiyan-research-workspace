@@ -16,7 +16,7 @@ import {
   reconstructInlineMath
 } from './paper-math.js';
 
-export const layoutVersion = 10;
+export const layoutVersion = 11;
 let database;
 const tasks = new WeakMap();
 
@@ -385,22 +385,161 @@ export async function parsePdf(file) {
       for(const {members,box,...figure} of figures){
         const above=pageSections.filter(s=>(s.y??vp.height)>=figure.y-30);
         const owner=above.at(-1) || pageSections[0];
-        if(owner)(owner.visuals||=[]).push(figure);
+        if(owner)(owner.visuals||=[]).push({...figure,page:n});
+      }
+      for(const s of pageSections){
+        s.endPage=n;
+        if(s.facsimiles){
+          s.facsimilePages ||= {};
+          for(const k of Object.keys(s.facsimiles))s.facsimilePages[k]=n;
+        }
       }
 
       page.cleanup();
     }
-    return sections;
+    return mergeCrossPageSections(sections);
   } finally {await tasks.get(pdf).destroy();}
 }
 
+// Merge synthetic per-page continuation stubs ("第 N 页") back into their owning logical section
+// so a section and any cross-page sentence/paragraph stay seamlessly together.
+export function mergeCrossPageSections(sections) {
+  if (!Array.isArray(sections) || !sections.length) return [];
+  const hasRealHeadings = sections.some(s => s.isHeading);
+  if (!hasRealHeadings) return sections;
+
+  const out = [];
+  for (const rawSec of sections) {
+    const sec = {
+      ...rawSec,
+      endPage: rawSec.endPage || rawSec.page || 1,
+      visuals: (rawSec.visuals || []).map(v => ({ ...v, page: v.page || rawSec.page || 1 })),
+      footnotes: (rawSec.footnotes || []).map(fn => ({ ...fn }))
+    };
+    if (sec.facsimiles) {
+      sec.facsimilePages = { ...(sec.facsimilePages || {}) };
+      for (const k of Object.keys(sec.facsimiles)) sec.facsimilePages[k] ||= sec.page || 1;
+    }
+
+    const isPageStub = !sec.isHeading && /^第\s*\d+\s*页$/.test(String(sec.title || '').trim()) && !sec.textSkipped;
+    if (isPageStub && out.length) {
+      const prev = out.at(-1);
+      prev.endPage = Math.max(prev.endPage || prev.page || 1, sec.endPage || sec.page || 1);
+
+      const prevParas = paragraphs(prev);
+      const nextParas = paragraphs(sec);
+      const lastIdx = prevParas.length - 1;
+      const prevSpecial = lastIdx < 0
+        || Boolean(prev.equations?.[lastIdx] || prev.facsimiles?.[lastIdx] || prev.noTranslateRows?.includes(lastIdx) || prev.frontmatterRows?.includes(lastIdx) || prev.hiddenRows?.includes(lastIdx));
+      const nextSpecial = !nextParas.length
+        || Boolean(sec.equations?.[0] || sec.facsimiles?.[0] || sec.noTranslateRows?.includes(0) || sec.frontmatterRows?.includes(0) || sec.hiddenRows?.includes(0));
+      const prevText = lastIdx >= 0 ? prevParas[lastIdx].trim() : '';
+      const nextText = nextParas.length ? nextParas[0].trim() : '';
+      const prevEndedSentence = /[.!?。！？:]["”’)\]]?$/.test(prevText) && !/[A-Za-z]-$/.test(prevText);
+      const nextStartsList = /^(?:\d+[.)]\s+|[a-z]\)\s+|[•●▪\-–—]\s+|\[\d+\]\s+)/.test(nextText);
+      const shouldStitch = !prevSpecial && !nextSpecial && !prevEndedSentence && !nextStartsList;
+
+      let tailParas = nextParas;
+      let startIdx = 0;
+      let offset = prevParas.length;
+      if (shouldStitch) {
+        prevParas[lastIdx] = joinPdfLine(prevParas[lastIdx], nextParas[0]);
+        if (prev.mathRows?.[lastIdx] || sec.mathRows?.[0]) {
+          (prev.mathRows ||= {})[lastIdx] = joinPdfLine(prev.mathRows?.[lastIdx] || prevText, sec.mathRows?.[0] || nextText);
+        }
+        tailParas = nextParas.slice(1);
+        startIdx = 1;
+        offset = lastIdx;
+      }
+
+      prev.text = [...prevParas, ...tailParas].join('\n\n');
+
+      for (const [k, eq] of Object.entries(sec.equations || {})) {
+        const idx = Number(k);
+        if (idx >= startIdx) (prev.equations ||= {})[idx + offset] = eq;
+      }
+      for (const [k, box] of Object.entries(sec.facsimiles || {})) {
+        const idx = Number(k);
+        if (idx >= startIdx) {
+          (prev.facsimiles ||= {})[idx + offset] = box;
+          (prev.facsimilePages ||= {})[idx + offset] = sec.facsimilePages?.[k] || sec.page || 1;
+        }
+      }
+      for (const [k, m] of Object.entries(sec.mathRows || {})) {
+        const idx = Number(k);
+        if (idx >= startIdx) (prev.mathRows ||= {})[idx + offset] = m;
+      }
+      for (const field of ['hiddenRows', 'noTranslateRows', 'frontmatterRows']) {
+        for (const idx of sec[field] || []) {
+          if (idx >= startIdx) {
+            (prev[field] ||= []);
+            if (!prev[field].includes(idx + offset)) prev[field].push(idx + offset);
+          }
+        }
+      }
+      if (sec.visuals.length) (prev.visuals ||= []).push(...sec.visuals);
+      if (sec.footnotes.length) (prev.footnotes ||= []).push(...sec.footnotes);
+      continue;
+    }
+
+    out.push(sec);
+  }
+
+  if (out.length > 1 && !out[0].isHeading && /^第\s*1\s*页$/.test(String(out[0].title || '').trim())) {
+    out[0].title = '论文信息与摘要';
+    out[0].isHeading = true;
+    out[0].level = 1;
+  }
+  return out;
+}
+
 let cached=null,serial=0;
+const pageCanvasCache=new Map();
+const pageCanvasPending=new Map();
+
+async function ensureCachedPdf(doc) {
+  if (cached?.id === doc.id) return cached;
+  const file = await getPdf(doc.id);
+  if (!file) throw Error('原 PDF 在当前浏览器中不可用，请重新导入。');
+  const pdf = await openPdf(file);
+  if (cached) {
+    URL.revokeObjectURL(cached.url);
+    await tasks.get(cached.pdf).destroy();
+    pageCanvasCache.clear();
+    pageCanvasPending.clear();
+  }
+  cached = { id: doc.id, pdf, url: URL.createObjectURL(file) };
+  return cached;
+}
+
+async function getPageCanvas(doc, pageNum) {
+  const activeCanvas = document.querySelector('#ps-pdf canvas');
+  if (activeCanvas && Number(activeCanvas.dataset.page) === pageNum) return activeCanvas;
+  const key = `${doc.id}:${pageNum}`;
+  if (pageCanvasCache.has(key)) return pageCanvasCache.get(key);
+  if (pageCanvasPending.has(key)) return pageCanvasPending.get(key);
+  const job = (async () => {
+    const { pdf } = await ensureCachedPdf(doc);
+    const page = await pdf.getPage(pageNum);
+    const view = page.getViewport({ scale: 2 });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(view.width);
+    canvas.height = Math.ceil(view.height);
+    await page.render({ canvas, viewport: view }).promise;
+    if (pageCanvasCache.size >= 10) pageCanvasCache.delete(pageCanvasCache.keys().next().value);
+    pageCanvasCache.set(key, canvas);
+    return canvas;
+  })().finally(() => pageCanvasPending.delete(key));
+  pageCanvasPending.set(key, job);
+  return job;
+}
+
 // Link the text layer to the same sentence identifiers used by the bilingual view.
 function visibleMarks(doc,page,items,marks){
   const compact=s=>s.replace(/\s+/g,'');
   const plain=items.map(t=>compact(t.str||'')).join('');
   const ranges=[];let cursor=0;
-  for(const sec of doc.sections.filter(s=>s.page===page)){
+  for(const sec of doc.sections.filter(s=>(s.page||1)<=page && (s.endPage||s.page||1)>=page)){
     paragraphs(sec).forEach((p,i)=>sentences(p).forEach((sentence,j)=>{
       const raw=compact(sentence);
       if(!raw)return;
@@ -416,28 +555,30 @@ function visibleMarks(doc,page,items,marks){
   }
   return ranges;
 }
-export async function paintPdf(host,doc,sec,marks=[],sections=[sec]) {
+export async function pdfPageUrl(doc, pageNum = 1) {
+  const { url } = await ensureCachedPdf(doc);
+  return `${url}#page=${pageNum || 1}`;
+}
+
+export async function paintPdf(host,doc,sec,marks=[],sections=[sec],targetPage=null) {
   const token=++serial;
+  const pageNum=targetPage || sec.page || 1;
   try{
-    if(cached?.id!==doc.id){
-      const file=await getPdf(doc.id);if(!file)throw Error('原 PDF 在当前浏览器中不可用，请重新导入。');
-      const pdf=await openPdf(file);
-      if(!host.isConnected || serial!==token){await tasks.get(pdf).destroy();return;}
-      if(cached){URL.revokeObjectURL(cached.url);await tasks.get(cached.pdf).destroy();}
-      cached={id:doc.id,pdf,url:URL.createObjectURL(file)};
-    }
-    const {pdf,url}=cached, page=await pdf.getPage(sec.page||1);
+    const {pdf,url}=await ensureCachedPdf(doc);
     if(!host.isConnected || serial!==token)return;
-    const native=host.closest('.ps-paper')?.querySelector('[data-original]');if(native)native.href=url+'#page='+(sec.page||1);
-    const vp=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(2.4,Math.max(1,host.clientWidth*devicePixelRatio/vp.width))});
+    const page=await pdf.getPage(pageNum);
+    if(!host.isConnected || serial!==token)return;
+    const native=host.closest('.ps-paper')?.querySelector('[data-original]');if(native)native.href=url+'#page='+pageNum;
+    const vp=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(2.4,Math.max(1,(host.clientWidth||680)*devicePixelRatio/vp.width))});
     const canvas=document.createElement('canvas');canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);
-    canvas.setAttribute('aria-label','PDF 原页 '+sec.page);
+    canvas.dataset.page=String(pageNum);
+    canvas.setAttribute('aria-label','PDF 原页 '+pageNum);
     await page.render({canvas,viewport:view}).promise;
     if(!host.isConnected || serial!==token)return;
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+vp.width+' '+vp.height);
     const items=(await page.getTextContent()).items;
     const pins=new Map();
-    const marksOnPage=visibleMarks(doc,sec.page,items,marks);let pos=0;
+    const marksOnPage=visibleMarks(doc,pageNum,items,marks);let pos=0;
     for(const item of items){
       const start=pos;pos+=(item.str||'').replace(/\s+/g,'').length;
       if(!item.str?.trim() || !item.width)continue;
@@ -469,7 +610,7 @@ export async function paintPdf(host,doc,sec,marks=[],sections=[sec]) {
     });
     const positions=[];
     for(const m of marks){
-      let y=m.pdfAnchor?.page===sec.page?m.pdfAnchor.y:pins.get(m.id);
+      let y=m.pdfAnchor?.page===pageNum?m.pdfAnchor.y:pins.get(m.id);
       if(y==null)continue;
       if(m.kind!=='note')continue;
       const pin=document.createElement('button');pin.className='ps-note-pin';pin.type='button';pin.dataset.ps='manage-mark';pin.dataset.mids=m.id;
@@ -478,14 +619,14 @@ export async function paintPdf(host,doc,sec,marks=[],sections=[sec]) {
       while(positions.some(p=>Math.abs(p-y)<gap))y+=gap;
       positions.push(y);pin.style.top=Math.min(98,100*y)+'%';host.append(pin);
     }
-    sections.forEach(paintCrops);
+    sections.forEach(s=>paintCrops(s,doc));
   } catch(e){if(host.isConnected)host.textContent='原页预览未完成。'+e.message;}
 }
 
 export async function figureCanvas(doc,sec,figure){
   const file=await getPdf(doc.id),pdf=await openPdf(file);
   try{
-    const page=await pdf.getPage(sec.page),vp=page.getViewport({scale:1}),[x,y,w,h]=figure.rect;
+    const page=await pdf.getPage(figure.page||sec.page),vp=page.getViewport({scale:1}),[x,y,w,h]=figure.rect;
     const scale=Math.min(3.5,2500/Math.max(w*vp.width,h*vp.height));
     const view=page.getViewport({scale}),canvas=document.createElement('canvas');
     canvas.width=Math.ceil(w*view.width);canvas.height=Math.ceil(h*view.height);
@@ -493,22 +634,46 @@ export async function figureCanvas(doc,sec,figure){
     return canvas;
   }finally{await tasks.get(pdf).destroy();}
 }
-export function paintCrops(sec){
-  const source=document.querySelector('#ps-pdf canvas');
-  if(!source)return;
+
+function drawCrop(canvas, source, rect) {
+  if (!canvas || !source || !rect) return;
+  const [x, y, w, h] = rect;
+  canvas.width = Math.max(1, Math.round(w * source.width));
+  canvas.height = Math.max(1, Math.round(h * source.height));
+  canvas.getContext('2d').drawImage(source, x * source.width, y * source.height, w * source.width, h * source.height, 0, 0, canvas.width, canvas.height);
+}
+
+export function paintCrops(sec, doc = null){
+  const byPage = new Map();
+  const enqueue = (pageNum, task) => {
+    const list = byPage.get(pageNum) || [];
+    list.push(task);
+    byPage.set(pageNum, list);
+  };
   for(const canvas of document.getElementById('ps-text-'+sec.id)?.querySelectorAll('canvas[data-visual]')||[]){
-    const figure=sec.visuals[Number(canvas.dataset.visual)];
+    const figure=sec.visuals?.[Number(canvas.dataset.visual)];
     if(!figure?.rect)continue;
-    const [x,y,w,h]=figure.rect;
-    canvas.width=Math.max(1,Math.round(w*source.width));canvas.height=Math.max(1,Math.round(h*source.height));
-    canvas.getContext('2d').drawImage(source,x*source.width,y*source.height,w*source.width,h*source.height,0,0,canvas.width,canvas.height);
+    enqueue(figure.page || sec.page || 1, source => drawCrop(canvas, source, figure.rect));
   }
-  if(!sec.facsimiles)return;
-  for(const canvas of document.getElementById('ps-lines-'+sec.id)?.querySelectorAll('canvas[data-formula]')||[]){
-    const box=sec.facsimiles[canvas.dataset.formula];
-    if(!box)continue;
-    const [x,y,w,h]=box;
-    canvas.width=Math.max(1,Math.round(w*source.width));canvas.height=Math.max(1,Math.round(h*source.height));
-    canvas.getContext('2d').drawImage(source,x*source.width,y*source.height,w*source.width,h*source.height,0,0,canvas.width,canvas.height);
+  if(sec.facsimiles){
+    for(const canvas of document.getElementById('ps-lines-'+sec.id)?.querySelectorAll('canvas[data-formula]')||[]){
+      const key=canvas.dataset.formula;
+      const box=sec.facsimiles[key];
+      if(!box)continue;
+      enqueue(sec.facsimilePages?.[key] || sec.page || 1, source => drawCrop(canvas, source, box));
+    }
+  }
+  if (!byPage.size) return;
+
+  const activeCanvas = document.querySelector('#ps-pdf canvas');
+  const activeDoc = doc || (cached ? { id: cached.id } : null);
+  for (const [pageNum, tasksForPage] of byPage.entries()) {
+    if (activeCanvas && Number(activeCanvas.dataset.page || sec.page) === pageNum) {
+      tasksForPage.forEach(fn => fn(activeCanvas));
+    } else if (activeDoc?.id) {
+      getPageCanvas(activeDoc, pageNum).then(source => {
+        tasksForPage.forEach(fn => fn(source));
+      }).catch(() => {});
+    }
   }
 }

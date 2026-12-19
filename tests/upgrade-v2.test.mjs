@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { connectionConfig, completionPayload, extractJsonObject } from '../lib/model-provider.mjs';
 import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms, detectDisplayEquations, isValidLatex } from '../public/paper-math.js';
 import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome, joinPdfLine } from '../public/paper-layout.js';
-import { pageLines, shouldBreakParagraph } from '../public/paper-pdf.js';
+import { pageLines, shouldBreakParagraph, mergeCrossPageSections } from '../public/paper-pdf.js';
 import { heading } from '../public/paper-content.js';
 import katex from 'katex';
 import { modelTask } from '../lib/model-tasks.mjs';
@@ -516,4 +516,36 @@ test('2D equation detection, inline fractions, summation limits, subscript line 
   assert.equal(ordered[0].text, 'Full Width Title Line');
   assert.ok(ordered.slice(1, 5).every(l => l.text.startsWith('Left col')));
   assert.ok(ordered.slice(5, 9).every(l => l.text.startsWith('Right col')));
+
+  // 6) Cross-page section & paragraph stitching keeps a logical section intact across PDF page breaks
+  const mergedSecs = mergeCrossPageSections([
+    { id: 's0', title: '第 1 页', level: 1, page: 1, isHeading: false, text: 'Author Name\n\nAbstract text.' },
+    {
+      id: 's1', title: '2.2 The prefill and decode phases', level: 2, page: 2, isHeading: true,
+      text: 'Transformer inference begins with the prefill phase.\n\nIn this phase, B denotes the batch size, L denotes the',
+      visuals: [{ title: 'Figure 2', rect: [0.1, 0.1, 0.4, 0.2], caption: 'Fig 2' }]
+    },
+    {
+      id: 's2', title: '第 3 页', level: 1, page: 3, isHeading: false,
+      text: 'sequence length, and H denotes the hidden dimension.\n\n$$y = W x$$\n\nNext paragraph on page 3.',
+      equations: { 1: { raw: 'y = W x', latex: 'y = W x', refined: false } },
+      facsimiles: { 1: [0.2, 0.4, 0.3, 0.05] },
+      visuals: [{ title: 'Table 1', rect: [0.1, 0.5, 0.4, 0.2], caption: 'Table 1' }],
+      footnotes: [{ marker: '1', text: 'Footnote from page 3.' }]
+    },
+    { id: 's3', title: '2.3 Multi-GPU LLM Inference', level: 2, page: 3, isHeading: true, text: 'Next section starts cleanly.' }
+  ]);
+  assert.equal(mergedSecs.length, 3);
+  assert.equal(mergedSecs[0].title, '论文信息与摘要');
+  assert.equal(mergedSecs[0].isHeading, true);
+  assert.equal(mergedSecs[1].title, '2.2 The prefill and decode phases');
+  assert.equal(mergedSecs[1].page, 2);
+  assert.equal(mergedSecs[1].endPage, 3);
+  assert.match(mergedSecs[1].text, /L denotes the sequence length, and H denotes the hidden dimension\./);
+  assert.ok(mergedSecs[1].equations?.[2], 'equation index remaps accurately after stitching cross-page paragraph');
+  assert.equal(mergedSecs[1].facsimilePages?.[2], 3, 'remapped equation crop preserves original page 3');
+  assert.equal(mergedSecs[1].visuals.length, 2);
+  assert.equal(mergedSecs[1].visuals[0].page, 2);
+  assert.equal(mergedSecs[1].visuals[1].page, 3);
+  assert.equal(mergedSecs[1].footnotes.length, 1);
 });

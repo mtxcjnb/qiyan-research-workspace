@@ -3,7 +3,7 @@ import {paragraphs,sentences,english,evidenceCards,textSections,englishSample,sa
 import {brokenText,protectedLine,restoreTerms,renderLatexHtml,renderDisplayLatex,isValidLatex} from './paper-math.js';
 import {isAuthorOrAffiliationText} from './paper-layout.js';
 import {figureHtml} from './paper-figure.js';
-import {getPdf,layoutVersion,storePdf,storePaperData,parsePdf,paintPdf,paintCrops} from './paper-pdf.js';
+import {getPdf,layoutVersion,storePdf,storePaperData,parsePdf,paintPdf,paintCrops,pdfPageUrl} from './paper-pdf.js';
 import {extractPaperReferences,linkifyInlineCitations,scholarFallbackLinks} from './paper-references.js';
 
 export function createPaperStudio({state,session,docNow,bridge,save,rerender,addRecord,isHydrating=()=>false,removeDocument=()=>{}}) {
@@ -23,14 +23,43 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   const btn=(act,text,attrs='')=>'<button type="button" class="ps-btn" data-ps="'+act+'" '+attrs+'>'+text+'</button>';
   const options=(doc)=>(state.documents.length?state.documents.map(d=>'<option value="'+esc(d.id)+'" '+(d.id===doc?.id?'selected':'')+'>'+esc(d.title)+'</option>').join(''):'<option value="" selected disabled>暂无已导入论文</option>')+
     (state.documents.some(d=>d.id===englishSample.id)?'':'<option value=":sample">试读英文双语示例</option>');
+  function isSectionMode(doc){return Boolean(doc?.sections?.some(s=>s.isHeading));}
   function currentSection(doc){return doc.sections.find(s=>s.id===session(doc).sectionId)||doc.sections[0];}
   function onPage(doc,sec){
-    return doc.hasPdf && sec?.page ? doc.sections.filter(s=>s.page===sec.page) : sec?[sec]:[];
+    if(!sec)return [];
+    if(isSectionMode(doc)){
+      // Show the entire logical section seamlessly (if it's an empty container heading, include its immediate child subsections)
+      const list=[sec];
+      const hasBody=Boolean(sec.text?.trim() || sec.leadText?.trim() || sec.visuals?.length || sec.footnotes?.length);
+      if(!hasBody){
+        const idx=doc.sections.indexOf(sec);
+        for(let k=idx+1;k<doc.sections.length;k++){
+          const child=doc.sections[k];
+          if((child.level||1)<=(sec.level||1))break;
+          list.push(child);
+          if(child.text?.trim() || child.visuals?.length)break;
+        }
+      }
+      return list;
+    }
+    return doc.hasPdf && sec.page ? doc.sections.filter(s=>s.page===sec.page) : [sec];
   }
   function isCurrent(doc,sec){
     return alive(doc,'reading') && onPage(doc,currentSection(doc)).includes(sec);
   }
+  function pageSpanLabel(sec){
+    if(!sec?.page)return '';
+    const end=sec.endPage || sec.page;
+    return end>sec.page ? `第 ${sec.page}–${end} 页` : `第 ${sec.page} 页`;
+  }
   function pager(doc,sec){
+    const sectionMode=isSectionMode(doc);
+    if(sectionMode){
+      const index=doc.sections.indexOf(sec)+1, total=doc.sections.length;
+      const span=doc.hasPdf && sec.page ? ' · 原文'+pageSpanLabel(sec) : '';
+      return '<nav class="ps-pager" aria-label="正文翻节">'+btn('previous','← 上一节',index<=1?'disabled':'')+
+        '<span aria-live="polite">第 '+index+' / '+total+' 节'+span+'</span>'+btn('next','下一节 →',index>=total?'disabled':'')+'</nav>';
+    }
     const pdf=doc.hasPdf && sec.page, unit=pdf?'页':'节';
     const index=pdf?sec.page:doc.sections.indexOf(sec)+1;
     const total=pdf?doc.sections.at(-1).page:doc.sections.length;
@@ -38,7 +67,9 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       '<span aria-live="polite">第 '+index+' / '+total+' '+unit+'</span>'+btn('next','下一'+unit+' →',index===total?'disabled':'')+'</nav>';
   }
   function turn(doc,sec,offset){
-    const target=doc.hasPdf && sec.page?doc.sections.find(s=>s.page===sec.page+offset):doc.sections[doc.sections.indexOf(sec)+offset];
+    const target=isSectionMode(doc)
+      ? doc.sections[doc.sections.indexOf(sec)+offset]
+      : (doc.hasPdf && sec.page?doc.sections.find(s=>s.page===sec.page+offset):doc.sections[doc.sections.indexOf(sec)+offset]);
     if(!target)return;
     window.getSelection()?.removeAllRanges();session(doc).sectionId=target.id;
     save();rerender();
@@ -248,7 +279,7 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   }
   function refreshFigure(doc,sec){
     const el=$('ps-figures-'+sec.id);if(!el || !isCurrent(doc,sec))return;
-    el.outerHTML=figures(doc,sec);paintCrops(sec);
+    el.outerHTML=figures(doc,sec);paintCrops(sec,doc);
   }
   async function translateFigure(doc,sec,i){
     const f=sec.visuals[i],key='figure:'+doc.id+':'+sec.id+':'+i;
@@ -274,7 +305,7 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
   function updateText(doc,sec){
     const area=$('ps-lines-'+sec.id);
     if(area && !(window.getSelection()?.toString() && area.contains(window.getSelection()?.anchorNode))){
-      area.innerHTML=body(doc,sec);paintCrops(sec);
+      area.innerHTML=body(doc,sec);paintCrops(sec,doc);
     }
   }
   async function refineEquations(doc,sec){
@@ -432,12 +463,20 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     const loadingStored=isHydrating(doc)||(doc.storedInIdb && !doc.sections.length);
     const sec=currentSection(doc),s=session(doc);
     const pdf=doc.hasPdf && sec?.page;
+    const sectionMode=isSectionMode(doc);
+    const spanStart=sec?.page||1, spanEnd=Math.max(spanStart, sec?.endPage||spanStart);
+    const pageSwitchBtns=spanEnd>spanStart
+      ? '<div class="ps-pdf-pages">'+Array.from({length:Math.min(12,spanEnd-spanStart+1)},(_,k)=>{const p=spanStart+k;return '<button type="button" class="ps-btn'+(k===0?' ps-tab-active':'')+'" data-ps="pdf-page" data-page="'+p+'">第 '+p+' 页</button>';}).join('')+'</div>'
+      : '';
+    const originPreview=pdf
+      ? '<details class="ps-origin"'+(sectionMode?'':' open')+'><summary>查看 PDF 原页（'+pageSpanLabel(sec)+'）</summary>'+pageSwitchBtns+'<div id="ps-pdf">点击展开查看原页…</div></details>'
+      : '';
     const refIdx=refIndexFor(doc), refTotal=refIdx.references.length, rwTotal=refIdx.references.filter(r=>r.inRelatedWork).length;
     const nav='<aside class="ps-nav" '+(outlineClosed?'hidden':'')+'><h2>论文目录</h2><nav>'+(!doc.hasPdf || doc.sections.some(t=>t.isHeading)?'':'<small>未识别到可靠标题，可使用正文翻页。</small>')+doc.sections.filter(t=>!doc.hasPdf || t.isHeading).map(t=>'<button data-ps="locate" data-sid="'+esc(t.id)+'" data-level="'+Math.min(6,t.level||1)+'" '+(t.id===sec?.id?'aria-current="location"':'')+'>'+esc(t.title)+'</button>').join('')+'</nav></aside>';
     return '<div class="ps-head"><h1>阅读空间</h1><div>'+btn('import','导入论文')+btn('remove-doc','移除当前论文')+'<select id="ps-document" aria-label="选择论文">'+options(doc)+'</select></div></div><div class="ps-grid '+(outlineClosed?'ps-fold':'')+'">'+nav+
       '<article class="ps-paper"><div class="ps-tools"><div class="ps-tools-left">'+btn('outline',outlineClosed?'展开目录':'收起目录','aria-expanded="'+!outlineClosed+'"')+(refTotal?btn('toggle-refs','参考文献跳转（'+refTotal+(rwTotal?' · Related Work '+rwTotal:'')+'）','aria-expanded="'+refsOpen+'"'):'')+'</div>'+(pdf?'<a data-original target="_blank" rel="noopener">打开原 PDF ↗</a>':'')+'</div><h2>'+esc(doc.title)+'</h2><p class="ps-muted">'+esc(doc.source)+'</p>'+
       referencesPanel(doc)+
-      (sec?pager(doc,sec)+(pdf?'':'<h3>'+esc(sec.title)+'</h3>')+(pdf?'<details class="ps-origin" open><summary>原版第 '+sec.page+' 页 · 图像与公式</summary><div id="ps-pdf">正在载入原页…</div></details>':'')+'<div id="ps-body">'+pageText(doc,sec)+'</div>'+notes(doc)+(s.analysis||s.noteDraft||s.unresolved||Object.keys(s.answerDrafts||{}).length?btn('history','以前的阅读作答与草稿'):'')+'<footer>'+btn('finish',s.finished?'已读完 · 查看实验卡':'读完 · 查看实验卡')+'</footer>':loadingStored?'<div class="ps-empty-meta"><p role="status">正在从浏览器本地数据库载入论文正文…</p></div>':'<div class="ps-empty-meta"><p>这篇论文目前只有目录信息。导入 PDF、Markdown 或 TXT 正文后，即可开启双语精读、标注与实验解读。</p><div class="ps-empty-actions">'+(doc.pdfUrl && /^https?:\/\//i.test(doc.pdfUrl)?'<a class="ps-btn" href="'+esc(doc.pdfUrl)+'" target="_blank" rel="noopener noreferrer">打开开放 PDF ↗</a>':'')+(doc.url && /^https?:\/\//i.test(doc.url)?'<a class="ps-btn" href="'+esc(doc.url)+'" target="_blank" rel="noopener noreferrer">打开论文来源页 ↗</a>':'')+btn('import','导入论文正文')+'</div></div>')+'</article>'+chatBox(doc,'reading')+'</div>'+
+      (sec?pager(doc,sec)+(pdf?'':'<h3>'+esc(sec.title)+'</h3>')+originPreview+'<div id="ps-body">'+pageText(doc,sec)+'</div>'+notes(doc)+(s.analysis||s.noteDraft||s.unresolved||Object.keys(s.answerDrafts||{}).length?btn('history','以前的阅读作答与草稿'):'')+'<footer>'+btn('finish',s.finished?'已读完 · 查看实验卡':'读完 · 查看实验卡')+'</footer>':loadingStored?'<div class="ps-empty-meta"><p role="status">正在从浏览器本地数据库载入论文正文…</p></div>':'<div class="ps-empty-meta"><p>这篇论文目前只有目录信息。导入 PDF、Markdown 或 TXT 正文后，即可开启双语精读、标注与实验解读。</p><div class="ps-empty-actions">'+(doc.pdfUrl && /^https?:\/\//i.test(doc.pdfUrl)?'<a class="ps-btn" href="'+esc(doc.pdfUrl)+'" target="_blank" rel="noopener noreferrer">打开开放 PDF ↗</a>':'')+(doc.url && /^https?:\/\//i.test(doc.url)?'<a class="ps-btn" href="'+esc(doc.url)+'" target="_blank" rel="noopener noreferrer">打开论文来源页 ↗</a>':'')+btn('import','导入论文正文')+'</div></div>')+'</article>'+chatBox(doc,'reading')+'</div>'+
       '<div id="ps-picker" role="toolbar" aria-label="选区操作" hidden>'+btn('ask','问 AI')+btn('highlight','高亮')+btn('underline','下划线')+btn('note','写批注')+'</div>';
   }
   function details(doc){
@@ -465,7 +504,26 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
     target.innerHTML='<div class="ps">'+(page==='reading'?reader(doc):experiment(doc))+'</div>';
     if(page==='reading' && doc){
       const sec=currentSection(doc);
-      if($('ps-pdf'))paintPdf($('ps-pdf'),doc,sec,paperState(doc).marks,onPage(doc,sec));
+      const activeSections=onPage(doc,sec);
+      if(doc.hasPdf && sec?.page){
+        const native=target.querySelector('[data-original]');
+        if(native)pdfPageUrl(doc,sec.page).then(href=>{if(native.isConnected)native.href=href;}).catch(()=>{});
+        const originEl=target.querySelector('.ps-origin');
+        const pdfHost=$('ps-pdf');
+        if(pdfHost){
+          if(originEl?.open){
+            paintPdf(pdfHost,doc,sec,paperState(doc).marks,activeSections,sec.page);
+          } else {
+            activeSections.forEach(s=>paintCrops(s,doc));
+            originEl?.addEventListener('toggle',()=>{
+              if(originEl.open && !pdfHost.querySelector('canvas')){
+                pdfHost.textContent='正在载入原页…';
+                paintPdf(pdfHost,doc,sec,paperState(doc).marks,activeSections,sec.page);
+              }
+            });
+          }
+        }
+      }
       if(sec && (!doc.hasPdf||doc.layoutVersion===layoutVersion)){pageWork=pageWork.then(()=>translatePage(doc,sec,renderId)).catch(e=>{if(pageRender===renderId)toast(e.message);});analyze(doc);}
     }else if(page==='experiment' && doc && expanded===doc.id)analyze(doc);
     return true;
@@ -511,8 +569,8 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       doc.sections=updated;
       doc.sectionCount=updated.length;
       paperState(doc).translations=nextTranslations;
-      if(activePage && !doc.sections.some(s=>s.id===session(doc).sectionId)){
-        session(doc).sectionId=(doc.sections.find(s=>s.page===activePage)||doc.sections[0])?.id||'';
+      if(!doc.sections.some(s=>s.id===session(doc).sectionId)){
+        session(doc).sectionId=(doc.sections.find(s=>activeSec?.title && s.title===activeSec.title) || doc.sections.find(s=>activePage && (s.page||1)<=activePage && (s.endPage||s.page||1)>=activePage) || doc.sections[0])?.id||'';
       }
       doc.layoutVersion=layoutVersion;save();if(alive(doc,'reading'))rerender();
     } catch(e){errors.set(key,e.message);if(alive(doc,'reading'))toast('目录更新未完成：'+e.message);}
@@ -543,7 +601,8 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       }
     }else{
       const compact=t=>t.replace(/\s+/g,'');
-      const pages=doc.sections.filter(t=>t.page===sec.page);
+      const activePdfPage=Number($('ps-pdf')?.querySelector('canvas')?.dataset.page) || sec.page;
+      const pages=doc.sections.filter(t=>(t.page||1)<=activePdfPage && (t.endPage||t.page||1)>=activePdfPage);
       for(const segment of pages){
         const hit=linesOf(segment).find(l=>compact(l.text).includes(compact(quote)));
         if(hit){const start=hit.text.indexOf(quote);parts.push({key:hit.key,from:Math.max(0,start),to:start<0?hit.text.length:start+quote.length});break;}
@@ -693,6 +752,15 @@ export function createPaperStudio({state,session,docNow,bridge,save,rerender,add
       return;
     }
     if(act==='outline'){outlineClosed=!outlineClosed;rerender();}
+    if(act==='pdf-page'){
+      const p=Number(b.dataset.page);
+      const pdfHost=$('ps-pdf');
+      if(p && pdfHost){
+        b.parentElement?.querySelectorAll('[data-ps="pdf-page"]').forEach(btnEl=>btnEl.classList.toggle('ps-tab-active',btnEl===b));
+        pdfHost.textContent='正在载入第 '+p+' 页…';
+        paintPdf(pdfHost,doc,sec,data.marks,onPage(doc,sec),p);
+      }
+    }
     if(act==='toggle-refs'){refsOpen=!refsOpen;const panel=$('ps-refs-panel');if(panel)panel.hidden=!refsOpen;else rerender();}
     if(act==='refs-tab'){refsTab=b.dataset.tab||'all';const panel=$('ps-refs-panel');if(panel)panel.outerHTML=referencesPanel(doc);else rerender();}
     if(act==='cite-jump' && !window.getSelection()?.toString()){
