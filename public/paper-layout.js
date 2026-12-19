@@ -48,6 +48,10 @@ export function parseCaptionLabel(text) {
     // Without punctuation, an English caption should not start with a lowercase prose word
     if (/^[a-z]/.test(rest)) return null;
   }
+  // Guard against a sentence ending at line start like "Table 2. We present a detailed analysis..."
+  if (punct === '.' && /^(?:We|Our|In\s+this|However|Therefore|Furthermore|Moreover|Next|Finally|Here)\s+[a-z]{2,}\b/.test(rest)) {
+    return null;
+  }
   const kind = /^(?:table|表)/i.test(label)
     ? 'table'
     : /^(?:alg|算法)/i.test(label)
@@ -626,8 +630,9 @@ export function extractVisualsFromPrimitives(lines, primitives, vp) {
     const y0 = Math.min(...capLines.map(l => l.y - l.h * 0.25));
     const y1 = Math.max(...capLines.map(l => l.y + l.h * 1.05));
     const wide = !twoCol || (x1 - x0) > vp.width * 0.48 || (x0 < mid - 18 && x1 > mid + 18);
-    const spanX0 = wide ? 0 : ((x0 + x1) / 2 < mid ? 0 : mid - 22);
-    const spanX1 = wide ? vp.width : ((x0 + x1) / 2 < mid ? mid + 22 : vp.width);
+    // Keep column bounds tight around mid so adjacent-column prose lines never bleed into figure/table matching
+    const spanX0 = wide ? 0 : ((x0 + x1) / 2 < mid ? 0 : mid - 4);
+    const spanX1 = wide ? vp.width : ((x0 + x1) / 2 < mid ? mid + 4 : vp.width);
     return { x0, y0, x1, y1, wide, spanX0, spanX1 };
   }
 
@@ -667,12 +672,30 @@ export function extractVisualsFromPrimitives(lines, primitives, vp) {
   }
 
   function proseBlockBetween(yLow, yHigh, spanX0, spanX1, maxConsecutiveProse = 2) {
+    if (yHigh <= yLow + 4) return false;
     const midLines = lines
-      .filter(l => !l.rotated && l.y > yLow + 2 && l.y < yHigh - 2 && l.end > spanX0 && l.x < spanX1 && !usedCaptionLines.has(l))
+      .filter(l => {
+        if (l.rotated || usedCaptionLines.has(l)) return false;
+        if (l.y <= yLow + 2 || l.y >= yHigh - 2) return false;
+        const cx = (l.x + l.end) / 2;
+        return cx >= spanX0 && cx <= spanX1;
+      })
       .sort((a, b) => b.y - a.y);
     let consecutive = 0;
+    let inSubCaption = null;
     for (const l of midLines) {
       if (captionSet.has(l) || heading(l.text)) return true;
+      const trimmed = (l.text || '').trim();
+      if (/^\([a-z0-9]\)\s+/i.test(trimmed)) {
+        inSubCaption = l;
+        consecutive = 0;
+        continue;
+      }
+      if (inSubCaption && (inSubCaption.y - l.y) <= Math.max(inSubCaption.h, l.h) * 1.65 && Math.abs(l.x - inSubCaption.x) <= 14) {
+        inSubCaption = l;
+        continue;
+      }
+      inSubCaption = null;
       if (isProseBodyLine(l)) {
         consecutive++;
         if (consecutive >= maxConsecutiveProse) return true;
@@ -835,10 +858,13 @@ export function extractVisualsFromPrimitives(lines, primitives, vp) {
 
     const seed = avail[0];
     const seedDist = direction > 0 ? Math.max(0, seed.box[1] - anchorY) : Math.max(0, anchorY - seed.box[3]);
-    if (seedDist > 120 && proseBlockBetween(Math.min(anchorY, seed.box[1]), Math.max(anchorY, seed.box[3]), capBox.spanX0, capBox.spanX1, 1)) {
+    // Check ONLY the vertical gap strictly between the caption and the nearest edge of the graphic (not across the graphic itself!)
+    const gapLow = direction > 0 ? anchorY : seed.box[3];
+    const gapHigh = direction > 0 ? seed.box[1] : anchorY;
+    if (seedDist > 120 && proseBlockBetween(gapLow, gapHigh, capBox.spanX0, capBox.spanX1, 1)) {
       return null;
     }
-    if (proseBlockBetween(Math.min(anchorY, seed.box[1]), Math.max(anchorY, seed.box[3]), capBox.spanX0, capBox.spanX1, 2)) {
+    if (proseBlockBetween(gapLow, gapHigh, capBox.spanX0, capBox.spanX1, 2)) {
       return null;
     }
 
@@ -853,7 +879,7 @@ export function extractVisualsFromPrimitives(lines, primitives, vp) {
         const vGap = Math.max(cand.box[1] - box[3], box[1] - cand.box[3], 0);
         const hGap = Math.max(cand.box[0] - box[2], box[0] - cand.box[2], 0);
         const sideBySide = vGap <= 28 && hGap <= 85;
-        const stackedPanel = vGap <= 58 && hGap <= 60;
+        const stackedPanel = vGap <= 68 && hGap <= 60;
         if (!sideBySide && !stackedPanel) continue;
         const bandLow = Math.min(box[3], cand.box[3]);
         const bandHigh = Math.max(box[1], cand.box[1]);

@@ -16,7 +16,7 @@ import {
   reconstructInlineMath
 } from './paper-math.js';
 
-export const layoutVersion = 8;
+export const layoutVersion = 9;
 let database;
 const tasks = new WeakMap();
 
@@ -59,7 +59,7 @@ async function bookmarks(pdf) {
         const d=typeof item.dest==='string'?await pdf.getDestination(item.dest):item.dest;
         if(d){
           const n=typeof d[0]==='number'?d[0]+1:(await pdf.getPageIndex(d[0]))+1;
-          const list=map.get(n)||[];list.push({title:item.title.trim(),level,top:d[1]?.name==='XYZ'?d[3]:null});map.set(n,list);
+          const list=map.get(n)||[];list.push({title:item.title.trim(),level,left:d[1]?.name==='XYZ'?d[2]:null,top:d[1]?.name==='XYZ'?d[3]:null});map.set(n,list);
         }
       } catch { /* A broken PDF destination does not invalidate the rest of its outline. */ }
       await visit(item.items,level+1);
@@ -236,11 +236,36 @@ export async function parsePdf(file) {
       const {lineToGroup:eqMap}=detectDisplayEquations(orderedLines,figures.mathRules||[],vp,median,frontmatterLines);
 
       const entries=outline.get(n)||[], anchors=new Map();
-      const norm=s=>s.toLowerCase().replace(/\s/g,'');
+      const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+      const stripSecNum=s=>String(s||'').replace(/^(?:§\s*)?(?:\d+(?:\.\d+)*|[IVXLCM]+)[.、)]?\s*/i,'').toLowerCase().replace(/\s+/g,'');
+      const midX=vp.width*0.5;
+      const twoColPage=orderedLines.some(l=>l.end<midX-4) && orderedLines.some(l=>l.x>midX+4);
       for(const entry of entries){
-        let at=orderedLines.findIndex(l=>norm(l.text)===norm(entry.title));
+        const targetNorm=norm(entry.title), targetStripped=stripSecNum(entry.title);
+        // 1) Exact match, 2) Match ignoring leading section numbers (e.g. "4 SARATHI: ..." vs "Sarathi: ..."),
+        // 3) Wrapped multi-line heading match
+        let at=orderedLines.findIndex(l=>norm(l.text)===targetNorm);
+        if(at<0 && targetStripped.length>=3){
+          at=orderedLines.findIndex(l=>stripSecNum(l.text)===targetStripped);
+        }
+        if(at<0 && targetStripped.length>=6){
+          at=orderedLines.findIndex((l,idx)=>{
+            const combined=stripSecNum(l.text+(orderedLines[idx+1]?' '+orderedLines[idx+1].text:''));
+            return combined.startsWith(targetStripped) && stripSecNum(l.text).length>=3;
+          });
+        }
+        // 4) Column-aware XYZ coordinate fallback (never jump to the opposite column at the same y!)
         if(at<0 && Number.isFinite(entry.top) && orderedLines.length){
-          at=orderedLines.reduce((best,l,i)=>Math.abs(l.y-entry.top)<Math.abs(orderedLines[best].y-entry.top)?i:best,0);
+          const inRight=twoColPage && Number.isFinite(entry.left) && entry.left>=vp.width*0.44;
+          const inLeft=twoColPage && Number.isFinite(entry.left) && entry.left<vp.width*0.44;
+          const candidates=orderedLines.map((l,i)=>({l,i})).filter(({l})=>{
+            const cx=(l.x+l.end)/2;
+            if(inRight)return cx>=midX-12;
+            if(inLeft)return cx<=midX+12;
+            return true;
+          });
+          const pool=candidates.length?candidates:orderedLines.map((l,i)=>({l,i}));
+          at=pool.reduce((best,cur)=>Math.abs(cur.l.y-entry.top)<Math.abs(best.l.y-entry.top)?cur:best,pool[0]).i;
         }
         if(at<0)at=0;
         const bucket=anchors.get(at)||[];bucket.push(entry);anchors.set(at,bucket);
@@ -274,7 +299,7 @@ export async function parsePdf(file) {
         if(!list && h)start(h,i);
         if(!cur)start({title:'第 '+n+' 页',level:1},i);
         // Never drop a line unless its text is actually rendered as cur.title (cur.isHeading === true)
-        if(!l || ((list||h) && cur.isHeading && norm(l.text)===norm(cur.title)))continue;
+        if(!l || ((list||h) && cur.isHeading && (norm(l.text)===norm(cur.title) || stripSecNum(l.text)===stripSecNum(cur.title))))continue;
 
         // Emit display equation as its own isolated LaTeX block (never merged into prose)
         if(isEq){

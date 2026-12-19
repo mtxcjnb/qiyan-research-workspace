@@ -387,22 +387,28 @@ test('2D equation detection, inline fractions, summation limits, subscript line 
   const inlineLatex = reconstructInlineMath(assembled);
   assert.match(inlineLatex, /\$x_\{i\}\^\{2\}\$/);
 
-  // 2) False-positive guards: hyphenated model names, URLs, dates, citations, and inline speedup/multiplier prose (4.25×, 1.91×) are NOT display equations
+  // 2) False-positive guards: hyphenated model names, URLs, dates, citations, and inline metric/math prose are NOT display equations
   for (const nonEq of [
     'GPT-4', 'ResNet-50', 'k-NN', 'F1-score', 'self-attention', 'and/or', '2024-05-01',
     'https://github.com/org/repo', 'Smith (2020)', 'where x denotes the hidden representation.',
     'on A100, our decode throughput improves by 4.25×,',
     'and results in a 1.25× end-to-end throughput',
     '6.29×, resulting in end-to-end speedup of 1.91×.',
-    'and parallelism strategies demonstrating up to 1.91×'
+    'and parallelism strategies demonstrating up to 1.91×',
+    'A100 GPU compared to the A6000 GPU (≈ 156 vs. ≈ 53,',
+    'improvement of 1.27× at P : D = 14 (≈ C/(B−1) = 256/17)',
+    'P : D = C/(B−1). As we increase sequence length, the batch'
   ]) {
     assert.equal(isDisplayEquationLine({ text: nonEq }), false, `Should NOT classify "${nonEq}" as display equation`);
   }
 
-  // Numbered list items in body prose must NOT be mistaken for section headings
+  // Numbered list items & numeric table cells must NOT be mistaken for section headings
   assert.equal(heading('1. We introduce chunked-prefills, which splits a prefill request into'), null);
   assert.equal(heading('2. We propose decode-maximal batching which allows de-'), null);
   assert.equal(heading('3) Evaluating our method on pipeline parallelism'), null);
+  assert.equal(heading('48 Deployment'), null);
+  assert.equal(heading('80 Simulation'), null);
+  assert.equal(parseCaptionLabel('Table 2. We present a detailed analysis of the overheads of'), null);
   assert.ok(heading('1 Introduction'), 'true numbered section heading still matches');
   assert.ok(heading('2.1 Chunked-Prefills'), 'true subsection heading still matches');
 

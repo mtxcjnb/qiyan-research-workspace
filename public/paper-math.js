@@ -11,7 +11,8 @@ const SYMBOL_TO_LATEX = {
   '√': '\\sqrt ', '∂': '\\partial ', '∇': '\\nabla ', '∞': '\\infty ',
   '≤': ' \\le ', '≥': ' \\ge ', '≠': ' \\neq ', '≈': ' \\approx ', '≡': ' \\equiv ',
   '∼': ' \\sim ', '≃': ' \\simeq ', '≅': ' \\cong ', '∝': ' \\propto ',
-  '±': ' \\pm ', '∓': ' \\mp ', '×': ' \\times ', '÷': ' \\div ', '·': ' \\cdot ', '⋅': ' \\cdot ',
+  '±': ' \\pm ', '∓': ' \\mp ', '×': ' \\times ', '÷': ' \\div ', '·': ' \\cdot ', '⋅': ' \\cdot ', '∗': ' \\ast ',
+  '⌊': '\\lfloor ', '⌋': '\\rfloor ', '⌈': '\\lceil ', '⌉': '\\rceil ',
   '∈': ' \\in ', '∉': ' \\notin ', '⊂': ' \\subset ', '⊆': ' \\subseteq ', '⊃': ' \\supset ', '⊇': ' \\supseteq ',
   '∪': ' \\cup ', '∩': ' \\cap ', '∅': '\\emptyset ', '∀': '\\forall ', '∃': '\\exists ',
   '→': ' \\to ', '←': ' \\leftarrow ', '↔': ' \\leftrightarrow ', '⇒': ' \\Rightarrow ', '⇔': ' \\Leftrightarrow ', '↦': ' \\mapsto ',
@@ -134,12 +135,16 @@ export function isDisplayEquationLine(line, medianH = 10, context = null) {
 
   const proseWords = (s.match(/\b[A-Za-z]{4,}\b/g) || []).filter(w => !MATH_ALLOWED_WORD_RE.test(w));
   const narrativeWords = (s.match(NARRATIVE_PROSE_WORD_RE) || []);
+  const lowercaseProseWords = (s.match(/\b[a-z]{2,}\b/g) || []).filter(w => !/^(?:sin|cos|tan|sec|csc|cot|log|ln|exp|min|max|lim|sup|inf|det|arg|mod|diag|sign|tr|softmax|argmax|argmin|relu|gelu|tanh|if|else|where|for|all|and|or|in|st|kv|qk|dk|dx|dt|dy)$/.test(w));
   const hanCount = (s.match(/\p{Script=Han}/gu) || []).length;
+  const hasMidSentenceProse = /\.\s+[A-Z][a-z]{1,}\s+[a-z]{2,}/.test(s);
 
   // Running prose sentences / fragments should NEVER be ripped out as display equations
-  if (proseWords.length >= 4 || narrativeWords.length >= 3 || hanCount >= 10) return false;
-  if ((proseWords.length >= 2 || narrativeWords.length >= 2) && /[.!?。！？,]$/.test(s) && !/\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s)) return false;
-  if (PROSE_STARTER_RE.test(s) && (proseWords.length >= 1 || narrativeWords.length >= 2)) return false;
+  if (proseWords.length >= 4 || narrativeWords.length >= 3 || lowercaseProseWords.length >= 4 || hanCount >= 10 || hasMidSentenceProse) return false;
+  if ((proseWords.length >= 2 || narrativeWords.length >= 2 || lowercaseProseWords.length >= 2) && /[.!?。！？,]$/.test(s) && !/\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s)) return false;
+  if (PROSE_STARTER_RE.test(s) && (proseWords.length >= 1 || narrativeWords.length >= 2 || lowercaseProseWords.length >= 2)) return false;
+  // Starting with a lowercase multi-letter English word + preposition (e.g. "improvement of 1.27× at ...") is prose
+  if (/^[a-z]{4,}\s+(?:of|to|in|on|at|by|for|with|from|as|is|are|was|were|that|which)\b/.test(s)) return false;
 
   const hasEqNumber = /(?:^|\s)\(\d+(?:\.\d+)?[a-z]?\)\s*$/.test(s) && !/^\(\d+(?:\.\d+)?[a-z]?\)$/.test(s);
   const hasStrongMathOp = /[=≈≡≤≥≠∑∏∫∬∮√∂∇∈∉⊂⊆⊃⊇∪∩∀∃⇒⇔∝⊕⊗⟨⟩‖]/.test(strippedInlineMetrics) || mathGlyph.test(strippedInlineMetrics);
@@ -148,15 +153,15 @@ export function isDisplayEquationLine(line, medianH = 10, context = null) {
   const mathFontRatio = Number(line?.mathFontRatio || 0);
   const hasGenuineAsciiMath = /(?:[=+*^_]|(?:\s[-−/]\s)|(?:\b[a-zA-Z]\([a-zA-Z0-9,\s_+-]+\)))/.test(strippedInlineMetrics);
 
-  // Flush-left wide prose line in a column with narrative words and no equation number is inline text, not a display equation
-  if (context && line?.x != null && line?.end != null && !hasEqNumber && narrativeWords.length >= 2) {
+  // Flush-left wide prose line in a column with English prose words and no equation number is inline text, not a display equation
+  if (context && line?.x != null && line?.end != null && !hasEqNumber && (narrativeWords.length >= 2 || lowercaseProseWords.length >= 2)) {
     const colW = Math.max(1, context.colRight - context.colLeft);
     const flushLeft = (line.x - context.colLeft) <= Math.max(10, medianH);
-    const wide = (line.end - line.x) >= colW * 0.65;
+    const wide = (line.end - line.x) >= colW * 0.62;
     if (flushLeft && wide) return false;
   }
 
-  if (hasStrongMathOp && proseWords.length <= 3 && narrativeWords.length <= 2) return true;
+  if (hasStrongMathOp && proseWords.length <= 3 && narrativeWords.length <= 2 && lowercaseProseWords.length <= 3) return true;
   if (hasWeakMathOp && proseWords.length <= 1 && narrativeWords.length === 0 && !/[,.;:!?]$/.test(s)) return true;
   if (hasEqNumber && (hasStrongMathOp || hasGenuineAsciiMath || mathFontRatio >= 0.25) && proseWords.length <= 3) return true;
   if (hasBrokenGlyph && proseWords.length <= 2 && narrativeWords.length <= 1 && s.length < 150) return true;
@@ -308,8 +313,10 @@ function formatTokenSequence(seq, defaultH = 10) {
     } else if (isSub && out) {
       out += `_{${unicodeMathToLatex(t.trimmed)}}`;
     } else {
-      if (out && gap > baseH * 0.16 && !out.endsWith(' ')) out += ' ';
-      out += unicodeMathToLatex(t.str);
+      const piece = unicodeMathToLatex(t.str);
+      const needsCmdSpace = /\\[A-Za-z]+$/.test(out) && /^[A-Za-z]/.test(piece);
+      if (out && (gap > baseH * 0.16 || needsCmdSpace) && !out.endsWith(' ')) out += ' ';
+      out += piece;
     }
     prevEnd = t.x1;
   }

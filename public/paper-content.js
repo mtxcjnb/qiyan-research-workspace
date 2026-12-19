@@ -17,13 +17,15 @@ export function heading(line) {
   // Match numbered section headings (e.g. "1 Introduction", "2.1 Baseline"), but NOT prose list items ("1. We propose...", "2) Decode-maximal...")
   const num = s.match(/^(\d+(?:\.\d+)*)(?:[.、]\s*|\s+)(\p{L}.*)$/u);
   if (num && !/[。；;!?,-]$/.test(s)) {
+    const parts = num[1].split('.').map(Number);
+    const validSecNum = parts[0] >= 1 && parts[0] <= 20 && parts.every(n => n >= 0 && n <= 30);
     const rest = num[2].trim();
     const words = rest.split(/\s+/);
     const endsDangling = /\b(?:a|an|the|to|of|in|on|for|with|by|and|or|into|onto|that|which|from|as|at|is|are|was|were|be|can|will|our|their)$/i.test(rest);
     const startsSentenceProse = /^(?:We|Our|This|That|These|Those|Here|It|They|First|Second|Third|Finally|Note)\s+[a-z]{2,}\b/.test(rest);
     const hasTrailingPeriodSentence = /\.$/.test(rest) && words.length >= 6;
-    if (words.length <= 9 && !endsDangling && !startsSentenceProse && !hasTrailingPeriodSentence) {
-      return {level:num[1].split('.').length,title:s};
+    if (validSecNum && words.length <= 9 && !endsDangling && !startsSentenceProse && !hasTrailingPeriodSentence) {
+      return {level:parts.length,title:s};
     }
   }
   return null;
