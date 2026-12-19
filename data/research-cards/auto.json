@@ -40,6 +40,14 @@
         "title": "中文维基百科：相位裕度",
         "url": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E4%BD%8D%E8%A3%95%E5%BA%A6",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "怎样让系统自动调节",
+        "url": "https://www.bilibili.com/video/BV1DK4y1C71L/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:21"
       }
     ],
     "threshold": {
@@ -158,6 +166,14 @@
         "title": "中文维基百科：PID 控制器",
         "url": "https://zh.wikipedia.org/wiki/PID%E6%8E%A7%E5%88%B6%E5%99%A8",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "怎样让系统自动调节",
+        "url": "https://www.bilibili.com/video/BV1DK4y1C71L/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:21"
       }
     ],
     "threshold": {
@@ -1928,6 +1944,14 @@
         "title": "Wikipedia: Inverse kinematics",
         "url": "https://en.wikipedia.org/wiki/Inverse_kinematics",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "从哪些问题认识机器人学",
+        "url": "https://www.bilibili.com/video/BV1z4411i74X/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 6:50"
       }
     ],
     "threshold": {

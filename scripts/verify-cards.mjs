@@ -42,14 +42,16 @@ const CARD_KEYS = new Set([
 ]);
 const WORKFLOW_KEYS = new Set(['input', 'action', 'output']);
 const STYLE_KEYS = new Set(['label', 'percentage']);
-const MEDIA_KEYS = new Set(['type', 'title', 'url', 'tag']);
+const MEDIA_KEYS = new Set(['type', 'title', 'url', 'tag', 'source', 'meta']);
 const THRESHOLD_KEYS = new Set(['prerequisites', 'hardwareLevel', 'hardwareNote', 'topVenues']);
-const MEDIA_TYPES = new Set(['paper', 'demo', 'video', 'gif']);
+const MEDIA_TYPES = new Set(['paper', 'demo', 'repo', 'video', 'guide', 'gif']);
 
-const SOFT_404_RE = /\b404\b|page not found|\bnot found\b|video unavailable|does not exist|error 404|file not found|article not found|找不到页面|页面不存在|页面未找到|404\s*错误|内容不存在/i;
+const SOFT_404_RE = /\b404\b|page not found|\bnot found\b|video unavailable|does not exist|error 404|file not found|article not found|找不到页面|页面不存在|页面未找到|404\s*错误|内容不存在|视频去哪了|稿件不存在|已被删除|内容已删除|已下架|视频不见了|文章不存在|链接已失效/i;
 const SOFT_404_PATH_RE = /\/404(?:\.html?)?$/i;
 const OPENALEX_WORK_RE = /^https?:\/\/openalex\.org\/(W\d+)\/?$/i;
+const BILIBILI_VIDEO_RE = /^https?:\/\/(?:www\.|m\.)?bilibili\.com\/video\/(BV[0-9A-Za-z]+)/i;
 const OPENALEX_BATCH_SIZE = 50;
+const BILIBILI_DELAY_MS = 550;
 const HEAD_READ_BYTES = 131072; // 128 KB so large <head> pages (e.g. PLOS) capture <title>
 
 const DEFAULT_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 QiyanVerifier/1.1';
@@ -267,6 +269,116 @@ function extractOpenAlexWorkId(urlStr) {
   return m ? m[1].toUpperCase() : '';
 }
 
+function extractBilibiliInfo(urlStr) {
+  const m = String(urlStr || '').match(BILIBILI_VIDEO_RE);
+  if (!m) return null;
+  let page = 1;
+  try {
+    const pParam = Number(new URL(urlStr).searchParams.get('p') || '1');
+    if (Number.isInteger(pParam) && pParam >= 1) page = pParam;
+  } catch { /* ignore */ }
+  return { bvid: m[1], page };
+}
+
+async function resolveBilibiliSingle(url, bvid, page, timeoutMs) {
+  const checkedAt = new Date().toISOString();
+  const apiUrl = `https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(bvid)}`;
+  let payload = null;
+  let lastStatus = 0;
+  let lastErr = null;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(apiUrl, {
+        method: 'GET',
+        headers: {
+          'User-Agent': DEFAULT_UA,
+          Referer: 'https://www.bilibili.com/',
+          Accept: 'application/json, text/plain, */*'
+        },
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      lastStatus = res.status;
+      if (res.ok) {
+        payload = await res.json();
+        break;
+      }
+      if (attempt < 2 && (res.status === 412 || res.status === 429 || (res.status >= 500 && res.status <= 599))) {
+        await sleep(1800 * (attempt + 1));
+        continue;
+      }
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) {
+        await sleep(1200 * (attempt + 1));
+        continue;
+      }
+    }
+  }
+
+  if (!payload || typeof payload !== 'object') {
+    const reason = lastErr
+      ? `Bilibili API error (${lastErr.code || lastErr.name || 'NETWORK'}): ${lastErr.message}`
+      : `Bilibili API HTTP ${lastStatus}`;
+    return {
+      url,
+      ok: false,
+      status: lastStatus,
+      finalUrl: url,
+      contentType: 'application/json',
+      pageTitle: '',
+      verifiedVia: 'bilibili-api',
+      reason,
+      checkedAt
+    };
+  }
+
+  if (payload.code !== 0 || !payload.data) {
+    return {
+      url,
+      ok: false,
+      status: payload.code === -404 ? 404 : lastStatus,
+      finalUrl: url,
+      contentType: 'application/json',
+      pageTitle: '',
+      verifiedVia: 'bilibili-api',
+      reason: `Bilibili API code ${payload.code}: ${payload.message || 'video unavailable'}`,
+      checkedAt
+    };
+  }
+
+  const videos = Number(payload.data.videos || 1);
+  if (page > videos) {
+    return {
+      url,
+      ok: false,
+      status: 404,
+      finalUrl: url,
+      contentType: 'application/json',
+      pageTitle: String(payload.data.title || '').trim(),
+      verifiedVia: 'bilibili-api',
+      reason: `Bilibili part p=${page} exceeds total parts (${videos})`,
+      checkedAt
+    };
+  }
+
+  return {
+    url,
+    ok: true,
+    status: 200,
+    finalUrl: url,
+    contentType: 'application/json',
+    pageTitle: String(payload.data.title || '').replace(/\s+/g, ' ').trim(),
+    bvid,
+    owner: payload.data.owner?.name || '',
+    duration: payload.data.duration ?? null,
+    verifiedVia: 'bilibili-api',
+    reason: '',
+    checkedAt
+  };
+}
+
 async function resolveOpenAlexBatch(entries, timeoutMs) {
   // entries: [{ url, workId }] (up to OPENALEX_BATCH_SIZE)
   const checkedAt = new Date().toISOString();
@@ -467,19 +579,24 @@ async function runWithConcurrency(urls, { concurrency, perHost, timeout, cacheMa
   const results = new Map();
   const queue = [];
   const openAlexPending = [];
+  const bilibiliPending = [];
 
   let cachedHits = 0;
   for (const url of urls) {
     const workId = extractOpenAlexWorkId(url);
+    const bili = extractBilibiliInfo(url);
     const cached = cacheMap.get(url);
     const cacheUsable = cached && (cached.ok || useFailedCache) &&
       cached.status !== 203 &&
-      (!workId || cached.verifiedVia === 'openalex-api');
+      (!workId || cached.verifiedVia === 'openalex-api') &&
+      (!bili || cached.verifiedVia === 'bilibili-api');
     if (cacheUsable) {
       results.set(url, { ...cached, cached: true });
       cachedHits++;
     } else if (workId) {
       openAlexPending.push({ url, workId });
+    } else if (bili) {
+      bilibiliPending.push({ url, ...bili });
     } else {
       queue.push(url);
     }
@@ -505,6 +622,24 @@ async function runWithConcurrency(urls, { concurrency, perHost, timeout, cacheMa
       }
     }
     process.stderr.write(`[verify-cards] resolved ${openAlexPending.length} OpenAlex URLs via official API (${Math.ceil(openAlexPending.length / OPENALEX_BATCH_SIZE)} batch calls)\n`);
+  }
+
+  if (bilibiliPending.length > 0) {
+    for (let i = 0; i < bilibiliPending.length; i++) {
+      const entry = bilibiliPending[i];
+      const r = await resolveBilibiliSingle(entry.url, entry.bvid, entry.page, timeout);
+      results.set(r.url, { ...r, cached: false });
+      cacheMap.set(r.url, r);
+      completed++;
+      const now = Date.now();
+      if (now - lastLog >= 5000 || i === bilibiliPending.length - 1) {
+        lastLog = now;
+        process.stderr.write(`[verify-cards] bilibili checked: ${i + 1}/${bilibiliPending.length} (total ${completed}/${total})\n`);
+      }
+      if (i + 1 < bilibiliPending.length) {
+        await sleep(BILIBILI_DELAY_MS);
+      }
+    }
   }
 
   await new Promise(resolveAll => {
@@ -653,9 +788,9 @@ function validateCard(card, expected, opts, errors, warnings, urlUsages) {
     }
   }
 
-  if (!Array.isArray(card.media) || card.media.length < 2 || card.media.length > 4) {
+  if (!Array.isArray(card.media) || card.media.length < 2 || card.media.length > 6) {
     const len = Array.isArray(card.media) ? card.media.length : -1;
-    errors.push(`${prefix}: media must be an array of 2-4 items (got ${len})`);
+    errors.push(`${prefix}: media must be an array of 2-6 items (got ${len})`);
   } else {
     card.media.forEach((m, idx) => {
       const p = `${prefix}.media[${idx}]`;
@@ -665,13 +800,19 @@ function validateCard(card, expected, opts, errors, warnings, urlUsages) {
       }
       checkAllowedKeys(m, MEDIA_KEYS, p, errors);
       if (!MEDIA_TYPES.has(m.type)) {
-        errors.push(`${p}: type must be one of paper|demo|video|gif (got ${JSON.stringify(m.type)})`);
+        errors.push(`${p}: type must be one of paper|demo|repo|video|guide|gif (got ${JSON.stringify(m.type)})`);
       }
       if (typeof m.title !== 'string' || !m.title.trim()) {
         errors.push(`${p}: title must be a non-empty string`);
       }
       if (typeof m.tag !== 'string' || !m.tag.trim()) {
         errors.push(`${p}: tag must be a non-empty string`);
+      }
+      if (m.source !== undefined && (typeof m.source !== 'string' || !m.source.trim())) {
+        errors.push(`${p}: source, if present, must be a non-empty string`);
+      }
+      if (m.meta !== undefined && (typeof m.meta !== 'string' || !m.meta.trim())) {
+        errors.push(`${p}: meta, if present, must be a non-empty string`);
       }
       if (typeof m.url !== 'string') {
         errors.push(`${p}: url must be a string`);

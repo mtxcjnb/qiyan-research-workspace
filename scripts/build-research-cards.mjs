@@ -70,12 +70,21 @@ function canonicalizeCard(card, nodeId) {
     label: s.label,
     percentage: s.percentage
   }));
-  out.media = card.media.map(m => ({
-    type: m.type,
-    title: m.title,
-    url: m.url,
-    tag: m.tag
-  }));
+  out.media = card.media.map(m => {
+    const item = {
+      type: m.type,
+      title: m.title,
+      url: m.url,
+      tag: m.tag
+    };
+    if (typeof m.source === 'string' && m.source.trim()) {
+      item.source = m.source.trim();
+    }
+    if (typeof m.meta === 'string' && m.meta.trim()) {
+      item.meta = m.meta.trim();
+    }
+    return item;
+  });
   out.threshold = {
     prerequisites: [...card.threshold.prerequisites],
     hardwareLevel: card.threshold.hardwareLevel,

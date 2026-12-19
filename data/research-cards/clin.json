@@ -453,6 +453,14 @@
         "title": "Wikipedia：Radiomics",
         "url": "https://en.wikipedia.org/wiki/Radiomics",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "医学成像怎样借助物理看见人体内部",
+        "url": "https://www.bilibili.com/video/BV12N4y1r7h2/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 5:12"
       }
     ],
     "threshold": {

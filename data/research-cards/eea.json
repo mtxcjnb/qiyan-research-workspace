@@ -2164,6 +2164,14 @@
         "title": "Wikipedia：Maximum power point tracking",
         "url": "https://en.wikipedia.org/wiki/Maximum_power_point_tracking",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么把两层吸光材料叠在一起？",
+        "url": "https://www.cas.cn/cm/202607/t20260714_5115475.shtml#:~:text=%E5%B8%B8%E8%A7%81%E7%9A%84%E5%85%89%E4%BC%8F%E7%94%B5%E6%B1%A0%E6%98%AF%E5%8D%95%E7%BB%93%E5%A4%AA%E9%98%B3%E8%83%BD%E7%94%B5%E6%B1%A0,%E5%90%91%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%8F%88%E8%BF%88%E8%BF%9B%E4%BA%86%E9%87%8D%E8%A6%81%E4%B8%80%E6%AD%A5%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {

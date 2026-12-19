@@ -28,11 +28,130 @@ async function fetchResearchCard(nodeId) {
 
 const STYLE_COLORS = ['#0f766e', '#2563eb', '#d97706', '#7c3aed', '#0891b2'];
 
-const MEDIA_META = {
-  video: { icon: '▶', label: '视频讲解' },
-  demo: { icon: '⚡', label: '在线体验' },
-  paper: { icon: '📄', label: '代表论文' },
-  gif: { icon: '◉', label: '动态演示' }
+export const MAJOR_TO_CATEGORY = Object.freeze({
+  // 计算机与信息 (8)
+  cs: 'cs-info',
+  se: 'cs-info',
+  ai: 'cs-info',
+  ds: 'cs-info',
+  ne: 'cs-info',
+  iot: 'cs-info',
+  eie: 'cs-info',
+  ce: 'cs-info',
+  // 电气、自动与机械 (6)
+  oe: 'ee-mech',
+  eea: 'ee-mech',
+  auto: 'ee-mech',
+  me: 'ee-mech',
+  ve: 'ee-mech',
+  mci: 'ee-mech',
+  // 能动、材料与土木环化 (6)
+  epe: 'energy-mat-civil',
+  civil: 'energy-mat-civil',
+  mse: 'energy-mat-civil',
+  chemeng: 'energy-mat-civil',
+  env: 'energy-mat-civil',
+  food: 'energy-mat-civil',
+  // 基础理学 (5)
+  math: 'science',
+  phys: 'science',
+  chem: 'science',
+  bio: 'science',
+  stat: 'science',
+  // 医学与健康 (5)
+  clin: 'medicine',
+  stom: 'medicine',
+  nurs: 'medicine',
+  pharm: 'medicine',
+  tcm: 'medicine',
+  // 人文与法学 (5)
+  chn: 'humanities-law',
+  eng: 'humanities-law',
+  jour: 'humanities-law',
+  hist: 'humanities-law',
+  law: 'humanities-law',
+  // 经济与管理 (5)
+  econ: 'econ-mgmt',
+  fin: 'econ-mgmt',
+  iet: 'econ-mgmt',
+  acct: 'econ-mgmt',
+  ba: 'econ-mgmt'
+});
+
+export const CATEGORY_PROFILES = Object.freeze({
+  'cs-info': {
+    introHeading: '先看懂 · 科普小视频与技术博客',
+    deepHeading: '再深入 · 论文与工程实践',
+    videoLabel: 'B站 · 科普与原理讲解',
+    videoSuffix: '原理',
+    guideLabel: '知乎 · 中文技术博客',
+    guideSuffix: '详解'
+  },
+  'ee-mech': {
+    introHeading: '先看懂 · 原理动画与工程导读',
+    deepHeading: '再深入 · 论文与实践资料',
+    videoLabel: 'B站 · 原理动画与公开课',
+    videoSuffix: '原理',
+    guideLabel: '知乎 · 工程原理导读',
+    guideSuffix: '原理'
+  },
+  'energy-mat-civil': {
+    introHeading: '先看懂 · 原理动画与工程导读',
+    deepHeading: '再深入 · 论文与实践资料',
+    videoLabel: 'B站 · 公开课与原理解析',
+    videoSuffix: '原理',
+    guideLabel: '知乎 · 工程科普与导读',
+    guideSuffix: '科普'
+  },
+  science: {
+    introHeading: '先看懂 · 科普视频与中文导读',
+    deepHeading: '再深入 · 论文与参考资料',
+    videoLabel: 'B站 · 科普视频与可视化',
+    videoSuffix: '科普',
+    guideLabel: '知乎 · 中文科普与导读',
+    guideSuffix: '原理'
+  },
+  medicine: {
+    introHeading: '先看懂 · 医学科普与临床导读',
+    deepHeading: '再深入 · 论文与参考资料',
+    videoLabel: 'B站 · 医学科普与讲解',
+    videoSuffix: '科普',
+    guideLabel: '知乎 · 医学科普与导读',
+    guideSuffix: '解读'
+  },
+  'humanities-law': {
+    introHeading: '先看懂 · 名师公开课与中文导读',
+    deepHeading: '再深入 · 论文与参考资料',
+    videoLabel: 'B站 · 名师公开课与导读',
+    videoSuffix: '公开课',
+    guideLabel: '知乎 · 中文导读与讨论',
+    guideSuffix: '导读'
+  },
+  'econ-mgmt': {
+    introHeading: '先看懂 · 名师公开课与中文导读',
+    deepHeading: '再深入 · 论文与参考资料',
+    videoLabel: 'B站 · 名师公开课与讲解',
+    videoSuffix: '公开课',
+    guideLabel: '知乎 · 中文导读与分析',
+    guideSuffix: '解读'
+  }
+});
+
+const DEFAULT_PROFILE = Object.freeze({
+  introHeading: '先看懂 · 科普视频与中文导读',
+  deepHeading: '再深入 · 论文与实践资料',
+  videoLabel: 'B站 · 科普与讲解视频',
+  videoSuffix: '科普',
+  guideLabel: '知乎 · 中文入门导读',
+  guideSuffix: '解读'
+});
+
+const INTRO_MEDIA_TYPES = new Set(['video', 'guide', 'gif']);
+
+const INTRO_MEDIA_META = {
+  video: { icon: '▶', badge: '精选视频', cta: '观看 ↗', kindClass: 'video' },
+  guide: { icon: '✦', badge: '中文导读', cta: '阅读 ↗', kindClass: 'guide' },
+  gif: { icon: '◉', badge: '动态演示', cta: '查看 ↗', kindClass: 'gif' }
 };
 
 function escHtml(value) {
@@ -52,6 +171,235 @@ function safeExternalUrl(raw) {
   } catch {
     return '';
   }
+}
+
+function parseUrlHost(href) {
+  try {
+    return new URL(href).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function resolveMajorId(card, node) {
+  const direct = String(node?.majorId || '').trim().toLowerCase();
+  if (direct && Object.hasOwn(MAJOR_TO_CATEGORY, direct)) return direct;
+  const rawId = String(card?.nodeId || node?.id || '').trim().toLowerCase();
+  const prefix = rawId.split('-')[0];
+  if (prefix && Object.hasOwn(MAJOR_TO_CATEGORY, prefix)) return prefix;
+  return '';
+}
+
+export function resolveDisciplineCategory(card, node) {
+  const explicit = String(node?.categoryId || '').trim();
+  if (explicit && Object.hasOwn(CATEGORY_PROFILES, explicit)) return explicit;
+  const majorId = resolveMajorId(card, node);
+  return majorId ? MAJOR_TO_CATEGORY[majorId] : '';
+}
+
+function getDisciplineProfile(card, node) {
+  const cat = resolveDisciplineCategory(card, node);
+  return (cat && CATEGORY_PROFILES[cat]) || DEFAULT_PROFILE;
+}
+
+function buildCleanCoreTopic(card, node) {
+  const raw = String(card?.title || node?.title || '').trim();
+  let cleaned = raw
+    .replace(/（[^）]*）/g, ' ')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[「」『』《》【】""'']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleaned.length > 11 && /[、，,/与和及]/.test(cleaned)) {
+    const parts = cleaned
+      .split(/[、，,/]+|\s*(?:与|和|及)\s*/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (parts.length) {
+      let picked = parts[0];
+      if (picked.length <= 4 && parts[1] && (picked.length + parts[1].length + 1) <= 12) {
+        picked = `${picked} ${parts[1]}`;
+      }
+      cleaned = picked;
+    }
+  }
+
+  cleaned = cleaned.replace(/[、，,/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (cleaned) return cleaned;
+
+  const bc = card?.breadcrumb?.length ? card.breadcrumb : (node?.breadcrumb || []);
+  const fallback = String(bc[bc.length - 1] || card?.englishTitle || node?.en || '').trim();
+  return fallback;
+}
+
+function composeDenoisedQuery(core, suffix) {
+  const c = String(core || '').trim();
+  const s = String(suffix || '').trim();
+  if (!c) return s;
+  if (!s || c.includes(s)) return c;
+  return `${c} ${s}`;
+}
+
+export function buildQuickSearchLinks(card, node) {
+  const profile = getDisciplineProfile(card, node);
+  const core = buildCleanCoreTopic(card, node);
+  if (!core) return [];
+
+  const videoQuery = composeDenoisedQuery(core, profile.videoSuffix);
+  const guideQuery = composeDenoisedQuery(core, profile.guideSuffix);
+
+  return [
+    {
+      kind: 'video',
+      icon: '▶',
+      label: profile.videoLabel,
+      query: videoQuery,
+      url: `https://search.bilibili.com/all?keyword=${encodeURIComponent(videoQuery)}`
+    },
+    {
+      kind: 'guide',
+      icon: '✦',
+      label: profile.guideLabel,
+      query: guideQuery,
+      url: `https://www.zhihu.com/search?type=content&q=${encodeURIComponent(guideQuery)}`
+    }
+  ];
+}
+
+function inferSourceName(host) {
+  if (!host) return '';
+  if (host.endsWith('bilibili.com') || host === 'b23.tv') return '哔哩哔哩';
+  if (host === 'github.com' || host.endsWith('.github.com')) return 'GitHub';
+  if (host === 'gitlab.com') return 'GitLab';
+  if (host === 'gitee.com') return 'Gitee';
+  if (host === 'arxiv.org') return 'arXiv';
+  if (host === 'openalex.org') return 'OpenAlex';
+  if (host === 'datatracker.ietf.org' || host === 'ietf.org') return 'IETF';
+  if (host === 'zenodo.org') return 'Zenodo';
+  if (host.endsWith('plos.org')) return 'PLOS';
+  if (host === 'aeaweb.org') return 'AEA';
+  if (host === 'cnblogs.com' || host.endsWith('.cnblogs.com')) return '博客园';
+  return '';
+}
+
+function dedupeMetaParts(parts, excludeText = '') {
+  const seen = new Set();
+  const excludeNorm = String(excludeText || '').trim().toLowerCase();
+  const out = [];
+  for (const raw of parts) {
+    const text = String(raw || '').trim();
+    if (!text) continue;
+    const key = text.toLowerCase();
+    if (key === excludeNorm || seen.has(key)) continue;
+    seen.add(key);
+    out.push(text);
+  }
+  return out.join(' · ');
+}
+
+function renderIntroCuratedItem(item, category) {
+  const meta = INTRO_MEDIA_META[item.type] || INTRO_MEDIA_META.video;
+  const href = safeExternalUrl(item.url);
+  const host = href ? parseUrlHost(href) : '';
+  const title = item.title || item.label || '';
+  const badge = item.type === 'guide' && category === 'cs-info' && /博客|教程/.test(String(item.tag || ''))
+    ? item.tag
+    : meta.badge;
+  const source = item.source || inferSourceName(host);
+  const subParts = [source, item.meta].filter(Boolean);
+  const subMeta = subParts.length
+    ? dedupeMetaParts(subParts, badge)
+    : dedupeMetaParts([item.tag], badge);
+
+  if (href) {
+    return `<a class="rd-media-item is-live is-curated" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">
+      <span class="rd-media-icon is-curated" aria-hidden="true">${meta.icon}</span>
+      <span class="rd-media-body">
+        <span class="rd-media-kicker">
+          <span class="rd-kind-pill is-${escHtml(meta.kindClass)}">${escHtml(badge)}</span>
+          ${subMeta ? `<span class="rd-meta-text">${escHtml(subMeta)}</span>` : ''}
+        </span>
+        <strong>${escHtml(title)}</strong>
+      </span>
+      <span class="rd-media-badge is-open">${escHtml(meta.cta)}</span>
+    </a>`;
+  }
+
+  return `<div class="rd-media-item is-pending" aria-disabled="true">
+    <span class="rd-media-icon" aria-hidden="true">${meta.icon}</span>
+    <span class="rd-media-body">
+      <span class="rd-media-kicker">
+        <span class="rd-kind-pill is-${escHtml(meta.kindClass)}">${escHtml(badge)}</span>
+        ${subMeta ? `<span class="rd-meta-text">${escHtml(subMeta)}</span>` : ''}
+      </span>
+      <strong>${escHtml(title)}</strong>
+    </span>
+    <span class="rd-media-badge">资源收录中</span>
+  </div>`;
+}
+
+function classifyDeepMedia(item, host) {
+  const isRepo = item.type === 'repo'
+    || host === 'github.com'
+    || host.endsWith('.github.com')
+    || host === 'gitlab.com'
+    || host === 'gitee.com';
+  if (isRepo) {
+    const badge = '开源仓库';
+    const subMeta = dedupeMetaParts([item.source || inferSourceName(host), item.meta, item.tag], badge);
+    return { icon: '</>', kindClass: 'repo', badge, subMeta };
+  }
+
+  if (host.endsWith('wikipedia.org')) {
+    const badge = '维基百科';
+    const langHint = host.startsWith('zh.') ? '中文 · 需国际网络' : '英文 · 需国际网络';
+    const subMeta = dedupeMetaParts([langHint, item.meta], badge);
+    return { icon: 'W', kindClass: 'wiki', badge, subMeta };
+  }
+
+  if (item.type === 'paper') {
+    const badge = item.tag || '代表论文';
+    const subMeta = dedupeMetaParts([item.source || inferSourceName(host), item.meta], badge);
+    return { icon: '📄', kindClass: 'paper', badge, subMeta };
+  }
+
+  const badge = item.tag && item.tag !== '百科词条' ? item.tag : '参考资料/标准';
+  const subMeta = dedupeMetaParts([item.source || inferSourceName(host), item.meta], badge);
+  return { icon: '⚡', kindClass: 'demo', badge, subMeta };
+}
+
+function renderDeepMediaItem(item) {
+  const href = safeExternalUrl(item.url);
+  const host = href ? parseUrlHost(href) : '';
+  const title = item.title || item.label || '';
+  const info = classifyDeepMedia(item, host);
+
+  if (href) {
+    return `<a class="rd-media-item is-live" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">
+      <span class="rd-media-icon is-${escHtml(info.kindClass)}" aria-hidden="true">${escHtml(info.icon)}</span>
+      <span class="rd-media-body">
+        <span class="rd-media-kicker">
+          <span class="rd-kind-pill is-${escHtml(info.kindClass)}">${escHtml(info.badge)}</span>
+          ${info.subMeta ? `<span class="rd-meta-text">${escHtml(info.subMeta)}</span>` : ''}
+        </span>
+        <strong>${escHtml(title)}</strong>
+      </span>
+      <span class="rd-media-badge is-open">打开 ↗</span>
+    </a>`;
+  }
+
+  return `<div class="rd-media-item is-pending" aria-disabled="true">
+    <span class="rd-media-icon is-${escHtml(info.kindClass)}" aria-hidden="true">${escHtml(info.icon)}</span>
+    <span class="rd-media-body">
+      <span class="rd-media-kicker">
+        <span class="rd-kind-pill is-${escHtml(info.kindClass)}">${escHtml(info.badge)}</span>
+        ${info.subMeta ? `<span class="rd-meta-text">${escHtml(info.subMeta)}</span>` : ''}
+      </span>
+      <strong>${escHtml(title)}</strong>
+    </span>
+    <span class="rd-media-badge">资源收录中</span>
+  </div>`;
 }
 
 function renderStars(level) {
@@ -78,22 +426,36 @@ function renderCardContent(card, node) {
     return `<span class="rd-style-tag"><i style="background:${color}" aria-hidden="true"></i>${escHtml(item.label)} <b>${escHtml(item.percentage)}%</b></span>`;
   }).join('');
 
-  const mediaHtml = (card.media || []).map(item => {
-    const meta = MEDIA_META[item.type] || MEDIA_META.video;
-    const href = safeExternalUrl(item.url);
-    if (href) {
-      return `<a class="rd-media-item is-live" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">
-        <span class="rd-media-icon" aria-hidden="true">${meta.icon}</span>
-        <span class="rd-media-body"><strong>${escHtml(item.title)}</strong><small>${escHtml(item.tag || meta.label)}</small></span>
-        <span class="rd-media-badge is-open">打开 ↗</span>
-      </a>`;
-    }
-    return `<div class="rd-media-item is-pending" aria-disabled="true">
-      <span class="rd-media-icon" aria-hidden="true">${meta.icon}</span>
-      <span class="rd-media-body"><strong>${escHtml(item.title)}</strong><small>${escHtml(item.tag || meta.label)}</small></span>
-      <span class="rd-media-badge">资源收录中</span>
-    </div>`;
-  }).join('');
+  const category = resolveDisciplineCategory(card, node);
+  const profile = getDisciplineProfile(card, node);
+  const allMedia = Array.isArray(card.media) ? card.media : [];
+  const introItems = allMedia.filter(item => INTRO_MEDIA_TYPES.has(item?.type));
+  const liveIntroCount = introItems.filter(item => Boolean(safeExternalUrl(item?.url))).length;
+  const deepItems = allMedia.filter(item => item && !INTRO_MEDIA_TYPES.has(item.type));
+
+  const curatedIntroHtml = introItems.map(item => renderIntroCuratedItem(item, category)).join('');
+  const quickLinks = buildQuickSearchLinks(card, node);
+  const quickSearchHtml = quickLinks.length ? `
+    <div class="rd-quick-box ${introItems.length ? 'has-curated' : ''}">
+      <div class="rd-quick-head">
+        <span>${introItems.length ? '拓展直达检索' : '中文入门直达检索'}</span>
+        <small>预填降噪词 · 外部站内检索</small>
+      </div>
+      <div class="rd-quick-grid">
+        ${quickLinks.map(q => `
+          <a class="rd-quick-pill is-${escHtml(q.kind)}" href="${escHtml(q.url)}" target="_blank" rel="noopener noreferrer" title="${escHtml(`直达检索：${q.query}`)}">
+            <span class="rd-quick-top">
+              <span class="rd-quick-icon" aria-hidden="true">${q.icon}</span>
+              <strong>${escHtml(q.label)}</strong>
+              <span class="rd-quick-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="rd-quick-query">搜「${escHtml(q.query)}」</span>
+          </a>
+        `).join('')}
+      </div>
+    </div>` : '';
+
+  const deepMediaHtml = deepItems.map(item => renderDeepMediaItem(item)).join('');
 
   const prereqs = (card.threshold?.prerequisites || []).map(p => `<span class="rd-tag">${escHtml(p)}</span>`).join('');
   const venues = (card.threshold?.topVenues || []).map(v => `<span class="rd-venue">${escHtml(v)}</span>`).join('');
@@ -141,9 +503,20 @@ function renderCardContent(card, node) {
         <div class="rd-style-legend">${styleLegend}</div>
       </section>
 
-      <section class="rd-section">
-        <h3>直观资料</h3>
-        <div class="rd-media-list">${mediaHtml || '<p class="rd-muted">暂无补充资料。</p>'}</div>
+      <section class="rd-section rd-layer rd-layer-intro">
+        <div class="rd-layer-head">
+          <h3>${escHtml(profile.introHeading)}</h3>
+          ${liveIntroCount ? `<span class="rd-layer-pill is-curated">含 ${liveIntroCount} 条精选</span>` : '<span class="rd-layer-pill">直达检索</span>'}
+        </div>
+        ${curatedIntroHtml ? `<div class="rd-media-list rd-curated-list">${curatedIntroHtml}</div>` : ''}
+        ${quickSearchHtml}
+      </section>
+
+      <section class="rd-section rd-layer rd-layer-deep">
+        <div class="rd-layer-head">
+          <h3>${escHtml(profile.deepHeading)}</h3>
+        </div>
+        <div class="rd-media-list">${deepMediaHtml || '<p class="rd-muted">暂无补充资料。</p>'}</div>
       </section>
 
       <section class="rd-section rd-threshold">
@@ -310,8 +683,11 @@ export function createResearchDetailDrawer({ onSearch, onClose, loadCard = fetch
       if (contributeBtn) {
         const hint = drawer.querySelector('#rd-contribute-hint');
         if (hint) {
+          const nodeId = contributeBtn.dataset.rdContribute || '';
+          const majorId = resolveMajorId(null, { id: nodeId });
+          const sourcePath = majorId ? `data/research-cards/${majorId}.json` : 'data/research-cards/<majorId>.json';
           hint.hidden = false;
-          hint.textContent = `节点编号：${contributeBtn.dataset.rdContribute}。可在 public/research-cards.js 中按该编号补充卡片数据（含一句话类比、工作流、画风占比与入门门槛）。`;
+          hint.textContent = `节点编号：${nodeId}。可在 ${sourcePath} 中按该编号补充卡片数据（含一句话类比、工作流、中文入门视频/导读与入门门槛），再运行构建脚本更新。`;
         }
       }
     });

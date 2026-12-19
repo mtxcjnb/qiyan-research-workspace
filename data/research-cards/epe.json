@@ -512,6 +512,14 @@
         "title": "Wikipedia：Dean number",
         "url": "https://en.wikipedia.org/wiki/Dean_number",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "流体力学究竟研究什么",
+        "url": "https://www.bilibili.com/video/BV19Vuyz9Ehi/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 6:35"
       }
     ],
     "threshold": {
@@ -630,6 +638,14 @@
         "title": "Wikipedia：Reynolds-averaged Navier–Stokes equations",
         "url": "https://en.wikipedia.org/wiki/Reynolds-averaged_Navier%E2%80%93Stokes_equations",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "流体力学究竟研究什么",
+        "url": "https://www.bilibili.com/video/BV19Vuyz9Ehi/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 6:35"
       }
     ],
     "threshold": {
@@ -2046,6 +2062,14 @@
         "title": "Wikipedia：Solar thermal collector",
         "url": "https://en.wikipedia.org/wiki/Solar_thermal_collector",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么把两层吸光材料叠在一起？",
+        "url": "https://www.cas.cn/cm/202607/t20260714_5115475.shtml#:~:text=%E5%B8%B8%E8%A7%81%E7%9A%84%E5%85%89%E4%BC%8F%E7%94%B5%E6%B1%A0%E6%98%AF%E5%8D%95%E7%BB%93%E5%A4%AA%E9%98%B3%E8%83%BD%E7%94%B5%E6%B1%A0,%E5%90%91%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%8F%88%E8%BF%88%E8%BF%9B%E4%BA%86%E9%87%8D%E8%A6%81%E4%B8%80%E6%AD%A5%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {

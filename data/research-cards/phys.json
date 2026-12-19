@@ -40,6 +40,22 @@
         "title": "Wikipedia：High-temperature superconductivity",
         "url": "https://en.wikipedia.org/wiki/High-temperature_superconductivity",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "电子之间的牵制怎样改变材料性质？",
+        "url": "https://blog.sciencenet.cn/blog-318012-1388345.html#:~:text=38.%20%E5%85%B3%E8%81%94%E7%94%B5%E5%AD%90%E4%BD%93%E7%B3%BB%E6%9C%89%E6%B2%A1%E6%9C%89%E7%BB%9F%E4%B8%80%E7%9A%84%E7%90%86%E8%AE%BA,%E6%89%80%E4%BB%A5%E5%9C%A8%E5%BD%A2%E6%88%90%E5%87%9D%E8%81%9A%E6%80%81%E7%89%A9%E8%B4%A8%E6%97%B6%E5%8E%9F%E5%AD%90%E6%A0%B8%E4%B9%8B%E9%97%B4%E7%9A%84%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%9C%A8%E7%89%A9%E8%B4%A8%E5%BD%A2%E6%80%81%E5%BD%A2%E6%88%90%E6%97%B6%E8%B5%B7%E5%88%B0%E4%BA%86%E5%85%B3%E9%94%AE%E4%BD%9C%E7%94%A8%E3%80%82",
+        "tag": "中文导读",
+        "source": "科学网",
+        "meta": "选读 645 字"
+      },
+      {
+        "type": "guide",
+        "title": "电阻为什么会突然消失",
+        "url": "https://newshub.sustech.edu.cn/science/science/45369.html#:~:text=%E5%86%AC%E5%A4%A9%E6%89%8B%E5%86%B7%E7%9A%84%E6%97%B6%E5%80%99%EF%BC%8C,%E7%89%A9%E8%B6%85%E5%AF%BC%E4%BD%93%E3%80%81%E9%87%8D%E8%B4%B9%E7%B1%B3%E5%AD%90%E8%B6%85%E5%AF%BC%E4%BD%93%E3%80%81%E6%9C%89%E6%9C%BA%E8%B6%85%E5%AF%BC%E4%BD%93%E3%80%81%E9%93%81%E5%9F%BA%E8%B6%85%E5%AF%BC%E6%9D%90%E6%96%99",
+        "tag": "中文导读",
+        "source": "南方科技大学",
+        "meta": "选读 640 字"
       }
     ],
     "threshold": {
@@ -99,6 +115,14 @@
         "title": "Wikipedia：Topological insulator",
         "url": "https://en.wikipedia.org/wiki/Topological_insulator",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从霍尔效应认识电子的集体运动",
+        "url": "https://www.most.gov.cn/ztzl/zmkjry/rwzf/xqk/201506/t20150602_119812.html#:~:text=%E5%9C%A8%E5%87%9D%E8%81%9A%E6%80%81%E7%89%A9%E7%90%86%E4%B8%AD%EF%BC%8C%E9%87%8F%E5%AD%90%E9%9C%8D%E5%B0%94%E6%95%88%E5%BA%94%E5%8D%A0%E6%8D%AE%E7%9D%80%E6%9E%81%E5%85%B6%E9%87%8D%E8%A6%81%E7%9A%84%E5%9C%B0%E4%BD%8D%E3%80%82,%E8%96%9B%E5%85%B6%E5%9D%A4%E6%B8%85%E6%A5%9A%E5%9C%B0%E8%AE%B0%E5%BE%97%E8%87%AA%E5%B7%B1%E6%9C%80%E5%88%9D%E4%BA%86%E8%A7%A3%E5%88%B0%E6%8B%93%E6%89%91%E7%BB%9D%E7%BC%98%E4%BD%93%E7%9A%84%E6%A6%82%E5%BF%B5%E4%BB%A5%E5%8F%8A%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6%E6%88%90%E6%9E%9C%E6%97%B6%E6%BF%80%E5%8A%A8%E5%92%8C%E5%85%B4%E5%A5%8B%E7%9A%84%E5%BF%83%E6%83%85%E3%80%82",
+        "tag": "中文导读",
+        "source": "科技部",
+        "meta": "选读 617 字"
       }
     ],
     "threshold": {
@@ -158,6 +182,14 @@
         "title": "Wikipedia：Transition metal dichalcogenide monolayers",
         "url": "https://en.wikipedia.org/wiki/Transition_metal_dichalcogenide_monolayers",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从霍尔效应认识电子的集体运动",
+        "url": "https://www.most.gov.cn/ztzl/zmkjry/rwzf/xqk/201506/t20150602_119812.html#:~:text=%E5%9C%A8%E5%87%9D%E8%81%9A%E6%80%81%E7%89%A9%E7%90%86%E4%B8%AD%EF%BC%8C%E9%87%8F%E5%AD%90%E9%9C%8D%E5%B0%94%E6%95%88%E5%BA%94%E5%8D%A0%E6%8D%AE%E7%9D%80%E6%9E%81%E5%85%B6%E9%87%8D%E8%A6%81%E7%9A%84%E5%9C%B0%E4%BD%8D%E3%80%82,%E8%96%9B%E5%85%B6%E5%9D%A4%E6%B8%85%E6%A5%9A%E5%9C%B0%E8%AE%B0%E5%BE%97%E8%87%AA%E5%B7%B1%E6%9C%80%E5%88%9D%E4%BA%86%E8%A7%A3%E5%88%B0%E6%8B%93%E6%89%91%E7%BB%9D%E7%BC%98%E4%BD%93%E7%9A%84%E6%A6%82%E5%BF%B5%E4%BB%A5%E5%8F%8A%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6%E6%88%90%E6%9E%9C%E6%97%B6%E6%BF%80%E5%8A%A8%E5%92%8C%E5%85%B4%E5%A5%8B%E7%9A%84%E5%BF%83%E6%83%85%E3%80%82",
+        "tag": "中文导读",
+        "source": "科技部",
+        "meta": "选读 617 字"
       }
     ],
     "threshold": {
@@ -276,6 +308,14 @@
         "title": "Wikipedia：Attosecond physics",
         "url": "https://en.wikipedia.org/wiki/Attosecond_physics",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从颜色和波长认识可见光",
+        "url": "https://ciomp.cas.cn/kxcb/kpzd/shkp_181722/201512/t20151215_7928243.html#:~:text=%E5%85%89%E6%98%AF%E4%B8%80%E7%A7%8D%E8%82%89%E7%9C%BC%E5%8F%AF%E4%BB%A5%E7%9C%8B%E8%A7%81%EF%BC%88%E6%8E%A5%E5%8F%97%EF%BC%89%E7%9A%84%E7%94%B5%E7%A3%81%E6%B3%A2%EF%BC%88%E5%8F%AF%E8%A7%81%E5%85%89%E8%B0%B1%EF%BC%89%E3%80%82,%E8%BF%99%E9%83%A8%E5%88%86%E7%94%B5%E7%A3%81%E6%B3%A2%E7%9A%84%E6%B3%A2%E9%95%BF%E8%8C%83%E5%9B%B4%E7%BA%A6%E5%9C%A8%E7%BA%A2%E8%89%B2%E5%85%89%E7%9A%840.77%E5%BE%AE%E7%B1%B3%E5%88%B0%E7%B4%AB%E8%89%B2%E5%85%89%E7%9A%840.39%E5%BE%AE%E7%B1%B3%E4%B9%8B%E9%97%B4%E3%80%82",
+        "tag": "中文导读",
+        "source": "中科院长春光机所",
+        "meta": "选读 610 字"
       }
     ],
     "threshold": {
@@ -335,6 +375,14 @@
         "title": "Wikipedia：Quantum optics",
         "url": "https://en.wikipedia.org/wiki/Quantum_optics",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "量子物理史话：光究竟是粒子还是波？",
+        "url": "https://www.bilibili.com/video/BV1L4411P7sX/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:43"
       }
     ],
     "threshold": {
@@ -394,6 +442,14 @@
         "title": "Wikipedia：Electromagnetic metasurface",
         "url": "https://en.wikipedia.org/wiki/Electromagnetic_metasurface",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从颜色和波长认识可见光",
+        "url": "https://ciomp.cas.cn/kxcb/kpzd/shkp_181722/201512/t20151215_7928243.html#:~:text=%E5%85%89%E6%98%AF%E4%B8%80%E7%A7%8D%E8%82%89%E7%9C%BC%E5%8F%AF%E4%BB%A5%E7%9C%8B%E8%A7%81%EF%BC%88%E6%8E%A5%E5%8F%97%EF%BC%89%E7%9A%84%E7%94%B5%E7%A3%81%E6%B3%A2%EF%BC%88%E5%8F%AF%E8%A7%81%E5%85%89%E8%B0%B1%EF%BC%89%E3%80%82,%E8%BF%99%E9%83%A8%E5%88%86%E7%94%B5%E7%A3%81%E6%B3%A2%E7%9A%84%E6%B3%A2%E9%95%BF%E8%8C%83%E5%9B%B4%E7%BA%A6%E5%9C%A8%E7%BA%A2%E8%89%B2%E5%85%89%E7%9A%840.77%E5%BE%AE%E7%B1%B3%E5%88%B0%E7%B4%AB%E8%89%B2%E5%85%89%E7%9A%840.39%E5%BE%AE%E7%B1%B3%E4%B9%8B%E9%97%B4%E3%80%82",
+        "tag": "中文导读",
+        "source": "中科院长春光机所",
+        "meta": "选读 610 字"
       }
     ],
     "threshold": {
@@ -453,6 +509,30 @@
         "title": "Wikipedia：Standard Model",
         "url": "https://en.wikipedia.org/wiki/Standard_Model",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么要把粒子加速到高能再碰撞",
+        "url": "https://www.ihep.cas.cn/kxcb/cmsm/2019/202210/t20221014_6529363.html#:~:text=%E5%AF%B9%E7%89%A9%E7%90%86%E5%AD%A6%E7%9A%84%E5%A4%96%E8%A1%8C%EF%BC%8C,%E7%A0%94%E7%A9%B6%E5%85%B6%E8%83%8C%E5%90%8E%E6%9B%B4%E9%AB%98%E5%B1%82%E6%AC%A1%E3%80%81%E6%9B%B4%E6%B7%B1%E5%B1%82%E6%AC%A1%E7%9A%84%E6%96%B0%E7%89%A9%E7%90%86%E3%80%82%E2%80%9D%E7%8E%8B%E8%B4%BB%E8%8A%B3%E8%AF%B4%E3%80%82",
+        "tag": "中文导读",
+        "source": "中科院高能所",
+        "meta": "选读 747 字"
+      },
+      {
+        "type": "guide",
+        "title": "怎样用实验结果检验粒子理论的预言？",
+        "url": "https://news.ustc.edu.cn/info/1056/74909.htm#:~:text=%E2%80%9C%E6%A0%87%E5%87%86%E6%A8%A1%E5%9E%8B%E6%8F%8F%E8%BF%B0%E7%9A%84%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E5%8C%85%E6%8B%AC,%E6%8C%87%E5%AF%BC%E7%9D%80%E4%BA%BA%E4%BB%AC%E5%AF%B9%E5%BE%AE%E8%A7%82%E4%B8%96%E7%95%8C%E7%9A%84%E7%A0%94%E7%A9%B6%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学技术大学",
+        "meta": "选读 766 字"
+      },
+      {
+        "type": "guide",
+        "title": "从基本粒子和相互作用认识标准模型",
+        "url": "https://www.ihep.cas.cn/kxcb/cmsm/2022/202210/t20221014_6527317.html#:~:text=%E2%80%9C%E6%A0%87%E5%87%86%E6%A8%A1%E5%9E%8B%E2%80%9D%E6%98%AF%E6%8C%87%E6%8F%8F%E8%BF%B0%E5%9F%BA%E6%9C%AC%E5%BE%AE%E8%A7%82%E7%B2%92%E5%AD%90%E6%80%A7%E8%B4%A8%E5%92%8C%E5%BD%BC%E6%AD%A4%E9%97%B4%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E7%9A%84%E7%90%86%E8%AE%BA,%E6%9B%B4%E9%9C%80%E8%A6%81%E7%B2%BE%E5%87%86%E7%9A%84%E5%AE%9E%E9%AA%8C%E8%AE%BE%E6%96%BD%E5%8A%A0%E4%BB%A5%E9%AA%8C%E8%AF%81%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 634 字"
       }
     ],
     "threshold": {
@@ -512,6 +592,30 @@
         "title": "Wikipedia：Quantum chromodynamics",
         "url": "https://en.wikipedia.org/wiki/Quantum_chromodynamics",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "研究实例：把时空放到格点上计算",
+        "url": "https://www.phy.pku.edu.cn/info/1031/11105.htm#:~:text=%E8%BF%99%E6%97%B6%EF%BC%8C%E6%A0%BC%E7%82%B9QCD%E6%8F%90%E4%BE%9B%E4%BA%86%E6%96%B0%E8%B7%AF%E5%BE%84%EF%BC%9A%E5%AE%83%E6%98%AF%E4%B8%80%E7%A7%8D%E7%BA%AF%E7%90%86%E8%AE%BA%E7%9A%84%E6%95%B0%E5%80%BC%E6%96%B9%E6%B3%95%EF%BC%8C%E8%83%BD%E4%BB%8E%E9%87%8F%E5%AD%90%E8%89%B2%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%9C%80%E5%9F%BA%E6%9C%AC%E7%9A%84%E7%89%A9%E7%90%86%E6%B3%95%E5%88%99%E5%87%BA,DOI%3A%2010.1103%2FPhysRevLett.134.071903%EF%BC%89%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京大学",
+        "meta": "选读 696 字"
+      },
+      {
+        "type": "video",
+        "title": "怎样描述看不见的原子核的大小？",
+        "url": "https://www.bilibili.com/video/BV1skHLzxEFm/?p=5",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P5 · 5:18"
+      },
+      {
+        "type": "guide",
+        "title": "为什么有些质子数或中子数格外稳定？",
+        "url": "https://www.cas.cn/cm/202507/t20250709_5075646.shtml#:~:text=%E5%9F%BA%E4%BA%8E%E6%96%B0%E7%9A%84%E8%B4%A8%E9%87%8F%E6%95%B0%E6%8D%AE,%E5%AE%83%E7%9A%84%E4%B8%AD%E5%AD%90%E6%95%B014%E8%A2%AB%E8%AF%81%E6%98%8E%E6%98%AF%E6%96%B0%E5%B9%BB%E6%95%B0%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 603 字"
       }
     ],
     "threshold": {
@@ -571,6 +675,22 @@
         "title": "Wikipedia：Gravitational wave",
         "url": "https://en.wikipedia.org/wiki/Gravitational_wave",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "宇宙为什么越膨胀越快？",
+        "url": "https://yixi.tv/h5/speech/652/#:~:text=%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%E5%8A%9B%E9%87%8F%E5%9C%A8%E6%8E%A8%E5%8A%A8%E5%AE%87%E5%AE%99%E5%8A%A0%E9%80%9F%E8%86%A8%E8%83%80%E5%91%A2%EF%BC%9F,%E6%88%91%E4%BB%AC%E5%9C%A8%E5%85%B6%E4%BB%96%E7%9A%84%E6%97%A5%E5%B8%B8%E7%94%9F%E6%B4%BB%E4%B8%AD%E8%BF%98%E4%BC%9A%E9%A2%91%E7%B9%81%E5%9C%B0%E6%8E%A5%E6%94%B6%E5%85%89%E5%AD%90%E3%80%82",
+        "tag": "中文导读",
+        "source": "一席",
+        "meta": "选读 686 字"
+      },
+      {
+        "type": "guide",
+        "title": "为什么要去太空寻找引力波？",
+        "url": "https://www.cnsa.gov.cn/n6758968/n6758973/c6807816/content.html#:~:text=%E5%90%B4%E5%B2%B3%E8%89%AF%E8%A1%A8%E7%A4%BA%EF%BC%8C%E5%A6%82%E6%9E%9C%E7%94%A8%E6%AF%8F%E7%A7%921000%E8%BD%AC%E7%9A%84%E8%A7%92%E9%80%9F%E5%BA%A6%E5%BF%AB%E9%80%9F%E8%BD%AC%E5%8A%A8%E4%B8%80%E4%B8%AA%E8%B4%A8%E9%87%8F%E4%B8%BA2000%E5%85%AC%E6%96%A4%E3%80%81%E9%95%BF%E5%BA%A6%E4%B8%BA1%E7%B1%B3%E7%9A%84%E5%93%91%E9%93%83%EF%BC%8C,%E6%9C%89%E5%88%A9%E4%BA%8E%E7%A1%AE%E5%AE%9A%E6%B3%A2%E6%BA%90%E4%BD%8D%E7%BD%AE%E3%80%82",
+        "tag": "中文导读",
+        "source": "国家航天局",
+        "meta": "选读 601 字"
       }
     ],
     "threshold": {
@@ -630,6 +750,14 @@
         "title": "Wikipedia：Superconducting quantum computing",
         "url": "https://en.wikipedia.org/wiki/Superconducting_quantum_computing",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "量子物理史话：光究竟是粒子还是波？",
+        "url": "https://www.bilibili.com/video/BV1L4411P7sX/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:43"
       }
     ],
     "threshold": {
@@ -689,6 +817,38 @@
         "title": "Wikipedia：Active matter",
         "url": "https://en.wikipedia.org/wiki/Active_matter",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "果冻、油墨和塑料为什么同属软物质？",
+        "url": "https://gong.ustc.edu.cn/2022/1214/c21173a586269/page.htm#:~:text=%E8%BD%AF%E7%89%A9%E8%B4%A8%28Soft%20matter%29%E6%98%AF%E6%8C%87%E5%A4%84%E4%BA%8E%E5%9B%BA%E4%BD%93%E5%92%8C%E7%90%86%E6%83%B3%E6%B5%81%E4%BD%93%E4%B9%8B%E9%97%B4%E7%9A%84%E7%89%A9%E8%B4%A8%E3%80%82,%E5%BE%88%E5%BF%AB%E5%8F%88%E5%A2%9E%E5%8A%A0%E4%BA%86%E5%88%8A%E7%99%BB%E5%87%9D%E8%81%9A%E6%80%81%E7%89%A9%E7%90%86%E8%AE%BA%E6%96%87%E7%9A%84%E5%8F%A6%E4%B8%80%E5%88%86%E5%86%8C%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学技术大学",
+        "meta": "选读 603 字"
+      },
+      {
+        "type": "guide",
+        "title": "摸起来一样热，在物理上意味着什么？",
+        "url": "https://www.thepaper.cn/newsDetail_forward_19803218#:~:text=%E9%82%A3%E4%B9%88%EF%BC%8C%E4%BD%9C%E4%B8%BA%E4%B8%80%E4%B8%AA%E7%89%A9%E7%90%86%E9%87%8F%EF%BC%8C,%E7%89%9B%E9%A1%BF%E5%9C%A8%E4%BB%96%E7%9A%84%E3%80%8A%E8%87%AA%E7%84%B6%E5%93%B2%E5%AD%A6%E7%9A%84%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%E3%80%8B%E4%B8%AD%E5%B0%B1%E6%98%AF%E6%8C%89%E4%B8%8A%E8%BF%B0%E9%80%BB%E8%BE%91%E6%9D%A5%E5%AE%9A%E4%B9%89%E8%B4%A8%E9%87%8F%E7%9A%84%E3%80%82",
+        "tag": "中文导读",
+        "source": "澎湃新闻",
+        "meta": "选读 637 字"
+      },
+      {
+        "type": "guide",
+        "title": "网络怎样从残缺的图案中找回记忆？",
+        "url": "https://www.saiia.org.cn/index.php/2024/10/17/122-3/#:~:text=%E4%B9%9F%E8%AE%B8%E4%BD%A0%E6%83%B3%E7%9F%A5%E9%81%93%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E4%B8%8D%E5%8F%AA%E6%98%AF%E4%BF%9D%E5%AD%98%E5%9B%BE%E5%83%8F%E6%9C%AC%E8%BA%AB,%E8%BE%9B%E9%A1%BF%E6%AD%A3%E5%9C%A8%E7%BE%8E%E5%9B%BD%E5%8C%B9%E5%85%B9%E5%A0%A1%E7%9A%84%E5%8D%A1%E5%86%85%E5%9F%BA%E6%A2%85%E9%9A%86%E5%A4%A7%E5%AD%A6%E5%B7%A5%E4%BD%9C%E3%80%82",
+        "tag": "中文导读",
+        "source": "深圳市人工智能行业协会",
+        "meta": "选读 637 字"
+      },
+      {
+        "type": "guide",
+        "title": "生物物理学家怎样看待生命",
+        "url": "https://www.ibp.cas.cn/cb/kpbd/202504/t20250403_7588787.html#:~:text=%E4%BB%80%E4%B9%88%E6%98%AF%E7%94%9F%E7%89%A9%E7%89%A9%E7%90%86%E5%AD%A6%EF%BC%9F,%E8%BF%99%E9%87%8C%E6%88%91%E5%8F%AA%E5%AF%B9%E7%94%9F%E7%89%A9%E7%89%A9%E7%90%86%E6%89%80%E6%9C%89%E5%85%B3%E7%9A%84%E7%94%9F%E7%89%A9%E7%89%A9%E7%90%86%E5%AD%A6%E4%BD%9C%E4%BB%8B%E7%BB%8D%E3%80%82",
+        "tag": "中文导读",
+        "source": "中科院生物物理所",
+        "meta": "选读 690 字"
       }
     ],
     "threshold": {

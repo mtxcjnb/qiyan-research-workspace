@@ -748,6 +748,14 @@
         "title": "Wikipedia：Window function",
         "url": "https://en.wikipedia.org/wiki/Window_function",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "从数字信号认识信号处理",
+        "url": "https://www.bilibili.com/video/BV1TLQzYoEA8/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:52"
       }
     ],
     "threshold": {
@@ -866,6 +874,14 @@
         "title": "Wikipedia：Adaptive filter",
         "url": "https://en.wikipedia.org/wiki/Adaptive_filter",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "从数字信号认识信号处理",
+        "url": "https://www.bilibili.com/video/BV1TLQzYoEA8/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:52"
       }
     ],
     "threshold": {
@@ -984,6 +1000,14 @@
         "title": "Wikipedia：Speech enhancement",
         "url": "https://en.wikipedia.org/wiki/Speech_enhancement",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么录下来的声音和自己听到的不一样？",
+        "url": "https://ioa.cas.cn/mtbd/202112/t20211214_6303010.html#:~:text=%E7%8E%B0%E5%AE%9E%E7%94%9F%E6%B4%BB%E4%B8%AD%EF%BC%8C%E5%BE%88%E5%A4%9A%E4%BA%BA%E6%9C%89%E8%BF%99%E6%A0%B7%E7%9A%84%E7%BB%8F%E5%8E%86%EF%BC%9A,%E6%9C%89%E6%8D%9F%E9%9F%B3%E9%A2%91%E5%92%8C%E6%97%A0%E6%8D%9F%E9%9F%B3%E9%A2%91%E7%9A%84%E6%96%87%E4%BB%B6%E5%A4%A7%E5%B0%8F%E5%8F%AF%E4%BB%A5%E7%9B%B8%E5%B7%AE10%E5%80%8D%E4%BB%A5%E4%B8%8A%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 614 字"
       }
     ],
     "threshold": {
@@ -1161,6 +1185,14 @@
         "title": "Wikipedia：Mel-frequency cepstrum",
         "url": "https://en.wikipedia.org/wiki/Mel-frequency_cepstrum",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么录下来的声音和自己听到的不一样？",
+        "url": "https://ioa.cas.cn/mtbd/202112/t20211214_6303010.html#:~:text=%E7%8E%B0%E5%AE%9E%E7%94%9F%E6%B4%BB%E4%B8%AD%EF%BC%8C%E5%BE%88%E5%A4%9A%E4%BA%BA%E6%9C%89%E8%BF%99%E6%A0%B7%E7%9A%84%E7%BB%8F%E5%8E%86%EF%BC%9A,%E6%9C%89%E6%8D%9F%E9%9F%B3%E9%A2%91%E5%92%8C%E6%97%A0%E6%8D%9F%E9%9F%B3%E9%A2%91%E7%9A%84%E6%96%87%E4%BB%B6%E5%A4%A7%E5%B0%8F%E5%8F%AF%E4%BB%A5%E7%9B%B8%E5%B7%AE10%E5%80%8D%E4%BB%A5%E4%B8%8A%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 614 字"
       }
     ],
     "threshold": {
@@ -1220,6 +1252,14 @@
         "title": "Wikipedia：Color balance",
         "url": "https://en.wikipedia.org/wiki/Color_balance",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "数字图像处理研究什么",
+        "url": "https://www.bilibili.com/video/BV1ZhUXYGEDG/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 5:45"
       }
     ],
     "threshold": {

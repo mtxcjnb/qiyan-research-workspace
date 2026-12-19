@@ -40,6 +40,14 @@
         "title": "Wikipedia：Hierarchical internetworking model",
         "url": "https://en.wikipedia.org/wiki/Hierarchical_internetworking_model",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是计算机网络",
+        "url": "https://www.bilibili.com/video/BV1LF41177V7/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:01"
       }
     ],
     "threshold": {
@@ -1810,6 +1818,14 @@
         "title": "Wikipedia：Bufferbloat",
         "url": "https://en.wikipedia.org/wiki/Bufferbloat",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "请求越来越多，系统会在什么时候开始排队？",
+        "url": "https://cloud.tencent.com/developer/news/721609#:~:text=%E4%B8%8D%E5%90%8C%E5%B9%B6%E5%8F%91%E7%94%A8%E6%88%B7%E6%95%B0%E5%9C%BA%E6%99%AF%E4%B8%8B,%E7%B3%BB%E7%BB%9F%E6%95%B4%E4%BD%93%E5%90%9E%E5%90%90%E9%87%8F%E4%B8%8D%E4%BC%9A%E9%9A%8F%E7%9D%80%E5%B9%B6%E5%8F%91%E7%94%A8%E6%88%B7%E6%95%B0%E5%A2%9E%E9%95%BF%E8%80%8C%E7%BB%A7%E7%BB%AD%E7%BA%BF%E6%80%A7%E5%A2%9E%E9%95%BF%E3%80%82",
+        "tag": "技术博客",
+        "source": "腾讯云开发者社区",
+        "meta": "选读 701 字"
       }
     ],
     "threshold": {
@@ -2577,6 +2593,14 @@
         "title": "Wikipedia：Transport Layer Security",
         "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "为什么会有密码学：从它的历史说起",
+        "url": "https://www.bilibili.com/video/BV1KJ411a7Qu/?p=4",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P4 · 9:29"
       }
     ],
     "threshold": {

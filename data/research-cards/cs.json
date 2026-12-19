@@ -40,6 +40,14 @@
         "title": "GitHub 开源仓库：Dao-AILab/flash-attention（CUDA 高性能注意力算子库）",
         "url": "https://github.com/Dao-AILab/flash-attention",
         "tag": "开源仓库"
+      },
+      {
+        "type": "guide",
+        "title": "并行计算实例：CPU 和 GPU 怎样分工",
+        "url": "https://scc.ustc.edu.cn/zlsc/user_doc/html/gpu-computing/gpu-computing.html#:~:text=%E8%BF%91%E5%B9%B4%E6%9D%A5%EF%BC%8C%E9%9A%8F%E7%9D%80%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E3%80%81%E9%AB%98%E6%80%A7%E8%83%BD%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%92%8C%E9%87%91%E8%9E%8D%E5%88%86%E6%9E%90%E7%AD%89%E8%AE%A1,%E4%BD%BF%E7%94%A8GPU%E6%9D%A5%E5%AE%9E%E7%8E%B0%E9%80%9A%E7%94%A8%E5%B9%B6%E8%A1%8C%E8%AE%A1%E7%AE%97%E9%9C%80%E6%B1%82%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科大超级计算中心",
+        "meta": "选读 740 字"
       }
     ],
     "threshold": {
@@ -98,6 +106,14 @@
         "title": "Wikipedia：Data parallelism（数据并行基础概念）",
         "url": "https://en.wikipedia.org/wiki/Data_parallelism",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "并行计算实例：CPU 和 GPU 怎样分工",
+        "url": "https://scc.ustc.edu.cn/zlsc/user_doc/html/gpu-computing/gpu-computing.html#:~:text=%E8%BF%91%E5%B9%B4%E6%9D%A5%EF%BC%8C%E9%9A%8F%E7%9D%80%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E3%80%81%E9%AB%98%E6%80%A7%E8%83%BD%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%92%8C%E9%87%91%E8%9E%8D%E5%88%86%E6%9E%90%E7%AD%89%E8%AE%A1,%E4%BD%BF%E7%94%A8GPU%E6%9D%A5%E5%AE%9E%E7%8E%B0%E9%80%9A%E7%94%A8%E5%B9%B6%E8%A1%8C%E8%AE%A1%E7%AE%97%E9%9C%80%E6%B1%82%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科大超级计算中心",
+        "meta": "选读 740 字"
       }
     ],
     "threshold": {
@@ -334,6 +350,14 @@
         "title": "Wikipedia：Transformer (deep learning)（Transformer 架构详解）",
         "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "自然语言处理有哪些研究问题",
+        "url": "https://www.bilibili.com/video/BV1RK411G72H/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:35"
       }
     ],
     "threshold": {
@@ -452,6 +476,14 @@
         "title": "Wikipedia：Retrieval-augmented generation（检索增强生成百科）",
         "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "信息检索怎样从一组文档中找出相关内容？",
+        "url": "https://cloud.tencent.com/developer/article/1807279#:~:text=%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%EF%BC%88Information%20Retrieval%EF%BC%8C,%E5%AE%9E%E7%8E%B0%E6%9F%90%E7%A7%8D%E7%94%A8%E6%88%B7%E7%9B%B8%E5%85%B3%E6%80%A7%E5%8F%8D%E9%A6%88%E6%9C%BA%E5%88%B6%E3%80%82",
+        "tag": "技术博客",
+        "source": "腾讯云开发者社区",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {
@@ -511,6 +543,22 @@
         "title": "Wikipedia：Intelligent agent（智能体基础概念）",
         "url": "https://en.wikipedia.org/wiki/Intelligent_agent",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "人工智能研究什么",
+        "url": "https://www.bilibili.com/video/BV1CL411P7C3/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:11"
+      },
+      {
+        "type": "guide",
+        "title": "多个智能体怎样分工与合作",
+        "url": "https://www.nvidia.cn/glossary/multi-agent-systems/#:~:text=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E5%88%A9%E7%94%A8%E4%B8%93%E7%94%A8%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BD%91%E7%BB%9C%E6%9D%A5%E6%94%BB%E5%85%8B%E5%A4%8D%E6%9D%82%E4%BB%BB%E5%8A%A1%E6%88%96%E5%AE%9E%E7%8E%B0%E5%85%B1%E5%90%8C%E7%9B%AE%E6%A0%87%E3%80%82,AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%89%80%E8%83%BD%E5%8F%96%E5%BE%97%E7%9A%84%E6%88%90%E6%9E%9C%E8%A6%81%E5%A4%A7%E5%BE%97%E5%A4%9A%E3%80%82",
+        "tag": "技术博客",
+        "source": "英伟达中国",
+        "meta": "选读 738 字"
       }
     ],
     "threshold": {
@@ -629,6 +677,14 @@
         "title": "Wikipedia：Multimodal learning（多模态学习概览）",
         "url": "https://en.wikipedia.org/wiki/Multimodal_learning",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "数字媒体技术研究哪些问题",
+        "url": "https://www.bilibili.com/video/BV1AE411B7KV/?p=3",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P3 · 6:37"
       }
     ],
     "threshold": {
@@ -688,6 +744,14 @@
         "title": "Wikipedia：Diffusion model（扩散模型原理）",
         "url": "https://en.wikipedia.org/wiki/Diffusion_model",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "数字图像处理研究什么",
+        "url": "https://www.bilibili.com/video/BV1ZhUXYGEDG/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 5:45"
       }
     ],
     "threshold": {
@@ -806,6 +870,14 @@
         "title": "Wikipedia：Object detection（目标检测方法综述）",
         "url": "https://en.wikipedia.org/wiki/Object_detection",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "为什么让计算机看懂图像这么难",
+        "url": "https://www.bilibili.com/video/BV1P7sdz1Ev5/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:56"
       }
     ],
     "threshold": {
@@ -924,6 +996,14 @@
         "title": "GitHub 开源仓库：openvla/openvla（开源 7B 视觉-语言-动作模型与代码）",
         "url": "https://github.com/openvla/openvla",
         "tag": "开源仓库"
+      },
+      {
+        "type": "video",
+        "title": "从哪些问题认识机器人学",
+        "url": "https://www.bilibili.com/video/BV1z4411i74X/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 6:50"
       }
     ],
     "threshold": {
@@ -1042,6 +1122,14 @@
         "title": "Wikipedia：Robot locomotion（机器人运动控制基础）",
         "url": "https://en.wikipedia.org/wiki/Robot_locomotion",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "怎样让系统自动调节",
+        "url": "https://www.bilibili.com/video/BV1DK4y1C71L/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:21"
       }
     ],
     "threshold": {
@@ -1160,6 +1248,30 @@
         "title": "Wikipedia：Double descent（双下降泛化现象）",
         "url": "https://en.wikipedia.org/wiki/Double_descent",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是机器学习",
+        "url": "https://www.bilibili.com/video/BV1Db41157rv/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:16"
+      },
+      {
+        "type": "guide",
+        "title": "遗传算法怎样选出下一代候选解？",
+        "url": "https://www.cnblogs.com/hyserendipity/p/8052958.html#:~:text=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95%EF%BC%88Genetic%20Algorithm%EF%BC%8C,%E4%B8%80%E8%88%AC%E4%B8%BA0.1%EF%BC%89%E6%9D%A5%E5%88%A4%E6%96%AD%E7%88%B6%E4%BB%A3%E4%B8%AA%E4%BD%93%E6%98%AF%E5%90%A6%E9%9C%80%E8%A6%81%E8%BF%9B%E8%A1%8C%E5%8F%98%E5%BC%82%E6%93%8D%E4%BD%9C%E3%80%82",
+        "tag": "技术博客",
+        "source": "博客园",
+        "meta": "选读 627 字"
+      },
+      {
+        "type": "guide",
+        "title": "网络怎样从残缺的图案中找回记忆？",
+        "url": "https://www.saiia.org.cn/index.php/2024/10/17/122-3/#:~:text=%E4%B9%9F%E8%AE%B8%E4%BD%A0%E6%83%B3%E7%9F%A5%E9%81%93%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E4%B8%8D%E5%8F%AA%E6%98%AF%E4%BF%9D%E5%AD%98%E5%9B%BE%E5%83%8F%E6%9C%AC%E8%BA%AB,%E8%BE%9B%E9%A1%BF%E6%AD%A3%E5%9C%A8%E7%BE%8E%E5%9B%BD%E5%8C%B9%E5%85%B9%E5%A0%A1%E7%9A%84%E5%8D%A1%E5%86%85%E5%9F%BA%E6%A2%85%E9%9A%86%E5%A4%A7%E5%AD%A6%E5%B7%A5%E4%BD%9C%E3%80%82",
+        "tag": "中文导读",
+        "source": "深圳市人工智能行业协会",
+        "meta": "选读 637 字"
       }
     ],
     "threshold": {
@@ -1396,6 +1508,14 @@
         "title": "Wikipedia：Tensor Processing Unit（TPU 与脉动阵列）",
         "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "并行计算实例：CPU 和 GPU 怎样分工",
+        "url": "https://scc.ustc.edu.cn/zlsc/user_doc/html/gpu-computing/gpu-computing.html#:~:text=%E8%BF%91%E5%B9%B4%E6%9D%A5%EF%BC%8C%E9%9A%8F%E7%9D%80%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E3%80%81%E9%AB%98%E6%80%A7%E8%83%BD%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%92%8C%E9%87%91%E8%9E%8D%E5%88%86%E6%9E%90%E7%AD%89%E8%AE%A1,%E4%BD%BF%E7%94%A8GPU%E6%9D%A5%E5%AE%9E%E7%8E%B0%E9%80%9A%E7%94%A8%E5%B9%B6%E8%A1%8C%E8%AE%A1%E7%AE%97%E9%9C%80%E6%B1%82%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科大超级计算中心",
+        "meta": "选读 740 字"
       }
     ],
     "threshold": {
@@ -1632,6 +1752,14 @@
         "title": "Wikipedia：Hardware virtualization（硬件虚拟化原理）",
         "url": "https://en.wikipedia.org/wiki/Hardware_virtualization",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "操作系统的目标是什么",
+        "url": "https://www.bilibili.com/video/BV1o54y1Z78b/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 5:05"
       }
     ],
     "threshold": {
@@ -1809,6 +1937,14 @@
         "title": "Wikipedia：Microkernel（微内核与内存安全操作系统）",
         "url": "https://en.wikipedia.org/wiki/Microkernel",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "操作系统的目标是什么",
+        "url": "https://www.bilibili.com/video/BV1o54y1Z78b/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 5:05"
       }
     ],
     "threshold": {
@@ -1868,6 +2004,14 @@
         "title": "Wikipedia：Polytope model（多面体循环变换模型）",
         "url": "https://en.wikipedia.org/wiki/Polytope_model",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计算机为什么需要编程语言",
+        "url": "https://www.bilibili.com/video/BV15V4y1A7d1/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:58"
       }
     ],
     "threshold": {
@@ -2281,6 +2425,14 @@
         "title": "Wikipedia：Serverless computing（无服务器计算概览）",
         "url": "https://en.wikipedia.org/wiki/Serverless_computing",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "请求越来越多，系统会在什么时候开始排队？",
+        "url": "https://cloud.tencent.com/developer/news/721609#:~:text=%E4%B8%8D%E5%90%8C%E5%B9%B6%E5%8F%91%E7%94%A8%E6%88%B7%E6%95%B0%E5%9C%BA%E6%99%AF%E4%B8%8B,%E7%B3%BB%E7%BB%9F%E6%95%B4%E4%BD%93%E5%90%9E%E5%90%90%E9%87%8F%E4%B8%8D%E4%BC%9A%E9%9A%8F%E7%9D%80%E5%B9%B6%E5%8F%91%E7%94%A8%E6%88%B7%E6%95%B0%E5%A2%9E%E9%95%BF%E8%80%8C%E7%BB%A7%E7%BB%AD%E7%BA%BF%E6%80%A7%E5%A2%9E%E9%95%BF%E3%80%82",
+        "tag": "技术博客",
+        "source": "腾讯云开发者社区",
+        "meta": "选读 701 字"
       }
     ],
     "threshold": {
@@ -2399,6 +2551,14 @@
         "title": "Wikipedia：QUIC（低延迟现代传输协议）",
         "url": "https://en.wikipedia.org/wiki/QUIC",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是计算机网络",
+        "url": "https://www.bilibili.com/video/BV1LF41177V7/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:01"
       }
     ],
     "threshold": {
@@ -2930,6 +3090,14 @@
         "title": "Wikipedia：Post-quantum cryptography（后量子密码学）",
         "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "为什么会有密码学：从它的历史说起",
+        "url": "https://www.bilibili.com/video/BV1KJ411a7Qu/?p=4",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P4 · 9:29"
       }
     ],
     "threshold": {
@@ -3107,6 +3275,14 @@
         "title": "Wikipedia：Vector database（向量数据库概览）",
         "url": "https://en.wikipedia.org/wiki/Vector_database",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是数据库系统",
+        "url": "https://www.bilibili.com/video/BV1U64y1u7mb/?p=5",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P5 · 6:26"
       }
     ],
     "threshold": {
@@ -3166,6 +3342,14 @@
         "title": "Wikipedia：Hybrid transactional/analytical processing（HTAP 引擎）",
         "url": "https://en.wikipedia.org/wiki/Hybrid_transactional/analytical_processing",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是数据库系统",
+        "url": "https://www.bilibili.com/video/BV1U64y1u7mb/?p=5",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P5 · 6:26"
       }
     ],
     "threshold": {
@@ -3579,6 +3763,14 @@
         "title": "Wikipedia：Code refactoring（代码重构与演化）",
         "url": "https://en.wikipedia.org/wiki/Code_refactoring",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "软件工程为什么会出现",
+        "url": "https://www.bilibili.com/video/BV1i44y1e7uH/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:33"
       }
     ],
     "threshold": {
@@ -3638,6 +3830,22 @@
         "title": "Wikipedia：Formal verification（形式化验证基础）",
         "url": "https://en.wikipedia.org/wiki/Formal_verification",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "用有限状态机描述识别规则",
+        "url": "https://www.bilibili.com/video/BV12t411v7hc/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:22"
+      },
+      {
+        "type": "video",
+        "title": "数理逻辑研究什么",
+        "url": "https://www.bilibili.com/video/BV1yF411j7Vi/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 7:26"
       }
     ],
     "threshold": {
@@ -3697,6 +3905,14 @@
         "title": "Wikipedia：Substructural type system（线性与所有权类型系统）",
         "url": "https://en.wikipedia.org/wiki/Substructural_type_system",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计算机为什么需要编程语言",
+        "url": "https://www.bilibili.com/video/BV15V4y1A7d1/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:58"
       }
     ],
     "threshold": {
@@ -3815,6 +4031,14 @@
         "title": "Wikipedia：Ray tracing (graphics)（光线追踪与渲染）",
         "url": "https://en.wikipedia.org/wiki/Ray_tracing_(graphics)",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计算机图形学的研究内容",
+        "url": "https://www.bilibili.com/video/BV1cevAznEb1/?p=3",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P3 · 9:09"
       }
     ],
     "threshold": {
@@ -3874,6 +4098,14 @@
         "title": "Wikipedia：Material point method（物质点法物理仿真）",
         "url": "https://en.wikipedia.org/wiki/Material_point_method",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计算机图形学的研究内容",
+        "url": "https://www.bilibili.com/video/BV1cevAznEb1/?p=3",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P3 · 9:09"
       }
     ],
     "threshold": {
@@ -3933,6 +4165,14 @@
         "title": "Wikipedia：Geometry processing（几何处理概览）",
         "url": "https://en.wikipedia.org/wiki/Geometry_processing",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计算几何怎样把形状变成算法问题",
+        "url": "https://www.bilibili.com/video/BV13M4m197Eb/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 6:07"
       }
     ],
     "threshold": {
@@ -3992,6 +4232,14 @@
         "title": "Wikipedia：Human–computer interaction（人机交互概览）",
         "url": "https://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是人机交互",
+        "url": "https://www.bilibili.com/video/BV1JW411T7f1/?p=5",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P5 · 7:12"
       }
     ],
     "threshold": {
@@ -4110,6 +4358,14 @@
         "title": "Wikipedia：Social computing（社交计算与群体智能）",
         "url": "https://en.wikipedia.org/wiki/Social_computing",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是人机交互",
+        "url": "https://www.bilibili.com/video/BV1JW411T7f1/?p=5",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P5 · 7:12"
       }
     ],
     "threshold": {
@@ -4169,6 +4425,30 @@
         "title": "Wikipedia：Streaming algorithm（流算法与次线性空间）",
         "url": "https://en.wikipedia.org/wiki/Streaming_algorithm",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "遗传算法怎样选出下一代候选解？",
+        "url": "https://www.cnblogs.com/hyserendipity/p/8052958.html#:~:text=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95%EF%BC%88Genetic%20Algorithm%EF%BC%8C,%E4%B8%80%E8%88%AC%E4%B8%BA0.1%EF%BC%89%E6%9D%A5%E5%88%A4%E6%96%AD%E7%88%B6%E4%BB%A3%E4%B8%AA%E4%BD%93%E6%98%AF%E5%90%A6%E9%9C%80%E8%A6%81%E8%BF%9B%E8%A1%8C%E5%8F%98%E5%BC%82%E6%93%8D%E4%BD%9C%E3%80%82",
+        "tag": "技术博客",
+        "source": "博客园",
+        "meta": "选读 627 字"
+      },
+      {
+        "type": "video",
+        "title": "数据结构与算法从哪里入手",
+        "url": "https://www.bilibili.com/video/BV1V7411f7nb/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:26"
+      },
+      {
+        "type": "video",
+        "title": "离散数学研究哪些对象",
+        "url": "https://www.bilibili.com/video/BV1iA411T79E/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:30"
       }
     ],
     "threshold": {
@@ -4228,6 +4508,14 @@
         "title": "Wikipedia：Algorithmic game theory（算法博弈论）",
         "url": "https://en.wikipedia.org/wiki/Algorithmic_game_theory",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从参与者的策略到拍卖规则",
+        "url": "https://www.cnblogs.com/ibooker/p/19775216#:~:text=%E5%9C%A8%E6%9C%AC%E8%8A%82%E8%AF%BE%E4%B8%AD%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B0%86%E4%BB%8E%E5%8D%9A%E5%BC%88%E8%AE%BA%E8%BD%AC%E5%90%91%E6%9C%BA%E5%88%B6%E8%AE%BE%E8%AE%A1%E3%80%82,%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%BF%80%E5%8A%B1%E7%9B%B8%E5%AE%B9%EF%BC%9F",
+        "tag": "技术博客",
+        "source": "博客园",
+        "meta": "选读 758 字"
       }
     ],
     "threshold": {
@@ -4287,6 +4575,14 @@
         "title": "Wikipedia：Computational complexity theory（计算复杂性理论）",
         "url": "https://en.wikipedia.org/wiki/Computational_complexity_theory",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "算得快是什么意思？从高斯的加法说起",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34491363?commTag=true#:~:text=%E6%97%A5%E5%B8%B8%E5%BD%93%E6%88%91%E4%BB%AC%E8%B0%88%E8%AE%BA%E5%BF%AB%E6%85%A2%E7%9A%84%E6%97%B6%E5%80%99%EF%BC%8C,%E6%88%96%E8%80%85%E8%AF%B4g%28x%29%2Ff%28x%29%E7%9A%84%E6%9E%81%E9%99%90%E6%98%AF%200%E3%80%82",
+        "tag": "中文导读",
+        "source": "科学世界",
+        "meta": "选读 771 字"
       }
     ],
     "threshold": {
@@ -4346,6 +4642,14 @@
         "title": "Wikipedia：Quantum algorithm（量子算法概览）",
         "url": "https://en.wikipedia.org/wiki/Quantum_algorithm",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "量子物理史话：光究竟是粒子还是波？",
+        "url": "https://www.bilibili.com/video/BV1L4411P7sX/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:43"
       }
     ],
     "threshold": {
@@ -4464,6 +4768,14 @@
         "title": "Wikipedia：Information retrieval（信息检索基础）",
         "url": "https://en.wikipedia.org/wiki/Information_retrieval",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "信息检索怎样从一组文档中找出相关内容？",
+        "url": "https://cloud.tencent.com/developer/article/1807279#:~:text=%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%EF%BC%88Information%20Retrieval%EF%BC%8C,%E5%AE%9E%E7%8E%B0%E6%9F%90%E7%A7%8D%E7%94%A8%E6%88%B7%E7%9B%B8%E5%85%B3%E6%80%A7%E5%8F%8D%E9%A6%88%E6%9C%BA%E5%88%B6%E3%80%82",
+        "tag": "技术博客",
+        "source": "腾讯云开发者社区",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {
@@ -4641,6 +4953,14 @@
         "title": "Wikipedia：Cold start (recommender systems)（推荐冷启动与偏差）",
         "url": "https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "推荐算法一定会制造信息茧房吗？",
+        "url": "https://www.tsinghua.edu.cn/info/1662/113104.htm#:~:text=%E7%AE%97%E6%B3%95%E4%B8%80%E5%AE%9A%E6%98%AF%E2%80%9C%E4%BF%A1%E6%81%AF%E8%8C%A7%E6%88%BF%E2%80%9D%E7%9A%84%E5%88%B6%E9%80%A0%E8%80%85%E5%90%97,%E5%B9%B3%E5%8F%B0%E4%B8%8D%E5%AD%98%E5%9C%A8%E5%88%BB%E6%84%8F%E7%94%A8%E7%AE%97%E6%B3%95%E5%8A%A0%E5%89%A7%E2%80%9C%E4%BF%A1%E6%81%AF%E8%8C%A7%E6%88%BF%E6%95%88%E5%BA%94%E2%80%9D%E7%9A%84%E5%8A%A8%E5%9B%A0%E3%80%82",
+        "tag": "中文导读",
+        "source": "清华大学",
+        "meta": "选读 630 字"
       }
     ],
     "threshold": {
@@ -4818,6 +5138,14 @@
         "title": "Wikipedia：Speech synthesis（语音合成基础）",
         "url": "https://en.wikipedia.org/wiki/Speech_synthesis",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "语音合成实例：机器怎样把文字变成声音",
+        "url": "https://www.zgkpw.org.cn/speech/content_187144.html#:~:text=%E9%9A%8F%E7%9D%80%E6%99%BA%E8%83%BD%E6%97%B6%E4%BB%A3%E7%9A%84%E6%9D%A5%E4%B8%B4%EF%BC%8C,%E6%9C%80%E7%BB%88%E5%B0%B1%E5%BD%A2%E6%88%90%E4%BA%86%E6%88%91%E4%BB%AC%E7%8E%B0%E5%9C%A8%E5%90%AC%E5%88%B0%E7%9A%84%E5%90%88%E6%88%90%E8%AF%AD%E9%9F%B3%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科普网",
+        "meta": "选读 770 字"
       }
     ],
     "threshold": {
@@ -4877,6 +5205,14 @@
         "title": "Wikipedia：Speech recognition（语音识别概览）",
         "url": "https://en.wikipedia.org/wiki/Speech_recognition",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么录下来的声音和自己听到的不一样？",
+        "url": "https://ioa.cas.cn/mtbd/202112/t20211214_6303010.html#:~:text=%E7%8E%B0%E5%AE%9E%E7%94%9F%E6%B4%BB%E4%B8%AD%EF%BC%8C%E5%BE%88%E5%A4%9A%E4%BA%BA%E6%9C%89%E8%BF%99%E6%A0%B7%E7%9A%84%E7%BB%8F%E5%8E%86%EF%BC%9A,%E6%9C%89%E6%8D%9F%E9%9F%B3%E9%A2%91%E5%92%8C%E6%97%A0%E6%8D%9F%E9%9F%B3%E9%A2%91%E7%9A%84%E6%96%87%E4%BB%B6%E5%A4%A7%E5%B0%8F%E5%8F%AF%E4%BB%A5%E7%9B%B8%E5%B7%AE10%E5%80%8D%E4%BB%A5%E4%B8%8A%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 614 字"
       }
     ],
     "threshold": {
@@ -4995,6 +5331,14 @@
         "title": "维基百科：视频编解码器（音视频压缩基础）",
         "url": "https://zh.wikipedia.org/wiki/%E8%A7%86%E9%A2%91%E7%BC%96%E8%A7%A3%E7%A0%81%E5%99%A8",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "数字媒体技术研究哪些问题",
+        "url": "https://www.bilibili.com/video/BV1AE411B7KV/?p=3",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P3 · 6:37"
       }
     ],
     "threshold": {
@@ -5231,6 +5575,14 @@
         "title": "Wikipedia：AlphaFold（蛋白质结构预测突破）",
         "url": "https://en.wikipedia.org/wiki/AlphaFold",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么知道氨基酸序列，还要研究蛋白质的形状？",
+        "url": "https://blog.sciencenet.cn/home.php?do=blog&id=1405612&mod=space&uid=318012#:~:text=%E8%87%AA%E6%AD%A4%EF%BC%8C%E4%BB%8E%E6%B0%A8%E5%9F%BA%E9%85%B8%E5%BA%8F%E5%88%97%E4%BF%A1%E6%81%AF%E9%A2%84%E6%B5%8B%E8%9B%8B%E7%99%BD%E8%B4%A8%E7%BB%93%E6%9E%84%E4%BE%BF%E6%88%90%E4%B8%BA%E4%B8%80%E4%B8%AA%E9%95%BF%E6%9C%9F%E5%AD%98%E5%9C%A8%E7%9A%84%E6%8C%91%E6%88%98%EF%BC%8C%E8%87%AA1994%E5%B9%B4%E4%BB%A5%E6%9D%A5%EF%BC%8C%E7%A7%91%E5%AD%A6%E5%AE%B6%E4%BB%AC%E6%AF%8F,X%2D%E5%B0%84%E7%BA%BF%E6%99%B6%E4%BD%93%E8%A1%8D%E5%B0%84%E3%80%81%E6%A0%B8%E7%A3%81%E5%85%B1%E6%8C%AF%E4%BB%A5%E5%8F%8A%E7%94%B5%E5%AD%90%E6%98%BE%E5%BE%AE%E9%95%9C%E3%80%82",
+        "tag": "中文导读",
+        "source": "科学网",
+        "meta": "选读 705 字"
       }
     ],
     "threshold": {
@@ -5290,6 +5642,14 @@
         "title": "Wikipedia：Single-cell sequencing（单细胞测序技术）",
         "url": "https://en.wikipedia.org/wiki/Single-cell_sequencing",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "比较整套遗传信息能看出什么？",
+        "url": "https://blog.sciencenet.cn/blog-3417936-1489294.html#:~:text=%E5%9F%BA%E5%9B%A0%E7%BB%84%E7%A0%94%E7%A9%B6%E4%BB%8E%E5%A4%9A%E4%B8%AA%E6%96%B9%E9%9D%A2%E6%B7%B1%E5%8C%96%E4%BA%86%E5%88%86%E5%AD%90%E7%94%9F%E7%89%A9%E5%AD%A6%E7%90%86%E8%AE%BA,%E4%B8%BA%E4%BA%BA%E7%B1%BB%E8%BF%9B%E5%8C%96%E7%90%86%E8%AE%BA%E6%8F%90%E4%BE%9B%E4%BA%86%E9%87%8D%E8%A6%81%E7%9A%84%E8%A1%A5%E5%85%85%E5%92%8C%E4%BF%AE%E6%AD%A3%E3%80%82",
+        "tag": "中文导读",
+        "source": "科学网",
+        "meta": "选读 622 字"
       }
     ],
     "threshold": {
@@ -5467,6 +5827,22 @@
         "title": "Wikipedia：Physics-informed neural networks（物理信息神经网络 PINNs）",
         "url": "https://en.wikipedia.org/wiki/Physics-informed_neural_networks",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "科学计算怎样把自然现象变成可以解的问题",
+        "url": "https://fsc.fzu.edu.cn/zxyw/kxjs.htm#:~:text=%E7%A7%91%E5%AD%A6%E8%AE%A1%E7%AE%97%E5%8D%B3%E6%98%AF%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97%EF%BC%8C,%E9%9D%A2%E5%90%91%E5%BA%94%E7%94%A8%E9%97%AE%E9%A2%98%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%2C%E5%A6%82%E6%B2%B9%E7%94%B0%E5%BC%80%E5%8F%91%E3%80%81%E9%A3%9E%E6%9C%BA%E8%AE%BE%E8%AE%A1%E3%80%82",
+        "tag": "中文导读",
+        "source": "福建省超级计算中心",
+        "meta": "选读 715 字"
+      },
+      {
+        "type": "video",
+        "title": "多个未知量一起变化时，方程怎样描述它们？",
+        "url": "https://www.bilibili.com/video/BV1xu4y1e7bK/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 9:30"
       }
     ],
     "threshold": {
@@ -5526,6 +5902,22 @@
         "title": "Wikipedia：Tokamak（托卡马克核聚变装置）",
         "url": "https://en.wikipedia.org/wiki/Tokamak",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "宇宙中突然出现的伽马射线暴是什么？",
+        "url": "https://www.xinhuanet.com/politics/2016-09/14/c_129282032.htm#:~:text=%E4%BC%BD%E7%8E%9B%E6%9A%B4%E6%98%AF%E5%AE%87%E5%AE%99%E4%BC%BD%E7%8E%9B%E5%B0%84%E7%BA%BF%E6%9A%B4%E7%9A%84%E7%AE%80%E7%A7%B0%E3%80%82,%E6%8A%A5%E5%91%8A%E4%BA%86%E4%BD%BF%E7%94%A8%E5%9C%A8%E5%A4%AA%E7%A9%BA%E8%BF%90%E8%A1%8C%E7%9A%84%E6%9C%9B%E8%BF%9C%E9%95%9C%E8%A7%82%E6%B5%8B%E5%88%B0%E7%9A%84%E8%BF%84%E4%BB%8A%E6%9C%80%E4%BA%AE%E7%9A%84%E4%BC%BD%E7%8E%9B%E6%9A%B4%EF%BC%88%E7%BC%96%E5%8F%B7GRB%20130427A%EF%BC%89%E3%80%82",
+        "tag": "中文导读",
+        "source": "新华网",
+        "meta": "选读 610 字"
+      },
+      {
+        "type": "guide",
+        "title": "为什么要把粒子加速到高能再碰撞",
+        "url": "https://www.ihep.cas.cn/kxcb/cmsm/2019/202210/t20221014_6529363.html#:~:text=%E5%AF%B9%E7%89%A9%E7%90%86%E5%AD%A6%E7%9A%84%E5%A4%96%E8%A1%8C%EF%BC%8C,%E7%A0%94%E7%A9%B6%E5%85%B6%E8%83%8C%E5%90%8E%E6%9B%B4%E9%AB%98%E5%B1%82%E6%AC%A1%E3%80%81%E6%9B%B4%E6%B7%B1%E5%B1%82%E6%AC%A1%E7%9A%84%E6%96%B0%E7%89%A9%E7%90%86%E3%80%82%E2%80%9D%E7%8E%8B%E8%B4%BB%E8%8A%B3%E8%AF%B4%E3%80%82",
+        "tag": "中文导读",
+        "source": "中科院高能所",
+        "meta": "选读 747 字"
       }
     ],
     "threshold": {
@@ -5585,6 +5977,14 @@
         "title": "GitHub 开源仓库：google-deepmind/weathernext（GraphCast 全球天气预报模型仓库）",
         "url": "https://github.com/google-deepmind/weathernext",
         "tag": "开源仓库"
+      },
+      {
+        "type": "guide",
+        "title": "研究天气，为什么要看海洋？",
+        "url": "https://m.thepaper.cn/newsDetail_forward_11822525#:~:text=%E6%88%96%E8%AE%B8%E5%85%AC%E4%BC%97%E4%BC%9A%E6%9C%89%E7%96%91%E9%97%AE%EF%BC%9A,%E4%B8%9C%E4%BA%9A%E5%AD%A3%E9%A3%8E%E6%80%A7%E6%B0%94%E5%80%99%E5%92%8C%E5%8D%97%E4%BA%9A%E5%AD%A3%E9%A3%8E%E6%80%A7%E6%B0%94%E5%80%99%E4%B8%BA%E4%BA%9A%E6%B4%B2%E5%9B%BD%E5%AE%B6%E5%86%9C%E4%B8%9A%E7%94%9F%E4%BA%A7%E5%B8%A6%E6%9D%A5%E9%A3%8E%E8%B0%83%E9%9B%A8%E9%A1%BA%E7%9A%84%E5%B9%B4%E6%99%AF%E3%80%82",
+        "tag": "中文导读",
+        "source": "澎湃新闻",
+        "meta": "选读 661 字"
       }
     ],
     "threshold": {
@@ -5644,6 +6044,14 @@
         "title": "Wikipedia：Materials informatics（材料信息学）",
         "url": "https://en.wikipedia.org/wiki/Materials_informatics",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "材料科学研究什么",
+        "url": "https://www.bilibili.com/video/BV1gf4y1J7sZ/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:08"
       }
     ],
     "threshold": {
@@ -5762,6 +6170,14 @@
         "title": "Wikipedia：Retrosynthetic analysis（逆合成分析）",
         "url": "https://en.wikipedia.org/wiki/Retrosynthetic_analysis",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "为什么把两层吸光材料叠在一起？",
+        "url": "https://www.cas.cn/cm/202607/t20260714_5115475.shtml#:~:text=%E5%B8%B8%E8%A7%81%E7%9A%84%E5%85%89%E4%BC%8F%E7%94%B5%E6%B1%A0%E6%98%AF%E5%8D%95%E7%BB%93%E5%A4%AA%E9%98%B3%E8%83%BD%E7%94%B5%E6%B1%A0,%E5%90%91%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%8F%88%E8%BF%88%E8%BF%9B%E4%BA%86%E9%87%8D%E8%A6%81%E4%B8%80%E6%AD%A5%E3%80%82",
+        "tag": "中文导读",
+        "source": "中国科学院",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {
@@ -5821,6 +6237,14 @@
         "title": "Wikipedia：Automated theorem proving（自动定理证明）",
         "url": "https://en.wikipedia.org/wiki/Automated_theorem_proving",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "数理逻辑研究什么",
+        "url": "https://www.bilibili.com/video/BV1yF411j7Vi/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 7:26"
       }
     ],
     "threshold": {
@@ -5939,6 +6363,14 @@
         "title": "Wikipedia：Neuromorphic computing（神经形态与类脑计算）",
         "url": "https://en.wikipedia.org/wiki/Neuromorphic_computing",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从神经元之间的连接理解信息传递",
+        "url": "https://brain.bnu.edu.cn/shfw/kpxx/a65fb173e2eb4a2fbac8689c1308aeb1.htm#:~:text=%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%B0%86%E7%A5%9E%E7%BB%8F%E5%85%83%E4%B9%8B%E9%97%B4%E7%9A%84%E8%BF%9E%E6%8E%A5%E6%AF%94%E4%BD%9C%E6%A3%AE%E6%9E%97%E4%B8%AD%E7%9A%84%E5%B0%8F%E8%B7%AF%28%E8%A7%81%E5%9B%BE3%29,%E6%9C%80%E7%BB%88%E4%BD%A0%E4%BC%9A%E8%B5%B0%E5%9C%A8%E5%BD%A2%E6%88%90%E7%9A%84%E5%B0%8F%E8%B7%AF%E4%B8%8A%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京师范大学",
+        "meta": "选读 720 字"
       }
     ],
     "threshold": {
@@ -5998,6 +6430,14 @@
         "title": "Wikipedia：Brain–computer interface（脑机接口概览）",
         "url": "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从神经元之间的连接理解信息传递",
+        "url": "https://brain.bnu.edu.cn/shfw/kpxx/a65fb173e2eb4a2fbac8689c1308aeb1.htm#:~:text=%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%B0%86%E7%A5%9E%E7%BB%8F%E5%85%83%E4%B9%8B%E9%97%B4%E7%9A%84%E8%BF%9E%E6%8E%A5%E6%AF%94%E4%BD%9C%E6%A3%AE%E6%9E%97%E4%B8%AD%E7%9A%84%E5%B0%8F%E8%B7%AF%28%E8%A7%81%E5%9B%BE3%29,%E6%9C%80%E7%BB%88%E4%BD%A0%E4%BC%9A%E8%B5%B0%E5%9C%A8%E5%BD%A2%E6%88%90%E7%9A%84%E5%B0%8F%E8%B7%AF%E4%B8%8A%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京师范大学",
+        "meta": "选读 720 字"
       }
     ],
     "threshold": {
@@ -6057,6 +6497,14 @@
         "title": "Wikipedia：Computational social science（计算社会科学）",
         "url": "https://en.wikipedia.org/wiki/Computational_social_science",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "用物理学的方法研究社会，能问哪些问题",
+        "url": "https://nsd.pku.edu.cn/xzyj/cbw/jb/252028.htm#:~:text=%E7%A4%BE%E4%BC%9A%E7%89%A9%E7%90%86%E5%AD%A6%E6%B4%BE%E6%98%AF%E6%8C%87%E5%BA%94%E7%94%A8%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%EF%BC%88%E4%BB%A5%E7%89%A9%E7%90%86%E5%AD%A6%E4%B8%BA%E6%A0%B8%E5%BF%83%EF%BC%89%E7%9A%84%E6%80%9D%E6%83%B3%E3%80%81,%E8%BF%99%E4%BA%9B%E7%90%86%E8%AE%BA%E4%BB%8E%E4%B8%8D%E5%90%8C%E6%96%B9%E9%9D%A2%E4%B8%B0%E5%AF%8C%E5%92%8C%E5%8F%91%E5%B1%95%E4%BA%86%E7%A4%BE%E4%BC%9A%E7%89%A9%E7%90%86%E5%AD%A6%E6%B4%BE%E7%9A%84%E5%86%85%E6%B6%B5%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京大学国家发展研究院",
+        "meta": "选读 608 字"
       }
     ],
     "threshold": {
@@ -6116,6 +6564,22 @@
         "title": "Wikipedia：Algorithmic trading（算法交易与量化金融）",
         "url": "https://en.wikipedia.org/wiki/Algorithmic_trading",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "用许多种可能的未来估计一份期权的价值",
+        "url": "https://www.bilibili.com/video/BV1TV411b7zA/?p=9",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P9 · 5:15"
+      },
+      {
+        "type": "video",
+        "title": "金融风险管理的基本想法",
+        "url": "https://www.bilibili.com/video/BV1oh4y1H7NL/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 9:01"
       }
     ],
     "threshold": {
@@ -6175,6 +6639,14 @@
         "title": "Wikipedia：Digital humanities（数字人文概览）",
         "url": "https://en.wikipedia.org/wiki/Digital_humanities",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "一本古籍如何变成可以检索的数字资料？",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2023-07/12/content_26005298.htm#:~:text=%E8%BF%91%E5%B9%B4%E6%9D%A5%EF%BC%8C%E5%8F%A4%E7%B1%8D%E6%95%B0%E5%AD%97%E5%8C%96%E5%92%8C%E5%B9%B3%E5%8F%B0%E5%BB%BA%E8%AE%BE%E8%BF%9B%E5%B1%95%E5%BE%88%E5%BF%AB%E3%80%82,%E8%BF%99%E8%80%83%E9%AA%8C%E7%9D%80%E6%96%87%E4%BF%9D%E6%9C%BA%E6%9E%84%E3%80%81%E7%A7%91%E7%A0%94%E9%99%A2%E6%A0%A1%E4%B8%8E%E4%BA%92%E8%81%94%E7%BD%91%E5%85%AC%E5%8F%B8%E7%AD%89%E7%9B%B8%E5%85%B3%E4%BB%8E%E4%B8%9A%E8%80%85%E7%9A%84%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E3%80%82",
+        "tag": "中文导读",
+        "source": "人民日报",
+        "meta": "选读 625 字"
       }
     ],
     "threshold": {
@@ -6352,6 +6824,14 @@
         "title": "Wikipedia：Fairness (machine learning)（算法公平性）",
         "url": "https://en.wikipedia.org/wiki/Fairness_(machine_learning)",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "推荐算法一定会制造信息茧房吗？",
+        "url": "https://www.tsinghua.edu.cn/info/1662/113104.htm#:~:text=%E7%AE%97%E6%B3%95%E4%B8%80%E5%AE%9A%E6%98%AF%E2%80%9C%E4%BF%A1%E6%81%AF%E8%8C%A7%E6%88%BF%E2%80%9D%E7%9A%84%E5%88%B6%E9%80%A0%E8%80%85%E5%90%97,%E5%B9%B3%E5%8F%B0%E4%B8%8D%E5%AD%98%E5%9C%A8%E5%88%BB%E6%84%8F%E7%94%A8%E7%AE%97%E6%B3%95%E5%8A%A0%E5%89%A7%E2%80%9C%E4%BF%A1%E6%81%AF%E8%8C%A7%E6%88%BF%E6%95%88%E5%BA%94%E2%80%9D%E7%9A%84%E5%8A%A8%E5%9B%A0%E3%80%82",
+        "tag": "中文导读",
+        "source": "清华大学",
+        "meta": "选读 630 字"
       }
     ],
     "threshold": {

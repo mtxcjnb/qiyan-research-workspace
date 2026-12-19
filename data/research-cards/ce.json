@@ -40,6 +40,14 @@
         "title": "Wikipedia：Noisy-channel coding theorem",
         "url": "https://en.wikipedia.org/wiki/Noisy-channel_coding_theorem",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "信息论要解决什么问题",
+        "url": "https://www.bilibili.com/video/BV19B4y1q7qX/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 7:47"
       }
     ],
     "threshold": {
@@ -158,6 +166,14 @@
         "title": "Wikipedia：Rate–distortion theory",
         "url": "https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_theory",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "信息论要解决什么问题",
+        "url": "https://www.bilibili.com/video/BV19B4y1q7qX/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 7:47"
       }
     ],
     "threshold": {

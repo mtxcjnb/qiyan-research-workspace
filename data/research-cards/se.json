@@ -40,6 +40,14 @@
         "title": "数据驱动的应用商店评论需求优先级排序框架",
         "url": "https://openalex.org/W7147385204",
         "tag": "代表论文"
+      },
+      {
+        "type": "video",
+        "title": "软件工程为什么会出现",
+        "url": "https://www.bilibili.com/video/BV1i44y1e7uH/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:33"
       }
     ],
     "threshold": {
@@ -276,6 +284,14 @@
         "title": "Wikipedia：Software Architecture Recovery（软件架构恢复）",
         "url": "https://en.wikipedia.org/wiki/Software_architecture_recovery",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "软件工程为什么会出现",
+        "url": "https://www.bilibili.com/video/BV1i44y1e7uH/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:33"
       }
     ],
     "threshold": {
@@ -984,6 +1000,14 @@
         "title": "IEEE Access 论文：基于分支过程的工作流系统正确性检验",
         "url": "https://openalex.org/W2489834867",
         "tag": "代表论文"
+      },
+      {
+        "type": "video",
+        "title": "用有限状态机描述识别规则",
+        "url": "https://www.bilibili.com/video/BV12t411v7hc/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 9:22"
       }
     ],
     "threshold": {

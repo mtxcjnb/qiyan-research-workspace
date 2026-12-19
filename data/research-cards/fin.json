@@ -40,6 +40,14 @@
         "title": "Wikipedia：Initial public offering",
         "url": "https://en.wikipedia.org/wiki/Initial_public_offering",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是金融和金融经济学",
+        "url": "https://www.bilibili.com/video/BV1Up4y1o7he/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 5:24"
       }
     ],
     "threshold": {
@@ -99,6 +107,14 @@
         "title": "Wikipedia：Venture capital",
         "url": "https://en.wikipedia.org/wiki/Venture_capital",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "金融的概念与含义",
+        "url": "https://www.bilibili.com/video/BV1BV4y1w7DP/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:18"
       }
     ],
     "threshold": {
@@ -158,6 +174,22 @@
         "title": "Wikipedia：Fama–French three-factor model",
         "url": "https://en.wikipedia.org/wiki/Fama%E2%80%93French_three-factor_model",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "没有无风险套利机会，对给合约定价意味着什么？",
+        "url": "https://math.pku.edu.cn/teachers/lidf/course/stochproc/stochprocnotes/html/_book/appfin.html#:~:text=%E9%87%91%E8%9E%8D%E5%B8%82%E5%9C%BA%E6%9C%89%E4%B8%80%E4%B8%AA%E6%9C%80%E5%9F%BA%E6%9C%AC%E7%9A%84%E5%81%87%E8%AE%BE%EF%BC%8C,%E4%BE%BF%E6%9C%89%E6%9B%B4%E5%A4%9A%E7%9A%84%E8%8E%B7%E5%88%A9%2C%0D%0A%E4%B9%9F%E5%B0%B1%E6%98%AF%E6%9C%89%E9%80%89%E6%8B%A9%E6%9D%83%E7%9A%84%E4%B9%B0%E6%96%B9%E7%9B%BC%E6%9C%9B%E8%82%A1%E7%A5%A8%E4%B8%8A%E6%B6%A8%2C%0D%0A%E8%BF%99%E7%A7%8D%E5%90%88%E7%BA%A6%E7%A7%B0%E4%B8%BA%E7%9C%8B%E6%B6%A8%E6%9C%9F%E6%9D%83%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京大学",
+        "meta": "选读 623 字"
+      },
+      {
+        "type": "guide",
+        "title": "为什么市场会经历一阵平静、一阵剧烈波动？",
+        "url": "https://math.pku.edu.cn/teachers/lidf/course/fts/ftsnotes/html/_ftsnotes/fts-volamodintro.html#:~:text=%E6%B3%A2%E5%8A%A8%E7%8E%87%E5%AF%B9%E8%AE%A1%E7%AE%97%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86%E4%B8%AD%E7%9A%84VaR%EF%BC%88%E9%A3%8E%E9%99%A9%E5%80%BC%EF%BC%89%E6%9C%89%E9%87%8D%E8%A6%81%E4%BD%9C%E7%94%A8,EGARCH%E6%A8%A1%E5%9E%8B%E5%92%8CTGARCH%E6%A8%A1%E5%9E%8B%E5%8F%AF%E4%BB%A5%E5%8F%8D%E6%98%A0%E5%87%BA%E6%B3%A2%E5%8A%A8%E7%8E%87%E5%9C%A8%E4%BB%B7%E6%A0%BC%E4%B8%8A%E6%89%AC%E5%92%8C%E4%B8%8B%E8%B7%8C%E6%97%B6%E7%9A%84%E4%B8%8D%E5%AF%B9%E7%A7%B0%E6%80%A7%E3%80%82",
+        "tag": "中文导读",
+        "source": "北京大学",
+        "meta": "选读 786 字"
       }
     ],
     "threshold": {
@@ -217,6 +249,30 @@
         "title": "Wikipedia：Financial engineering",
         "url": "https://en.wikipedia.org/wiki/Financial_engineering",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "用许多种可能的未来估计一份期权的价值",
+        "url": "https://www.bilibili.com/video/BV1TV411b7zA/?p=9",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P9 · 5:15"
+      },
+      {
+        "type": "video",
+        "title": "为什么要把不同资产放进同一个组合",
+        "url": "https://www.bilibili.com/video/BV1H64y1M7T4/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:30"
+      },
+      {
+        "type": "video",
+        "title": "定价之前，先看懂期权合约约定了什么",
+        "url": "https://www.bilibili.com/video/BV1TV411b7zA/?p=2",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 5:58"
       }
     ],
     "threshold": {
@@ -276,6 +332,22 @@
         "title": "Wikipedia：Systemic risk",
         "url": "https://en.wikipedia.org/wiki/Systemic_risk",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "金融风险管理的基本想法",
+        "url": "https://www.bilibili.com/video/BV1oh4y1H7NL/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 9:01"
+      },
+      {
+        "type": "guide",
+        "title": "买入价和卖出价之间为什么有价差？",
+        "url": "https://www.szse.cn/aboutus/research/secuities/documents/t20040106_530774.html#:~:text=%E4%BE%8B%E5%A6%82%EF%BC%8C%E5%9C%A8%E4%B8%80%E4%B8%AA%E7%BB%99%E5%AE%9A%E7%9A%84%E6%97%B6%E5%88%BB%EF%BC%8C%E4%B9%B0%E5%8D%96%E4%BB%B7%E5%B7%AE%E9%80%9A%E5%B8%B8%E6%98%AF%E5%A7%94%E6%89%98%E5%8D%95%E6%95%B0%E9%87%8F%E5%A4%A7%E5%B0%8F%E7%9A%84%E5%A2%9E%E5%87%BD%E6%95%B0%EF%BC%8C%E5%9B%A0%E6%AD%A4%E5%AE%BD%E5%BA%A6%E5%92%8C%E6%B7%B1%E5%BA%A6%E6%98%AF%E4%B8%8D%E7%8B%AC%E7%AB%8B%E7%9A%84%E3%80%82,%E5%AE%83%E8%A1%A1%E9%87%8F%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E6%AF%8F%E8%82%A1%E6%88%90%E6%9C%AC%E3%80%82",
+        "tag": "中文导读",
+        "source": "深圳证券交易所",
+        "meta": "选读 605 字"
       }
     ],
     "threshold": {
@@ -394,6 +466,14 @@
         "title": "Wikipedia：Central bank digital currency",
         "url": "https://en.wikipedia.org/wiki/Central_bank_digital_currency",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "金融风险管理的基本想法",
+        "url": "https://www.bilibili.com/video/BV1oh4y1H7NL/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 9:01"
       }
     ],
     "threshold": {

@@ -40,6 +40,22 @@
         "title": "Wikipedia：Generalization Error（泛化误差）",
         "url": "https://en.wikipedia.org/wiki/Generalization_error",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是机器学习",
+        "url": "https://www.bilibili.com/video/BV1Db41157rv/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:16"
+      },
+      {
+        "type": "guide",
+        "title": "统计学习中的模型与数据",
+        "url": "https://www.cnblogs.com/CJT-blog/p/10093583.html#:~:text=%E6%A0%B9%E6%8D%AE%E6%9D%8E%E8%88%AA%E8%80%81%E5%B8%88%E6%89%80%E8%91%97%E3%80%8A%E7%BB%9F%E8%AE%A1%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95%E3%80%8B%E4%B8%BA%E7%BA%BF%EF%BC%8C,%E7%BB%9F%E8%AE%A1%E5%AD%A6%E4%B9%A0%E7%90%86%E8%AE%BA%EF%BC%88%E7%AE%97%E6%B3%95%E6%95%88%E7%8E%87%E5%8F%8A%E6%9C%89%E6%95%88%E6%80%A7%EF%BC%89%E5%8F%8A%E7%BB%9F%E8%AE%A1%E5%AD%A6%E4%B9%A0%E5%BA%94%E7%94%A8%EF%BC%88%E8%A7%A3%E5%86%B3%E9%97%AE%E9%A2%98%EF%BC%89%E4%B8%89%E4%B8%AA%E6%96%B9%E9%9D%A2%E3%80%82",
+        "tag": "技术博客",
+        "source": "博客园",
+        "meta": "选读 619 字"
       }
     ],
     "threshold": {
@@ -158,6 +174,14 @@
         "title": "Wikipedia：Stochastic Gradient Descent（随机梯度下降）",
         "url": "https://en.wikipedia.org/wiki/Stochastic_gradient_descent",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "什么是最优化问题",
+        "url": "https://www.bilibili.com/video/BV1AW411T7ao/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 5:24"
       }
     ],
     "threshold": {
@@ -512,6 +536,14 @@
         "title": "ECCV 经典论文：SSD 单阶段多框目标检测器",
         "url": "https://arxiv.org/abs/1512.02325",
         "tag": "经典论文"
+      },
+      {
+        "type": "video",
+        "title": "为什么让计算机看懂图像这么难",
+        "url": "https://www.bilibili.com/video/BV1P7sdz1Ev5/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:56"
       }
     ],
     "threshold": {
@@ -748,6 +780,14 @@
         "title": "Entropy 综述：面向维基百科实体的词义消歧与实体链接方法",
         "url": "https://openalex.org/W7130418637",
         "tag": "综述论文"
+      },
+      {
+        "type": "video",
+        "title": "自然语言处理有哪些研究问题",
+        "url": "https://www.bilibili.com/video/BV1RK411G72H/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 8:35"
       }
     ],
     "threshold": {
@@ -1102,6 +1142,14 @@
         "title": "Wikipedia：Retrieval-Augmented Generation（检索增强生成）",
         "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "信息检索怎样从一组文档中找出相关内容？",
+        "url": "https://cloud.tencent.com/developer/article/1807279#:~:text=%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%EF%BC%88Information%20Retrieval%EF%BC%8C,%E5%AE%9E%E7%8E%B0%E6%9F%90%E7%A7%8D%E7%94%A8%E6%88%B7%E7%9B%B8%E5%85%B3%E6%80%A7%E5%8F%8D%E9%A6%88%E6%9C%BA%E5%88%B6%E3%80%82",
+        "tag": "技术博客",
+        "source": "腾讯云开发者社区",
+        "meta": "选读 665 字"
       }
     ],
     "threshold": {
@@ -1869,6 +1917,14 @@
         "title": "Wikipedia：Multi-Agent Reinforcement Learning（多智能体强化学习）",
         "url": "https://en.wikipedia.org/wiki/Multi-agent_reinforcement_learning",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "多个智能体怎样分工与合作",
+        "url": "https://www.nvidia.cn/glossary/multi-agent-systems/#:~:text=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F%E5%88%A9%E7%94%A8%E4%B8%93%E7%94%A8%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BD%91%E7%BB%9C%E6%9D%A5%E6%94%BB%E5%85%8B%E5%A4%8D%E6%9D%82%E4%BB%BB%E5%8A%A1%E6%88%96%E5%AE%9E%E7%8E%B0%E5%85%B1%E5%90%8C%E7%9B%AE%E6%A0%87%E3%80%82,AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%89%80%E8%83%BD%E5%8F%96%E5%BE%97%E7%9A%84%E6%88%90%E6%9E%9C%E8%A6%81%E5%A4%A7%E5%BE%97%E5%A4%9A%E3%80%82",
+        "tag": "技术博客",
+        "source": "英伟达中国",
+        "meta": "选读 738 字"
       }
     ],
     "threshold": {
@@ -2046,6 +2102,14 @@
         "title": "Wikipedia：Inductive Logic Programming（归纳逻辑编程）",
         "url": "https://en.wikipedia.org/wiki/Inductive_logic_programming",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "人工智能研究什么",
+        "url": "https://www.bilibili.com/video/BV1CL411P7C3/?p=1",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 8:11"
       }
     ],
     "threshold": {
@@ -2164,6 +2228,14 @@
         "title": "ACM Computing Surveys 综述：模仿学习方法全景回顾",
         "url": "https://openalex.org/W2604382266",
         "tag": "综述论文"
+      },
+      {
+        "type": "video",
+        "title": "从哪些问题认识机器人学",
+        "url": "https://www.bilibili.com/video/BV1z4411i74X/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 6:50"
       }
     ],
     "threshold": {

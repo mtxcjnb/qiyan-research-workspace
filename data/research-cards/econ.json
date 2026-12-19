@@ -40,6 +40,14 @@
         "title": "Wikipedia：Dynamic stochastic general equilibrium",
         "url": "https://en.wikipedia.org/wiki/Dynamic_stochastic_general_equilibrium",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "经济学研究什么",
+        "url": "https://www.bilibili.com/video/BV1BK4y1971M/?p=4",
+        "tag": "科普视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P4 · 6:22"
       }
     ],
     "threshold": {
@@ -158,6 +166,22 @@
         "title": "Wikipedia：Mechanism design",
         "url": "https://en.wikipedia.org/wiki/Mechanism_design",
         "tag": "百科词条"
+      },
+      {
+        "type": "guide",
+        "title": "从参与者的策略到拍卖规则",
+        "url": "https://www.cnblogs.com/ibooker/p/19775216#:~:text=%E5%9C%A8%E6%9C%AC%E8%8A%82%E8%AF%BE%E4%B8%AD%EF%BC%8C%E6%88%91%E4%BB%AC%E5%B0%86%E4%BB%8E%E5%8D%9A%E5%BC%88%E8%AE%BA%E8%BD%AC%E5%90%91%E6%9C%BA%E5%88%B6%E8%AE%BE%E8%AE%A1%E3%80%82,%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E6%BF%80%E5%8A%B1%E7%9B%B8%E5%AE%B9%EF%BC%9F",
+        "tag": "技术博客",
+        "source": "博客园",
+        "meta": "选读 758 字"
+      },
+      {
+        "type": "video",
+        "title": "从微观经济学看个人如何选择",
+        "url": "https://www.bilibili.com/video/BV1Bb411u7zQ/?p=1",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P1 · 7:01"
       }
     ],
     "threshold": {
@@ -394,6 +418,14 @@
         "title": "Wikipedia：Difference in differences",
         "url": "https://en.wikipedia.org/wiki/Difference_in_differences",
         "tag": "百科词条"
+      },
+      {
+        "type": "video",
+        "title": "计量经济学研究什么",
+        "url": "https://www.bilibili.com/video/BV1TW411L7i1/?p=2",
+        "tag": "入门视频",
+        "source": "哔哩哔哩",
+        "meta": "分集 P2 · 7:30"
       }
     ],
     "threshold": {
