@@ -1,9 +1,25 @@
 import {heading,paragraphs,sentences} from './paper-content.js';
-import {pageLayout,isBodyTitle,detectFootnotes,joinPdfLine} from './paper-layout.js';
-import {applyMathLayout,sanitizePdfText,isDisplayEquationLine,isEquationFragment,rowsToDisplayLatex,brokenText} from './paper-math.js';
-export const layoutVersion=6;
+import {
+  pageLayout,
+  isBodyTitle,
+  detectFootnotes,
+  detectFrontmatter,
+  detectPageChrome,
+  orderReadingLines,
+  isAuthorOrAffiliationText,
+  joinPdfLine
+} from './paper-layout.js';
+import {
+  sanitizePdfText,
+  isMathFontName,
+  detectDisplayEquations,
+  reconstructInlineMath
+} from './paper-math.js';
+
+export const layoutVersion = 7;
 let database;
-const tasks=new WeakMap();
+const tasks = new WeakMap();
+
 async function files(storeName, mode, action) {
   database ||= new Promise((resolve,reject)=>{
     const r=indexedDB.open('qiyan-paper-originals',2);
@@ -25,6 +41,7 @@ export const deletePdf=id=>files('pdf','readwrite',s=>s.delete(id)).catch(()=>{}
 export const storePaperData=(id,data)=>files('paper-data','readwrite',s=>s.put(data,id));
 export const getPaperData=id=>files('paper-data','readonly',s=>s.get(id));
 export const deletePaperData=id=>files('paper-data','readwrite',s=>s.delete(id)).catch(()=>{});
+
 export async function openPdf(file) {
   const lib=await import('/vendor/pdf.mjs');
   lib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.mjs';
@@ -33,6 +50,7 @@ export async function openPdf(file) {
     wasmUrl:'/pdf-assets/wasm/',useSystemFonts:true});
   const pdf=await task.promise;tasks.set(pdf,task);return pdf;
 }
+
 async function bookmarks(pdf) {
   const map=new Map();
   async function visit(items,level) {
@@ -49,21 +67,108 @@ async function bookmarks(pdf) {
   }
   await visit(await pdf.getOutline(),1);return map;
 }
-function pageLines(items) {
-  const lines=[];let line;
-  for(const rawItem of items){
-    const str=sanitizePdfText(rawItem.str||'');
-    if(!str.trim())continue;
-    const t=str===rawItem.str?rawItem:{...rawItem,str};
-    const [,,,,x,y]=t.transform,h=Math.max(1,t.height);
-    if(!line || Math.abs(y-line.y)>h*.52 || x-line.end>h*2.8 || x<line.x-3){
-      line={x,y,h,end:x,text:'',items:[]};lines.push(line);
+
+function resolveFontInfo(rawItem, styles = {}, page = null) {
+  const fontKey = rawItem.fontName || '';
+  const styleFamily = styles?.[fontKey]?.fontFamily || '';
+  let realName = '';
+  try {
+    if (fontKey && page?.commonObjs?.has?.(fontKey)) {
+      realName = page.commonObjs.get(fontKey)?.name || '';
     }
-    line.text+=(line.text && x-line.end>h*.12?' ':'')+t.str;
-    line.items.push(t);line.end=x+t.width;
+  } catch { /* ignore unavailable font obj */ }
+  const combined = `${realName} ${styleFamily} ${fontKey}`;
+  return {
+    isMathFont: isMathFontName(combined),
+    fontLabel: realName || styleFamily || fontKey
+  };
+}
+
+// Assemble PDF text items into lines while preserving subscripts/superscripts, tall math operators,
+// rotated axis labels/watermarks, and math-font ratios.
+export function pageLines(items, styles = {}, page = null) {
+  const lines = [];
+  let line = null;
+  for (const rawItem of items || []) {
+    const str = sanitizePdfText(rawItem.str || '');
+    if (!str.trim()) continue;
+    const [a = 1, b = 0, c = 0, d = 1, x = 0, y = 0] = rawItem.transform || [];
+    const fontSize = Math.max(Math.hypot(a, b), Math.hypot(c, d), rawItem.height || 0, 1);
+    const rotated = Math.abs(b) > Math.abs(a) * 0.25 || Math.abs(c) > Math.abs(d) * 0.25;
+    const width = Math.max(0, rawItem.width || 0);
+    const { isMathFont } = resolveFontInfo(rawItem, styles, page);
+    const t = {
+      ...rawItem,
+      str,
+      height: rawItem.height || fontSize,
+      width,
+      isMathFont,
+      rotated
+    };
+
+    let canJoin = false;
+    let isAttachedScript = false;
+    if (line && !rotated && !line.rotated) {
+      const refH = Math.max(line.baseH, fontSize);
+      const hOk = x >= line.x - 3 && (x - line.end) <= refH * 2.45;
+      const sameBaseline = Math.abs(y - line.baseY) <= refH * 0.48;
+      isAttachedScript = fontSize < line.baseH * 0.88
+        && y >= line.baseY - line.baseH * 0.58
+        && y <= line.baseY + line.baseH * 0.96
+        && x >= line.end - line.baseH * 0.45
+        && x <= line.end + line.baseH * 1.15;
+      const vOverlap = Math.min(y + fontSize, line.baseY + line.baseH) - Math.max(y, line.baseY);
+      const tallMathAligned = !sameBaseline
+        && vOverlap > Math.min(fontSize, line.baseH) * 0.30
+        && (fontSize > line.baseH * 1.15 || line.baseH > fontSize * 1.15)
+        && x >= line.x - 4
+        && (x - line.end) <= refH * 2.2;
+      canJoin = hOk && (sameBaseline || isAttachedScript || tallMathAligned);
+    }
+
+    if (!canJoin) {
+      line = {
+        x,
+        y,
+        h: fontSize,
+        baseY: y,
+        baseH: fontSize,
+        end: x + width,
+        rotated,
+        text: '',
+        items: [],
+        mathChars: 0,
+        totalChars: 0,
+        mathFontRatio: 0
+      };
+      lines.push(line);
+    }
+
+    const gap = line.items.length ? (x - line.end) : 0;
+    const needSpace = Boolean(
+      line.text
+      && !isAttachedScript
+      && !line.text.endsWith(' ')
+      && !str.startsWith(' ')
+      && gap > line.baseH * 0.13
+    );
+    line.text += (needSpace ? ' ' : '') + str;
+    line.items.push(t);
+    line.end = Math.max(line.end, x + width);
+    if (!rotated && fontSize >= line.baseH * 0.88) {
+      line.baseH = Math.max(line.baseH, fontSize);
+      line.baseY = y;
+      line.y = y;
+      line.h = line.baseH;
+    }
+    const charLen = str.replace(/\s+/g, '').length;
+    line.totalChars += charLen;
+    if (isMathFont) line.mathChars += charLen;
+    line.mathFontRatio = line.mathChars / Math.max(1, line.totalChars);
   }
   return lines;
 }
+
 export function shouldBreakParagraph(prev, curr, colLeft = null) {
   if (!prev) return false;
   const gap = prev.y - curr.y;
@@ -81,6 +186,7 @@ export function shouldBreakParagraph(prev, curr, colLeft = null) {
   if (endsSentence && prev.end - curr.end < -curr.h * 2) return true;
   return false;
 }
+
 export async function parsePdf(file) {
   const pdf=await openPdf(file);
   try {
@@ -97,108 +203,167 @@ export async function parsePdf(file) {
         sections.push({id:'s'+sections.length,title:'第 '+n+' 页',level:1,page:n,text:'',isHeading:false,textSkipped:true});
         continue;
       }
-      const page=await pdf.getPage(n),lines=pageLines((await page.getTextContent()).items);
+      const page=await pdf.getPage(n);
       const vp=page.getViewport({scale:1});
-      const pageStarts=new Map();
-      const figures=await pageLayout(page,lines,lib),owners=new Map(), rowLines=new Map();
-      const {footnoteLines,footnotes}=detectFootnotes(lines,figures.rules||[],vp,figures,inReferences);
-      const bodyLines=lines.filter(l=>!footnoteLines.has(l));
-      const leftMargin=bodyLines.length?Math.min(...bodyLines.filter(l=>l.x<vp.width*.48).map(l=>l.x)):0;
-      const rightMarginCandidates=bodyLines.filter(l=>l.x>=vp.width*.46).map(l=>l.x);
-      const rightMargin=rightMarginCandidates.length?Math.min(...rightMarginCandidates):null;
-      const heights=bodyLines.map(l=>l.h).sort((a,b)=>a-b),median=heights[Math.floor(heights.length/2)]||12;
+      const textContent=await page.getTextContent();
+      const lines=pageLines(textContent.items,textContent.styles,page);
+
+      // 1) Extract figures, tables, algorithms, and their captions BEFORE body text assembly
+      const figures=await pageLayout(page,lines,lib,vp);
+      const visualLines=new Set(figures.flatMap(v=>v.members||[]));
+
+      // 2) Filter out vertical margin stamps, page numbers, and running conference headers
+      const chromeLines=detectPageChrome(lines,vp,visualLines);
+
+      // 3) Extract footnotes (excluding visuals & chrome)
+      const {footnoteLines,footnotes}=detectFootnotes(lines,figures.rules||[],vp,figures,inReferences,chromeLines,n===1);
+
+      // 4) Pure body lines in true 1-column / 2-column reading order (ZERO figure/table/caption/footnote/watermark leakage)
+      const rawBodyLines=lines.filter(l=>!visualLines.has(l) && !chromeLines.has(l) && !footnoteLines.has(l) && !l.rotated);
+      const orderedLines=orderReadingLines(rawBodyLines,vp);
+
+      const leftCandidates=orderedLines.filter(l=>l.x<vp.width*.48).map(l=>l.x);
+      const leftMargin=leftCandidates.length?Math.min(...leftCandidates):0;
+      const rightCandidates=orderedLines.filter(l=>l.x>=vp.width*.46).map(l=>l.x);
+      const rightMargin=rightCandidates.length?Math.min(...rightCandidates):null;
+      const heights=(orderedLines.length?orderedLines:lines).map(l=>l.h).sort((a,b)=>a-b);
+      const median=heights[Math.floor(heights.length/2)]||11;
+
+      // 5) On Page 1, identify authors, affiliations, emails, and venue metadata so they are NEVER translated
+      const frontmatterLines=n===1?detectFrontmatter(orderedLines,vp,median,author):new Set();
+
+      // 6) Extract standalone display equations with 2D fraction/limit reconstruction BEFORE paragraph building
+      const {lineToGroup:eqMap}=detectDisplayEquations(orderedLines,figures.mathRules||[],vp,median,frontmatterLines);
+
       const entries=outline.get(n)||[], anchors=new Map();
       const norm=s=>s.toLowerCase().replace(/\s/g,'');
       for(const entry of entries){
-        let at=lines.findIndex(l=>norm(l.text)===norm(entry.title));
-        if(at<0 && Number.isFinite(entry.top) && lines.length)at=lines.reduce((best,l,i)=>Math.abs(l.y-entry.top)<Math.abs(lines[best].y-entry.top)?i:best,0);
+        let at=orderedLines.findIndex(l=>norm(l.text)===norm(entry.title));
+        if(at<0 && Number.isFinite(entry.top) && orderedLines.length){
+          at=orderedLines.reduce((best,l,i)=>Math.abs(l.y-entry.top)<Math.abs(orderedLines[best].y-entry.top)?i:best,0);
+        }
         if(at<0)at=0;
         const bucket=anchors.get(at)||[];bucket.push(entry);anchors.set(at,bucket);
       }
-      let cur,prev;
-      let afterFormula=false;
-      const start=(h,i)=>{afterFormula=false;cur={id:'s'+sections.length,title:h.title,level:h.level,page:n,y:lines[i]?.y,text:''};cur.isHeading=isBodyTitle(h.title,bodyEntries.has(h),outline.size>0) && !(h.title.length>3 && author.includes(h.title.toLowerCase()));
+
+      const pageStarts=new Map();
+      const rowLines=new Map();
+      const emittedEq=new Set();
+      let cur=null, prev=null, afterSpecial=false, inFrontmatterPara=false;
+
+      const start=(h,i)=>{
+        afterSpecial=false;
+        inFrontmatterPara=false;
+        cur={id:'s'+sections.length,title:h.title,level:h.level,page:n,y:orderedLines[i]?.y ?? vp.height,text:''};
+        cur.isHeading=isBodyTitle(h.title,bodyEntries.has(h),outline.size>0) && !(h.title.length>3 && author.includes(h.title.toLowerCase()));
         if(/^(?:(?:\d+(?:\.\d+)*[.、]?\s*)?(?:references|bibliography|参考文献))\s*$/i.test(h.title.trim()))inReferences=true;
-        if(lines[i] && h.title===lines[i].text && !entries.includes(h))pageStarts.set(cur,lines[i]);sections.push(cur);prev=null;};
-      for(let i=0;i<Math.max(lines.length,1);i++){
-        const l=lines[i];
+        if(orderedLines[i] && h.title===orderedLines[i].text && !entries.includes(h))pageStarts.set(cur,orderedLines[i]);
+        sections.push(cur);
+        prev=null;
+      };
+
+      for(let i=0;i<Math.max(orderedLines.length,1);i++){
+        const l=orderedLines[i];
         const list=anchors.get(i);
         if(list)for(const h of list)start(h,i);
-        if(l && footnoteLines.has(l))continue;
-        const h=l && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
+        const isFm=Boolean(l && frontmatterLines.has(l));
+        const isEq=Boolean(l && eqMap.has(l));
+        const h=l && !isFm && !isEq && !isAuthorOrAffiliationText(l.text) && (heading(l.text) || (l.h>median*1.19 && l.text.length<90?{title:l.text,level:2}:null));
         if(!list && h)start(h,i);
         if(!cur)start({title:'第 '+n+' 页',level:1},i);
-        if(l)owners.set(l,cur);
         if(!l || ((list||h) && norm(l.text)===norm(cur.title)))continue;
-        const formula=isDisplayEquationLine(l,median);
-        if(formula){
-          // Group stacked numerator/denominator, summation limits, aligned rows, and right-margin equation tags into one equation block.
-          const group=[l];
-          while(i+1<lines.length && !anchors.has(i+1) && !footnoteLines.has(lines[i+1])){
-            const next=lines[i+1];
-            const prevRow=group.at(-1);
-            const sameBaseline=Math.abs(next.y-prevRow.y)<Math.max(median,prevRow.h)*.82;
-            const stackedBelow=prevRow.y-next.y>0 && prevRow.y-next.y<Math.max(median,prevRow.h)*2.15;
-            if(sameBaseline || (stackedBelow && (isDisplayEquationLine(next,median) || isEquationFragment(next)))){
-              group.push(lines[++i]);
-              continue;
-            }
-            break;
-          }
-          const box=[...vp.convertToViewportPoint(Math.min(...group.map(t=>t.x))-3,Math.min(...group.map(t=>t.y-t.h*.4))),...vp.convertToViewportPoint(Math.max(...group.map(t=>t.end))+3,Math.max(...group.map(t=>t.y+t.h*1.25)))];
+
+        // Emit display equation as its own isolated LaTeX block (never merged into prose)
+        if(isEq){
+          const eq=eqMap.get(l);
+          if(emittedEq.has(eq))continue;
+          emittedEq.add(eq);
           const number=cur.text?cur.text.split(/\n\s*\n/).length:0;
-          rowLines.set(cur.id+':'+number,{section:cur,index:number,rows:group});
-          (cur.facsimiles||={})[number]=[Math.min(box[0],box[2])/vp.width,Math.min(box[1],box[3])/vp.height,Math.abs(box[2]-box[0])/vp.width,Math.abs(box[3]-box[1])/vp.height];
-          const rawEq=group.map(t=>t.text.trim()).filter(Boolean).join('\n');
-          const localLatex=rowsToDisplayLatex(group,figures.mathRules||[]);
+          if(eq.box)(cur.facsimiles||={})[number]=eq.box;
           (cur.equations||={})[number]={
-            raw:rawEq,
-            latex:localLatex,
-            hasBroken:brokenText(rawEq),
-            needsRefine:brokenText(rawEq) || group.length>1 || /[\\/]/.test(rawEq),
+            raw:eq.raw,
+            latex:eq.latex,
+            hasBroken:eq.hasBroken,
+            needsRefine:eq.needsRefine,
             refined:false
           };
-          cur.text+=(cur.text?'\n\n':'')+`$$${localLatex || rawEq}$$`;
-          prev=null;afterFormula=true;continue;
+          cur.text+=(cur.text?'\n\n':'')+`$$${eq.latex || eq.raw}$$`;
+          prev=null;afterSpecial=true;inFrontmatterPara=false;
+          continue;
         }
+
+        // Emit Page-1 author & affiliation block separately (marked noTranslateRows + frontmatterRows)
+        if(isFm){
+          const newBlock=!inFrontmatterPara || !prev || (prev.y-l.y)>Math.max(prev.h,l.h)*2.1 || (prev.y-l.y)<-10;
+          if(!cur.text || newBlock){
+            cur.text+=(cur.text?'\n\n':'')+l.text.trim();
+          } else {
+            cur.text+='\n'+l.text.trim();
+          }
+          const idx=cur.text.split(/\n\s*\n/).length-1;
+          (cur.noTranslateRows||=[]);
+          if(!cur.noTranslateRows.includes(idx))cur.noTranslateRows.push(idx);
+          (cur.frontmatterRows||=[]);
+          if(!cur.frontmatterRows.includes(idx))cur.frontmatterRows.push(idx);
+          prev=l;afterSpecial=false;inFrontmatterPara=true;
+          continue;
+        }
+
         const colLeft=(rightMargin!==null && l.x>=vp.width*.46)?rightMargin:leftMargin;
-        const para=shouldBreakParagraph(prev,l,colLeft);
-        if(!cur.text || para || afterFormula){
+        const para=inFrontmatterPara || afterSpecial || shouldBreakParagraph(prev,l,colLeft);
+        if(!cur.text || para){
           cur.text+=(cur.text?'\n\n':'')+l.text.trim();
         } else {
           cur.text=joinPdfLine(cur.text,l.text);
         }
-        prev=l;afterFormula=false;
+        prev=l;afterSpecial=false;inFrontmatterPara=false;
         const index=cur.text.split(/\n\s*\n/).length-1;
         const key=cur.id+':'+index;
         if(!rowLines.has(key))rowLines.set(key,{section:cur,index,rows:[]});
         rowLines.get(key).rows.push(l);
         length+=l.text.length;
       }
-      if(footnotes.length){
-        const pageSections=sections.filter(s=>s.page===n);
-        const owner=pageSections.at(-1);
-        if(owner)owner.footnotes=footnotes;
-      }
-      const covered=new Set();
-      for(const {members,...figure} of figures){
-        members.forEach(l=>covered.add(l));
-        const owner=members.map(l=>owners.get(l)).find(Boolean)||sections.find(s=>s.page===n);
-        (owner.visuals||=[]).push(figure);
-      }
-      for(const [s,l] of pageStarts){
-        if(covered.has(l)){s.isHeading=false;continue;}
-        if(!s.isHeading && l.text.length>24 && /[.!?。]$/.test(l.text) && !/et al\.$/i.test(l.text))s.leadText=l.text;
-      }
+
+      // Apply inline LaTeX math reconstruction & secondary author/affiliation check to prose paragraphs
       for(const {section,index,rows} of rowLines.values()){
-        if(rows.every(l=>covered.has(l)))(section.hiddenRows||=[]).push(index);
+        const raw=rows.map(r=>r.text.trim()).reduce((acc,part)=>joinPdfLine(acc,part),'');
+        if(isAuthorOrAffiliationText(raw)){
+          (section.noTranslateRows||=[]);
+          if(!section.noTranslateRows.includes(index))section.noTranslateRows.push(index);
+          if(n===1){
+            (section.frontmatterRows||=[]);
+            if(!section.frontmatterRows.includes(index))section.frontmatterRows.push(index);
+          }
+          continue;
+        }
+        const formatted=reconstructInlineMath(rows);
+        if(formatted && formatted!==raw)(section.mathRows||={})[index]=formatted;
       }
-      applyMathLayout(rowLines,vp,figures.mathRules||[]);
+
+      for(const [s,l] of pageStarts){
+        if(!s.isHeading && l.text.length>24 && /[.!?。]$/.test(l.text) && !/et al\.$/i.test(l.text) && !isAuthorOrAffiliationText(l.text)){
+          s.leadText=l.text;
+        }
+      }
+
+      const pageSections=sections.filter(s=>s.page===n);
+      if(footnotes.length && pageSections.length){
+        pageSections.at(-1).footnotes=footnotes;
+      }
+
+      // Attach each extracted visual (figure / table / algorithm) to the closest section starting above it on page n
+      for(const {members,box,...figure} of figures){
+        const above=pageSections.filter(s=>(s.y??vp.height)>=figure.y-30);
+        const owner=above.at(-1) || pageSections[0];
+        if(owner)(owner.visuals||=[]).push(figure);
+      }
+
       page.cleanup();
     }
     return sections;
   } finally {await tasks.get(pdf).destroy();}
 }
+
 let cached=null,serial=0;
 // Link the text layer to the same sentence identifiers used by the bilingual view.
 function visibleMarks(doc,page,items,marks){
@@ -303,13 +468,16 @@ export function paintCrops(sec){
   if(!source)return;
   for(const canvas of document.getElementById('ps-text-'+sec.id)?.querySelectorAll('canvas[data-visual]')||[]){
     const figure=sec.visuals[Number(canvas.dataset.visual)];
+    if(!figure?.rect)continue;
     const [x,y,w,h]=figure.rect;
     canvas.width=Math.max(1,Math.round(w*source.width));canvas.height=Math.max(1,Math.round(h*source.height));
     canvas.getContext('2d').drawImage(source,x*source.width,y*source.height,w*source.width,h*source.height,0,0,canvas.width,canvas.height);
   }
   if(!sec.facsimiles)return;
   for(const canvas of document.getElementById('ps-lines-'+sec.id)?.querySelectorAll('canvas[data-formula]')||[]){
-    const [x,y,w,h]=sec.facsimiles[canvas.dataset.formula];
+    const box=sec.facsimiles[canvas.dataset.formula];
+    if(!box)continue;
+    const [x,y,w,h]=box;
     canvas.width=Math.max(1,Math.round(w*source.width));canvas.height=Math.max(1,Math.round(h*source.height));
     canvas.getContext('2d').drawImage(source,x*source.width,y*source.height,w*source.width,h*source.height,0,0,canvas.width,canvas.height);
   }

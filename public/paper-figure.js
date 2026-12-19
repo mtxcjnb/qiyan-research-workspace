@@ -102,9 +102,20 @@ export function figureHtml(figure, index, sec, esc, enabled, busy, error, render
   const format = text => (renderMath ? renderMath(text) : esc(text));
   const caption = String(figure.caption || '').trim();
   const captionZh = String(figure.captionZh || '').trim();
+  const kind = figure.kind || (/^(?:table|表)/i.test(figure.title || '') ? 'table' : /^(?:alg|算法)/i.test(figure.title || '') ? 'algorithm' : 'figure');
+  const tagText = kind === 'table'
+    ? '原表保留 · 仅译表注'
+    : kind === 'algorithm'
+      ? '原算法框保留 · 仅译标题'
+      : '原图保留 · 仅译图注';
+  const actionLabel = kind === 'table'
+    ? (busy ? '正在翻译表注…' : '翻译表注')
+    : kind === 'algorithm'
+      ? (busy ? '正在翻译标题…' : '翻译算法标题')
+      : (busy ? '正在翻译图注…' : '翻译图注');
   const needsTranslation = Boolean(caption && /[A-Za-z]{2,}/.test(caption) && !captionZh);
-  return '<figure class="ps-visual">' +
-    '<div class="ps-figure-head"><b>' + esc(figure.title) + '</b><span class="ps-figure-tag">原图 / 原表保留</span></div>' +
+  return '<figure class="ps-visual ps-visual-' + esc(kind) + '">' +
+    '<div class="ps-figure-head"><b>' + esc(figure.title) + '</b><span class="ps-figure-tag">' + tagText + '</span></div>' +
     '<div class="ps-figure-image"><canvas data-visual="' + index + '" aria-label="' + esc(figure.title) + '原图"></canvas></div>' +
     (caption
       ? '<figcaption class="ps-caption-block"><p class="ps-caption-en">' + format(caption) + '</p>' +
@@ -112,7 +123,7 @@ export function figureHtml(figure, index, sec, esc, enabled, busy, error, render
         '</figcaption>'
       : '') +
     (needsTranslation
-      ? '<div class="ps-figure-actions"><button type="button" class="ps-btn" data-ps="figure-translate"' + attrs + (busy ? ' disabled' : '') + '>' + (busy ? '正在翻译图/表注…' : '翻译图/表注') + '</button>' +
+      ? '<div class="ps-figure-actions"><button type="button" class="ps-btn" data-ps="figure-translate"' + attrs + (busy ? ' disabled' : '') + '>' + actionLabel + '</button>' +
         (!enabled ? ' <a href="#api">配置模型后自动翻译</a>' : '') + '</div>'
       : '') +
     (error ? '<p role="status" class="ps-figure-error">' + esc(error) + '</p>' : '') +

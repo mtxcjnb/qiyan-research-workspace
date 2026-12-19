@@ -23,6 +23,9 @@
 .ps-nav button[data-level="2"]{padding-left:1rem}.ps-nav button[data-level="3"]{padding-left:1.5rem}.ps-nav button:is([data-level="4"],[data-level="5"],[data-level="6"]){padding-left:2rem}
 .ps-nav [aria-current] {color:white;background:var(--green)}
 .ps-paragraph {margin:1.15rem 0;scroll-margin-top:6rem}
+.ps-frontmatter {margin:.8rem 0 1rem;padding:.7rem .95rem;border:1px solid var(--ps-border);border-radius:.65rem;background:var(--soft,#f6faf8)}
+.ps-frontmatter p {font-size:.9rem;line-height:1.65;color:var(--muted)}
+.ps-frontmatter-tag {display:inline-block;margin-bottom:.35rem;font-size:.73rem;font-weight:650;padding:.1rem .48rem;border-radius:999px;background:white;border:1px solid var(--ps-border);color:var(--green)}
 .ps-paragraph p,.ps-msg p,.ps-sheet blockquote {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}
 .ps-paragraph p {font-size:1rem}
 .ps-translation {margin-top:.3rem!important;color:var(--muted);border-left:2px solid var(--ps-border);padding-left:.8rem}

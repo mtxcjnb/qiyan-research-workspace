@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { connectionConfig, completionPayload, extractJsonObject } from '../lib/model-provider.mjs';
-import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms } from '../public/paper-math.js';
+import { renderLatexHtml, sanitizePdfText, hasLatexMath, isDisplayEquationLine, rowsToDisplayLatex, reconstructInlineMath, protectedLine, restoreTerms, detectDisplayEquations, isValidLatex } from '../public/paper-math.js';
+import { extractVisualsFromPrimitives, parseCaptionLabel, detectFrontmatter, isAuthorOrAffiliationText, orderReadingLines, detectPageChrome } from '../public/paper-layout.js';
+import { pageLines } from '../public/paper-pdf.js';
+import katex from 'katex';
 import { modelTask } from '../lib/model-tasks.mjs';
 import { figureHtml } from '../public/paper-figure.js';
 import { buildAtlasIndex, searchAtlas } from '../public/atlas-search.js';
@@ -54,9 +57,10 @@ test('LaTeX renderer handles inline/display math, skips currency, and PDF saniti
   assert.match(rendered, /ps-math-block/);
 });
 
-test('figureHtml preserves original figure without overlay and shows translated caption underneath', () => {
+test('figureHtml preserves original figure/table without overlay and shows translated caption underneath', () => {
   const html = figureHtml(
     {
+      kind: 'figure',
       title: 'Fig. 1',
       caption: 'Fig. 1. Architecture overview with loss $L$.',
       captionZh: '图 1. 包含损失函数 $L$ 的架构总览。',
@@ -71,8 +75,26 @@ test('figureHtml preserves original figure without overlay and shows translated 
   );
   assert.doesNotMatch(html, /ps-figure-overlay/);
   assert.doesNotMatch(html, /翻译图中文字/);
-  assert.match(html, /原图 \/ 原表保留/);
+  assert.match(html, /原图保留 · 仅译图注/);
   assert.match(html, /图 1\. 包含损失函数/);
+
+  const tableHtml = figureHtml(
+    {
+      kind: 'table',
+      title: 'Table 1',
+      caption: 'Table 1. Comparison on ImageNet.',
+      captionZh: '',
+      labels: []
+    },
+    1,
+    { id: 's0' },
+    esc,
+    true,
+    false,
+    ''
+  );
+  assert.match(tableHtml, /原表保留 · 仅译表注/);
+  assert.match(tableHtml, /翻译表注/);
 });
 
 test('40-major 4-level discipline atlas validates split files, fuzzy search, and decoupled research cards', async () => {
@@ -105,18 +127,32 @@ test('40-major 4-level discipline atlas validates split files, fuzzy search, and
   assert.equal(kernelCard.englishTitle, 'Kernel Optimization');
   assert.equal(kernelCard.threshold.hardwareLevel, 3);
 
+  const allowedMediaTypes = new Set(['paper', 'demo', 'repo', 'video', 'guide', 'gif']);
+  let migratedVideoCount = 0;
+  let migratedGuideCount = 0;
+
   for (const id of cardKeys) {
     assert.ok(leafIds.has(id), `Card ${id} must exist in atlas leaf nodes`);
     const card = RESEARCH_CARDS[id];
     const sum = card.researchStyle.reduce((acc, item) => acc + item.percentage, 0);
     assert.equal(sum, 100, `researchStyle percentages for ${id} must sum to 100`);
-    assert.ok(Array.isArray(card.media) && card.media.length >= 2, `Card ${id} must have at least 2 media entries`);
+    assert.ok(Array.isArray(card.media) && card.media.length >= 2 && card.media.length <= 6, `Card ${id} must have 2-6 media entries`);
     for (const m of card.media) {
+      assert.ok(allowedMediaTypes.has(m.type), `Media type in ${id} must be valid (got ${JSON.stringify(m.type)})`);
+      assert.ok(typeof m.title === 'string' && m.title.trim().length > 0, `Media title in ${id} must be non-empty`);
+      assert.ok(typeof m.tag === 'string' && m.tag.trim().length > 0, `Media tag in ${id} must be non-empty`);
+      if (m.source !== undefined) assert.ok(typeof m.source === 'string' && m.source.trim().length > 0, `Media source in ${id} must be non-empty when present`);
+      if (m.meta !== undefined) assert.ok(typeof m.meta === 'string' && m.meta.trim().length > 0, `Media meta in ${id} must be non-empty when present`);
       assert.match(m.url, /^https?:\/\//, `Media URL in ${id} must be a valid http(s) URL (got ${JSON.stringify(m.url)})`);
       const parsed = new URL(m.url);
       assert.ok(parsed.protocol === 'https:' || parsed.protocol === 'http:', `Media URL in ${id} must use http(s)`);
+      if (m.type === 'video') migratedVideoCount++;
+      if (m.type === 'guide') migratedGuideCount++;
     }
   }
+  assert.ok(migratedVideoCount > 0, 'Migrated Chinese video entries should be present in RESEARCH_CARDS');
+  assert.ok(migratedGuideCount > 0, 'Migrated Chinese guide entries should be present in RESEARCH_CARDS');
+  assert.ok(kernelCard.media.some(m => m.type === 'guide' && m.source && m.meta), 'Flagship card cs-1-1-1 should include a verified Chinese guide with source and meta');
 
   const index = buildAtlasIndex(atlas, RESEARCH_CARDS);
   // Chinese fuzzy subsequence match
@@ -207,4 +243,236 @@ test('UI templates remove guided mode tab, simplify API presets, and load local 
   assert.match(indexHtml, /\/vendor\/katex\/katex\.min\.js/);
   assert.doesNotMatch(apiJs, /fullName:\s*'通义千问|fullName:\s*'智谱|fullName:\s*'Kimi/);
   assert.match(apiJs, /OpenAI 兼容接口/);
+});
+
+test('vector figures, tall booktabs tables, bottom-captioned tables, and IEEE TABLE I are cleanly separated from body prose', () => {
+  const vp = { width: 612, height: 792, transform: [1, 0, 0, -1, 0, 792] };
+  const mkLine = (x, end, y, text, h = 10, extra = {}) => ({
+    x, end, y, h, baseY: y, baseH: h, text, rotated: false,
+    items: [{ str: text, height: h, width: end - x, transform: [h, 0, 0, h, x, y] }],
+    ...extra
+  });
+
+  // Caption parser must distinguish real captions from running prose referencing a figure
+  assert.equal(parseCaptionLabel('Fig. 1. Training curves across epochs.')?.kind, 'figure');
+  assert.equal(parseCaptionLabel('TABLE I')?.kind, 'table');
+  assert.equal(parseCaptionLabel('Table 2: Ablation results on ImageNet.')?.kind, 'table');
+  assert.equal(parseCaptionLabel('Figure 1 shows that our method converges rapidly.'), null);
+  assert.equal(parseCaptionLabel('Table 2 compares all baselines under the same budget.'), null);
+
+  // Case A: Vector matplotlib-style plot with rotated Y-axis label, X-axis ticks, subfigure labels, and 2-line caption
+  const bodyAbove = mkLine(60, 540, 740, 'In this section, we evaluate convergence speed and generalization across all benchmarks.');
+  const yAxisRot = mkLine(72, 82, 580, 'Accuracy (%)', 9, { rotated: true });
+  const xTick1 = mkLine(140, 160, 515, '0.2', 8);
+  const xTick2 = mkLine(280, 300, 515, '0.6', 8);
+  const subCapA = mkLine(150, 250, 496, '(a) Training loss', 9);
+  const figCap1 = mkLine(60, 520, 476, 'Fig. 1. Vector convergence curves comparing our proposed method against', 9);
+  const figCap2 = mkLine(60, 380, 464, 'strong baselines across three standard datasets.', 9);
+  const bodyBelow = mkLine(60, 540, 430, 'Figure 1 shows that our method converges significantly faster than prior baselines.');
+  const figLines = [bodyAbove, yAxisRot, xTick1, xTick2, subCapA, figCap1, figCap2, bodyBelow];
+  const figPrimitives = {
+    images: [],
+    forms: [],
+    // Plot frame + multiple curve segments forming a vector cluster at [95, 525, 510, 690]
+    vectors: [
+      [95, 525, 97, 690],
+      [95, 525, 510, 527],
+      [110, 540, 260, 640],
+      [260, 640, 490, 675]
+    ],
+    rules: [],
+    mathRules: [],
+    shadedRects: []
+  };
+  const figVisuals = extractVisualsFromPrimitives(figLines, figPrimitives, vp);
+  assert.equal(figVisuals.length, 1);
+  assert.equal(figVisuals[0].kind, 'figure');
+  assert.equal(figVisuals[0].title, 'Fig. 1');
+  assert.match(figVisuals[0].caption, /Vector convergence curves.*three standard datasets\.$/);
+  const figMembers = new Set(figVisuals[0].members);
+  assert.ok(figMembers.has(yAxisRot), 'rotated Y-axis label must stay inside figure');
+  assert.ok(figMembers.has(xTick1) && figMembers.has(xTick2), 'X-axis ticks must stay inside figure');
+  assert.ok(figMembers.has(subCapA), 'subfigure label must stay inside figure');
+  assert.ok(figMembers.has(figCap1) && figMembers.has(figCap2), 'multi-line caption must belong to figure');
+  assert.ok(!figMembers.has(bodyAbove) && !figMembers.has(bodyBelow), 'body prose must never be absorbed into figure');
+
+  // Case B: Tall booktabs table (140pt body between \midrule and \bottomrule + \cmidrule) + bottom-captioned table
+  const t1Cap = mkLine(60, 420, 720, 'Table 1: Main benchmark comparison across eight models.', 9);
+  const t1Header = mkLine(70, 520, 696, 'Model        Acc@1    Acc@5    FLOPs', 9);
+  const t1Rows = Array.from({ length: 8 }, (_, idx) =>
+    mkLine(70, 510, 670 - idx * 16, `Baseline-${idx + 1}    ${(75 + idx).toFixed(1)}%    ${(90 + idx * 0.5).toFixed(1)}%    ${(1.2 + idx * 0.3).toFixed(1)}G`, 9)
+  );
+  const midProse = mkLine(60, 540, 500, 'As summarized in Table 1, our model outperforms all eight baselines while reducing computation.');
+  // Bottom-captioned table (NeurIPS / ICLR style)
+  const t2Header = mkLine(80, 500, 430, 'Variant       F1       Latency', 9);
+  const t2Row1 = mkLine(80, 500, 412, 'Full          91.2     4.1ms', 9);
+  const t2Row2 = mkLine(80, 500, 396, 'w/o Norm      88.4     3.9ms', 9);
+  const t2Cap = mkLine(80, 460, 368, 'Table 2. Ablation study on normalization components.', 9);
+  const tableLines = [t1Cap, t1Header, ...t1Rows, midProse, t2Header, t2Row1, t2Row2, t2Cap];
+  const tableRules = [
+    [60, 708, 540, 708.8], // Table 1 \toprule
+    [220, 692, 420, 692.6], // Table 1 \cmidrule
+    [60, 686, 540, 686.8], // Table 1 \midrule
+    [60, 546, 540, 546.8], // Table 1 \bottomrule (140pt below \midrule!)
+    [70, 444, 520, 444.8], // Table 2 \toprule
+    [70, 424, 520, 424.8], // Table 2 \midrule
+    [70, 386, 520, 386.8]  // Table 2 \bottomrule (above Table 2 caption!)
+  ];
+  const tableVisuals = extractVisualsFromPrimitives(tableLines, { images: [], forms: [], vectors: [], rules: tableRules, mathRules: [], shadedRects: [] }, vp);
+  assert.equal(tableVisuals.length, 2);
+  const vis1 = tableVisuals.find(v => v.title === 'Table 1');
+  const vis2 = tableVisuals.find(v => v.title === 'Table 2');
+  assert.ok(vis1 && vis2);
+  const m1 = new Set(vis1.members);
+  assert.ok(m1.has(t1Header) && t1Rows.every(r => m1.has(r)), 'all 8 rows of tall booktabs table must be captured');
+  assert.ok(!m1.has(midProse), 'prose between tables must stay in body');
+  const m2 = new Set(vis2.members);
+  assert.ok(m2.has(t2Header) && m2.has(t2Row1) && m2.has(t2Row2) && m2.has(t2Cap), 'bottom-captioned table must be captured above its caption');
+
+  // Case C: IEEE TABLE I two-line caption
+  const ieeeCap1 = mkLine(260, 320, 680, 'TABLE I', 9);
+  const ieeeCap2 = mkLine(160, 440, 666, 'COMPARISON OF CLASSIFICATION ACCURACY', 9);
+  const ieeeRow1 = mkLine(100, 480, 640, 'Method       Dataset A       Dataset B', 9);
+  const ieeeRow2 = mkLine(100, 480, 624, 'Ours         94.5%           92.1%', 9);
+  const ieeeVisuals = extractVisualsFromPrimitives(
+    [ieeeCap1, ieeeCap2, ieeeRow1, ieeeRow2],
+    { images: [], forms: [], vectors: [], rules: [[90, 654, 500, 654.8], [90, 616, 500, 616.8]], mathRules: [], shadedRects: [] },
+    vp
+  );
+  assert.equal(ieeeVisuals.length, 1);
+  assert.equal(ieeeVisuals[0].title, 'TABLE I');
+  assert.equal(ieeeVisuals[0].caption, 'TABLE I COMPARISON OF CLASSIFICATION ACCURACY');
+});
+
+test('authors and affiliations on Page 1 and in prose are detected and excluded from translation', () => {
+  const vp = { width: 612, height: 792 };
+  const mkLine = (x, end, y, text, h = 10) => ({ x, end, y, h, text, rotated: false, items: [] });
+  const page1 = [
+    mkLine(140, 470, 730, 'Attention Is All You Need', 16),
+    mkLine(100, 510, 695, 'Ashish Vaswani*, Noam Shazeer*, Niki Parmar, Jakob Uszkoreit', 10),
+    mkLine(150, 460, 678, 'Google Brain, Department of Computer Science, Stanford University', 9.5),
+    mkLine(180, 430, 664, '{avaswani, noam}@google.com', 9),
+    mkLine(275, 335, 625, 'Abstract', 11),
+    mkLine(60, 540, 608, 'The dominant sequence transduction models are based on complex recurrent neural networks.', 10)
+  ];
+  const fm = detectFrontmatter(page1, vp, 10);
+  assert.ok(!fm.has(page1[0]), 'title is kept as title');
+  assert.ok(fm.has(page1[1]), 'authors line must be frontmatter');
+  assert.ok(fm.has(page1[2]), 'affiliation line must be frontmatter');
+  assert.ok(fm.has(page1[3]), 'email line must be frontmatter');
+  assert.ok(!fm.has(page1[4]) && !fm.has(page1[5]), 'Abstract and body prose must never be frontmatter');
+
+  // Text-level classifier checks
+  assert.equal(isAuthorOrAffiliationText('Ashish Vaswani*, Noam Shazeer*, Niki Parmar'), true);
+  assert.equal(isAuthorOrAffiliationText('1 Department of Computer Science, Tsinghua University, Beijing, China'), true);
+  assert.equal(isAuthorOrAffiliationText('J. Smith, Senior Member, IEEE, and A. Doe, Fellow, IEEE'), true);
+  assert.equal(isAuthorOrAffiliationText('Correspondence to: alice@mit.edu'), true);
+  // Real research sentences mentioning institutions must STILL be translated!
+  assert.equal(isAuthorOrAffiliationText('We evaluate our model on the Stanford Question Answering dataset.'), false);
+  assert.equal(isAuthorOrAffiliationText('The Stanford dataset contains 100,000 question-answer pairs.'), false);
+  assert.equal(isAuthorOrAffiliationText('ImageNet was created at Stanford University and contains 14M images.'), false);
+});
+
+test('2D equation detection, inline fractions, summation limits, subscript line grouping, and KaTeX validation work accurately', () => {
+  // 1) Subscripts/superscripts stay on the same line in pageLines instead of shattering into fragments
+  const assembled = pageLines([
+    { str: 'We compute ', width: 55, height: 10, transform: [10, 0, 0, 10, 50, 600], fontName: 'F1' },
+    { str: 'x', width: 6, height: 10, transform: [10, 0, 0, 10, 106, 600], fontName: 'CMMI10' },
+    { str: 'i', width: 4, height: 6.5, transform: [6.5, 0, 0, 6.5, 112.2, 597], fontName: 'CMMI7' },
+    { str: '2', width: 4, height: 6.5, transform: [6.5, 0, 0, 6.5, 112.5, 604], fontName: 'CMR7' },
+    { str: 'for each sample.', width: 72, height: 10, transform: [10, 0, 0, 10, 120, 600], fontName: 'F1' }
+  ]);
+  assert.equal(assembled.length, 1, 'subscript and superscript must not split a prose line');
+  const inlineLatex = reconstructInlineMath(assembled);
+  assert.match(inlineLatex, /\$x_\{i\}\^\{2\}\$/);
+
+  // 2) False-positive guards: hyphenated model names, URLs, dates, citations are NOT display equations
+  for (const nonEq of ['GPT-4', 'ResNet-50', 'k-NN', 'F1-score', 'self-attention', 'and/or', '2024-05-01', 'https://github.com/org/repo', 'Smith (2020)', 'where x denotes the hidden representation.']) {
+    assert.equal(isDisplayEquationLine({ text: nonEq }), false, `Should NOT classify "${nonEq}" as display equation`);
+  }
+
+  // 3) 2D inline fraction inside a wider equation: Attention(Q, K, V) = softmax( QK^T / sqrt(d_k) ) V (1)
+  const eqRows = [
+    { x: 100, end: 265, y: 500, h: 10, text: 'Attention(Q, K, V) = softmax(', items: [
+      { str: 'Attention(Q, K, V) = softmax(', height: 10, width: 165, transform: [10, 0, 0, 10, 100, 500] }
+    ] },
+    { x: 278, end: 312, y: 510, h: 10, text: 'QK T', items: [
+      { str: 'QK', height: 10, width: 22, transform: [10, 0, 0, 10, 278, 510] },
+      { str: 'T', height: 7, width: 6, transform: [7, 0, 0, 7, 301, 514] }
+    ] },
+    { x: 280, end: 310, y: 491, h: 10, text: '√d k', items: [
+      { str: '√d', height: 10, width: 16, transform: [10, 0, 0, 10, 280, 491] },
+      { str: 'k', height: 7, width: 5, transform: [7, 0, 0, 7, 297, 488] }
+    ] },
+    { x: 320, end: 342, y: 500, h: 10, text: ') V', items: [
+      { str: ') V', height: 10, width: 22, transform: [10, 0, 0, 10, 320, 500] }
+    ] },
+    { x: 500, end: 518, y: 500, h: 10, text: '(1)', items: [
+      { str: '(1)', height: 10, width: 18, transform: [10, 0, 0, 10, 500, 500] }
+    ] }
+  ];
+  const fracBar = [274, 503, 316, 503.8];
+  const reconstructed = rowsToDisplayLatex(eqRows, [fracBar]);
+  assert.match(reconstructed, /\\frac\{QK\^\{T\}\}\{\\sqrt\{d_\{k\}\}\}/);
+  assert.match(reconstructed, /\\tag\{1\}/);
+  // Verify the generated LaTeX compiles cleanly in real KaTeX!
+  const katexHtml = katex.renderToString(reconstructed, { displayMode: true, throwOnError: true });
+  assert.match(katexHtml, /katex-display/);
+  assert.equal(isValidLatex(reconstructed), true);
+
+  // 4) detectDisplayEquations captures numerator "1" above fraction bar + summation upper/lower limits without leaking into prose
+  const vp = { width: 612, height: 792, transform: [1, 0, 0, -1, 0, 792] };
+  const mk = (x, end, y, text, h = 10) => ({
+    x, end, y, h, baseY: y, baseH: h, text, rotated: false,
+    items: [{ str: text, height: h, width: end - x, transform: [h, 0, 0, h, x, y] }]
+  });
+  const proseBefore = mk(60, 520, 620, 'The empirical risk over all training samples is defined as follows:');
+  const eqLhs = mk(160, 198, 560, 'L(θ) =', 10);
+  const eqNum = mk(210, 218, 569, '1', 9);
+  const eqDen = mk(209, 219, 550, 'N', 9);
+  const eqUpper = mk(238, 246, 574, 'N', 7);
+  const eqSum = mk(234, 250, 558, '∑', 14);
+  const eqLower = mk(234, 252, 545, 'i=1', 7);
+  const eqTerm = mk(256, 310, 560, 'ℓ(f(x_i), y_i)', 10);
+  const eqNumTag = mk(500, 518, 560, '(2)', 10);
+  const proseAfter = mk(60, 520, 515, 'where θ denotes the learnable model parameters.');
+  const { groups, lineToGroup } = detectDisplayEquations(
+    [proseBefore, eqUpper, eqNum, eqLhs, eqSum, eqTerm, eqNumTag, eqDen, eqLower, proseAfter],
+    [[206, 562, 222, 562.8]],
+    vp,
+    10
+  );
+  assert.equal(groups.length, 1, 'entire equation with fraction + summation limits should be 1 group');
+  assert.ok(!lineToGroup.has(proseBefore) && !lineToGroup.has(proseAfter), 'surrounding prose stays out of equation');
+  assert.ok(lineToGroup.has(eqNum) && lineToGroup.has(eqDen), 'numerator 1 and denominator N must be inside equation');
+  assert.ok(lineToGroup.has(eqUpper) && lineToGroup.has(eqLower), 'summation limits must be inside equation');
+  assert.match(groups[0].latex, /\\frac\{1\}\{N\}/);
+  assert.match(groups[0].latex, /\\sum_\{i=1\}\^\{N\}/);
+  assert.match(groups[0].latex, /\\tag\{2\}/);
+  assert.ok(katex.renderToString(groups[0].latex, { displayMode: true, throwOnError: true }).includes('katex-display'));
+
+  // 5) Reading order & page chrome filtering
+  const chrome = detectPageChrome([
+    mk(15, 28, 400, 'arXiv:2401.12345v1 [cs.LG]', 9),
+    { ...mk(15, 28, 400, 'arXiv:2401.12345v1 [cs.LG]', 9), rotated: true },
+    mk(180, 420, 760, 'Published as a conference paper at ICLR 2025', 8),
+    mk(298, 312, 32, '4', 9),
+    mk(60, 520, 600, 'Normal body text line inside the paper.', 10)
+  ], vp);
+  assert.equal(chrome.size, 3, 'rotated arXiv stamp, top running header, and bottom page number are filtered');
+
+  const ordered = orderReadingLines([
+    mk(120, 490, 720, 'Full Width Title Line', 16),
+    mk(320, 550, 620, 'Right col line 1 with enough text.', 10),
+    mk(60, 290, 620, 'Left col line 1 with enough text.', 10),
+    mk(320, 550, 605, 'Right col line 2 with enough text.', 10),
+    mk(60, 290, 605, 'Left col line 2 with enough text.', 10),
+    mk(320, 550, 590, 'Right col line 3 with enough text.', 10),
+    mk(60, 290, 590, 'Left col line 3 with enough text.', 10),
+    mk(320, 550, 575, 'Right col line 4 with enough text.', 10),
+    mk(60, 290, 575, 'Left col line 4 with enough text.', 10)
+  ], vp);
+  assert.equal(ordered[0].text, 'Full Width Title Line');
+  assert.ok(ordered.slice(1, 5).every(l => l.text.startsWith('Left col')));
+  assert.ok(ordered.slice(5, 9).every(l => l.text.startsWith('Right col')));
 });
